@@ -14,6 +14,8 @@ These five skills represent the course’s terminal professional competencies. T
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAutomationSkill5.png" width=800> <br> 
 
+***
+
 ## Five Module 1 Specific Skills
 These five skills are the observable, assessable competencies that Module 1 is specifically designed to develop.
 They are the prerequisite sub-skills for all subsequent modules. Each is narrower and more immediately
@@ -31,6 +33,7 @@ Module 1 is not yet ready to engage with Modules 2–5.
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills5.png" width=800> <br>
 
 
+***
 
 ### Academic References
 
