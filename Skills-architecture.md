@@ -22,8 +22,7 @@ Taxonomy of educational objectives. Longman.
 * Black, P., & Wiliam, D. (1998). Assessment and classroom learning. Assessment in Education: Principles, Policy & Practice,
 5(1), 7–74. https://doi.org/10.1080/0969595980050102
 * Collins, A., Brown, J. S., & Newman, S. E. (1989). Cognitive apprenticeship: Teaching the crafts of reading, writing, and
-mathematics. In L. B. Resnick (Ed.), Knowing, learning, and instruction: Essays in honor of Robert Glaser (pp. 453–494).
-* Lawrence Erlbaum Associates.
+mathematics. In L. B. Resnick (Ed.), [Knowing, learning, and instruction: Essays in honor of Robert Glaser (pp. 453–494)](https://apps.dtic.mil/sti/tr/pdf/ADA178530.pdf). Lawrence Erlbaum Associates.
 * Craik, F. I. M., & Lockhart, R. S. (1972). Levels of processing: A framework for memory research. Journal of Verbal Learning
 and Verbal Behavior, 11(6), 671–684. https://doi.org/10.1016/S0022-5371(72)80001-X
 * Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. American
