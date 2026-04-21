@@ -59,4 +59,8 @@ terms
 | Assess each task on two dimensions: (1) how rule-based it is — can each step be precisely specified? — and (2) how high-stakes a mistake would be — what is the cost of an error? Rank all three tasks by automation potential. |
 | Write a 200-word reflection on which automation paradigm (no-code, low-code, or code-first) you believe is most appropriate for your top-ranked task, and why. You will return to this audit in every subsequent module. |
 
+***
+
+Created: 04/20/2026 (C. Lizarraga) <br>
+Updated: 04/20/2026 (C. Lizárraga)
 
