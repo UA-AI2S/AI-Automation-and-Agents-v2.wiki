@@ -40,9 +40,9 @@ Each module is structured to develop cognitive competencies across Bloom's Taxon
 foundational recall to analytical reasoning. The following activity types are present in every module, yielding
 approximately 10 hours of instructional engagement per module.
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=600> <br> <br>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=800> <br> <br>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Blooms_Spiral_Progression.png" width=600>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Blooms_Spiral_Progression.png" width=800>
 
 
 ***
