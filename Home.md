@@ -35,16 +35,19 @@ tool selection for a given workflow (L4)
 * Audit and document: an AI workflow for safety, privacy, and reversibility, producing a responsible
 deployment policy aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) (L4)
 
-### Standard Activity Structure per Module (Bloom's Taxonomy)
+<details closed>
+  <summary>Standard Activity Structure per Module (Bloom's Taxonomy) - Open to view
+</summary>
 
 Each module is structured to develop cognitive competencies across Bloom's Taxonomy Levels 1–4, from
 foundational recall to analytical reasoning. The following activity types are present in every module, yielding
-approximately 10 hours of instructional engagement per module.
+approximately 10 hours of instructional engagement per module. <br>
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=800> <br> 
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Blooms_Spiral_Progression.png" width=800>
 
+</details>
 
 ***
 
