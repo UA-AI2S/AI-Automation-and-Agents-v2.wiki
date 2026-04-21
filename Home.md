@@ -19,19 +19,19 @@ safely, audit their behavior, and communicate automation policies to institution
 ### Course Learning Outcomes
 
 Upon successful completion of this course, learners will be able to:
-• Define and explain: core AI agent concepts — the agent loop, tool use, memory, orchestration, and multi-
+* Define and explain: core AI agent concepts — the agent loop, tool use, memory, orchestration, and multi-
 agent architectures (Bloom's L1–L2)
-• Map and evaluate: real workplace workflows to identify automation opportunities and select appropriate
+* Map and evaluate: real workplace workflows to identify automation opportunities and select appropriate
 tools and frameworks (L2–L4)
-• Build and deploy: no-code automation pipelines using Claude Cowork and n8n, connected to live external
+* Build and deploy: no-code automation pipelines using Claude Cowork and n8n, connected to live external
 services (L3)
-• Configure and apply: the Model Context Protocol (MCP) to integrate AI agents with filesystems,
+* Configure and apply: the Model Context Protocol (MCP) to integrate AI agents with filesystems,
 databases, and cloud APIs (L3)
-• Develop and run: multi-agent systems using LangChain, LangGraph, and CrewAI in Python-based Jupyter
+* Develop and run: multi-agent systems using LangChain, LangGraph, and CrewAI in Python-based Jupyter
 Notebook environments (L3–L4)
-• Analyze and compare: automation framework options — no-code, low-code, and code-first — and justify
+* Analyze and compare: automation framework options — no-code, low-code, and code-first — and justify
 tool selection for a given workflow (L4)
-• Audit and document: an AI workflow for safety, privacy, and reversibility, producing a responsible
+* Audit and document: an AI workflow for safety, privacy, and reversibility, producing a responsible
 deployment policy aligned to the NIST AI RMF (L4)
 
 ### Standard Activity Structure per Module (Bloom's Taxonomy)
@@ -40,7 +40,7 @@ Each module is structured to develop cognitive competencies across Bloom's Taxon
 foundational recall to analytical reasoning. The following activity types are present in every module, yielding
 approximately 10 hours of instructional engagement per module.
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=800> <br> <br>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=800> <br> 
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Blooms_Spiral_Progression.png" width=800>
 
