@@ -14,6 +14,24 @@ These five skills represent the course’s terminal professional competencies. T
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAutomationSkill5.png" width=800> <br> 
 
+## Five Module 1 Specific Skills
+These five skills are the observable, assessable competencies that Module 1 is specifically designed to develop.
+They are the prerequisite sub-skills for all subsequent modules. Each is narrower and more immediately
+measurable than the general course skills; a learner who cannot demonstrate these five skills at the end of
+Module 1 is not yet ready to engage with Modules 2–5.
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skill1.png" width=800> <br>
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skill2.png" width=800> <br>
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills3.png" width=800> <br>
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills4.png" width=800> <br>
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills5.png" width=800> <br>
+
+
+
 ### Academic References
 
 * Anderson, L. W., & Krathwohl, D. R. (Eds.). (2001). A taxonomy for learning, teaching, and assessing: A revision of Bloom's
