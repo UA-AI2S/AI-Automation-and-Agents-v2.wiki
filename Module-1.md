@@ -6,8 +6,9 @@
 ***
 
 <details open>
-  <summary>Instructor Introduction - Open to read</summary>
- 
+  <summary><strong>Instructor Introduction - Open to read</strong></summary>
+<br>
+
 Every powerful automation begins not with a tool, but with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
@@ -44,14 +45,15 @@ mistakes
 terms
 
 <details open>
-  <summary>Learning Activities (Bloom's L1–L4) - Open to read</summary>
+  <summary><strong>Learning Activities (Bloom's L1–L4) - Open to read</strong></summary>
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1_Learning_Activities.png" width=800>
 
 </details>
 
+<br>
 
-| HANDS-ON PROJECT: Your Workflow Audit |
+| **HANDS-ON PROJECT: Your Workflow Audit** |
 | :-- |
 | Identify three repetitive tasks from your actual job or studies that currently take more than 30 minutes per week. For each task, complete the workflow mapping worksheet: document the trigger (what starts it), the steps involved, the tools or files touched, and the final output. |
 | Assess each task on two dimensions: (1) how rule-based it is — can each step be precisely specified? — and (2) how high-stakes a mistake would be — what is the cost of an error? Rank all three tasks by automation potential. |
