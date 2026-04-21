@@ -1,4 +1,6 @@
-Welcome to the AI-Automation-and-Agents wiki!
+## Welcome to the AI-Automation-and-Agents wiki.
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI_Automation_Agents.png" width=800>
 
 ### Course Description
 
@@ -13,7 +15,8 @@ source agent frameworks — LangChain, LangGraph, and CrewAI — through guided 
 Google Colab. Throughout, the emphasis remains practical and workforce-relevant.
 
 The course closes with a dedicated capstone module on responsible agentic AI, grounded in published
-frameworks including the NIST AI Risk Management Framework (AI RMF 1.0), covering how to deploy agents
+frameworks including the [NIST AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework), 
+covering how to deploy agents
 safely, audit their behavior, and communicate automation policies to institutional stakeholders.
 
 ### Course Learning Outcomes
