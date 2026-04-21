@@ -25,7 +25,7 @@ Taxonomy of educational objectives. Longman.
 mathematics. In L. B. Resnick (Ed.), [Knowing, learning, and instruction: Essays in honor of Robert Glaser (pp. 453–494)](https://apps.dtic.mil/sti/tr/pdf/ADA178530.pdf). Lawrence Erlbaum Associates.
 * Craik, F. I. M., & Lockhart, R. S. (1972). Levels of processing: A framework for memory research. Journal of Verbal Learning
 and Verbal Behavior, 11(6), 671–684. https://doi.org/10.1016/S0022-5371(72)80001-X
-* Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. American
+* Flavell, J. H. (1979). [Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry](https://corepractice-linlithgowacademy.co.uk/_documents/%5B1060731%5Dflavell1979MetacognitionAndCogntiveMonitoring.pdf). American
 Psychologist, 34(10), 906–911. https://doi.org/10.1037/0003-066X.34.10.906
 * Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., Lukovits, C., Madelin, R., Pagallo, U., Rossi, F.,
 Schafer, B., Valcke, P., & Vayena, E. (2018). AI4People — An ethical framework for a good AI society: Opportunities, risks,
