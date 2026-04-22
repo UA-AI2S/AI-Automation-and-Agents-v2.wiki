@@ -64,7 +64,9 @@ terms
 
 * [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
 * [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
-
+* [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro). Anthropic.
+* [Building Effective Agents Cookbook - Juoyter Notebooks examples](https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents). Anthropic. 
+ 
 ***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
