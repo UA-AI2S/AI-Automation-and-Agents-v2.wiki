@@ -27,6 +27,8 @@ and refining the workflows you identify here. Begin it thoughtfully.
 
 </details>
 
+***
+
 ### Topics Covered
 
 * What is an AI agent? Precise definitions: perception, planning, action, and observation
@@ -43,6 +45,28 @@ mistakes
 * Introduction to the Claude Desktop app: Chat, Cowork, and Code tabs explained
 * Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
 terms
+
+***
+
+## Learning Objectives for this Module
+
+Based on the five module-specific skills, the fourteen learning activities, and the Bloom’s Taxonomy spiral established in the learning design document, the following ten learning objectives are the most pedagogically defensible for Module 1. They are written in ABCD format (Audience, Behavior, Condition, Degree) and grounded in the revised taxonomy action verbs of Anderson & Krathwohl (2001).
+
+
+
+* **LO 1.1** Given the course glossary and foundational readings, the student will **define** the term *AI agent* with sufficient precision to distinguish it from a chatbot, a rule-based automation script, and a direct API call — correctly classifying at least eight of ten example descriptions on the concept quiz.
+* **LO 1.2** Without reference materials, the student will **recall and label** the four stages of the agent loop — perceive, plan, act, and observe — and provide a one-sentence functional description of what occurs at each stage.
+* **LO 1.3** Using the concepts of trigger, conditional logic, tool call, and output specification, the student will **explain** why repeatable multi-step workflows require a fundamentally different design mindset than single-turn conversational prompting, in a written response of no fewer than 100 words.
+* **LO 1.4** Given a list of ten automation tools (including n8n, Claude Cowork, LangChain, CrewAI, Ollama, and Claude Code), the student will **classify** each into its correct paradigm — no-code, low-code, or code-first — and cite at least two distinguishing characteristics per paradigm in the completed comparison diagram.
+* **LO 1.5** Drawing on course readings and lab observations, the student will **summarize** at least three concrete, domain-specific limitations of current AI agents — including context window constraints, susceptibility to hallucination under uncertainty, and the inability to independently verify real-world states — and explain the practical implications of each limitation for workplace automation.
+* **LO 1.6** Using the provided Workflow Mapping Template, the student will **decompose** three real-world repetitive tasks from their own professional or academic practice into their canonical components — trigger, sequential steps with input/output formats, tools and resources required, conditional branches where applicable, and final deliverable — producing maps that are legible enough for peer execution without clarification.
+* **LO 1.7** Applying the two-dimensional automation assessment framework, the student will **score and rank** all three mapped workflows on the rule-based and high-stakes dimensions, producing a written justification of no fewer than 100 words per workflow that correctly employs course-specific vocabulary (rule-based, reversibility, blast radius, automation potential).
+* **LO 1.8** Following the guided lab checklists, the student will **operate** at least one of the following environments — Claude Desktop (Cowork tab) or an Ollama local model — to submit a structured task, review the agent’s output, and document the agent’s behavior in a structured Lab Log that records what was submitted, what was returned, and where the output required human verification.
+* **LO 1.9** Given their top-ranked workflow from the audit, the student will **compare** at least two automation paradigms across a minimum of three defined trade-off dimensions — cost, data governance, and user accessibility — and **justify** a paradigm selection in a written reflection of no fewer than 200 words, citing specific workflow characteristics as evidence for the recommendation.
+* **LO 1.10** Using the self-assessment checklist and learning journal prompts, the student will **evaluate** their own degree of mastery across the five module-specific skills, identify by name the skill where confidence is lowest, articulate the specific gap in observable terms, and propose one concrete action to address it before Module 2 begins.
+
+
+***
 
 <details open>
   <summary><strong>Learning Activities (Bloom's L1–L4) - Open to read</strong></summary>
