@@ -60,6 +60,12 @@ terms
 | Write a 200-word reflection on which automation paradigm (no-code, low-code, or code-first) you believe is most appropriate for your top-ranked task, and why. You will return to this audit in every subsequent module. |
 
 ***
+### Useful references
+
+* [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
+* [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
+
+***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
 Updated: 04/20/2026 (C. Lizárraga)
