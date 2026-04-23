@@ -6,6 +6,8 @@ Below is the complete, ordered sequence of all fourteen activities in Module 1, 
 
 Students complete a 12-question online survey covering prior experience with automation tools, comfort level with Python, and self-rated familiarity with AI concepts. It includes one open-ended prompt: "Name one repetitive task at work or school that you wish you could hand off." Results are visible to the instructor before the module begins and are used to calibrate facilitation. Students receive immediate, aggregated feedback comparing their responses with the cohort.
 
+[**Survey source document**](https://docs.google.com/document/d/1EJIL9yWOBTyb6-UJCagREHNiGzyKNd98odQ_AagPsVI/edit?usp=sharing)
+
 ---
 
 **Activity 2 — Module Welcome and Learning Objectives Video** <br>*Category: Content | Estimated time: 15 minutes*
