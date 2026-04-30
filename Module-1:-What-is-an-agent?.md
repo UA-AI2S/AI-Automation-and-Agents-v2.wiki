@@ -114,6 +114,10 @@ LangGraph supports conditional branching, parallel execution of agent sub-tasks,
   
   ----------------- -------------------------------------- ----------------------------------------
 
+**Question: What surprised you about this definition?**
+
+***
+
 ## Section 2: Annotated Excerpt
 
 *Wooldridge, M. & Jennings, N. R. (1995). Intelligent agents: Theory and practice. The Knowledge Engineering Review, 10*(2), 115--152.
@@ -267,6 +271,10 @@ The degree of autonomy exhibited by an agent is closely linked to its level of s
 > for responsible agent deployment.
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   
+**Question: Can you draw the agent loop from memory?**
+
+***
+
 ## Section 3: Glossary Pre-Fill Sheet
 
 Instructions: For each term below, complete the definition by filling in the blanks (shown as \_\_\_\_\_\_\_\_\_\_). Use the cited readings for guidance. Completed glossaries will be discussed in the next class session. Pay close attention to the distinctions between terms that appear similar (e.g., Desire vs. Intention; Autonomy vs. Pro-activeness).
@@ -337,8 +345,12 @@ After completing the glossary terms, answer the following synthesis questions in
 
 **Response:** <br> <br> <br>
 
+**Q4:** What cannot an agent do?
+
+**Response:** <br> <br> <br>
+
 ***
 
  Created: 04/29/2026 (C. Lizárraga) <br>
- Updated: 04/29/2026 (C. Lizárraga)
+ Updated: 04/30/2026 (C. Lizárraga)
  
