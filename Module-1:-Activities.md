@@ -20,6 +20,14 @@ A 12–15 minute instructor-recorded video structured around the first four of G
 
 A curated reading package of approximately 20 pages with three sections: the LangChain Conceptual Guide on agents, an annotated excerpt from Wooldridge & Jennings (1995) on agent rationality and autonomy, and a 12-term pre-fill glossary sheet students complete while reading. Three embedded comprehension prompts, one per section, require brief written responses before advancing. The prompts ask students to state a surprising finding, draw the agent loop from memory, and list two things an agent cannot do.
 
+[**Reading material**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/docs/WhatisAnAIAgent.md)
+
+**References**
+
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent Agents: Theory and Practice](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf). The knowledge engineering review, 10(2), 115-152.
+* [Agents](https://docs.langchain.com/oss/python/langchain/agents). LangChain Docs.
+
+
 ---
 
 **Activity 4 — Video: AI Agents Explained (freeCodeCamp)** <br>*Category: Content | Estimated time: 30 minutes*
