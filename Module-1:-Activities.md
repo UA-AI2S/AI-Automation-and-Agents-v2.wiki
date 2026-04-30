@@ -34,6 +34,12 @@ A curated reading package of approximately 20 pages with three sections: the Lan
 
 A curated 25–30 minute video from freeCodeCamp (9M+ subscribers). Students watch actively using a structured three-column note-taking template: key term or concept, definition in their own words, and one example from their own work or studies. The completed template is submitted to the LMS as an ungraded but required completion checkpoint. This activity provides a dual-channel (audio and visual) complement to the text-heavy foundational reading in Activity 3.
 
+**Suggested videos:**
+
+* [From Zero to Your First AI Agent in 25 Minutes (No Coding)](https://youtu.be/EH5jx5qPabU?si=6ttodsOTOcVQB9bL). Futurepedia and AI Agent Lab. 
+* [Guide to Agentic AI – Build a Python Coding Agent with Gemini](https://youtu.be/YtHdaXuOAks?si=vkf1ZZwpI8jrIDpq). FreeCodeCamp.org. 
+
+
 ---
 
 **Activity 5 — Video: Automation Landscape Overview** <br>*Category: Content | Estimated time: 20 minutes*
