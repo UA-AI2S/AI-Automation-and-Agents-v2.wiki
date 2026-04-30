@@ -2,7 +2,7 @@
 <html><head></head><body>
 
 <h1>The Student’s Guide to Intelligent Agents: Beyond Traditional Software</h1>
-(Book summary: Wooldridge & Jennings (1995), <a href="https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf">Intelligent Agents: Theory and Practice"</a>
+<b>Book summary:</b> Wooldridge & Jennings (1995), <a href="https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf">Intelligent Agents: Theory and Practice</a>
 
 
 <h2>1. Introduction: The Dawn of the Intelligent Assistant</h2>
