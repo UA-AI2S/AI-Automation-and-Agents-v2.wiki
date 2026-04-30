@@ -36,7 +36,12 @@ A curated 25–30 minute video from freeCodeCamp (9M+ subscribers). Students wat
 
 **Suggested videos:**
 
-* [From Zero to Your First AI Agent in 25 Minutes (No Coding)](https://youtu.be/EH5jx5qPabU?si=6ttodsOTOcVQB9bL). Futurepedia and AI Agent Lab. 
+* [You’re Not Behind (Yet): How to Build AI Agents in 2026 (no coding)](https://youtu.be/ibFJ--CH3cQ?si=8ZcCWNVqRrykA7Or). Futurepedia. 
+
+**Optional videos:**
+
+* [n8n vs Zapier | We Compared Everything](https://youtu.be/ZqoXUJPFmBA?si=OQPlbJyAmuQA8eQ7). Futurepedia. 
+* [Master 80% of n8n in 36 Minutes](https://youtu.be/e3OV3LnrS7o?si=48diQMqpkYteAqzu). Futurepedia.
 * [Guide to Agentic AI – Build a Python Coding Agent with Gemini](https://youtu.be/YtHdaXuOAks?si=vkf1ZZwpI8jrIDpq). FreeCodeCamp.org. 
 
 
