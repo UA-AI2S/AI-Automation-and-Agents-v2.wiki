@@ -1,10 +1,11 @@
 ## What Is an AI Agent?
-**Course reading package**
 
-**AI Automation and Agents**
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Decoding_AI_Agents.png" width=800>
 
-### Contents of This Package
-***
+
+****
+
+### AI Automation and Agents
 
 **1.** Section 1 --- LangChain Conceptual Guide: What Are Agents?
 
