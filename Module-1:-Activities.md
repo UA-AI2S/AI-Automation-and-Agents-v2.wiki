@@ -20,7 +20,7 @@ A 12–15 minute instructor-recorded video structured around the first four of G
 
 A curated reading package of approximately 20 pages with three sections: the LangChain Conceptual Guide on agents, an annotated excerpt from Wooldridge & Jennings (1995) on agent rationality and autonomy, and a 12-term pre-fill glossary sheet students complete while reading. Three embedded comprehension prompts, one per section, require brief written responses before advancing. The prompts ask students to state a surprising finding, draw the agent loop from memory, and list two things an agent cannot do.
 
-[**Reading material**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
+[**Reading material 1.3**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
 
 **References**
 
