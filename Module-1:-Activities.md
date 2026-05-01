@@ -27,7 +27,7 @@ A 12–15 minute instructor-recorded video structured around the first four of G
 
 A curated reading package of approximately 20 pages with three sections: the LangChain Conceptual Guide on agents, an annotated excerpt from Wooldridge & Jennings (1995) on agent rationality and autonomy, and a 12-term pre-fill glossary sheet students complete while reading. Three embedded comprehension prompts, one per section, require brief written responses before advancing. The prompts ask students to state a surprising finding, draw the agent loop from memory, and list two things an agent cannot do.
 
-[**1.3 Reading material: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
+[**1.3 Reading material: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-3:-What-is-an-agent%3F)
 
 **References**
 
@@ -58,7 +58,7 @@ A curated 25–30 minute video from freeCodeCamp (9M+ subscribers). Students wat
 
 A curated 15–20 minute video (Fireship or equivalent) that maps the automation ecosystem from no-code tools to custom Python agent frameworks. Students add five entries to their note-taking template from Activity 4. Immediately after the video, a single LMS-embedded question asks students to place five named tools on the no-code to code-first spectrum, a 3–5 minute micro-assessment with instant, automated feedback.
 
-[**1.5 Reading material: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
+[**1.5 Reading material: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
 
 ---
 
@@ -74,7 +74,7 @@ Students complete a 25-term glossary template. Each entry requires three cells: 
 
 Students complete a partially filled comparison diagram structured as a three-column table (No-Code, Low-Code, Code-First), with rows covering primary tools, target user profile, setup effort, flexibility, cost, data governance, and best-fit use case. Eight of 36 cells are pre-filled as anchors; students complete the remaining 28 using course readings and videos. After submission, the instructor-prepared model diagram with brief annotations on each trade-off is released. This activity is a direct prerequisite for the Module 4 Framework Selection Analysis.
 
-[**1.7 Automation Paradigms Comparison Diagram**]()
+[**1.7 Automation Paradigms Comparison Diagram**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-7:-Automation-Paradigms-Comparison-Diagram)
 
 ---
 
