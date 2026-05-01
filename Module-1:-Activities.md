@@ -66,7 +66,7 @@ A curated 15–20 minute video (Fireship or equivalent) that maps the automation
 
 Students complete a 25-term glossary template. Each entry requires three cells: a formal definition drawn from the readings, a restatement in the student’s own words, and one concrete example. Terms include: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, multi-agent system, LLM, context window, vector database, embedding, memory, RLHF, prompt injection, n8n, LangChain, LangGraph, CrewAI, Ollama, Cowork, Claude Code, workflow, and artifact. A model glossary is released immediately after submission for self-comparison. Implements spaced retrieval and elaborative interrogation strategies.
 
-[**1.6 AI Glossary of Terms**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.6:-AI-Agents-Glossary)
+[**1.6 AI Glossary of Terms**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-6:-AI-Agents-Glossary)
 
 ---
 
