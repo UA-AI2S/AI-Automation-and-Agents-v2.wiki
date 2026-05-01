@@ -83,12 +83,14 @@ Based on the five module-specific skills, the fourteen learning activities, and 
 ***
 ### Useful references
 
-* [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
-* [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
-* [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro). Anthropic.
-* [Building Effective Agents Cookbook - Juoyter Notebooks examples](https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents). Anthropic. 
 * [5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents). Google.
- 
+* [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
+* [Building Effective Agents Cookbook - Jupyter Notebooks examples](https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents). Anthropic. 
+* [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
+* [Introduction to Agents](https://www.kaggle.com/whitepaper-introduction-to-agents). Google.
+* [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro). Anthropic.
+
+
 ***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
