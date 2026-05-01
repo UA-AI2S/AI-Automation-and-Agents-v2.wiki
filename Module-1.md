@@ -64,14 +64,14 @@ Based on the five module-specific skills, the fourteen learning activities, and 
 * **LO 1.10** Using the self-assessment checklist and learning journal prompts, you will **evaluate** your own degree of mastery across the five module-specific skills, identify by name the skill where confidence is lowest, articulate the specific gap in observable terms, and propose one concrete action to address it before Module 2 begins.
 
 ***
-
+<!--
 <details open>
   <summary><strong>Learning Activities (Bloom's L1–L4) - Open to read</strong></summary>
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1_Learning_Activities.png" width=800>
 
 </details>
-
+-->
 <br>
 
 | **HANDS-ON PROJECT: Your Workflow Audit** |
