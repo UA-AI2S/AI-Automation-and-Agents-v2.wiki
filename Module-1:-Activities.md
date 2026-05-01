@@ -75,6 +75,7 @@ Students complete a 25-term glossary template. Each entry requires three cells: 
 Students complete a partially filled comparison diagram structured as a three-column table (No-Code, Low-Code, Code-First), with rows covering primary tools, target user profile, setup effort, flexibility, cost, data governance, and best-fit use case. Eight of 36 cells are pre-filled as anchors; students complete the remaining 28 using course readings and videos. After submission, the instructor-prepared model diagram with brief annotations on each trade-off is released. This activity is a direct prerequisite for the Module 4 Framework Selection Analysis.
 
 [**1.7 Automation Paradigms Comparison Diagram**]()
+
 ---
 
 **Activity 8 — Module 1 Concept Quiz** <br>*Category: Formative | Estimated time: 30 minutes*
