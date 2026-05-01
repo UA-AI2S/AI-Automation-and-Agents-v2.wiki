@@ -1,7 +1,7 @@
 
 ## Building a common glossary or terms
 
-| Term     | Definition               | In my own words...              | One example   |
+| Term     | Definition  &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; | In my own words &emsp; &emsp; &emsp; &emsp; | One example &emsp; &emsp; &emsp; &emsp; &emsp;  |
 | :--      | :--                      | :--                            |  :--       |
 | agent |    |     |        |
 | pipeline |      |     |         |
