@@ -1,8 +1,8 @@
 
 ## Building a common glossary or terms
 
-| Term | Definition | In your own words |
-| :-- | :-- | :-- |
+| Term     | Definition               | In your own words              |
+| :--      | :--                      | :--                            |
 | agent |    |     |
 | pipeline |      |     | 
 | trigger  |      |     | 
