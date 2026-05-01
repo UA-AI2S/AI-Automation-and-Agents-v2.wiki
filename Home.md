@@ -2,6 +2,8 @@
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI_Automation_Agents.png" width=800>
 
+***
+
 ### Course Description
 
 This course moves beyond individual [AI prompts](https://en.wikipedia.org/wiki/Prompt_engineering) into the world of [AI agents](https://en.wikipedia.org/wiki/AI_agent) and [automated workflows](https://en.wikipedia.org/wiki/Workflow) — systems
