@@ -87,6 +87,7 @@ Based on the five module-specific skills, the fourteen learning activities, and 
 * [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
 * [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro). Anthropic.
 * [Building Effective Agents Cookbook - Juoyter Notebooks examples](https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents). Anthropic. 
+* [5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents). Google.
  
 ***
 
