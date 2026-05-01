@@ -13,7 +13,7 @@ Below is the complete, ordered sequence of all fourteen activities in Module 1, 
 
 Students complete a 12-question online survey covering prior experience with automation tools, comfort level with Python, and self-rated familiarity with AI concepts. It includes one open-ended prompt: "Name one repetitive task at work or school that you wish you could hand off." Results are visible to the instructor before the module begins and are used to calibrate facilitation. Students receive immediate, aggregated feedback comparing their responses with the cohort.
 
-[**Survey source document**](https://docs.google.com/document/d/1EJIL9yWOBTyb6-UJCagREHNiGzyKNd98odQ_AagPsVI/edit?usp=sharing)
+[**1.1 Survey source document**](https://docs.google.com/document/d/1EJIL9yWOBTyb6-UJCagREHNiGzyKNd98odQ_AagPsVI/edit?usp=sharing)
 
 ---
 
@@ -27,7 +27,7 @@ A 12–15 minute instructor-recorded video structured around the first four of G
 
 A curated reading package of approximately 20 pages with three sections: the LangChain Conceptual Guide on agents, an annotated excerpt from Wooldridge & Jennings (1995) on agent rationality and autonomy, and a 12-term pre-fill glossary sheet students complete while reading. Three embedded comprehension prompts, one per section, require brief written responses before advancing. The prompts ask students to state a surprising finding, draw the agent loop from memory, and list two things an agent cannot do.
 
-[**Reading material 1.3: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
+[**1.3 Reading material: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
 
 **References**
 
@@ -58,13 +58,15 @@ A curated 25–30 minute video from freeCodeCamp (9M+ subscribers). Students wat
 
 A curated 15–20 minute video (Fireship or equivalent) that maps the automation ecosystem from no-code tools to custom Python agent frameworks. Students add five entries to their note-taking template from Activity 4. Immediately after the video, a single LMS-embedded question asks students to place five named tools on the no-code to code-first spectrum, a 3–5 minute micro-assessment with instant, automated feedback.
 
-[**Reading material 1.5: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
+[**1.5 Reading material: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
 
 ---
 
 **Activity 6 — Illustrated AI Glossary Completion** <br>*Category: Formative | Estimated time: 30 minutes*
 
 Students complete a 25-term glossary template. Each entry requires three cells: a formal definition drawn from the readings, a restatement in the student’s own words, and one concrete example. Terms include: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, multi-agent system, LLM, context window, vector database, embedding, memory, RLHF, prompt injection, n8n, LangChain, LangGraph, CrewAI, Ollama, Cowork, Claude Code, workflow, and artifact. A model glossary is released immediately after submission for self-comparison. Implements spaced retrieval and elaborative interrogation strategies.
+
+[**1.6 AI Glossary of Terms**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.6:-AI-Agents-Glossary)
 
 ---
 
@@ -122,4 +124,4 @@ A two-part closing activity. Part 1 is a private, ungraded Learning Journal with
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 04/22/2026 (C. Lizarraga)
+Updated: 05/01/2026 (C. Lizarraga)
