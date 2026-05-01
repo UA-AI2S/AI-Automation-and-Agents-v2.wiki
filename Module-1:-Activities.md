@@ -1,3 +1,10 @@
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Choose_Your_AI_Automation_Powerhouse.png" width=900>
+
+***
+
+## Module 1 Activities
+
 Below is the complete, ordered sequence of all fourteen activities in Module 1, as designed in the learning document. The sequence follows Gagné’s Nine Events of Instruction, moving from attention and prior knowledge activation to retention and transfer, while spiraling upward from Bloom’s L1 to L4.
 
 ---
