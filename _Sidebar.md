@@ -18,6 +18,6 @@ ______________________________________________________________________________
 
 **Course design**
 
-[**Skills Architecture**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Skills-architecture)
+[**Formal Learning Design Document**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Formal-Learning-Design-Information)
 
 ***
