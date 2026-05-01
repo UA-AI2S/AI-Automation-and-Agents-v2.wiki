@@ -2,7 +2,7 @@
 ## Building a common glossary or terms
 
 | Term     | Definition               | In my own words...              | One example   |
-| :--      | :--                      | :--                            |         |
+| :--      | :--                      | :--                            |  :--       |
 | agent |    |     |        |
 | pipeline |      |     |         |
 | trigger  |      |     |         |
