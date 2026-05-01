@@ -12,7 +12,7 @@ approximately 10 hours of instructional engagement per module. <br>
 
 ****
 
-## Five General Skills of the Course
+## General Skills of the Course
 
 The five General Course Skills represent transferable professional competencies developed cumulatively across all five modules.
 
@@ -30,7 +30,7 @@ These five skills represent the course’s terminal professional competencies. T
 
 ***
 
-## Five Module 1 Specific Skills
+## Module 1 Specific Skills
 These five skills are the observable, assessable competencies that Module 1 is specifically designed to develop.
 They are the prerequisite sub-skills for all subsequent modules. Each is narrower and more immediately
 measurable than the general course skills; a learner who cannot demonstrate these five skills at the end of
@@ -46,8 +46,21 @@ Module 1 is not yet ready to engage with Modules 2–5.
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills5.png" width=800> <br>
 
+### Module 1 Activity–Skill Alignment Matrix
+
+The matrix below maps each learning activity (rows) to the five module-specific skills it primarily develops
+(columns), and to the Bloom's cognitive level addressed. A filled marker (●) indicates primary development; an
+open marker (○) indicates secondary or supporting development.
+
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1_ActivitySkillMatrix.png" width=800>
 
 ***
+
+## Module 2 Specific Skills
+
+
+****
 
 ### Academic References
 
