@@ -10,6 +10,8 @@
 
 ______________________________________________________________________________
 
-[Course Skills Structure](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Skills-architecture)
+**Course design**
+
+[**Skills Architecture**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Skills-architecture)
 
 ***
