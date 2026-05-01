@@ -1,3 +1,17 @@
+
+## Standard Activity Structure per Module (Bloom's Taxonomy)
+
+Each module is structured to develop cognitive competencies across Bloom's Taxonomy Levels 1–4, from
+foundational recall to analytical reasoning. The following activity types are present in every module, yielding
+approximately 10 hours of instructional engagement per module. <br>
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=800> <br> 
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Blooms_Spiral_Progression.png" width=800>
+
+
+****
+
 ## Five General Skills of the Course
 
 The five General Course Skills represent transferable professional competencies developed cumulatively across all five modules.
@@ -88,5 +102,5 @@ https://doi.org/10.1207/s15430421tip4102_2
 ***
 
 Created: 04/21/2026 (C. Lizarraga) <br>
-Updated: 04/21/2026  (C. Lizarraga)
+Updated: 04/30/2026  (C. Lizarraga)
 
