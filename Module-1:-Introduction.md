@@ -1,5 +1,9 @@
 ## The Landscape of AI Orchestration, Local Inference, and Agentic Frameworks
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/The_New_Frontier.png" width=800>
+
+***
+
 ### Executive Summary
 
 This briefing document synthesizes key themes from contemporary technical documentation surrounding AI agent frameworks, large language model (LLM) deployment, and intelligent workflow automation. The sources collectively outline a rapidly maturing ecosystem designed to democratize AI, enhance developer control, and integrate autonomous capabilities into enterprise workflows.
