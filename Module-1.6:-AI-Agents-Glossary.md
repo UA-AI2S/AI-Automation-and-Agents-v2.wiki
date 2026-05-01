@@ -10,6 +10,8 @@
 | sandbox  |      |     | 
 | orchestration     |      |     | 
 | multi-agent system  |      |     | 
+| Python     |        |            |
+| Jupyter Notebook |          |          |
 | LLM    |      |     | 
 | MCP  |      |     | 
 | RAG  |      |     | 
