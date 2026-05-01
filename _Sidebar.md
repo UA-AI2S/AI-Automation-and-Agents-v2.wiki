@@ -18,6 +18,8 @@ ______________________________________________________________________________
 
 **Course design**
 
+[**Development Plan**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Development-Plan)
+
 [**Formal Learning Design Document**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Formal-Learning-Design-Information)
 
 ***
