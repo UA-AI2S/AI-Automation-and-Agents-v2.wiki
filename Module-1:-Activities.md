@@ -20,7 +20,7 @@ A 12–15 minute instructor-recorded video structured around the first four of G
 
 A curated reading package of approximately 20 pages with three sections: the LangChain Conceptual Guide on agents, an annotated excerpt from Wooldridge & Jennings (1995) on agent rationality and autonomy, and a 12-term pre-fill glossary sheet students complete while reading. Three embedded comprehension prompts, one per section, require brief written responses before advancing. The prompts ask students to state a surprising finding, draw the agent loop from memory, and list two things an agent cannot do.
 
-[**Reading material 1.3**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
+[**Reading material 1.3: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.3:-What-is-an-agent%3F)
 
 **References**
 
@@ -50,6 +50,8 @@ A curated 25–30 minute video from freeCodeCamp (9M+ subscribers). Students wat
 **Activity 5 — Video: Automation Landscape Overview** <br>*Category: Content | Estimated time: 20 minutes*
 
 A curated 15–20 minute video (Fireship or equivalent) that maps the automation ecosystem from no-code tools to custom Python agent frameworks. Students add five entries to their note-taking template from Activity 4. Immediately after the video, a single LMS-embedded question asks students to place five named tools on the no-code to code-first spectrum, a 3–5 minute micro-assessment with instant, automated feedback.
+
+[**Reading material 1.5: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1.5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
 
 ---
 
