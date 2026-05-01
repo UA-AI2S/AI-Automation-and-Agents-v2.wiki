@@ -1,6 +1,6 @@
 ## The Landscape of AI Orchestration, Local Inference, and Agentic Frameworks
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/The_New_Frontier.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/The_New_Frontier.png" width=900>
 
 ***
 
