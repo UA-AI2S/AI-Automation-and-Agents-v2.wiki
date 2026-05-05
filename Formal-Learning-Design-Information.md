@@ -36,15 +36,15 @@ They are the prerequisite sub-skills for all subsequent modules. Each is narrowe
 measurable than the general course skills; a learner who cannot demonstrate these five skills at the end of
 Module 1 is not yet ready to engage with Modules 2–5.
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skill1.png" width=800> <br>
+| Skill | Description | 
+| :-- | :-- |
+| **Skill 1.1 <br>Agent Architecture Comprehension** <br>**Bloom's Level:** *Remember, Understand (Levels 1–2)* | The student can accurately define an AI agent — distinguishing it precisely from a chatbot, an API call, a rule-based script, and a search engine — and diagram the four-stage agent loop (perceive → plan → act → observe) with correctly labeled components. The student can apply this mental model to classify real-world AI system descriptions as agent-based or non-agent-based. |
+| **Skill 1.2 <br>Workflow Decomposition And Mapping** <br>**Bloom's Level:** *Understand, Apply (Levels 2–3)* | The student can systematically decompose any multi-step workplace or academic process into its canonical components using the provided workflow mapping template: trigger (what initiates the process), sequential steps, tools and resources required at each step, conditional branches (if any), and the final output or deliverable. The resulting workflow map is legible, complete, and unambiguous enough to be executed by another person. |
+| **Skill 1.3 <br>Automation Opportunity Assessment**<br>**Bloom's Level:** *Apply (Level 3 approaching Level 4)* | The student can evaluate a candidate workflow against two independent scoring dimensions — degree of rule-based specification and consequence severity of errors — producing a two-dimensional assessment score that justifies a rank-ordering of automation potential. The student can articulate the reasoning behind each score in writing, using the vocabulary of the course (rule-based, high-stakes, reversibility, blast radius). |
+| **Skill 1.4 <br>Automation Paradigm Classification** <br>**Bloom's Level:** *Understand Level 2 (with Level 4 Analyze in comparative reflection)* | The student can describe and distinguish the three major automation paradigms — no-code (n8n, Claude Cowork), low-code (LangChain, CrewAI), and code-first (custom Python agents, Claude Code) — by naming representative tools, describing the primary user interaction model for each, identifying the target user profile, and explaining the trade-offs between paradigms on the dimensions of accessibility, flexibility, cost, and data governance. |
+| **Skill 1.5 <br>Metacognitive Reflection On Professional Practice** <br>**Bloom's Level:** *Understand, Apply (Levels 2–3)* | The student can apply structured self-observation strategies to their own professional or academic context, identifying repetitive, time-consuming, or rule-based tasks that are viable automation candidates. The student can estimate the time cost and risk profile of each identified task with sufficient specificity to serve as the basis for subsequent module projects. This skill operationalizes Zimmerman's self-regulated
+learning theory in the professional automation context. | 
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skill2.png" width=800> <br>
-
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills3.png" width=800> <br>
-
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills4.png" width=800> <br>
-
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1Skills5.png" width=800> <br>
 
 ### Module 1 Activity–Skill Alignment Matrix
 
