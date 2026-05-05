@@ -71,6 +71,25 @@ level of Bloom's Revised Taxonomy.
 | **2.4 Prompt Engineering for Agent Behavioral Control<br>Bloom’s Level:** *Apply / Create (Levels 3-6)* | The ability to design, iteratively test, and systematically refine prompt components that govern agent behavior: system-level instructions, tool descriptions, few-shot demonstration examples, chain-of-thought scaffolds, and output format constraints. Students will apply evidence-based prompt engineering principles drawn from current research literature and apply them in controlled experimentation to achieve reliable, goal-directed agent outputs. |
 | **2.5 Architectural Trade-off Assessment for Production Deployment<br>Bloom’s Level:** *Evaluate / Create (Levels 5-6)* | Competency in systematically evaluating the practical trade-offs of architectural design choices when specifying production-ready AI agent systems: latency and throughput under load, cost per inference at scale, reliability and robustness under adversarial or out-of-distribution inputs, scalability requirements, interpretability for regulatory compliance (e.g., EU AI Act), and integration with existing organizational infrastructure. |
 
+***
+
+## Module 3 Specific Skills
+
+The five competencies below are the targeted skill outcomes for Module 3. Each is mapped to the
+relevant cognitive level of Bloom's Revised Taxonomy. Together these skills
+advance the five General Course Skills established in Module 2, contributing differentiated module-
+level evidence toward the course-wide competency portfolio.
+
+| Skill | Description |
+| :-- | :-- |
+| **3.1 Vector Embedding and Semantic Retrieval<br>Bloom’s Level:** *Apply (Level 3)* | The ability to implement text embedding pipelines using pre-trained models (OpenAI Ada-002, sentence-transformers), configure vector stores (FAISS, Chroma, Pinecone), and execute similarity and maximum marginal relevance (MMR) searches to retrieve contextually relevant document chunks for agent augmentation. |
+| **3.2 RAG Pipeline Design and Configuration<br>Bloom’s Level:** *Apply / Evaluate (Levels 3-5)* | Competency in architecting and implementing end-to-end Retrieval-Augmented Generation workflows: document loading, text splitting with optimal chunk size and overlap, embedding generation, vector store ingestion, retrieval configuration, and generation with retrieved context. Students will apply established RAG design patterns (naive RAG, advanced RAG, modular RAG) and justify their architectural choices. |
+| **3.3 Conversational Memory Management<br>Bloom’s Level:** *Apply / Analyze (Levels 3-4)* | The ability to select, configure, and evaluate the appropriate memory type —ConversationBufferMemory, ConversationSummaryMemory, ConversationEntityMemory, or VectorStoreRetrieverMemory — for a given conversational agent context, balancing context fidelity, token budget, and retrieval latency. Students will demonstrate correct integration of memory modules with LangChain's ConversationChain and LangGraph's state schema. |
+| **3.4 Context Window Optimization and Token Budget Management<br>Bloom’s Level:** *Analyze / Evaluate (Levels 4-5)* | Skill in managing the finite context window of LLM backbones through intelligent design of chunking strategies (fixed-size, recursive, semantic, sentence-window), retrieval filtering (metadata filters, re-ranking), context compression (LLMLingua, contextual compression), and dynamic prompt construction. Students will measure the impact of optimization decisions on retrieval quality and generation coherence. |
+| **3.5 RAG System Quality Evaluation<br>Bloom’s Level:** *Evaluate / Create (Levels 5-6)* | Competency in designing and executing structured evaluation protocols for RAG systems using the RAGAS framework (faithfulness, answer relevance, context precision, context recall) and human evaluation rubrics. Students will interpret metric results, identify failure modes — hallucination, retrieval failure, context irrelevance — and implement targeted remediation strategies informed by empirical evidence. |
+
+
+
 
 
 
