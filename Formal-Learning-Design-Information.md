@@ -17,7 +17,7 @@ approximately 10 hours of instructional engagement per module. <br>
 The five General Course Skills represent transferable professional competencies developed cumulatively across all five modules.
 
 These five skills represent the course’s terminal professional competencies. They are progressively developed across Modules 1–5 and should be treated as program-level outcomes against which the entire course is evaluated. Each is grounded in the AI literacy and instructional design literature.
-
+<!--
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAutomationSkill1.png" width=800> <br> 
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAutomationSkill2.png" width=800> <br> 
@@ -27,6 +27,15 @@ These five skills represent the course’s terminal professional competencies. T
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAutomationSkill4.png" width=800> <br>
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAutomationSkill5.png" width=800> <br> 
+-->
+
+| Competency Description  |
+| :-- |
+| **1. AI Systems Reasoning and Computational Thinking**<br>The capacity to decompose complex AI workflows into structured, traceable sequences of perception, deliberation, and action; to model agent behavior formally; and to reason systematically about the computational processes underlying intelligent system outputs. Students possessing this skill treat AI systems not as opaque black boxes but as tractable computational structures amenable to principled design, rigorous analysis, and transparent critique. |
+| **2. Critical Evaluation of AI Frameworks and Tools**<br>The ability to independently assess, compare, and select appropriate AI libraries, model families, and architectural patterns based on empirically grounded criteria: task requirements, performance benchmarks, deployment constraints, cost profiles, and community maintenance status. This skill requires both technical acuity and epistemological discipline — resisting vendor-driven narratives in favor of evidence-based judgment. |
+| **3. Responsible and Ethical AI Design**<br>Competency in proactively identifying potential risks, systemic biases, and unintended societal
+consequences embedded in AI agent systems, and in applying established normative principles (fairness, transparency, accountability, human oversight, privacy) to mitigate them across the full design lifecycle. This skill situates technical decisions within broader sociotechnical contexts, recognizing that AI systems are not ethically neutral artifacts. |
+| **4. Technical Implementation of AI Automation Pipelines**<br>The practical ability to design, build, test, debug, and iteratively refine functional AI agent workflows using current industry frameworks (LangChain, LangGraph, OpenAI function calling), applying software engineering best practices throughout: modular design, version control, reproducibility, and systematic testing. Graduates will be capable of translating abstract agent architectures into deployable, maintainable systems. | 
 
 ***
 
