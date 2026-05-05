@@ -77,8 +77,7 @@ level of Bloom's Revised Taxonomy.
 
 The five competencies below are the targeted skill outcomes for Module 3. Each is mapped to the
 relevant cognitive level of Bloom's Revised Taxonomy. Together these skills
-advance the five General Course Skills established in Module 2, contributing differentiated module-
-level evidence toward the course-wide competency portfolio.
+advance the five General Course Skills, contributing differentiated module-level evidence toward the course-wide competency portfolio.
 
 | Skill | Description |
 | :-- | :-- |
@@ -94,7 +93,7 @@ level evidence toward the course-wide competency portfolio.
 
 The five competencies below are the targeted skill outcomes for Module 4. Each is mapped to the
 relevant cognitive level of Bloom's Revised Taxonomy. Together these skills
-advance the five General Course Skills established in Module 2, contributing differentiated module-level evidence toward the course-wide competency portfolio.
+advance the five General Course Skills, contributing differentiated module-level evidence toward the course-wide competency portfolio.
 
 | Skill | Description |
 | :-- | :-- |
@@ -106,8 +105,20 @@ advance the five General Course Skills established in Module 2, contributing dif
 
 ***
 
+## Module 5 Specific Skills
 
+The five competencies below are the targeted skill outcomes for Module 5. Each is mapped to the
+relevant cognitive level of Bloom's Revised Taxonomy. Together these skills
+advance the five General Course Skills, contributing differentiated module-level evidence toward the course-wide competency portfolio.
 
+| Skill | Description |
+| :-- | :-- |
+| **5.1 Production Infrastructure Design for AI Agent Systems<br>Bloom’s Taxonomy:** *Apply / Analyze (Levels 3-4)* | Competency in specifying the infrastructure architecture required to operate AI agent systems reliably at production scale: containerization and orchestration (Docker, Kubernetes), API gateway patterns, asynchronous task queuing, response caching, autoscaling policies, and latency SLA management. Students will translate an agent prototype into a production deployment specification, identifying the infrastructure components required at each tier of the architecture. |
+| **5.2 Systematic AI Agent Evaluation Framework Design<br>Bloom’s Taxonomy:** *Apply / Evaluate (Levels 3-5)* | The ability to design and execute multi-dimensional evaluation frameworks for AI agent systems spanning: task performance accuracy (exact match, F1, LLM-as-judge), instruction-following fidelity, tool use precision and recall, safety behavior under adversarial prompts, and user experience quality. Students will develop evaluation test suites that separate capability assessment from safety assessment, and will implement automated evaluation pipelines that run on every model or prompt update. |
+| **5.3 Observability and Production Monitoring Implementation<br>Bloom’s Taxonomy:** *Apply (Level 3)* |Skill in instrumenting AI agent systems with full-stack observability tooling — including LangSmith or LangFuse for LLM-specific tracing, OpenTelemetry for distributed tracing, and custom dashboards for token usage, latency distribution, error rates, and cost tracking — and in using observability data to diagnose performance regressions and inform system improvements. |
+| **Responsible AI Risk Assessment and Mitigation<br>Bloom’s Taxonomy:** *Analyze / Evaluate / Create (Levels 4-6)* | Competency in applying structured risk assessment methodologies — the EU Artificial Intelligence Act risk classification framework and the NIST AI Risk Management Framework's GOVERN-MAP-MEASURE-MANAGE cycle — to identify, classify, quantify, and develop mitigation strategies for risks embedded in AI
+agent deployments. Students will produce risk registers and mitigation plans that are technically grounded, legally aware, and ethically coherent. |
+| **5.5 AI System Documentation and Governance Artifact Production<br>Bloom’s Taxonomy:** *Apply / Create (Levels 3-6)* | The ability to produce the complete set of governance documentation artifacts required for responsible AI system deployment: system cards (Mitchell et al., 2019), model cards, data provenance and lineage documentation, algorithmic impact assessments, incident response plans, and user-facing transparency notices. Students will apply established templates and governance standards, situating technical documentation within broader organizational accountability structures. |
 
 
 ****
