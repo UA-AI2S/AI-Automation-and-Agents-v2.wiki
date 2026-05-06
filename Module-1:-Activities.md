@@ -82,6 +82,8 @@ Students complete a partially filled comparison diagram structured as a three-co
 
 A 15-question auto-graded quiz with two attempts permitted, with the best score recorded. Question types include: six multiple-choice definitions, four sequencing questions requiring correct ordering of the agent loop stages and the automation paradigm spectrum, three scenario-classification questions, and two 20-word short-answer comparisons. Students who score below 70% on the first attempt receive targeted remediation links to specific reading sections and glossary entries before the second attempt.
 
+[**1.8 Module 1 Concept Quiz**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-8:-Module-1-Concept-Quiz) -- Questions TBA
+
 ---
 
 **Activity 9 — Guided Lab A: Claude Desktop Orientation** <br>*Category: Lab | Estimated time: 45 minutes*
