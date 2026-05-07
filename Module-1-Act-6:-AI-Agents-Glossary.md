@@ -16,15 +16,16 @@
 | prompt injection  |      |     |         |
 | sandbox  |      |     |         |
 | subagent |    |     |        |
-| trigger  |      |     |         |
+
 | tool call  |      |     |         |
+| trigger  |      |     |         |
 | vector database    |      |     |         |
 | workflow   |      |     |         |
 | API |          |          |        |
 | AutoGen     |      |     |         |
-| CrewAI     |      |     |         |
-| Claude Cowork     |      |     |         |
 | Claude Code     |      |     |         |
+| Claude Cowork     |      |     |         |
+| CrewAI     |      |     |         |
 | Google Colab |          |          |        |
 | Jupyter Notebook |          |          |        |
 | KnowledgeGraph |          |          |        |
