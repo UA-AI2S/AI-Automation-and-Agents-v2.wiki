@@ -16,7 +16,6 @@
 | prompt injection  |      |     |         |
 | sandbox  |      |     |         |
 | subagent |    |     |        |
-
 | tool call  |      |     |         |
 | trigger  |      |     |         |
 | vector database    |      |     |         |
