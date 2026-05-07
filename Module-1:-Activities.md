@@ -90,6 +90,8 @@ A 15-question auto-graded quiz with two attempts permitted, with the best score 
 
 A step-by-step guided lab with a provided checklist. Students download and install the Claude Desktop app, locate the Chat, Cowork, and Code tabs, submit a test task via the Chat tab, grant folder access to a provided sample folder in the Cowork tab, and submit a pre-written test instruction to Cowork. A screenshot of each completed step is pasted into a Lab Log document, which is the graded deliverable. Students on the free track follow an annotated equivalent using the n8n cloud trial interface. An instructor-recorded walkthrough video accompanies each step.
 
+[**1.9 Guided Lab A: Claude Desktop Orientation**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-9:-Guided-Lab-A:-Claude-Desktop-Orientation)
+
 ---
 
 **Activity 10 — Guided Lab B: Ollama Local Model Setup** <br>*Category: Lab | Estimated time: 45 minutes*
