@@ -92,6 +92,11 @@ A step-by-step guided lab with a provided checklist. Students download and insta
 
 [**1.9 Guided Lab A: Claude Desktop Orientation**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-9:-Guided-Lab-A:-Claude-Desktop-Orientation)
 
+**Optional videos:**
+
+- [https://www.youtube.com/watch?v=P7-0grEB7nk](https://www.youtube.com/watch?v=P7-0grEB7nk). Teacher's Tech.
+- [Full Claude Tutorial: Beginner to Advanced in 19 Minutes](https://www.youtube.com/watch?v=WSPChlfxJyA). Futurepedia.
+
 ---
 
 **Activity 10 — Guided Lab B: Ollama Local Model Setup** <br>*Category: Lab | Estimated time: 45 minutes*
@@ -99,6 +104,10 @@ A step-by-step guided lab with a provided checklist. Students download and insta
 Students install Ollama on their local machine and pull the llama3.2 model (3B parameters, free, no API key required). They then run three interactions from the command line, a direct factual question, a multi-step reasoning question, and a question where the model should acknowledge uncertainty, and complete a Model Behavior Observation form for each: what was submitted, what was returned, whether the response was accurate, and what an agent with tool access would do differently. Builds baseline intuition for LLM capabilities before learners encounter agent frameworks in Modules 3 and 4.
 
 [**1.10 Guided Lab B: Ollama Local Model Setup**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-10:-Guided-Lab-B:-Ollama-Local-Model-Setup)
+
+**Optional Videos:**
+- [What is Ollama? Running Local LLMs Made Simple](https://www.youtube.com/watch?v=5RIOQuHOihY). IBM Technology.
+- [Running LLMs Locally Just Got Way Better - Ollama + MCP](https://www.youtube.com/watch?v=GAyNvq6Ayps). Tech With Tim.
 
 ---
 
@@ -134,4 +143,4 @@ A two-part closing activity. Part 1 is a private, ungraded Learning Journal with
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 05/01/2026 (C. Lizarraga)
+Updated: 05/07/2026 (M. Cosi)
