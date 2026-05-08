@@ -10,7 +10,7 @@
 * [**Intelligent Agents** (book summary)](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary))
 
 ------------------------------------------------------------------------------
-[**Module 2: Overview**]()
+[**Module 2: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview)
 
 
 
