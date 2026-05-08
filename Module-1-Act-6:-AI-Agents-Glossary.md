@@ -36,6 +36,7 @@
 | Ollama     |      |     |         |
 | Python     |        |            |        |
 | RAG  |      |     |         |
+| RAGAS  |      |     |         |
 | RLHF     |      |     |        |
 
 
