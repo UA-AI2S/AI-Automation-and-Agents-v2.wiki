@@ -24,6 +24,33 @@ safely, audit their behavior, and communicate automation policies to institution
 ### Course Learning Outcomes
 
 Upon successful completion of this course, learners will be able to:
+1. Design a comprehensive AI agent system specification — selecting and justifying
+the reasoning architecture, prompt engineering strategy, memory configuration,
+retrieval pipeline, and multi-agent coordination pattern — that coherently addresses a
+defined task structure, user population, and deployment context, and demonstrates
+the architectural reasoning and computational thinking required by the course.
+2. Implement functional, end-to-end AI agent pipelines — integrating tool registries,
+vector embedding and retrieval systems, conversational memory modules, stateful
+multi-agent workflows, and production observability instrumentation — using current
+industry frameworks, with demonstrated correctness, modularity, and reproducibility.
+3. Diagnose failures in AI agent systems by analyzing reasoning traces, RAGAS
+evaluation outputs, multi-agent coordination logs, and observability dashboards —
+attributing each observed deficiency to a specific architectural cause rather than a
+surface symptom and proposing structurally grounded remediations with predicted
+behavioral outcomes.
+4. Evaluate an AI agent system’s production readiness against a multidimensional
+framework — spanning task performance accuracy, tool and retrieval reliability,
+coordination efficiency, token cost, latency, and safety behavior — formulating
+evidence-based architectural recommendations and comparing multi-agent designs
+against single-agent baselines to determine when added complexity is warranted.
+5. Apply responsible AI governance frameworks — including the EU Artificial
+Intelligence Act risk classification tiers and the NIST AI Risk Management Framework
+— to produce the full set of accountability and compliance documentation required for
+a production agent deployment: risk register, system card, incident response plan,
+and data provenance statement, communicated with precision to both technical and
+non-technical organizational stakeholders.
+
+<!--
 * Define and explain: core [AI agent concepts](https://en.wikipedia.org/wiki/AI_agent) — the agent loop, tool use, memory, orchestration, and multi-agent architectures (Bloom's L1–L2)
 * Map and evaluate: real workplace workflows to identify automation opportunities and select appropriate
 tools and frameworks (L2–L4)
@@ -36,6 +63,7 @@ Notebook](https://jupyter.org/) environments (L3–L4)
 tool selection for a given workflow (L4)
 * Audit and document: an AI workflow for safety, privacy, and reversibility, producing a responsible
 deployment policy aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) (L4)
+-->
 
 ***
 
