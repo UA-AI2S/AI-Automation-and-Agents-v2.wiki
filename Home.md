@@ -80,7 +80,7 @@ deployment policy aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-
 ***
 
 Created: 04/20/2026 (C. Lizárraga) <br>
-Updated: 04/30/2026 (C. Lizárraga).
+Updated: 05/07/2026 (C. Lizárraga).
 
 
 
