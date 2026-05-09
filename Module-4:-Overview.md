@@ -23,6 +23,8 @@ Module 1, which tool would you choose for each, and why? This is a genuine Level
 single correct answer, and you will be evaluated on the quality of your reasoning, not its conclusion.
 
 
+***
+
 ## Topics Covered
 
 **Track A — Claude Code (Desktop App)**
