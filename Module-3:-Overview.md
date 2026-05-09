@@ -23,6 +23,8 @@ integration you build — filesystem, email, calendar, vector database — requi
 every decision should be documented. This habit is both professionally valuable and a direct preparation for the
 Module 5 responsible deployment capstone.
 
+***
+
 ## Topics Covered
 * What is the Model Context Protocol (MCP)? A plain-language explanation of the open standard for agent-
 tool communication
