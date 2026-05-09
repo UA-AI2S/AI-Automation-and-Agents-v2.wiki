@@ -6,30 +6,45 @@
 <details>
   <summary><b>Instructor Introduction</b></summary>
   
-Module 1 established the theoretical and conceptual groundwork for the course: students
-engaged with the foundational definitions of an AI agent (Wooldridge & Jennings, 1995), explored
-the four core properties of weak agency (autonomy, social ability, reactivity, pro-activeness),
-examined the Belief-Desire-Intention (BDI) cognitive architecture, and were introduced to the
-LangChain framework and the ReAct loop as a contemporary engineering instantiation of agent
-principles.
-
-Module 2 advances the trajectory from conceptual understanding to applied analysis and design.
-The central question animating this module is: How do modern LLM-based agents reason and
-act? Students systematically examine the major reasoning paradigms that govern how agents
-decompose complex tasks, select and invoke external tools, and iteratively refine their outputs.
-In the self-paced format, this progression unfolds across six sequenced units — from reading
-comprehension and retrieval practice, through hands-on implementation, to trace evaluation and
-architectural design.
-
-Subsequent modules will build on this foundation, extending into multi-agent coordination,
-memory architectures, and production deployment considerations.
+Instructor Introduction
+Module 2 is where theory becomes practice. You will build your first real automated pipelines using two
+complementary no-code platforms: Claude Cowork, which is built into the Claude Desktop app and excels at
+language-centric tasks like document generation and research synthesis; and n8n, a free, open-source workflow
+automation platform with a visual canvas that lets you connect hundreds of applications without writing a line of
+code.
+A key design choice in this module is the deliberate pairing of a proprietary tool (Cowork) with an open-source
+alternative (n8n). This is intentional: professional competence means being able to select and operate tools based
+on organizational requirements, cost constraints, and data governance policies — not allegiance to any single
+vendor. You will complete exercises in both tools and, in the case study activity, critically compare them on
+dimensions that matter in real institutional deployments.
+By the end of Module 2 you will have built at least one end-to-end automated pipeline and produced your first
+Agent Instruction Log — a professional habit of documenting what instructions worked, what needed revision, and
+where the agent made errors. This log will become a portfolio artifact.
 
 </details
 
 ***
 
-## Learning Objectives
+## Topics Covered
+• Getting started with Claude Cowork: granting folder access, giving tasks, reviewing and iterating on outputs
+• What Cowork can do: research synthesis, file organization, document generation, formatted spreadsheets
+and presentations
+• Giving effective Cowork instructions: specificity, scope, checkpoints, and iterative refinement
+• Connecting Claude to external services: Google Drive, Gmail, Slack, Google Calendar via the Connectors
+menu
+• Introduction to n8n: the visual canvas, nodes, triggers, and the community edition (free, self-hosted)
+• Core automation logic: triggers, conditions, transformations, and actions — concepts applicable to any
+platform
+• Building a 3-node n8n workflow: trigger → data transformation → output to a destination
+• When Cowork is not the right tool: recognizing tasks that require structured logic, local execution, or data
+privacy
+• Data governance primer: what information leaves your organization when you use cloud-based automation
+tools production deployment considerations.
 
+***
+
+## Learning Objectives
+<!--
 ### Tier 1 -  Units: 1-2 
 * LO 1 Define and distinguish the four primary LLM agent reasoning paradigms — Chain-of-Thought
 (CoT), ReAct (Reason + Act), Tree of Thoughts (ToT), and Language Agent Tree Search (LATS)
@@ -46,3 +61,20 @@ describe the information flow between these components during a single task epis
 Key References: Wooldridge & Jennings (1995); Yao et al. (2022); LangChain Docs
  
 ### Tier 1
+
+-->
+
+*** 
+
+## Basic Resources
+
+* [n8n Official Documentation](https://docs.n8n.io)
+* [n8n Official YouTube Channel](https://www.youtube.com/@n8n-io)
+* [Zapier University](https://learn.zapier.com)
+* [Claude Cowork Documentation](https://docs.claude.ai)
+* [Hugging Face Spaces](https://huggingface.co/spaces)
+
+***
+
+Created: 05/08/2026 (C. Lizárraga) <br>
+Updated: 05/08/2026 (C. Lizárraga)
