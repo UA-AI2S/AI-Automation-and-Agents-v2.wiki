@@ -78,7 +78,7 @@ workflow
 
 ***
 
-## Curated Ressources
+## Curated Resources
 
 * [LangGraph Agent Orchestration](https://docs.langchain.com/oss/python/langgraph/overview)
 * [CrewAI Multi-Agent Orchestration Documentation](https://docs.crewai.com/)
