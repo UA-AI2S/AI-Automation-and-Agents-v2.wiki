@@ -3,8 +3,7 @@
 
 ***
 
-<details>
-  <summary><b>Introduction</b></summary>
+## Introduction
   
 Module 2 is where theory becomes practice. You will build your first real automated pipelines using two
 complementary no-code platforms: Claude Cowork, which is built into the Claude Desktop app and excels at
@@ -22,11 +21,12 @@ By the end of Module 2 you will have built at least one end-to-end automated pip
 Agent Instruction Log — a professional habit of documenting what instructions worked, what needed revision, and
 where the agent made errors. This log will become a portfolio artifact.
 
-</details
+
 
 ***
 
 ## Topics Covered
+
 * Getting started with Claude Cowork: granting folder access, giving tasks, reviewing and iterating on outputs
 * What Cowork can do: research synthesis, file organization, document generation, formatted spreadsheets
 and presentations
