@@ -45,29 +45,27 @@ tools production deployment considerations.
 ***
 
 ## Learning Objectives
-<!--
-### Tier 1 -  Units: 1-2 
-* LO 1 Define and distinguish the four primary LLM agent reasoning paradigms — Chain-of-Thought
-(CoT), ReAct (Reason + Act), Tree of Thoughts (ToT), and Language Agent Tree Search (LATS)
-— specifying their structural assumptions, inference-time computational requirements, and the
-categories of tasks for which each is theoretically best suited.
-Key References: Wei et al. (2022); Yao et al. (2022, 2023); Zhou et al. (2023) | Module Skills: MS 2.1
-* LO 2 Explain the mechanics of the ReAct (Reason + Act) interleaving pattern, tracing the sequence of
-thought generation, tool action invocation, and observation integration that constitutes a complete
-agent reasoning episode, including the conditions under which the loop terminates appropriately.
-Key References: Yao et al. (2022); LangChain Documentation | Module Skills: MS 2.1, MS 2.3
-* LO 3 Identify the functional components of a tool-calling agent architecture — specifically the LLM
-backbone, the tool registry, the action executor, and the memory module — and accurately
-describe the information flow between these components during a single task episode.
-Key References: Wooldridge & Jennings (1995); Yao et al. (2022); LangChain Docs
- 
-### Tier 1
 
--->
+| Tier 1 -  Units: 1-2 (~2 Hours) |
+| :-- |
+| **LO 2.1:** Define and distinguish the four primary LLM agent reasoning paradigms — Chain-of-Thought (CoT), ReAct (Reason + Act), Tree of Thoughts (ToT), and Language Agent Tree Search (LATS) — specifying their structural assumptions, inference-time computational requirements, and the categories of tasks for which each is theoretically best suited. |
+| **LO 2.2:** Explain the mechanics of the ReAct (Reason + Act) interleaving pattern, tracing the sequence of thought generation, tool action invocation, and observation integration that constitutes a complete agent reasoning episode, including the conditions under which the loop terminates appropriately. |
+| **LO 2.3:** Identify the functional components of a tool-calling agent architecture — specifically the LLM backbone, the tool registry, the action executor, and the memory module — and accurately describe the information flow between these components during a single task episode.|
+| **Tier II — Units 3–4 (~4.5 Hours)** |
+| **LO 2.4:** Implement a functional multi-tool ReAct agent using LangChain's AgentExecutor, integrating a minimum of two heterogeneous tool types (e.g., web search and Python REPL), demonstrating correct tool invocation, output parsing, and graceful error handling when a tool returns an unexpected response. |
+| **LO 2.5:** Engineer a complete set of prompt components — including a system-level instruction, tool descriptions for at least two tools, and a minimum of one few-shot demonstration — that reliably direct a specified LLM agent toward a defined task goal, demonstrating evidence of iterative testing and revision.|
+| **LO 2.6:** Construct an elementary stateful agent workflow using LangGraph, incorporating at least one conditional branching node whose routing logic is determined programmatically by the content or metadata of a preceding tool output, and demonstrating correct state schema definition and graph compilation.|
+| **Tier III — Unit 5  (~1 Hour)** |
+| **LO 2.7:**  Interpret and annotate a provided agent reasoning trace using a structured four-dimension rubric (logical coherence, tool appropriateness, efficiency of reasoning, termination quality), identifying at minimum three distinct deficiencies and proposing specific, actionable remediation strategies for each. |
+| **LO 2.8:** Compare the empirical performance characteristics — including task accuracy, mean token consumption per episode, and average latency — of at least two reasoning architectures applied to a common benchmark task, and formulate justified, evidence-based conclusions about their relative suitability for three contrasting deployment scenarios. |
+| **Tier IV — Units 4 and 6  (~0.5 Hour)** |
+| **LO 2.9:**  Design a documented Architectural Specification Brief (minimum 500 words) for a domain-specific AI agent of the student's own choosing, articulating evidence-based rationale for: (a) the choice of reasoning architecture, (b) the tool set and tool description design, (c) the memory and state management strategy, and (d) the primary trade-offs accepted in exchange for the chosen design decisions, with explicit reference to the constraints of a defined deployment context.|
+
 
 ***
 
-| HANDS-ON PROJECT: Automated Office Productivity Pipeline |
+## HANDS-ON PROJECT
+| Automated Office Productivity Pipeline |
 | :-- |
 | Choose one of the high-repetition tasks you identified in Module 1. Use Cowork or n8n to automate it end-to-end. |
 | Example pipelines: (a) Cowork — grant access to a folder of meeting notes, instruct it to extract actionitems, assign owners, and produce a formatted follow-up email draft; (b) n8n — build a scheduled trigger that reads from a Google Sheet, filters rows by a condition, and writes a summary report to Google Drive. |
