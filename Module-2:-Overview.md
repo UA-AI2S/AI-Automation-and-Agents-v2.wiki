@@ -67,7 +67,7 @@ Key References: Wooldridge & Jennings (1995); Yao et al. (2022); LangChain Docs
 
 ***
 
-| Hands-on Project: Automated Office Productivity Pipeline |
+| HANDS-ON PROJECT: Automated Office Productivity Pipeline |
 | :-- |
 | Choose one of the high-repetition tasks you identified in Module 1. Use Cowork or n8n to automate it end-to-end. |
 | Example pipelines: (a) Cowork — grant access to a folder of meeting notes, instruct it to extract actionitems, assign owners, and produce a formatted follow-up email draft; (b) n8n — build a scheduled trigger that reads from a Google Sheet, filters rows by a condition, and writes a summary report to Google Drive. |
