@@ -54,6 +54,17 @@ source vector store
 | n8n alternative: build an equivalent workflow using n8n nodes for Gmail, Google Drive, and a text-output step — achieving the same integration without a paid Claude subscription. |
 | Document every permission you grant and why, creating a Permission Log entry for each service. Note the data residency of each service (where your data goes). This log is a graded deliverable that feeds directly into the Module 5 capstone audit. |
 
+***
+
+## Curated Resources
+
+* [MCP Official Documentation](https://modelcontextprotocol.io/docs/getting-started/intro)
+* [LangChain Tools](https://docs.langchain.com/oss/python/langchain/tools)
+* [ChromaDB Documentation](https://docs.trychroma.com/docs/overview/introduction)
+* [Perfect Workflow Orchestration](https://docs.prefect.io/v3/get-started)
+* [Hugging Face: Embedding Models](https://huggingface.co/models?pipeline_tag=feature-extraction)
+
+
 
 ***
 
