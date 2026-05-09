@@ -42,6 +42,22 @@ source vector store
 
 ***
 
+## Learning Objectives
+
+| Tier I — Units 1–2  (~2 Hours) |
+| :-- |
+| **LO 3.1:** Define and distinguish the two primary classes of LLM memory — parametric memory (knowledge encoded in model weights during training) and non-parametric memory (knowledge retrieved dynamically from external stores at inference time) — and explain why non-parametric memory is essential for agents operating on private, recent, or domain-specific information. |
+| **LO 3.2:** Explain the end-to-end Retrieval-Augmented Generation pipeline by tracing the flow of information through its six functional stages — document ingestion, text splitting, embedding generation, vector store indexing, similarity retrieval, and augmented generation — identifying the design decision made at each stage and its downstream consequences for retrieval quality and answer fidelity. |
+| **LO 3.3:**  Identify and compare the four principal LangChain conversational memory types — ConversationBufferMemory, ConversationSummaryMemory, ConversationEntityMemory, and VectorStoreRetrieverMemory — along four criteria: token cost per turn, fidelity of context retention, suitability to session length, and implementation complexity. |
+| **Tier II — Units 3–4  (~4.5 Hours)** |
+| **LO 3.4:**  Implement a functional end-to-end RAG pipeline using LangChain, integrating a document loader, a RecursiveCharacterTextSplitter, an OpenAI or open-source embedding model, a Chroma or FAISS vector store, and a RetrievalQA chain — demonstrating correct document ingestion and accurate context-grounded answer generation on a provided test document corpus. |
+| **LO 3.5:** Configure a multi-turn conversational agent with memory persistence using at least two different LangChain memory types, demonstrating accurate context retention across a minimum of eight consecutive conversation turns and comparing the token consumption profile of each memory configuration. |
+| **LO 3.6:** Optimize a provided baseline RAG pipeline by systematically varying at least two chunking strategies (e.g., fixed-size vs. semantic) and two retrieval methods (similarity search vs. MMR), recording the impact of each variation on retrieval precision and answer quality using a structured experiment log. |
+| **Tier III — Unit 5 (~1 Hour)** |
+| **LO 3.7:** Interpret the four RAGAS evaluation metrics — faithfulness, answer relevance, context precision, and context recall — for a provided RAG system test run, identifying which specific pipeline component (retriever, splitter, generator) is most likely responsible for each observed metric deficiency, supported by explicit reasoning grounded in the mechanics of each pipeline stage. |
+| **LO 3.8:** Evaluate a deliberately degraded RAG system exhibiting at minimum two failure modes — hallucination, retrieval failure, context overflow, or semantic drift — by running a structured diagnostic protocol, producing a written evaluation report that ranks the severity of each failure and justifies a prioritized remediation plan with reference to specific pipeline configuration changes. |
+| **Tier IV — Units 4 and 6  (~0.5 Hour)** |
+| **LO 3.9:** Design a Memory Architecture Specification Brief (minimum 600 words) for a domain-specific conversational agent of the student's choosing, specifying: (a) the choice of memory type(s) and justification relative to session length and entity complexity; (b) the RAG pipeline configuration including embedding model, vector store, chunking strategy, and retrieval method; (c) the token budget management strategy; and (d) the evaluation protocol to be used post-deployment, with explicit reference to RAGAS or equivalent metrics. |
 
 ***
 
