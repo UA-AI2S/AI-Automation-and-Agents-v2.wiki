@@ -62,7 +62,11 @@ same principle to any framework
 
 ## Curated References
 
-
+* [NIST AI Risk Management Framework 1.0](https://www.nist.gov/itl/ai-risk-management-framework)
+* [Claude's Constitution on Responsible AI Behavior](https://www.anthropic.com/constitution)
+* [The European Union Artificial Intelligence Act](https://artificialintelligenceact.eu/)
+* [OWASP 2025 Top 10 Risk & Mitigations for LLMs and Gen AI Apps](https://genai.owasp.org/llm-top-10/)
+* [AI Incident Database](https://incidentdatabase.ai/)
 
 ***
 
