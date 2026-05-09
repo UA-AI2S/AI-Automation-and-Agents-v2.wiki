@@ -62,8 +62,11 @@ workflow
 ## Curated Ressources
 
 * [LangGraph Agent Orchestration](https://docs.langchain.com/oss/python/langgraph/overview)
-* [CrewAI Documentation](https://docs.crewai.com/)
-* [LangChain Documentation]()
+* [CrewAI Multi-Agent Orchestration Documentation](https://docs.crewai.com/)
+* [LangChain Documentation](https://docs.langchain.com/oss/python/langchain/overview)
+* [Ollama: Running Local LLMs](https://ollama.com/)
+* [Open AI Agents SDK](https://developers.openai.com/api/docs/guides/agents)
+* [Google Colab](https://colab.research.google.com/)
 
 ***
 
