@@ -18,6 +18,9 @@ ______________________________________________________________________________
 
 ______________________________________________________________________________
 
+[**Module 4: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview)
+_______________________________________________________________________________
+
 **Course design**
 
 [**Development Plan**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Development-Plan)
