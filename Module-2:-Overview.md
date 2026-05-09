@@ -71,9 +71,7 @@ Key References: Wooldridge & Jennings (1995); Yao et al. (2022); LangChain Docs
 | :-- |
 | Choose one of the high-repetition tasks you identified in Module 1. Use Cowork or n8n to automate it end-to-end. |
 | Example pipelines: (a) Cowork — grant access to a folder of meeting notes, instruct it to extract actionitems, assign owners, and produce a formatted follow-up email draft; (b) n8n — build a scheduled trigger that reads from a Google Sheet, filters rows by a condition, and writes a summary report to Google Drive. |
-| Document your process in an Agent Instruction Log: record the instructions you gave, which worked on the
-first attempt, which needed revision, and what the agent got wrong. This log is a graded deliverable and a
-professional portfolio artifact. |
+| Document your process in an Agent Instruction Log: record the instructions you gave, which worked on the first attempt, which needed revision, and what the agent got wrong. This log is a graded deliverable and a professional portfolio artifact. |
 
 
 *** 
