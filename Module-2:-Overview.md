@@ -76,7 +76,7 @@ tools production deployment considerations.
 
 *** 
 
-## Basic Resources
+## Curated Resources
 
 * [n8n Official Documentation](https://docs.n8n.io)
 * [n8n Official YouTube Channel](https://www.youtube.com/@n8n-io)
