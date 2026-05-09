@@ -48,6 +48,22 @@ workflow
 
 ## Learning Objectives
 
+| Tier I — Units 1–2  (~2 Hours) |
+| :-- |
+| **LO 4.1:**  Define and classify the four primary multi-agent coordination architectures — hierarchical supervisor-worker, peer collaboration network, role-based sequential pipeline, and market-mechanism allocation — specifying the coordination assumptions, communication topology, characteristic failure modes, and representative use-case category for each pattern. |
+| **LO 4.2:** Explain the state-sharing and message-passing mechanisms that enable inter-agent coordination in LangGraph's multi-agent implementation, tracing the lifecycle of a single task from supervisor delegation through specialist execution to result aggregation and final response generation. |
+| **LO 4.3:** Identify and articulate the specific conditions under which multi-agent architectures provide demonstrable performance advantages over single-agent approaches — including tasks that exceed context window limits, require parallel execution, or benefit from adversarial critic agents — and the conditions under which they introduce counterproductive coordination overhead. |
+| **Tier II — Units 3–4 (~4.5 Hours)** |
+| **LO 4.4:** Implement a functional two-agent hierarchical system using LangGraph, with a supervisor agent that decomposes an input task and delegates sub-tasks to a specialist agent, demonstrating correct state schema definition, conditional routing logic, and result aggregation — and producing a logging output that traces the complete coordination sequence. |
+| **LO 4.5:** Design and implement a minimum three-role agent pipeline — comprising researcher, analyst, and critic roles — for a defined complex task, specifying the input-output interface for each role, the information passed between roles, and the termination condition, and demonstrating the pipeline's execution on a provided task prompt. |
+| **LO 4.6:**  Construct and execute a multi-agent workflow using AutoGen or CrewAI, demonstrating agent instantiation, role assignment, task handoff configuration, and termination logic — and producing a written comparison (minimum 200 words) of the implementation experience relative to the LangGraph approach used in **LO 4.4**. |
+|  **Tier III —  Unit 5  (~1 Hour)** |
+| **LO 4.7:** Analyze a provided multi-agent system execution log exhibiting at minimum two characteristic coordination failures using a structured four-dimension diagnostic rubric (task duplication, deadlock, contradiction, bottleneck), identifying the proximate architectural cause of each failure and proposing a specific structural intervention — not a prompt change — to remediate it. |
+| **LO 4.8:** Compare the performance of a three-role multi-agent pipeline against a single advanced ReAct agent on a shared complex reasoning task, measuring and reporting task accuracy, total token consumption, wall-clock latency, and perceived output quality, and formulating a justified, evidence-based recommendation on whether multi-agent architecture is warranted for the specific task class tested. |
+| **Tier IV — Units 4 and 6  (~0.5 Hour)** |
+| **LO 4.9:**  Design a documented Multi-Agent System Architecture Specification (minimum 700 words) for a complex professional workflow of the student's choosing, specifying: (a) the coordination architecture pattern and its justification; (b) the agent role set with defined input-output interfaces; (c) the chosen orchestration framework and implementation rationale; (d) a minimum of two anticipated coordination failure modes and the structural mitigations designed to prevent them; and (e) the evaluation protocol — including metrics and baseline comparison — to determine whether the multi-agent approach outperforms a single-agent alternative. |
+
+
 ***
 
 ## HANDS-ON PROJECT
