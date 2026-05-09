@@ -26,19 +26,19 @@ where the agent made errors. This log will become a portfolio artifact.
 ***
 
 ## Topics Covered
-• Getting started with Claude Cowork: granting folder access, giving tasks, reviewing and iterating on outputs
-• What Cowork can do: research synthesis, file organization, document generation, formatted spreadsheets
+* Getting started with Claude Cowork: granting folder access, giving tasks, reviewing and iterating on outputs
+* What Cowork can do: research synthesis, file organization, document generation, formatted spreadsheets
 and presentations
-• Giving effective Cowork instructions: specificity, scope, checkpoints, and iterative refinement
-• Connecting Claude to external services: Google Drive, Gmail, Slack, Google Calendar via the Connectors
+* Giving effective Cowork instructions: specificity, scope, checkpoints, and iterative refinement
+* Connecting Claude to external services: Google Drive, Gmail, Slack, Google Calendar via the Connectors
 menu
-• Introduction to n8n: the visual canvas, nodes, triggers, and the community edition (free, self-hosted)
-• Core automation logic: triggers, conditions, transformations, and actions — concepts applicable to any
+* Introduction to n8n: the visual canvas, nodes, triggers, and the community edition (free, self-hosted)
+* Core automation logic: triggers, conditions, transformations, and actions — concepts applicable to any
 platform
-• Building a 3-node n8n workflow: trigger → data transformation → output to a destination
-• When Cowork is not the right tool: recognizing tasks that require structured logic, local execution, or data
+* Building a 3-node n8n workflow: trigger → data transformation → output to a destination
+* When Cowork is not the right tool: recognizing tasks that require structured logic, local execution, or data
 privacy
-• Data governance primer: what information leaves your organization when you use cloud-based automation
+* Data governance primer: what information leaves your organization when you use cloud-based automation
 tools production deployment considerations.
 
 ***
