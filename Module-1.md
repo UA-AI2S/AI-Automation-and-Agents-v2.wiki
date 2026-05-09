@@ -83,7 +83,7 @@ before proceeding to lab activities.
 
 ***
 
-### Basic References
+### Curated Resources
 
 * [5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents). Google.
 * [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
