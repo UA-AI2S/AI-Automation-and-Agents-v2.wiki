@@ -45,39 +45,44 @@ terms
 
 ***
 
-## Learning Objectives for this Module
+## Learning Objectives for Module 1
 
-Based on the five module-specific skills, the fourteen learning activities, and the Bloom’s Taxonomy spiral established in the learning design document, the following ten learning objectives are the most pedagogically defensible for Module 1. They are written in ABCD format (Audience, Behavior, Condition, Degree) and grounded in the revised taxonomy action verbs of Anderson & Krathwohl (2001).
+These objectives establish the conceptual vocabulary and representational schemas for the entire
+course. They address the foundational definitions — what an AI agent is, how it reasons, and how
+automation paradigms differ — that all subsequent applied work presupposes. In the self-paced
+format, prior knowledge activation is accomplished through the diagnostic self-check embedded
+in the Reading unit, ensuring learners connect new vocabulary to existing professional experience
+before proceeding to lab activities.
 
-* **LO 1.1** Given the course glossary and foundational readings, you will **define** the term *AI agent* with sufficient precision to distinguish it from a chatbot, a rule-based automation script, and a direct API call — correctly classifying at least eight of ten example descriptions on the concept quiz.
-* **LO 1.2** Without reference materials, you will **recall and label** the four stages of the agent loop — perceive, plan, act, and observe — and provide a one-sentence functional description of what occurs at each stage.
-* **LO 1.3** Using the concepts of trigger, conditional logic, tool call, and output specification, you will **explain** why repeatable multi-step workflows require a fundamentally different design mindset than single-turn conversational prompting, in a written response of no fewer than 100 words.
-* **LO 1.4** Given a list of ten automation tools (including n8n, Claude Cowork, LangChain, CrewAI, Ollama, and Claude Code), you will **classify** each into its correct paradigm — no-code, low-code, or code-first — and cite at least two distinguishing characteristics per paradigm in the completed comparison diagram.
-* **LO 1.5** Drawing on course readings and lab observations, you will **summarize** at least three concrete, domain-specific limitations of current AI agents — including context window constraints, susceptibility to hallucination under uncertainty, and the inability to independently verify real-world states — and explain the practical implications of each limitation for workplace automation.
-* **LO 1.6** Using the provided Workflow Mapping Template, you will **decompose** three real-world repetitive tasks from your own professional or academic practice into their canonical components — trigger, sequential steps with input/output formats, tools and resources required, conditional branches where applicable, and final deliverable — producing maps that are legible enough for peer execution without clarification.
-* **LO 1.7** Applying the two-dimensional automation assessment framework, you will **score and rank** all three mapped workflows on the rule-based and high-stakes dimensions, producing a written justification of no fewer than 100 words per workflow that correctly employs course-specific vocabulary (rule-based, reversibility, blast radius, automation potential).
-* **LO 1.8** Following the guided lab checklists, you will **operate** at least one of the following environments — Claude Desktop (Cowork tab) or an Ollama local model — to submit a structured task, review the agent’s output, and document the agent’s behavior in a structured Lab Log that records what you submitted, what was returned, and where the output required human verification.
-* **LO 1.9** Given your top-ranked workflow from the audit, you will **compare** at least two automation paradigms across a minimum of three defined trade-off dimensions — cost, data governance, and user accessibility — and **justify** a paradigm selection in a written reflection of no fewer than 200 words, citing specific workflow characteristics as evidence for the recommendation.
-* **LO 1.10** Using the self-assessment checklist and learning journal prompts, you will **evaluate** your own degree of mastery across the five module-specific skills, identify by name the skill where confidence is lowest, articulate the specific gap in observable terms, and propose one concrete action to address it before Module 2 begins.
+| Tier I — Units 1–2 (~2 Hours) |
+| :-- |
+| **LO 1.1:** Define an AI agent and accurately distinguish it from a chatbot, an API call, a rule-based automation script, and a search engine; diagram the four-stage agent loop (perceive → plan → act → observe) with correctly labeled components and brief explanations of each stage's function. |
+| **LO 1.2**: Describe the three major automation paradigms — no-code (Claude Cowork, n8n), low-code (LangChain, CrewAI), and code-first (Claude Code, custom Python agents) — naming at least two representative tools per paradigm and explaining the primary trade-offs between paradigms on the dimensions of accessibility, flexibility, cost, and data governance. |
+| **Tier II — Units 3–4  (~4.5 Hours)** |
+| **LO 1.3:**  Operate the Claude Desktop application (or n8n Community Edition on the free-tier path) to complete a basic agentic task — including locating the Chat and Cowork interfaces, granting folder access, submitting a structured task instruction, and reviewing the agent's output — producing a documented Lab Log with screenshots as evidence of each completed step. |
+| **LO 1.4:** Install Ollama on a local machine and run three structured LLM interactions — a direct factual question, a multi-step reasoning prompt, and a question where the model should acknowledge uncertainty — completing a Model Behavior Observation form for each interaction that records the prompt, the model's response, an accuracy judgment, and a comparison to what an agent with tool access would do differently. |
+| **LO 1.5:** Decompose three real workflows from personal professional or academic practice using the provided Workflow Mapping Template — specifying trigger, minimum four sequential steps, tools and resources at each step, conditional branches where applicable, and the final output — producing workflow maps legible enough for another person to execute without requesting clarification. |
+| **LO 1.6:** Evaluate each of the three mapped workflows using the two-dimensional automation assessment framework — scoring each on rule-based specification degree (1–5) and consequence severity of errors (1–5) — to produce a scored assessment matrix, rank the workflows by automation potential with a written justification (minimum 100 words per workflow), and identify one workflow that is a poor automation candidate with an explanation of why. |
+| **Tier III — Unit 5  (~1 Hour)** |
+| **LO 1.7:** Complete a comparative analysis diagram contrasting the no-code, low-code, and code-first automation paradigms across six dimensions (primary tools, target user profile, setup effort, flexibility, cost, and data governance) and apply the completed framework to a provided workflow scenario — selecting the most appropriate paradigm with a written trade-off justification (minimum 150 words) that cites at least two specific dimensions as evidence. |
+| **Tier IV — Unit 6  (~0.5 Hour)** |
+|  **LO 1.8:** Produce a two-part metacognitive Learning Journal entry — (a) identifying which of the five module-specific skills you feel most and least confident about, with specific evidence from module activities, and (b) connecting at least one module concept explicitly to a professional challenge in your own work context — and complete the Self-Assessment Checklist rating each skill as'achieved,' 'partially achieved,' or 'not yet achieved' with a brief evidence note. |
+
+
+
 
 ***
-<!--
-<details open>
-  <summary><strong>Learning Activities (Bloom's L1–L4) - Open to read</strong></summary>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/M1_Learning_Activities.png" width=800>
+## HANDS-ON PROJECT
 
-</details>
--->
-<br>
-
-| **HANDS-ON PROJECT: Your Workflow Audit** |
+| **Your Workflow Audit** |
 | :-- |
 | Identify three repetitive tasks from your actual job or studies that currently take more than 30 minutes per week. For each task, complete the workflow mapping worksheet: document the trigger (what starts it), the steps involved, the tools or files touched, and the final output. |
 | Assess each task on two dimensions: (1) how rule-based it is — can each step be precisely specified? — and (2) how high-stakes a mistake would be — what is the cost of an error? Rank all three tasks by automation potential. |
 | Write a 200-word reflection on which automation paradigm (no-code, low-code, or code-first) you believe is most appropriate for your top-ranked task, and why. You will return to this audit in every subsequent module. |
 
 ***
+
 ### Basic References
 
 * [5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents). Google.
