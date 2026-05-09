@@ -4,19 +4,20 @@
 ***
 
 <details>
-  <summary><b>Instructor Introduction</b></summary>
+  <summary><b>Introduction</b></summary>
   
-Instructor Introduction
 Module 2 is where theory becomes practice. You will build your first real automated pipelines using two
 complementary no-code platforms: Claude Cowork, which is built into the Claude Desktop app and excels at
 language-centric tasks like document generation and research synthesis; and n8n, a free, open-source workflow
 automation platform with a visual canvas that lets you connect hundreds of applications without writing a line of
 code.
+
 A key design choice in this module is the deliberate pairing of a proprietary tool (Cowork) with an open-source
 alternative (n8n). This is intentional: professional competence means being able to select and operate tools based
 on organizational requirements, cost constraints, and data governance policies — not allegiance to any single
 vendor. You will complete exercises in both tools and, in the case study activity, critically compare them on
 dimensions that matter in real institutional deployments.
+
 By the end of Module 2 you will have built at least one end-to-end automated pipeline and produced your first
 Agent Instruction Log — a professional habit of documenting what instructions worked, what needed revision, and
 where the agent made errors. This log will become a portfolio artifact.
