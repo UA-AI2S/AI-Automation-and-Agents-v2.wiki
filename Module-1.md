@@ -5,9 +5,7 @@
 
 ***
 
-<details open>
-  <summary><strong>Instructor Introduction - Open to read</strong></summary>
-<br>
+## Introduction
 
 Every powerful automation begins not with a tool, but with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
@@ -25,7 +23,6 @@ The module's anchor activity is the Workflow Audit: a structured analysis of thr
 work or studies. You will return to this audit in every subsequent module, progressively automating, connecting,
 and refining the workflows you identify here. Begin it thoughtfully.
 
-</details>
 
 ***
 
@@ -81,18 +78,22 @@ Based on the five module-specific skills, the fourteen learning activities, and 
 | Write a 200-word reflection on which automation paradigm (no-code, low-code, or code-first) you believe is most appropriate for your top-ranked task, and why. You will return to this audit in every subsequent module. |
 
 ***
-### Useful references
+### Basic References
 
 * [5-Day AI Agents Intensive Course](https://www.kaggle.com/learn-guide/5-day-agents). Google.
 * [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents). Anthropic.
 * [Building Effective Agents Cookbook - Jupyter Notebooks examples](https://github.com/anthropics/claude-cookbooks/tree/main/patterns/agents). Anthropic. 
 * [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview). Anthropic.
+* [Hugging Face: Models, Spaces & Datasets](https://huggingface.co/)
 * [Introduction to Agents](https://www.kaggle.com/whitepaper-introduction-to-agents). Google.
+* [LangChain: Introduction to Agents](https://docs.langchain.com/oss/javascript/langchain/agents)
+* [n8n Official Documentation](https://docs.n8n.io/)
+* [Ollama LLM Models](https://ollama.com/)
 * [What is the Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro). Anthropic.
-
+* [YouTube: Guide to Agentic AI – Build a Python Coding Agent with Gemini](https://youtu.be/YtHdaXuOAks?si=056lozHd73-2RbIS). freeCodeCamp.
 
 ***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
-Updated: 04/20/2026 (C. Lizárraga)
+Updated: 05/08/2026 (C. Lizárraga)
 
