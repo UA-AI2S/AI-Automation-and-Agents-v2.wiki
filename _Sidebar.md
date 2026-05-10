@@ -24,7 +24,7 @@ ______________________________________________________________________________
 _______________________________________________________________________________
 
 [**Module 5: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
-* [**Module 5: Introduction**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Introduction)
+* [**Introduction**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Introduction)
 
 ________________________________________________________________________________
 
