@@ -30,7 +30,7 @@ The ReAct (Reason + Act) pattern operates through a continuous, multi-step cycle
 
 We previously looked at a code example of how LangChain's `AgentExecutor` runs this loop. 
 
-**Differences between ReAct and Tree of Thoughts
+**Differences between ReAct and Tree of Thoughts**
 
 The main difference between the two is how they explore solutions: ReAct follows a single, linear path of trial and error, while Tree of Thoughts (ToT) explores multiple paths simultaneously.
 
