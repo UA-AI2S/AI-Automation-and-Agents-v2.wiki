@@ -23,6 +23,7 @@ ______________________________________________________________________________
 ______________________________________________________________________________
 
 [**Module 4: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview)
+* [**Learning Path**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Learning-Path)
 _______________________________________________________________________________
 
 [**Module 5: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
