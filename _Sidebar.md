@@ -3,9 +3,9 @@
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki)
 ------------------------------------------------------------------------------
 [**Module 1: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1)
-* [**Module 1: Introduction**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Introduction)
-* [**Module 1: Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Activities)
-* [**Module 1: Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Supporting-Curated-Resources)
+* [**Introduction**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Introduction)
+* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Activities)
+* [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Supporting-Curated-Resources)
 
 **Aditional materials:**
 * [**Intelligent Agents** (book summary)](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary))
