@@ -7,9 +7,39 @@
 <h2>2. Core Competency Framework: General Course Skills</h2>
 <p>The following competencies represent the cumulative professional standards required for the modern AI workforce:</p><ul><li><b>AI Systems Reasoning and Computational Thinking:</b> The capacity to decompose complex AI workflows into structured, traceable sequences of perception, deliberation, and action. Systems are treated as tractable computational structures rather than "black boxes."</li><li><b>Critical Evaluation of AI Frameworks and Tools:</b> The ability to independently assess and select AI libraries and architectural patterns based on empirical criteria: task requirements, benchmarks, cost profiles, and maintenance status.</li><li><b>Responsible and Ethical AI Design:</b> Competency in proactively identifying risks and biases, situating technical decisions within sociotechnical contexts to ensure fairness, transparency, and human oversight.</li><li><b>Technical Implementation of AI Automation Pipelines:</b> The practical ability to design, build, and iteratively refine functional agent workflows using industry frameworks while adhering to modular design and reproducibility standards.</li></ul>
 -->
-<h2>2. The Paradigm Shift: From Models to Agents</h2>
+
+<h2>2. Module 2 Specific Skill Development</h2>
+<table>
+<tr>
+<th> Skill</th>
+<th>Description</th>
+</tr>
+<tr>
+ <td><b>2.1: Reasoning Architecture Analysis</b></td> 
+ <td>Compare paradigms (CoT, ReAct, ToT, LATS) based on cost, accuracy, and suitability to problem topologies.</td>
+</tr>
+<tr>
+ <td><b>2.2: Tool-Integrated Agent Pipeline Construction</b></td>
+ <td>Configure multi-tool pipelines with precise tool descriptions and error-handling patterns.</td>
+</tr>
+<tr>
+ <td><b>2.3: Reasoning Trace Interpretation and Critique</b></td> 
+ <td>Evaluate agent thought-action cycles using a <b>structured evaluation rubric</b> to identify logical gaps or loops.</td>
+</tr>
+<tr>
+ <td><b>2.4: Prompt Engineering for Agent Behavioral Control</b> </td>
+<td>Design system instructions and few-shot examples to ensure goal-directed outputs.</td>
+</tr>
+<tr>
+ <td><b>2.5: Architectural Trade-off Assessment for Production Deployment</b></td>
+ <td> Evaluate trade-offs between latency, cost, reliability, and regulatory compliance.</td>
+</tr>
+</table>
+
+<h2>3. The Paradigm Shift: From Models to Agents</h2>
 <p>Current advancements in generative AI necessitate a move away from standalone models toward agentic systems. This shift is defined by the transition from passive prediction to autonomous execution.</p><ul><li><b>Standalone Model:</b><ul><li>Operates within a static workflow.</li><li>Focuses on discrete tasks (e.g., translation, summarization).</li><li>Requires constant human intervention for each sequential step.</li></ul></li><li><b>Agent:</b><ul><li>Functions as a complete application capable of self-directed planning.</li><li>Combines reasoning logic with the practical capability to invoke external tools.</li><li>Works independently to achieve goals without human guidance at every turn.</li></ul></li></ul>
-<h2>3. Primary LLM Agent Reasoning Paradigms</h2><p>Selecting the appropriate reasoning architecture is a foundational architectural decision. The following table compares paradigms across critical operational dimensions.</p>
+
+<h2>4. Primary LLM Agent Reasoning Paradigms</h2><p>Selecting the appropriate reasoning architecture is a foundational architectural decision. The following table compares paradigms across critical operational dimensions.</p>
 
 <table>
 <tr>
@@ -41,8 +71,7 @@
 <b>Language Agent Tree Search (LATS)</b>  is recognized as the most advanced paradigm in this set. It is essential for analyzing "problem topologies" where linear reasoning (CoT) or simple branching (ToT) fails. LATS integrates search algorithms and environmental feedback into the tree structure, providing a framework for solving the most complex, high-stakes reasoning challenges.
 
 
-
-<h2>4. Deep Dive: The ReAct (Reason + Act) Loop</h2>
+<h2>5. Deep Dive: The ReAct (Reason + Act) Loop</h2>
 <o>The ReAct pattern enables an agent to solve problems through a cyclical, self-correcting sequence:
 <ul>
 <li><b>Thought:</b>  The LLM analyzes the context, identifies information gaps, and reasons about the optimal next step.
@@ -59,7 +88,7 @@
  <li><b>Intentions:</b>  The specific action sequences and tool calls the agent commits to executing to fulfill its desires.
 </ul>
 
-<h2>5. Functional Components of Tool-Calling Agent Architectures</h2>
+<h2>6. Functional Components of Tool-Calling Agent Architectures</h2>
 <p>A tool-integrated agent requires four primary physical components, orchestrated through a specific information flow:
 <ul>
  <li><b>LLM Backbone:</b>  The central reasoning engine.
@@ -76,7 +105,7 @@
  <li><b>Evaluation:</b>  The LLM determines if the goal is met; it either generates the final response or triggers a new iteration of the loop.
 </ol>
 
-<h2>6. Tool Interoperability and Automation Platforms</h2>
+<h2>7. Tool Interoperability and Automation Platforms</h2>
 <p>Architectural competence requires selecting platforms based on integration types and data governance needs.
 <table>
 <tr>
@@ -96,7 +125,7 @@
 <h3>Protocol Overview: Model Context Protocol (MCP)</h3>
 <p>The <b>Model Context Protocol (MCP)</b> is a framework for connecting agents to high-value external systems. While it facilitates enterprise interoperability, it introduces severe <b>security challenges</b>. Connecting agents to sensitive institutional data creates a risk profile where autonomous systems may inadvertently expose or mishandle proprietary information.</p>
 
-<h2>7. Module 2 Specific Skill Development</h2><ul><li><b>Skill 2.1: Reasoning Architecture Analysis (Level 4 - Analyze):</b> Compare paradigms (CoT, ReAct, ToT, LATS) based on cost, accuracy, and suitability to problem topologies.</li><li><b>Skill 2.2: Tool-Integrated Agent Pipeline Construction (Level 3 - Apply):</b> Configure multi-tool pipelines with precise tool descriptions and error-handling patterns.</li><li><b>Skill 2.3: Reasoning Trace Interpretation and Critique (Level 4/5 - Analyze/Evaluate):</b> Evaluate agent thought-action cycles using a <b>structured evaluation rubric</b> to identify logical gaps or loops.</li><li><b>Skill 2.4: Prompt Engineering for Agent Behavioral Control (Level 3-6 - Apply/Create):</b> Design system instructions and few-shot examples to ensure goal-directed outputs.</li><li><b>Skill 2.5: Architectural Trade-off Assessment for Production Deployment (Level 5-6 - Evaluate/Create):</b> Evaluate trade-offs between latency, cost, reliability, and regulatory compliance.</li></ul>
+
 
 <h2>8. Applied Learning: The Automated Productivity Pipeline</h2><p>Students must automate a high-repetition task identified in Module 1 (e.g., extracting action items from meeting notes or processing Google Sheets data).</p><p><b>Required Documentation:</b> Students will generate an <b>Agent Instruction Log</b>, which is a mandatory portfolio artifact. This log must explicitly record:</p><ol><li><b>Initial Instructions:</b> The primary prompt and tool configurations.</li><li><b>Necessary Revisions:</b> The iterative changes made to prompt components.</li><li><b>Specific Agent Errors:</b> Documentation of hallucinated tool calls, reasoning loops, or failures.</li></ol>
 
