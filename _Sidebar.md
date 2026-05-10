@@ -3,7 +3,7 @@
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki)
 ------------------------------------------------------------------------------
 [**Module 1: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1)
-* [**Introduction**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Introduction)
+* [**Learning Path**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Learning-Path)
 * [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Activities)
 * [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Supporting-Curated-Resources)
 
