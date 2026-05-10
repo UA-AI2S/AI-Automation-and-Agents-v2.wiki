@@ -15,23 +15,23 @@
 <th>Description</th>
 </tr>
 <tr>
- <td><b>2.1: Reasoning Architecture Analysis</b></td> 
+ <td>2.1: Reasoning Architecture Analysis</td> 
  <td>Compare paradigms (CoT, ReAct, ToT, LATS) based on cost, accuracy, and suitability to problem topologies.</td>
 </tr>
 <tr>
- <td><b>2.2: Tool-Integrated Agent Pipeline Construction</b></td>
+ <td>2.2: Tool-Integrated Agent Pipeline Construction</td>
  <td>Configure multi-tool pipelines with precise tool descriptions and error-handling patterns.</td>
 </tr>
 <tr>
- <td><b>2.3: Reasoning Trace Interpretation and Critique</b></td> 
+ <td>2.3: Reasoning Trace Interpretation and Critique</td> 
  <td>Evaluate agent thought-action cycles using a <b>structured evaluation rubric</b> to identify logical gaps or loops.</td>
 </tr>
 <tr>
- <td><b>2.4: Prompt Engineering for Agent Behavioral Control</b> </td>
+ <td>2.4: Prompt Engineering for Agent Behavioral Control</td>
 <td>Design system instructions and few-shot examples to ensure goal-directed outputs.</td>
 </tr>
 <tr>
- <td><b>2.5: Architectural Trade-off Assessment for Production Deployment</b></td>
+ <td>2.5: Architectural Trade-off Assessment for Production Deployment</td>
  <td> Evaluate trade-offs between latency, cost, reliability, and regulatory compliance.</td>
 </tr>
 </table>
