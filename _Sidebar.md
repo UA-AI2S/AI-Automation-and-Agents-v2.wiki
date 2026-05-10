@@ -12,6 +12,7 @@
 
 ------------------------------------------------------------------------------
 [**Module 2: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview)
+* [**Introduction**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Introduction)
 * [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Supporting-Curated-Resources)
 
 ______________________________________________________________________________
