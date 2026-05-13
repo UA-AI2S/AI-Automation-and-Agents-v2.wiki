@@ -3,9 +3,13 @@
 
 Each module is structured to develop cognitive competencies across Bloom's Taxonomy Levels 1–4, from
 foundational recall to analytical reasoning. The following activity types are present in every module, yielding
-approximately 10 hours of instructional engagement per module. <br>
+approximately 8 hours of instructional engagement per module. <br>
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Activity_structure_per_module.png" width=800> <br> 
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/StandardActivityStructurePerModule.png" width=600> <br> 
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ModuleLearningActivitiesDescription1.png" width=800> <br>
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ModuleLearningActivitiesDescription2.png" width=800>
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Blooms_Spiral_Progression.png" width=800>
 
@@ -52,7 +56,7 @@ Module 1 is not yet ready to engage with Modules 2–5.
 | **1.4 Automation Paradigm Classification** <br>**Bloom's Level:** *Understand Level 2 (with Level 4 Analyze in comparative reflection)* | The student can describe and distinguish the three major automation paradigms — no-code (n8n, Claude Cowork), low-code (LangChain, CrewAI), and code-first (custom Python agents, Claude Code) — by naming representative tools, describing the primary user interaction model for each, identifying the target user profile, and explaining the trade-offs between paradigms on the dimensions of accessibility, flexibility, cost, and data governance. |
 | **1.5 Metacognitive Reflection On Professional Practice** <br>**Bloom's Level:** *Understand, Apply (Levels 2–3)* | The student can apply structured self-observation strategies to their own professional or academic context, identifying repetitive, time-consuming, or rule-based tasks that are viable automation candidates. The student can estimate the time cost and risk profile of each identified task with sufficient specificity to serve as the basis for subsequent module projects. This skill operationalizes Zimmerman's self-regulated learning theory in the professional automation context. | 
 
-
+<!--
 ### Module 1 Activity–Skill Alignment Matrix
 
 The matrix below maps each learning activity (rows) to the five module-specific skills it primarily develops
@@ -62,6 +66,7 @@ open marker (○) indicates secondary or supporting development.
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1_ActivitySkillMatrix.png" width=800>
 
+-->
 ***
 
 ## Module 2 Specific Skills
@@ -183,5 +188,5 @@ https://doi.org/10.1207/s15430421tip4102_2
 ***
 
 Created: 04/21/2026 (C. Lizarraga) <br>
-Updated: 04/30/2026  (C. Lizarraga)
+Updated: 05/12/2026  (C. Lizarraga)
 
