@@ -83,17 +83,106 @@ communication protocols — essential for multi-agent systems introduced in Modu
 > expectations, inappropriate risk assessments, and flawed evaluation frameworks. Precision
 > here is not pedantry; it is professional practice.
 
-***
 **References**
-* [Intelligent Agents: Theory and Practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). Wooldridge & Jennings (1995)
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
+
+***
 
 ### Theme 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
+Automation tools exist on a spectrum defined by two axes: required user technical skill and system
+flexibility. Understanding where each tool class sits on this spectrum — and why — is a core
+professional competency. Choosing the wrong paradigm for an organizational workflow wastes
+engineering resources, introduces data governance risks, or creates a system the team that built it
+cannot maintain.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Automation_Tools.png" width=800>
+
+Two critical observations emerge from the comparison. First, the paradigms are not hierarchically
+ranked — no-code is not inferior to code-first; each is appropriate in different contexts. A seasoned
+AI engineer who builds a no-code workflow for a repetitive administrative process is exercising
+professional judgment, not laziness. Second, data governance is the most commonly
+underweighted factor in paradigm selection. Organizations that move sensitive data
+through no-code vendor servers without explicit data processing agreements may be in regulatory
+violation, regardless of how elegant the workflow is.
+
+
+**References**
+
+* Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
+* Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
 
 ***
 
-Created: 04/20/2026 (C. Lizarraga)
+### Theme 3: AI Literacy as a New Professional Imperative
+
+Ng, Leung, Chu, and Qiao (2021) conducted an exploratory review of the AI literacy literature and
+synthesized a four-pillar competency model that directly informs the design of this course.
+Long and Magerko (2020) complement this with twenty-one specific AI literacy competencies,
+organized into five families. Together, these frameworks articulate what it means to be literate in AI —
+not merely to use AI tools, but to understand, evaluate, and create with them.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four_PIllars_AI_Literacy.png" width=800>
+
+Long and Magerko (2020) add an important nuance: AI literacy is not merely technical proficiency with AI tools. It includes the capacity to recognize AI in deployed systems, understand the ethical and social implications of AI decisions, and communicate AI concepts accurately to non-specialist audiences. This breadth is why the course’s five general skills include both technical implementation and communication and evidence-based reasoning — professional AI literacy is a multi-domain competency, not a single technical credential.
+
+**References**
+
+* Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
+* Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
+
+***
+
+### Theme 4: Workflow Thinking as a Professional Competency
+
+Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. In Module 1, this concept is operationalized through the Workflow Decomposition and Mapping skill (Skill 1.2), which requires students to systematically break down any multi-step professional process into its atomic components.
+
+**The Workflow Decomposition Framework**
+
+Every workflow capable of automation can be completely specified by six components. The
+Workflow Mapping Template structures your documentation around all six:
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Workflow_Automation_Components.png" width=800>
+
+**The Two-Dimensional Automation Assessment Framework**
+
+Skill 1.3 introduces an automation opportunity assessment framework that evaluates any workflow across two independent dimensions to produce a justified automation-potential score.
+
+**Dimension 1 — Rule-Based Specification (1–5 scale)**
+
+How fully can this workflow be specified as a set of rules that apply consistently, without human judgment, across all expected inputs?
+
+- A score of 5 means every step has a deterministic rule.
+- A score of 1 means every step requires human judgment that cannot be codified.
+- Higher scores indicate higher automation potential.
+
+**Dimension 2 — Consequence Severity of Errors (1–5 scale, inverse)**
+
+If an automated step produces an incorrect output, how severe are the consequences?
+
+- A score of 1 means errors are immediately visible, easily corrected, and costless (low severity = high automation potential).
+- A score of 5 means errors are irreversible, legally significant, or harmful to people (high severity = lower automation potential regardless of rule-based specification).
+
+**Interpreting the output**
+
+The framework produces a two-dimensional profile, not a single score. A workflow can be highly rule-based and highly high-stakes. This combination does not rule out automation, but it mandates human-oversight checkpoints, extensive testing, and explicit approval gates before the agent takes any irreversible action.
+
+**Shared vocabulary**
+
+The vocabulary of this assessment — rule-based, high-stakes, reversibility, blast radius — will be used throughout the course.
+
+**References**
+
+* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59
+* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
+* Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
+
+
+
+***
+
+Created: 04/20/2026 (C. Lizarraga) <br>
 Update: 05/12/2026 (C. Lizarraga)
 
 <!-- 
