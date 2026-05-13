@@ -1,14 +1,87 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Choose_Your_AI_Automation_Powerhouse.png" width=900>
 
+
+
+****
+
+The six-unit sequence below is not a checklist. It is a sequenced learning system. Each unit builds the cognitive capacity required for the next. When units are rushed or skipped, gaps form and compound as the module progresses. The strategic guidance explains why the sequence is designed this way, so you can engage with each unit as an active learning partner rather than a passive consumer.
+
+Each unit description includes guidance on how to approach the unit for maximum learning value. It is not just a description of what to do. It explains why the design works the way it does.
+
 ***
 
-**List of Assigned Activities**
+## Unit 1: Reading + Video Content
 
-Below is the complete, ordered sequence of all fourteen activities in Module 1, as designed in the learning document. The sequence follows Gagné’s Nine Events of Instruction, moving from attention and prior knowledge activation to retention and transfer, while spiraling upward from Bloom’s L1 to L4.
+**Duration:** 1.5 hours  |   **Learning Objectives:** LO 1, LO 2
 
----
+This unit establishes the conceptual foundation for the entire course. Learners engage asynchronously with primary-source readings and curated video content before moving on to any interactive activity. Following Mayer's (2009) multimedia learning principles, the readings and videos are paired to deliver the same core concepts through complementary channels — text and visuals — to optimize dual-channel processing. Embedded self-check prompts activate Module 1 as a concrete experience before new content is introduced, consistent with Merrill's (2002) activation principle. The Diagnostic Survey at the start of the unit anchors the module in the learner's own professional context.
 
+**Diagnostic Self-Survey (10 min, ungraded)**
+
+Before beginning any readings, complete the 12-question Diagnostic Knowledge Survey in the LMS. The survey covers prior experience with automation tools, definitions of agent vs. chatbot vs. script, comfort level with Python, and one open-ended prompt: 'Name one repetitive task at work or school that you wish you could hand off.' Your responses inform the metacognitive work of Unit 6 and are visible to the instructor before Module 2 begins. Immediate summary feedback compares your responses with the cohort (anonymized).
+
+**Assigned Readings**
+
+- LangChain Conceptual Guide — "What Are Agents?" [[[python.langchain.com/docs/concepts/agents](http://python.langchain.com/docs/concepts/agents)](http://python.langchain.com/docs/concepts/agents)]. Covers the agent loop, tool use, and the difference between chains and agents. Estimated reading time: 20 min.
+- Wooldridge, M., & Jennings, N. R. (1995). Intelligent agents: Theory and practice. The Knowledge Engineering Review, 10(2), 115–152. [Read Section 2 on agent properties: autonomy, social ability, reactivity, and pro-activeness; approximately 8 pages.]
+- Ng, D. T. K., et al. (2021). Conceptualizing AI literacy: An exploratory review. Computers and Education: Artificial Intelligence, 2, 100041. [Read the abstract and Section 3 on the four-pillar model (Know, Use, Evaluate, Create); approximately 6 pages.]
+- Syllabus v2.0 Automation Landscape Overview [provided as an LMS reading]: covers the no-code, low-code, and code-first paradigms, with tool examples and comparison criteria.
+
+**Curated Video Content (2 videos, ~45 min combined)**
+
+- "What are AI Agents?" — freeCodeCamp YouTube Channel (~25–30 min). Covers agent architecture, tool use, and the automation stack with accessible, application-oriented explanations. A structured note-taking template is provided in the LMS.
+- "AI Agents Explained" (or an equivalent Fireship automation-landscape overview; ~15–20 min). Provides a visual map of the automation ecosystem, from IFTTT/Zapier (no-code) through LangChain (low-code) to custom agent frameworks. Add five entries from Activity 4 to your note-taking template.
+
+**Metacognitive Self-Check Prompts (ungraded — complete before Unit 2)**
+
+- In your own words, what is the difference between a chatbot and an AI agent? Write one sentence that distinguishes them precisely.
+- Sketch the agent loop from memory, without looking at your notes. Label each stage with what happens there.
+- From the automation landscape, place the following tools in order from least to most technical: n8n, LangGraph, Claude Cowork, Claude Code, CrewAI.
+
+**Curated Resources**
+
+- [LangChain: Introduction to Agents](http://python.langchain.com/docs/concepts/agents)] (a foundational reference used throughout the course)
+- [Ollama](http://ollama.com/) (enables free local model experimentation without a paid API subscription)
+- [n8n Official Documentation](http://docs.n8n.io) (a free, self-hostable workflow automation platform introduced in Module 2)
+- [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp) (accessible, rigorous introductions to AI concepts)
+
+
+## Unit 2:  Concept Quiz / Retrieval Check
+
+**Duration:** 0.5 hours  |   **Learning Objectives:** LO 1, LO 2
+
+The concept quiz uses retrieval practice, one of the most empirically supported strategies for consolidating declarative knowledge (Roediger & Karpicke, 2006). The Illustrated Glossary Completion activity that precedes the quiz supports elaborative encoding across three representation levels (formal definition, own words, example), consistent with Craik and Lockhart's (1972) depth of processing framework. Together, these activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
+
+**Activity 2a — Illustrated AI Glossary Completion (15 min, before the quiz)**
+
+Complete the provided 25-term glossary template in the LMS. Each entry has three cells: (1) a formal definition (from the readings), (2) a definition in your own words, and (3) one example from your work or studies. Terms: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, multi-agent system, LLM, context window, vector database, embedding, memory, RLHF, prompt injection, n8n, LangChain, LangGraph, CrewAI, Ollama, Cowork, Claude Code, workflow, artifact. Submit it before beginning the quiz; you will receive the model glossary after submission.
+
+**Activity 2b — Module 1 Concept Quiz (15 auto-graded questions)**
+
+- Format: 15 questions — 6 multiple-choice definition questions, 4 scenario-classification questions, 3 sequencing questions, 2 short-answer comparisons (20 words each)
+- Topics: AI agent definition and boundaries (LO 1), agent loop sequencing (LO 1), automation paradigm tool-matching (LO 2), trade-off classification by paradigm (LO 2), agent-vs-non-agent scenario classification
+- Passing threshold: 70%; two attempts permitted with best score recorded; learners who score below 70% on attempt 1 receive targeted remediation links (specific reading sections and glossary entries) before attempt 2
+- Immediate feedback: detailed explanations provided after each attempt, citing specific readings
+
+**Representative Sample Questions**
+
+- Which of the following best describes an AI agent, as opposed to a standard chatbot? (a) It produces longer responses; (b) It can take actions, use tools, and complete multi-step tasks on behalf of the user; (c) It has a larger context window; (d) It is trained on more data
+- Arrange the following tools from least to most technical user requirements: (a) LangGraph; (b) Claude Cowork; (c) n8n; (d) Claude Code
+- Short answer: In one sentence, explain why 'cost' and 'data governance' are critical dimensions when choosing between no-code and code-first automation paradigms.
+- Scenario: A system monitors a shared inbox, classifies each incoming message as a support ticket or a sales inquiry, routes it to the correct team, and logs the outcome in a spreadsheet — is this an AI agent? Explain in 1–2 sentences.
+- Which automation paradigm is most appropriate for a non-developer who wants to automate a repetitive email-routing task without installing Python? Provide one specific tool name.
+
+
+
+
+***
+
+Created: 04/22/2026 (C. Lizarraga) <br>
+Updated: 05/07/2026 (M. Cosi)
+
+<!-- 
+HOLD
 **Activity 1 — Diagnostic Knowledge Survey** <br> *Category: Pre-Module | Estimated time: 20 minutes*
 
 Students complete a 12-question online survey covering prior experience with automation tools, comfort level with Python, and self-rated familiarity with AI concepts. It includes one open-ended prompt: "Name one repetitive task at work or school that you wish you could hand off." Results are visible to the instructor before the module begins and are used to calibrate facilitation. Students receive immediate, aggregated feedback comparing their responses with the cohort.
@@ -138,9 +211,6 @@ A two-part closing activity. Part 1 is a private, ungraded Learning Journal with
 ---
 
 **Total estimated student engagement time: approximately 10 hours**
+-->
 
 
-***
-
-Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 05/07/2026 (M. Cosi)
