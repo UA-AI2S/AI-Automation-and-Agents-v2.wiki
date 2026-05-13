@@ -4,7 +4,7 @@
 ------------------------------------------------------------------------------
 [**Module 1: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1)
 * [**Learning Path Guide**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Learning-Path-Guide)
-* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Activities)
+* * [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Learning-Sequence)
 * [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Supporting-Curated-Resources)
 
 **Aditional materials:**
@@ -12,7 +12,7 @@
 
 ------------------------------------------------------------------------------
 [**Module 2: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview)
-* [**Learning Path**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Learning-Path)
+
 * [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Supporting-Curated-Resources)
 
 ______________________________________________________________________________
