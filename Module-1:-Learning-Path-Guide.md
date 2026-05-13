@@ -76,7 +76,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Critical_Distinctions.png" width=800>
 
 >[!NOTE]
-> **WHY THIS MATTERS**
+> **WHY THIS MATTERS** <br>
 > Every design decision in the course — from tool selection to memory architecture to
 > responsible deployment — depends on whether you are working with a true agent or one of
 > its lookalikes. Misclassifying a system as an 'agent' when it is a script leads to unrealistic
@@ -84,8 +84,10 @@ communication protocols — essential for multi-agent systems introduced in Modu
 > here is not pedantry; it is professional practice.
 
 **References**
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
+
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
+
 
 ***
 
@@ -110,8 +112,9 @@ violation, regardless of how elegant the workflow is.
 
 **References**
 
-* Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
 * Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
+* Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
+
 
 ***
 
@@ -129,8 +132,9 @@ Long and Magerko (2020) add an important nuance: AI literacy is not merely techn
 
 **References**
 
-* Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
 * Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
+* Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
+
 
 ***
 
@@ -178,12 +182,48 @@ The vocabulary of this assessment — rule-based, high-stakes, reversibility, bl
 * Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
 
+### Theme 5: Responsible AI — From Principle to Practice, Starting Now
 
+Module 1 introduces responsible deployment not as a separate ethics unit, but as an integral part of the automation assessment framework. The high-stakes dimension of the two-dimensional assessment is itself a risk management instrument. The NIST AI Risk Management Framework (2023) and the AI4People ethical principles (Floridi et al., 2018) provide the formal governance vocabulary the course will use throughout.
+
+The NIST AI RMF 1.0 identifies four core functions — Govern, Map, Measure, Manage — that organizations should enact across the AI system lifecycle. Module 1 introduces the Map function: identifying the context in which an AI system will operate, the risks it poses, and the stakeholders it affects. The Workflow Audit Project you complete in Module 1 is a foundational Map exercise: you identify three workflows, characterize their risk profiles, and document the consequences of automation errors.
+
+>[!NOTE] 
+> FOUNDATIONAL PRINCIPLE <br>
+> 'The AI did it' is never a complete ethical or legal answer. When an AI agent takes an action
+> — sends an email, modifies a file, charges a payment, contacts a person — a human being
+> or organization is accountable for that action. The agent is a tool; the designer, deployer, and
+> operator of that tool bear the accountability. This principle will be reinforced in every module
+> and constitutes the foundational ethical commitment of the course.
+
+Floridi et al.'s (2018) AI4People framework articulates five ethical principles for AI systems that
+professional practitioners should be able to identify and apply: 
+* beneficence (AI should benefit people), 
+* non-maleficence (AI should not harm people), 
+* autonomy (AI should preserve human agency), 
+* justice (AI's benefits and risks should be equitably distributed), and 
+* explicability (AI decisions should be intelligible to affected parties). 
+
+These principles are not abstract values —
+they translate directly into design decisions about oversight mechanisms, error handling,
+permission scoping, and audit logging for production AI systems.
+
+
+
+**References**
+* AI, N. (2023). [Artificial intelligence risk management framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf?isid=enterprisehub_us&ikw=enterprisehub_us_lead%2Fhow-to-responsibly-use-ai-powered-hr-tools_textlink_https%3A%2F%2Fnvlpubs.nist.gov%2Fnistpubs%2Fai%2FNIST.AI.100-1.pdf). URL: https://nvlpubs. nist. gov/nistpubs/ai/nist. ai, 100-1.
+* Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., ... & Vayena, E. (2018). [AI4People—An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations](https://link.springer.com/content/pdf/10.1007/s11023-018-9482-5.pdf). Minds and machines, 28(4), 689-707.
 
 ***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
 Update: 05/12/2026 (C. Lizarraga)
+
+
+
+
+
+
 
 <!-- 
 OLD VERSION
