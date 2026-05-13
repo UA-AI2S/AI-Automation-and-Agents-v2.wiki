@@ -35,7 +35,7 @@ potential using a structured framework, and produced your first reflective self-
 a metacognitive baseline you will revisit in Module 5 to observe your growth.
 ***
 
-## Part I: The Conceptual Landscape
+## The Conceptual Landscape
 
 The sources assigned in Module 1 establish five interconnected conceptual
 frameworks that serve as the analytical vocabulary for the entire course. Each framework
@@ -182,6 +182,8 @@ The vocabulary of this assessment — rule-based, high-stakes, reversibility, bl
 * Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
 
+***
+
 ### Theme 5: Responsible AI — From Principle to Practice, Starting Now
 
 Module 1 introduces responsible deployment not as a separate ethics unit, but as an integral part of the automation assessment framework. The high-stakes dimension of the two-dimensional assessment is itself a risk management instrument. The NIST AI Risk Management Framework (2023) and the AI4People ethical principles (Floridi et al., 2018) provide the formal governance vocabulary the course will use throughout.
@@ -213,6 +215,9 @@ permission scoping, and audit logging for production AI systems.
 **References**
 * AI, N. (2023). [Artificial intelligence risk management framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf?isid=enterprisehub_us&ikw=enterprisehub_us_lead%2Fhow-to-responsibly-use-ai-powered-hr-tools_textlink_https%3A%2F%2Fnvlpubs.nist.gov%2Fnistpubs%2Fai%2FNIST.AI.100-1.pdf). URL: https://nvlpubs. nist. gov/nistpubs/ai/nist. ai, 100-1.
 * Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., ... & Vayena, E. (2018). [AI4People—An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations](https://link.springer.com/content/pdf/10.1007/s11023-018-9482-5.pdf). Minds and machines, 28(4), 689-707.
+***
+
+
 
 ***
 
