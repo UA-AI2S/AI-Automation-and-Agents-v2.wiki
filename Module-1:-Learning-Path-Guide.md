@@ -1,9 +1,103 @@
-## The Landscape of AI Orchestration, Local Inference, and Agentic Frameworks
+## From Prompts to Pipelines, Thinking Like an Automation Engineer.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/The_New_Frontier.png" width=900>
 
 ***
 
+## Executive Summary
+
+Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
+for everything that follows in the course. Its title — From Prompts to Pipelines: Thinking Like
+an Automation Designer — signals the module’s central cognitive shift: moving from viewing
+AI as a conversational tool you prompt to viewing it as an autonomous agent you design
+workflows for.
+
+**Three critical takeaways define the module’s contribution to your professional
+development:**
+
+- AI agents are not chatbots. They perceive their environment, plan actions, use tools,
+and observe outcomes across a structured loop — delegating nothing to chance and
+nothing to the user once set in motion. Understanding this distinction is a non-
+negotiable prerequisite for all subsequent course modules.
+- The automation landscape is a spectrum, not a binary choice. Three paradigms —
+no-code, low-code, and code-first — address different user profiles, risk tolerances,
+and organizational requirements. Exercising professional judgment about which
+paradigm to select for a given workflow is a high-value skill.
+- Your own professional practice is the course’s primary raw material. The Workflow
+Audit Project you produce in this module is not a homework exercise — it is the
+foundational portfolio artifact that every subsequent module will build upon. The
+quality and specificity of your workflow documentation here determines the quality of
+your subsequent applied work.
+
+By the end of this module, you will have completed your first hands-on AI agent interactions,
+mapped three real workflows from your professional practice, assessed their automation
+potential using a structured framework, and produced your first reflective self-assessment —
+a metacognitive baseline you will revisit in Module 5 to observe your growth.
+***
+
+## Part I: The Conceptual Landscape
+
+The sources assigned in Module 1 establish five interconnected conceptual
+frameworks that serve as the analytical vocabulary for the entire course. Each framework
+addresses a distinct dimension of the AI automation landscape: what agents are, how the tool
+ecosystem is structured, what AI literacy requires of professionals, how to think computationally
+about workflows, and what responsible deployment requires from the first day of practice.
+
+### Theme 1: Redefining Intelligence — What AI Agents Actually Are
+
+Public discourse around AI often confuses four structurally distinct entities: chatbots,
+search engines, rule-based automation scripts, and AI agents. This is not a minor
+terminological imprecision — it leads to fundamental errors in system design, risk assessment,
+and organizational decision-making. Module 1 begins by resolving this confusion with analytical
+precision.
+
+**The Four-Stage Agent Loop**
+
+Wooldridge and Jennings (1995) — the foundational theoretical paper on intelligent agents —
+define an agent as a computer system capable of autonomous action in an environment in
+order to meet its design objectives. The critical word is 'autonomous': an agent acts without
+continuous human direction. The LangChain Conceptual Guide operationalizes this definition in
+contemporary practice through a four-stage agent loop:
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
+
+
+**Four Properties That Define a True Agent (Wooldridge & Jennings, 1995)**
+
+* **Autonomy:** The agent operates without continuous human direction. It makes decisions based
+on its own internal state and goals, not external prompts at each step.
+* **Reactivity:** The agent perceives its environment and responds to changes in that environment
+in a timely fashion — it is not executing a fixed script.
+* **Pro-activeness:** The agent does not merely react to stimuli; it exhibits goal-directed behavior,
+taking initiative to achieve design objectives.
+* **Social ability:** The agent can interact with other agents (and humans) using defined
+communication protocols — essential for multi-agent systems introduced in Module 4.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Critical_Distinctions.png" width=800>
+
+>[!NOTE]
+> **WHY THIS MATTERS**
+> Every design decision in the course — from tool selection to memory architecture to
+> responsible deployment — depends on whether you are working with a true agent or one of
+> its lookalikes. Misclassifying a system as an 'agent' when it is a script leads to unrealistic
+> expectations, inappropriate risk assessments, and flawed evaluation frameworks. Precision
+> here is not pedantry; it is professional practice.
+
+***
+**References**
+* [Intelligent Agents: Theory and Practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). Wooldridge & Jennings (1995)
+* [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
+
+### Theme 2: The Automation Ecosystem — Three Paradigms, One Spectrum
+
+
+***
+
+Created: 04/20/2026 (C. Lizarraga)
+Update: 05/12/2026 (C. Lizarraga)
+
+<!-- 
+OLD VERSION
 # Module 1 Learning Path: From Prompts to Pipelines
 
 ## 1. Executive Summary
@@ -93,14 +187,8 @@ As agents are integrated into enterprise environments, the  Model Context Protoc
 ## 8. Conclusion: The Path Forward
 Mastering the foundational theories and operational mechanics of Module 1 is the non-negotiable prerequisite for the advanced implementation strategies in Modules 2–5. By moving from the "design stance" (code mechanics) to the "intentional stance" (architectural reasoning), learners gain the capacity to build systems that are not merely automated, but truly agentic. The ultimate goal of this curriculum is to equip the engineer with the skills to construct  tractable computational structures  that are reliable, observable, and secure for production-scale deployment.
 
-*** 
 
-Created: 04/20/2026 (C. Lizarraga) <br>
-Update: 04/20/2026 (C. Lizarraga)
-
-
-<!--
-OLD
+OLDER
 ### Executive Summary
 
 This briefing document synthesizes key themes from contemporary technical documentation surrounding AI agent frameworks, large language model (LLM) deployment, and intelligent workflow automation. The sources collectively outline a rapidly maturing ecosystem designed to democratize AI, enhance developer control, and integrate autonomous capabilities into enterprise workflows.
