@@ -46,6 +46,7 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 - [n8n Official Documentation](http://docs.n8n.io) (a free, self-hostable workflow automation platform introduced in Module 2)
 - [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp) (accessible, rigorous introductions to AI concepts)
 
+***
 
 ## Unit 2:  Concept Quiz / Retrieval Check
 
@@ -72,7 +73,121 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 - Scenario: A system monitors a shared inbox, classifies each incoming message as a support ticket or a sales inquiry, routes it to the correct team, and logs the outcome in a spreadsheet — is this an AI agent? Explain in 1–2 sentences.
 - Which automation paradigm is most appropriate for a non-developer who wants to automate a repetitive email-routing task without installing Python? Provide one specific tool name.
 
+***
 
+## Unit 3:   Guided Lab Exercise — Claude Desktop and Ollama Orientation
+
+**Duration:** 2.0 hours | **Learning Objectives:**LO 3 (primary), LO 4 (primary)
+
+Unit 3 provides the course’s first hands-on experience. The two labs are sequenced to build
+intuition progressively: 
+* Lab A introduces a non-technical interface (Claude Desktop / n8n) and reinforces the concept of delegating a structured task to an AI system; 
+* Lab B introduces a local LLM (Ollama) and requires systematic observation of its behavior, developing
+the critical “Know AI” literacy competency: understanding LLM capabilities and limitations before
+working with agent frameworks in later modules. 
+
+Instructor-recorded walkthrough videos are provided for each step before
+learners attempt the steps independently.
+
+**Lab A — Claude Desktop Orientation (~60 min | LO 3)**
+
+Step-by-step guided lab with a provided checklist. An instructor-recorded walkthrough video is
+available for each step. Watch each segment before completing the step independently.
+
+- Step 1 (10 min): Download and install the Claude Desktop app. Sign in and locate the
+Chat, Cowork, and Code tabs. Take a screenshot of the main interface with all three tabs visible.
+- Step 2 (15 min): Navigate to the Cowork tab. Grant folder access to the provided sample
+folder using the Connectors panel. Screenshot the folder access confirmation screen.
+- Step 3 (20 min): Submit the pre-written test instruction: 'List all .txt files in this folder and
+create a summary document named [[summary.md](http://summary.md/)](http://summary.md).' Review the output. Note what the
+agent did correctly and any unexpected behavior. Screenshot the output.
+- Step 4 (15 min): Submit one instruction of your own design to the Cowork tab — a
+simple file organization or document drafting task. Document the instruction you gave,
+what the agent produced, and one change you would make if you could revise the instruction.
+- Free-Tier Path: Substitute n8n Community Edition (cloud trial) for all Claude Desktop
+steps; the instructor-recorded walkthrough provides equivalent steps for n8n.
+
+Lab Log Deliverable (formative): Paste all four screenshots into the provided Lab Log template
+and complete the 'What I observed' field for each step. Submit to the LMS to unlock Unit 4.
+
+
+**Lab B — Ollama Local Model Setup and Observation (~60 min | LO 4)**
+
+Step-by-step guided lab building intuition for LLM capabilities and limitations before learners work
+with agent frameworks in later modules.
+- Step 1 (20 min): Install Ollama on your local machine (macOS or Windows) following the
+provided checklist; run 'ollama pull llama3.2' to download the 3B-parameter model (free,
+no API key required). Screenshot the successful model installation confirmation.
+- Step 2 (10 min): Run Interaction 1 — a direct factual question about AI agents (e.g.,
+'What is the ReAct reasoning pattern?'). Complete the Model Behavior Observation
+form: What did you ask? What did the model return? Was the response accurate? What
+would an agent with web search access do differently here?
+- Step 3 (10 min): Run Interaction 2 — a multi-step reasoning prompt (e.g., 'Plan the steps
+needed to automate my weekly status report process'). Complete the Observation form.
+• Step 4 (10 min): Run Interaction 3 — a question where the model should acknowledge
+uncertainty (e.g., 'What are the current prices of LangChain API tokens?'). Complete the
+Observation form, noting specifically whether and how the model signals uncertainty.
+- Step 5 (10 min): Write a three-sentence synthesis: What is one thing a local LLM can do
+well without tool access? What is one critical thing it cannot do? How does this motivate
+the agent + tool architecture introduced in this course?
+
+| DELIVERABLE: Guided Lab Submission |
+| :-- |
+| Submit the completed Lab Log (Lab A screenshots + observations) and the completed Model Behavior Observation form (Lab B, three interactions + synthesis paragraph). Submission is formative — ungraded but required to unlock Unit 4. Instructor feedback via automated rubric  within 24 hours. |
+
+***
+
+## Unit 4: Hands-On Project — Workflow Audit
+
+**Duration:** 2.5 hours | **Learning Objectives:** LO 5 (primary), LO 6 (primary)
+
+The Workflow Audit is the primary graded deliverable of Module 1 and the foundational portfolio
+artifact of the entire course. Its importance cannot be overstated: every subsequent module’s
+Hands-On Project asks learners to return to one of these three workflows and attempt to automate
+it using that module’s tools. The quality and specificity of the workflows documented here
+determine the quality of all subsequent applied work. 
+
+**Preliminary Activity — Guided Workflow Mapping Exercise (~30 min)**
+
+Before creating your own workflow maps, work through the provided sample workflow scenario
+using the Workflow Mapping Template. The scenario: 'An administrative coordinator reviews
+incoming vendor invoices received by email, extracts key fields (vendor name, amount, due date),
+cross-references a shared spreadsheet to check for duplicate payments, and forwards approved
+invoices to the accounting team with a summary note.' Map this workflow — trigger, steps, tools,
+conditionals, output — using the step-by-step instructor annotations. The completed model map is
+revealed section-by-section after each step. Then annotate your map with preliminary automation
+potential scores. This serves as a scaffolded rehearsal for the Workflow Audit Project.
+
+**Task 1 — Three Workflow Maps (~60 min | LO 5)**
+
+Identify three repetitive, multi-step processes from your own professional or academic practice.
+These must be real workflows from your actual work or studies — not generic or hypothetical
+examples. Using the Workflow Mapping Template, document each workflow:
+- Trigger: what initiates this process (an email arriving, a calendar event, a file appearing, a recurring time)?
+- Sequential steps: minimum four steps, each naming the specific tool or system touched and the input/output format
+- Conditional branches: identify at least one decision point ('if X, then Y; else Z') in at least two of the three workflows
+- Output: the final deliverable or state change that signals the process is complete
+- Time estimate: how many minutes or hours this workflow currently takes per week, and how you derived that estimate
+
+**Task 2 — Two-Dimensional Automation Assessment Matrix (~60 min | LO 6)**
+
+For each of the three mapped workflows, complete the two-dimensional automation assessment:
+- Rule-based specification score (1–5): how completely can each step be specified in advance without human judgment? (1 = highly ambiguous / requires expert judgment; 5 = fully rule-based / every decision can be pre-specified)
+- Consequence severity score (1–5): how severe would the consequences be if the automation made an error? (1 = easily reversible / no external impact; 5 = irreversible / significant financial, legal, or reputational consequences)
+- Automation potential score: calculate as Rule-Based Score ÷ (Consequence Severity + 1) to penalize high-stakes errors
+- Written justification: minimum 100 words per workflow explaining each score, using at minimum four course-specific terms (rule-based, high-stakes, reversibility, trigger, blast radius)
+- Rank all three workflows by automation potential and identify one that is a poor automation candidate with a specific explanation of why
+
+**Task 3 — Paradigm Selection Reflection (~30 min)**
+
+Write a 200-word reflection on your top-ranked workflow: for this workflow, which automation
+paradigm — no-code, low-code, or code-first — is most likely appropriate, and why? Reference 
+at least two specific trade-off criteria from the Automation Paradigms Comparison Diagram (Unit 5) and one tool by name as your recommended implementation platform.
+
+| GRADED DELIVERABLE: Workflow Audit Project |
+| :-- |
+| Submit the completed Workflow Mapping Template (3 workflows), the Two-Dimensional Assessment Matrix with written justifications, and the Paradigm Selection Reflection as a single document. Graded using the provided rubric: Completeness (25%), Accuracy and specificity of workflow mapping (25%), Assessment matrix reasoning (30%), Reflection quality (20%). This deliverable is returned in every subsequent module for extension and refinement.
+Free-Tier Note: All three workflows must be from your own practice; no tool installation is required for the mapping and assessment tasks. |
 
 
 ***
