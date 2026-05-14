@@ -25,9 +25,9 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 
 **Assigned Readings**
 
-- LangChain Conceptual Guide — "What Are Agents?" [[[python.langchain.com/docs/concepts/agents](http://python.langchain.com/docs/concepts/agents)](http://python.langchain.com/docs/concepts/agents)]. Covers the agent loop, tool use, and the difference between chains and agents. Estimated reading time: 20 min.
-- Wooldridge, M., & Jennings, N. R. (1995). Intelligent agents: Theory and practice. The Knowledge Engineering Review, 10(2), 115–152. [Read Section 2 on agent properties: autonomy, social ability, reactivity, and pro-activeness; approximately 8 pages.]
-- Ng, D. T. K., et al. (2021). Conceptualizing AI literacy: An exploratory review. Computers and Education: Artificial Intelligence, 2, 100041. [Read the abstract and Section 3 on the four-pillar model (Know, Use, Evaluate, Create); approximately 6 pages.]
+- LangChain Conceptual Guide — ["What Are Agents?"](http://python.langchain.com/docs/concepts/agents). Covers the agent loop, tool use, and the difference between chains and agents. Estimated reading time: 20 min.
+- Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The Knowledge Engineering Review, 10(2), 115–152. [Read Section 2 on agent properties: autonomy, social ability, reactivity, and pro-activeness; approximately 8 pages.]
+- Ng, D. T. K., et al. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041. [Read the abstract and Section 3 on the four-pillar model (Know, Use, Evaluate, Create); approximately 6 pages.]
 - Syllabus v2.0 Automation Landscape Overview [provided as an LMS reading]: covers the no-code, low-code, and code-first paradigms, with tool examples and comparison criteria.
 
 **Curated Video Content (2 videos, ~45 min combined)**
