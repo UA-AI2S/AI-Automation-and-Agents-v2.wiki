@@ -18,7 +18,7 @@ Each unit description includes guidance on how to approach the unit for maximum 
 <details>
   <summary>Click to expand</summary>
 
-This unit establishes the conceptual foundation for the entire course. Learners engage asynchronously with primary-source readings and curated video content before moving on to any interactive activity. Following Mayer's (2009) multimedia learning principles, the readings and videos are paired to deliver the same core concepts through complementary channels — text and visuals — to optimize dual-channel processing. Embedded self-check prompts activate Module 1 as a concrete experience before new content is introduced, consistent with Merrill's (2002) activation principle. The Diagnostic Survey at the start of the unit anchors the module in the learner's own professional context.
+This unit establishes the conceptual foundation for the entire course. Learners engage asynchronously with primary-source readings and curated video content before moving on to any interactive activity. 
 
 **Diagnostic Self-Survey (10 min, ungraded)**
 
@@ -60,7 +60,7 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 <details>
   <summary>Click to expand</summary>
 
-The concept quiz uses retrieval practice, one of the most empirically supported strategies for consolidating declarative knowledge (Roediger & Karpicke, 2006). The Illustrated Glossary Completion activity that precedes the quiz supports elaborative encoding across three representation levels (formal definition, own words, example), consistent with Craik and Lockhart's (1972) depth of processing framework. Together, these activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
+These activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
 
 **Activity 2a — Illustrated AI Glossary Completion (15 min, before the quiz)**
 
