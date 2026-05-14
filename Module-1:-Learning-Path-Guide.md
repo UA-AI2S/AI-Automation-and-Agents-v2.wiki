@@ -217,10 +217,6 @@ permission scoping, and audit logging for production AI systems.
 * Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., ... & Vayena, E. (2018). [AI4People—An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations](https://link.springer.com/content/pdf/10.1007/s11023-018-9482-5.pdf). Minds and machines, 28(4), 689-707.
 ***
 
-
-
-***
-
 Created: 04/20/2026 (C. Lizarraga) <br>
 Update: 05/12/2026 (C. Lizarraga)
 
