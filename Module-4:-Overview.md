@@ -1,4 +1,4 @@
-## Building Ai Agents: Multi-Agent Systems and Orchestration
+## Building AI Agents: Multi-Agent Systems and Orchestration
 **Time:** 8 hours
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Building_AIAgents_Two_Paths.png" width=900>
