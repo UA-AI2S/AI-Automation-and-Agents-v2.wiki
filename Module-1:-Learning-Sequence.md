@@ -12,7 +12,7 @@ Each unit description includes guidance on how to approach the unit for maximum 
 
 ## Unit 1: Reading + Video Content
 
-**Duration:** 1.5 hours  |   **Learning Objectives:** LO 1, LO 2
+**Duration:** 1.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
 <details>
   <summary>Click to expand</summary>
@@ -54,7 +54,7 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 
 ## Unit 2:  Concept Quiz / Retrieval Check
 
-**Duration:** 0.5 hours  |   **Learning Objectives:** LO 1, LO 2
+**Duration:** 0.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
 <details>
   <summary>Click to expand</summary>
@@ -68,7 +68,7 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 **Activity 2b — Module 1 Concept Quiz (15 auto-graded questions)**
 
 - Format: 15 questions — 6 multiple-choice definition questions, 4 scenario-classification questions, 3 sequencing questions, 2 short-answer comparisons (20 words each)
-- Topics: AI agent definition and boundaries (LO 1), agent loop sequencing (LO 1), automation paradigm tool-matching (LO 2), trade-off classification by paradigm (LO 2), agent-vs-non-agent scenario classification
+- Topics: AI agent definition and boundaries (LO 1.1), agent loop sequencing (LO 1.1), automation paradigm tool-matching (LO 1.2), trade-off classification by paradigm (LO 1.2), agent-vs-non-agent scenario classification
 - Passing threshold: 70%; two attempts permitted with best score recorded; learners who score below 70% on attempt 1 receive targeted remediation links (specific reading sections and glossary entries) before attempt 2
 - Immediate feedback: detailed explanations provided after each attempt, citing specific readings
 
@@ -86,7 +86,7 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 
 ## Unit 3:   Guided Lab Exercise — Claude Desktop and Ollama Orientation
 
-**Duration:** 2.0 hours | **Learning Objectives:** LO 3 (primary), LO 4 (primary)
+**Duration:** 2.0 hours | **Learning Objectives:** LO 1.3 (primary), LO 1.4 (primary)
 
 <details>
   <summary>Click to expand</summary>
@@ -123,7 +123,7 @@ Lab Log Deliverable (formative): Paste all four screenshots into the provided La
 and complete the 'What I observed' field for each step. Submit to the LMS to unlock Unit 4.
 
 
-**Lab B — Ollama Local Model Setup and Observation (~60 min | LO 4)**
+**Lab B — Ollama Local Model Setup and Observation (~60 min | LO 1.4)**
 
 Step-by-step guided lab building intuition for LLM capabilities and limitations before learners work
 with agent frameworks in later modules.
@@ -153,7 +153,7 @@ the agent + tool architecture introduced in this course?
 
 ## Unit 4: Hands-On Project — Workflow Audit
 
-**Duration:** 2.5 hours | **Learning Objectives:** LO 5 (primary), LO 6 (primary)
+**Duration:** 2.5 hours | **Learning Objectives:** LO 1.5 (primary), LO 1.6 (primary)
 
 <details>
   <summary>Click to expand</summary>
@@ -175,7 +175,7 @@ conditionals, output — using the step-by-step instructor annotations. The comp
 revealed section-by-section after each step. Then annotate your map with preliminary automation
 potential scores. This serves as a scaffolded rehearsal for the Workflow Audit Project.
 
-**Task 1 — Three Workflow Maps (~60 min | LO 5)**
+**Task 1 — Three Workflow Maps (~60 min | LO 1.5)**
 
 Identify three repetitive, multi-step processes from your own professional or academic practice.
 These must be real workflows from your actual work or studies — not generic or hypothetical
@@ -186,7 +186,7 @@ examples. Using the Workflow Mapping Template, document each workflow:
 - Output: the final deliverable or state change that signals the process is complete
 - Time estimate: how many minutes or hours this workflow currently takes per week, and how you derived that estimate
 
-**Task 2 — Two-Dimensional Automation Assessment Matrix (~60 min | LO 6)**
+**Task 2 — Two-Dimensional Automation Assessment Matrix (~60 min | LO 1.6)**
 
 For each of the three mapped workflows, complete the two-dimensional automation assessment:
 - Rule-based specification score (1–5): how completely can each step be specified in advance without human judgment? (1 = highly ambiguous / requires expert judgment; 5 = fully rule-based / every decision can be pre-specified)
@@ -212,13 +212,13 @@ Free-Tier Note: All three workflows must be from your own practice; no tool inst
 
 ## Unit 5: Case Study / Comparative Analysis — Automation Paradigms
 
-**Duration:** 1.0 hour | **Learning Objectives:** LO 7 (primary)
+**Duration:** 1.0 hour | **Learning Objectives:** LO 1.7 (primary)
 
 <details>
   <summary>Click to expand</summary>
 
 Unit 5 builds analytical capacity through two structured activities. Part A operationalizes
-Novak's (1990) concept mapping strategy at the evaluative level: the paradigm comparison
+a concept mapping strategy at the evaluative level: the paradigm comparison
 diagram is not merely a knowledge-organization tool, but the evidentiary foundation for the written
 trade-off analysis that follows. Part B presents a real-world automation failure case, requiring
 learners to apply the assessment framework from Unit 4 retroactively — the analytical skill needed
@@ -226,7 +226,7 @@ for Module 5's responsible AI audit capstone. Together, these activities develop
 evaluative judgment that distinguishes a practitioner who can follow a tutorial from one who can
 select and justify a platform choice for a novel organizational context.
 
-**Part A — Automation Paradigms Comparison Diagram (30 min | LO 7)**
+**Part A — Automation Paradigms Comparison Diagram (30 min | LO 1.7)**
 
 Complete the provided partially-filled comparison diagram. The diagram has three columns (No-
 Code, Low-Code, Code-First) and six rows (primary tools, target user profile, setup effort,
@@ -237,7 +237,7 @@ automatically upon submission) and annotate any cells where your analysis differ
 - Select the top-ranked workflow from your Unit 4 Workflow Audit. Using the completed
 comparison diagram as evidence, write a 150-word trade-off analysis justifying the most appropriate paradigm for that workflow. Cite at least two specific cells from the diagram as evidence.
 
-**Part B — Automation Failure Case Analysis (30 min | LO 7)**
+**Part B — Automation Failure Case Analysis (30 min | LO 1.7)**
 
 Read the provided 1-page summary of a documented automation failure case (from a published
 incident report or a composite case drawn from publicly available sources). The case describes
@@ -258,7 +258,7 @@ referencing at least one course concept
 
 ## Unit 6: Peer Discussion and Metacognitive Reflection
 
-**Duration:** 0.5 hours | **Learning Objectives:** LO 8 (primary)
+**Duration:** 0.5 hours | **Learning Objectives:** LO 1.8 (primary)
 
 <details>
   <summary>Click to expand</summary>
