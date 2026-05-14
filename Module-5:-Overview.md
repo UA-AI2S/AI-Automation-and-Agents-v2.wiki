@@ -1,4 +1,4 @@
-## Responsible Agentic AI: Trust, Control & Safe Deployment
+## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
 **Time:** 8 hours
 
