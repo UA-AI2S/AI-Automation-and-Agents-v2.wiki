@@ -14,10 +14,12 @@ Each unit description includes guidance on how to approach the unit for maximum 
 
 **Duration:** 1.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
-<details>
-  <summary>Click to expand</summary>
+
 
 This unit establishes the conceptual foundation for the entire course. Learners engage asynchronously with primary-source readings and curated video content before moving on to any interactive activity. 
+
+<details>
+  <summary>Click to expand</summary>
 
 **Diagnostic Self-Survey (10 min, ungraded)**
 
@@ -56,10 +58,12 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 
 **Duration:** 0.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
-<details>
-  <summary>Click to expand</summary>
+
 
 These activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Activity 2a — Illustrated AI Glossary Completion (15 min, before the quiz)**
 
@@ -88,8 +92,6 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 1.3 (primary), LO 1.4 (primary)
 
-<details>
-  <summary>Click to expand</summary>
 
 Unit 3 provides the course’s first hands-on experience. The two labs are sequenced to build
 intuition progressively: 
@@ -100,6 +102,10 @@ working with agent frameworks in later modules.
 
 Instructor-recorded walkthrough videos are provided for each step before
 learners attempt the steps independently.
+
+<details>
+  <summary>Click to expand</summary>
+
 
 **Lab A — Claude Desktop Orientation (~60 min | LO 3)**
 
@@ -155,14 +161,16 @@ the agent + tool architecture introduced in this course?
 
 **Duration:** 2.5 hours | **Learning Objectives:** LO 1.5 (primary), LO 1.6 (primary)
 
-<details>
-  <summary>Click to expand</summary>
 
 The Workflow Audit is the primary graded deliverable of Module 1 and the foundational portfolio
 artifact of the entire course. Its importance cannot be overstated: every subsequent module’s
 Hands-On Project asks learners to return to one of these three workflows and attempt to automate
 it using that module’s tools. The quality and specificity of the workflows documented here
 determine the quality of all subsequent applied work. 
+
+<details>
+  <summary>Click to expand</summary>
+
 
 **Preliminary Activity — Guided Workflow Mapping Exercise (~30 min)**
 
@@ -214,8 +222,6 @@ Free-Tier Note: All three workflows must be from your own practice; no tool inst
 
 **Duration:** 1.0 hour | **Learning Objectives:** LO 1.7 (primary)
 
-<details>
-  <summary>Click to expand</summary>
 
 Unit 5 builds analytical capacity through two structured activities. Part A operationalizes
 a concept mapping strategy at the evaluative level: the paradigm comparison
@@ -225,6 +231,10 @@ learners to apply the assessment framework from Unit 4 retroactively — the ana
 for Module 5's responsible AI audit capstone. Together, these activities develop higher-order
 evaluative judgment that distinguishes a practitioner who can follow a tutorial from one who can
 select and justify a platform choice for a novel organizational context.
+
+<details>
+  <summary>Click to expand</summary>
+
 
 **Part A — Automation Paradigms Comparison Diagram (30 min | LO 1.7)**
 
@@ -260,11 +270,13 @@ referencing at least one course concept
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 1.8 (primary)
 
-<details>
-  <summary>Click to expand</summary>
 
 Unit 6 closes this experiential learning cycle by providing the structured space for
 reflective observation and abstract conceptualization after Units 3–5's concrete experiences. 
+
+<details>
+  <summary>Click to expand</summary>
+
 
 | Discusion Forum Prompt |
 | :-- |
