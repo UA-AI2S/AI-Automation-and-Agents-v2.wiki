@@ -189,6 +189,80 @@ at least two specific trade-off criteria from the Automation Paradigms Compariso
 | Submit the completed Workflow Mapping Template (3 workflows), the Two-Dimensional Assessment Matrix with written justifications, and the Paradigm Selection Reflection as a single document. Graded using the provided rubric: Completeness (25%), Accuracy and specificity of workflow mapping (25%), Assessment matrix reasoning (30%), Reflection quality (20%). This deliverable is returned in every subsequent module for extension and refinement.
 Free-Tier Note: All three workflows must be from your own practice; no tool installation is required for the mapping and assessment tasks. |
 
+***
+
+## Unit 5: Case Study / Comparative Analysis — Automation Paradigms
+
+**Duration:** 1.0 hour | **Learning Objectives:** LO 7 (primary)
+
+Unit 5 builds analytical capacity through two structured activities. Part A operationalizes
+Novak's (1990) concept mapping strategy at the evaluative level: the paradigm comparison
+diagram is not merely a knowledge-organization tool, but the evidentiary foundation for the written
+trade-off analysis that follows. Part B presents a real-world automation failure case, requiring
+learners to apply the assessment framework from Unit 4 retroactively — the analytical skill needed
+for Module 5's responsible AI audit capstone. Together, these activities develop higher-order
+evaluative judgment that distinguishes a practitioner who can follow a tutorial from one who can
+select and justify a platform choice for a novel organizational context.
+
+**Part A — Automation Paradigms Comparison Diagram (30 min | LO 7)**
+
+Complete the provided partially-filled comparison diagram. The diagram has three columns (No-
+Code, Low-Code, Code-First) and six rows (primary tools, target user profile, setup effort,
+flexibility, cost, and data governance). Eight of the 36 cells are pre-filled as anchor examples;
+complete the remaining 28 using course readings and Unit 1 video content.
+- After completing the diagram, review the instructor-prepared model diagram (released
+automatically upon submission) and annotate any cells where your analysis differs
+- Select the top-ranked workflow from your Unit 4 Workflow Audit. Using the completed
+comparison diagram as evidence, write a 150-word trade-off analysis justifying the most appropriate paradigm for that workflow. Cite at least two specific cells from the diagram as evidence.
+
+**Part B — Automation Failure Case Analysis (30 min | LO 7)**
+
+Read the provided 1-page summary of a documented automation failure case (from a published
+incident report or a composite case drawn from publicly available sources). The case describes
+an automated workflow that produced unexpected or harmful outputs in an organizational context.
+- Identify the workflow's automation paradigm (no-code, low-code, or code-first) based on
+the evidence in the case
+- Apply the two-dimensional assessment framework from Unit 4: what would the rule-
+based and consequence severity scores have been for this workflow? Were the original
+automation decisions appropriate given those scores?
+- Name at minimum one safeguard that would have prevented or mitigated the failure,
+referencing at least one course concept
+- Deliverable: Submit the completed comparison diagram and the two written analyses
+(Part A reflection + Part B case analysis) as the Unit 5 formative submission
+
+***
+
+## Unit 6: Peer Discussion and Metacognitive Reflection
+
+**Duration:** 0.5 hours | **Learning Objectives:** LO 8 (primary)
+
+Unit 6 closes this experiential learning cycle by providing the structured space for
+reflective observation and abstract conceptualization after Units 3–5's concrete experiences. 
+
+| Discusion Forum Prompt |
+| :-- |
+| Describe one workflow from your Workflow Audit that surprised you — either because it turned out to be a better automation candidate than you expected, or a worse one. What specifically made the difference? Reference at least one course concept from Module 1 in your post (e.g., rule-based specification, consequence severity, automation paradigm, agent loop, blast radius). Reply to at least one classmate's post by asking a clarifying question or offering an alternative assessment of their workflow's automation potential. Posts become visible to all learners after your initial submission (to prevent anchoring bias). |
+
+**Learning Journal and Self-Assessment Checklist**
+
+Complete the two-part reflective activity. This submission is private — visible only to you and the
+instructor — and is not graded for content, only completion.
+- Part 1 — Learning Journal (three prompts): (a) Which of the five module-specific skills
+do you feel most confident about, and what specific evidence from this module supports
+that assessment? (b) Which skill do you feel least confident about, and what would you
+need to understand or practice to improve? (c) Name one concept from Module 1 that
+connects directly to a specific challenge in your current professional or academic role.
+- Part 2 — Self-Assessment Checklist: Rate each of the five Module 1 Specific Skills (Skill
+1.1–1.5) as 'Achieved,' 'Partially Achieved,' or 'Not Yet Achieved.' For each rating, write
+one sentence of evidence — a specific activity outcome that supports your rating. This
+checklist will be returned to you in Module 5 to observe your growth across the full
+course.
+
+| FORWARD LINK: Module 2 Preparation |
+| :-- |
+| Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Claude Cowork or n8n applied to that workflow. Before beginning Module 2, read the Module 2 Instructor Introduction and ensure your Workflow Audit document is complete and legible — it becomes the anchor artifact for all subsequent module projects. |
+
+
 
 ***
 
