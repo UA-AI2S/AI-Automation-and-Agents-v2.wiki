@@ -1,6 +1,6 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1_TheAIAgentLearningJourney.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Automation-Designers-LP.png" width=900>
 
 ****
 
