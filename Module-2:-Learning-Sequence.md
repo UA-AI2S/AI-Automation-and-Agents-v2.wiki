@@ -11,3 +11,277 @@ self-paced instructional sequence.
 This unit establishes the conceptual vocabulary for the module. Learners engage asynchronously
 with primary literature and curated video content before proceeding to any hands-on activity. 
 
+<details>
+  <summary>Click to expand</summary>
+
+**Assigned Readings**
+
+* Wei, J. et al. (2022). [Chain-of-thought prompting elicits reasoning in large language
+models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). NeurIPS 2022. [Read: Abstract + Section 3]
+* Yao, S. et al. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629).
+ICLR 2023. [Read: Sections 1–2]
+* Yao, S. et al. (2023). [Tree of thoughts: Deliberate problem solving with large language
+models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). NeurIPS 2023. [Read: Sections 1–2]
+* Zhou, A. et al. (2023). [LATS: Language agent tree search unifies reasoning, acting, and
+planning](https://arxiv.org/pdf/2310.04406). arXiv:2310.04406. [Read: Abstract + Section 2]
+* LangChain Documentation: [`AgentExecutor` Conceptual Guide and Tool Creation
+Reference](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The
+Knowledge Engineering Review, 10(2). [Read: Section 2 — agent architecture
+taxonomy]
+
+**Curated Video Content (2 videos, ~30 min combined)**
+
+* "LangChain Agents Explained" — LangChain Official YouTube Channel (~20 min).
+Covers AgentExecutor, tool registration, and the full ReAct loop with code walkthrough.
+* "ReAct Pattern: Reasoning + Acting in LLMs" — freeCodeCamp YouTube Channel (~15
+min). Platform-agnostic conceptual explanation suitable for conceptual mapping to CoT
+and ToT paradigms.
+
+**Metacognitive Self-Check Prompts (ungraded)**
+
+After completing the readings and videos, respond to the following prompts in writing before
+proceeding to Unit 2. These responses are not submitted; they function as self-regulated learning
+checkpoints (Zimmerman, 2002) to activate prior knowledge and identify gaps.
+• In your own words, explain the key structural difference between Chain-of-Thought and
+ReAct. What does ReAct add to CoT, and what is the cost of that addition?
+• Sketch (on paper or digitally) the information flow through a tool-calling agent during a
+single reasoning episode, from initial query to final response.
+• Under what conditions would you select Tree of Thoughts over ReAct? Identify at least
+two concrete problem characteristics that would favor ToT.
+
+</details>
+
+***
+
+## Unit 2: Concept Quiz / Retrieval Check
+
+**Duration:** 0.5 hours | **Learning Objectives:** LO 1, LO 2, LO 3
+
+The concept quiz operationalizes retrieval practice — the
+format is auto-graded to provide immediate formative feedback without requiring instructor
+intervention, consistent with the scalability requirements of self-paced professional development
+delivery.
+
+<details>
+  <summary>Click to expand</summary>
+
+**Quiz Specifications**
+
+- Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each)
+- Topics: reasoning paradigm distinctions (LO 1), ReAct loop mechanics (LO 2), agent
+component identification (LO 3), and compare/contrast tasks across all three objectives
+- Passing threshold: 80% (12/15 correct); unlimited retakes with randomized question
+order
+- Feedback: detailed explanations provided immediately after each attempt, citing specific
+readings
+- Accessibility: available 24/7 on the LMS; compatible with assistive technologies
+
+**Representative Sample Questions**
+
+- Which reasoning paradigm interleaves thought generation with tool invocation within a
+single inference pass? (a) Chain-of-Thought (b) ReAct (c) Tree of Thoughts (d) Zero-
+shot prompting
+- In a LangChain AgentExecutor pipeline, which component is responsible for routing the
+LLM's text output to the correct external tool? (a) Memory module (b) Tool registry /
+Action executor (c) System prompt (d) Output parser
+- Short answer: In 1–2 sentences, describe the termination condition for a ReAct loop and
+explain one consequence when the loop does not terminate appropriately.
+- Which of the following problem topologies most strongly favors Tree of Thoughts over
+ReAct? (a) Linear fact retrieval (b) Single-step code generation (c) Multi-hypothesis
+strategic planning with backtracking (d) Direct document summarization
+- Short answer: List two functional components of a tool-calling agent architecture and
+describe the information each component passes to the next in sequence.
+
+</details>
+
+***
+
+## Unit 3: Guided Lab Exercise — Multi-Tool ReAct Agent
+
+**Duration:** 2.0 hours | **Learning Objectives:** LO 4 (primary), LO 5 (introductory)
+
+This structured, step-by-step exercise walks learners through building their first multi-tool ReAct
+agent using LangChain's `AgentExecutor`. The lab is scaffolded using a worked-example: all boilerplate and configuration code is pre-written and annotated; learners extend starter code at each step, progressively increasing complexity. The
+platform is Google Colab (free tier), ensuring zero-cost accessibility. All steps include a free-tier
+alternative path using Ollama for local model hosting.
+
+<details>
+  <summary>Click to expand</summary>
+
+**Lab Step Sequence**
+* Step 1 — Environment Setup (30 min): Install dependencies via pip in Colab; configure
+API key (or launch Ollama locally); run the provided single-tool web-search agent
+baseline; inspect the full output trace and identify the Thought/Action/Observation
+pattern.
+* Step 2 — Multi-Tool Extension (40 min): Add a Python REPL (Read-Evaluate-Print-Loop) tool to the existing agent;
+test agent tool-selection behavior with three provided task prompts of varying
+complexity; document in the Agent Instruction Log which tool was invoked for each
+prompt and why the agent selected it.
+* Step 3 — Error Handling Patterns (30 min): Deliberately trigger a tool failure by passing
+a malformed input; observe agent recovery behavior; implement the provided error-
+handling wrapper in the tool definition; confirm the agent now degrades gracefully.
+* Step 4 — Prompt Component Workshop (20 min): Modify the system instruction with
+one targeted change (e.g., add an output format constraint); observe the behavioral
+delta; test one few-shot demonstration example; record all observations in the Agent
+Instruction Log.
+
+| DELIVERABLE: Guided Lab Submission |
+| :-- |
+| Submit the completed Colab notebook (.ipynb) with all cells executed and output visible, plus the partially completed Agent Instruction Log (template provided). This submission is formative — ungraded but required to unlock Unit 4. Instructor feedback is provided via automated rubric within 24 hours. |
+
+</details>
+
+***
+
+## Unit 4: Hands-On Project — Reasoning Agent Portfolio Build
+
+**Duration:** 2.5 hours | **Learning Objectives:** LO 5 (complete), LO 6, LO 9 (draft initiation)
+
+The Hands-On Project is the experiential core of Module 2. Learners apply all concepts from Units
+1–3 to build two interconnected technical artifacts and initiate the module's summative capstone
+document. This three-task structure embodies the Active Experimentation phase of the
+experiential learning cycle: learners make real design decisions — not simulations — that have
+observable consequences in running code. All artifacts become permanent entries in the Module
+Portfolio, to be extended in subsequent modules in response to evolving course concepts.
+
+<details>
+  <summary>Click to expand</summary>
+
+**Task 1 — Complete Prompt Engineering Suite (~60 min | LO 5)**
+
+Design and iteratively test a full set of prompt components for a defined agent task of your
+choosing:
+* System-level instruction (minimum 150 words): specify agent role, behavioral
+constraints, output format, and at least one explicit ethical boundary
+* Tool descriptions for at least two tools: each description must be semantically
+unambiguous, specifying the tool's purpose, input type, output type, and failure
+conditions
+* Minimum one few-shot demonstration: a complete Thought/Action/Observation example
+that illustrates the desired reasoning pattern
+* Iterative testing: run the suite with 4 distinct task inputs; document prompt changes
+between iterations and their behavioral effects in the Agent Instruction Log
+* Deliverable: Prompt Template Document — structured markdown or PDF with version
+notes (submitted as part of Module Portfolio)
+
+**Task 2 — LangGraph Stateful Workflow (~75 min | LO 6)**
+
+Using the provided LangGraph Colab starter notebook, construct a stateful agent workflow
+meeting the following minimum specifications:
+* Define a state schema with at least three typed fields (e.g., query: str, tool_output: dict,
+decision: str)
+* Implement at least two processing nodes with distinct responsibilities
+* Add one conditional routing edge whose branching logic is programmatically determined
+by the content or metadata of a preceding tool output — not by a hard-coded constant
+* Compile the graph and execute on a test input, verifying that state transitions occur
+correctly
+* Deliverable: LangGraph workflow code (.py or .ipynb) with execution screenshot
+showing state transitions (submitted as part of Module Portfolio)
+
+**Task 3 — Architectural Specification Brief: Draft Initiation (~35 min | LO 9)**
+
+Begin the summative capstone document by completing the structured outline template provided
+in the LMS. The brief will be refined after Unit 6 peer review and submitted as the module's primary
+summative assessment.
+* Identify your target domain-specific agent application (e.g., legal document review
+assistant, scientific literature summarizer, customer support router)
+* Specify the reasoning architecture you intend to implement and provide a preliminary two-sentence justification referencing at least one course reading
+* List your proposed tool set with one-sentence descriptions for each tool
+* Identify the single most significant architectural trade-off you anticipate
+* Deliverable: One-page Brief Outline — submitted with Portfolio; refined after Unit 6 peer review
+
+| PORTFOLIO SUBMISSION: Module 2 Hands-On Project |
+| :-- |
+| The combined deliverable — Multi-Tool Agent Code + LangGraph Workflow + Prompt Template Document + Brief Outline — constitutes the Module 2 Portfolio Submission (graded summative, 50% of module grade, together with the completed Architectural Specification Brief submitted after Unit 6). Free-tier learners may substitute Ollama + n8n Community Edition for any OpenAI API dependency. |
+
+</details>
+
+***
+
+## Unit 5: Case Study / Comparative Analysis
+
+**Duration:** 1.0 hour | **Learning Objectives:** LO 7, LO 8
+
+Unit 5 develops critical evaluative capacity through two structured analytical tasks. Part A trains
+the metacognitive monitoring skill central to self-regulated learning  —
+students apply evaluative standards to an agent's reasoning process, directly analogous to
+monitoring their own thinking. Part B introduces empirical benchmarking methodology, developing
+the evidence-based judgment that distinguishes principled architectural choice from arbitrary tool
+preference.
+
+<details>
+  <summary>Click to expand</summary>
+
+**Part A — Annotated Trace Exercise (30 min | LO 7)**
+
+Learners receive a module-provided defective agent reasoning trace (5–8 reasoning steps,
+submitted as a formatted plain-text file in the LMS). The trace deliberately contains multiple
+categories of deficiency across the four evaluation dimensions.
+* Annotate each trace step using the provided four-dimension rubric: (1) logical
+coherence, (2) tool appropriateness, (3) reasoning efficiency, (4) termination quality.
+Score each step on a 1–4 scale with a one-sentence written justification.
+* Identify at minimum three distinct deficiencies, each classified by dimension and labeled
+with the trace step number.
+* Propose a specific, actionable remediation strategy for each deficiency — not a general
+principle, but a concrete modification to the agent's instruction, tool description, or loop
+configuration.
+* Deliverable: Completed Annotated Trace Worksheet (provided template, submitted as
+formative — ungraded but peer-reviewed in Unit 6)
+
+
+**Part B — Benchmark Reflection Report (30 min | LO 8)**
+
+Learners review a pre-executed benchmark dataset provided by the instructor, comparing Chain-
+of-Thought versus ReAct across 10 structured reasoning tasks. The dataset reports task
+accuracy, mean token consumption per episode, and average latency for each architecture.
+* Analyze which architecture performed better on which task type and propose a
+mechanistic explanation grounded in the structural differences between CoT and ReAct.
+* Identify two specific deployment scenarios in which the benchmark results would alter
+the architectural recommendation — explain the reasoning for each.
+* Acknowledge one methodological limitation of the benchmark (e.g., task scope, model
+dependency, evaluation metric validity) and discuss its implications for generalizability.
+* Deliverable: Benchmark Reflection Report (300 words minimum, structured rubric
+provided; submitted as summative — 20% of module grade)
+
+</details>
+
+***
+
+## Unit 6: Peer Discussion and Capstone Submission
+
+**Duration:** 0.5 hours | **Learning Objectives:** LO 9 (peer review of brief outline)
+
+Unit 6 instantiates the Social Presence component of the Community of Inquiry framework: asynchronous peer exchange creates a connected learning community in which learners are not isolated in their self-paced work but benefit from the diverse
+analytical perspectives of their cohort. The discussion prompt is designed to surface genuine
+intellectual disagreement about architectural trade-offs, ensuring that peer exchanges produce
+substantive learning rather than social validation.
+
+<details>
+  <summary>Click to expand</summary>
+
+| Discussion Prompt |
+| :-- |
+| Post your Architectural Specification Brief outline from Unit 4, Task 3. In your initial post, address two specific points: (1) the reasoning architecture you selected and the single most compelling justification for that choice relative to at least one alternative architecture; and (2) the trade-off you found most difficult to resolve in your design. In your reply to at least one classmate, provide a specific, substantive observation — either questioning an assumption embedded in their architecture choice or identifying a deployment constraint they may not have considered. Generic encouragement does not constitute an acceptable response. |
+
+**Summative Capstone: Architectural Specification Brief (Final Submission)**
+
+Following peer feedback, complete and submit the full Architectural Specification Brief as the final
+summative artifact of Module 2 (minimum 500 words). Incorporate at least two specific insights
+from peer review into the final submission, identified explicitly in a brief reflection paragraph
+appended to the document.
+
+| GRADING RUBRIC — Architectural Specification Brief (30% of module grade) |
+| :-- |
+| - Reasoning architecture justification (25%): evidence-based rationale citing course literature |
+| - Tool set design and description quality (25%): precision, semantic completeness, error-case specification |
+| - Memory and state management strategy (20%): appropriate memory type(s) identified and justified |
+| - Trade-off analysis and deployment context (20%): at least two trade-offs explicitly acknowledged with deployment rationale |
+| - Writing quality and peer feedback integration (10%): clarity, academic register, explicit incorporation of peer review |
+
+
+</details>
+
+***
+
+Created: 05/13/2026 (C. Lizárraga) <br>
+Updated: 05/14/2026 (C. Lizárraga)
