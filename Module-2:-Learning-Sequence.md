@@ -1,9 +1,12 @@
 ## No-Code Automation: Agent Reasoning Architectures and Tool Integration
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Journey-to-AI-Agency.png" width=900>
+
+***
+
 The six units below operationalize the learning objectives defined in the Overview for this Module into a structured
 self-paced instructional sequence.
 
-***
 
 ## Unit 1: Reading + Video Content
 
