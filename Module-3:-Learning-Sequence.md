@@ -1,5 +1,6 @@
 ## AI with Memory & Integrations: MCP, LangChain Tools & Agent Memory
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Path-to-AI-Memory.png" width=900>
 
 ***
 
