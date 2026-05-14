@@ -1,5 +1,9 @@
 ## No-Code Automation: Agent Reasoning Architectures and Tool Integration
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Architects-Guide-to-Agents.png" width=900>
+
+***
+
 ## Executive Summary
 
 Advances from the 'what is an agent' question settled in Module 1 to the more technically demanding question: how do modern LLM-based agents
