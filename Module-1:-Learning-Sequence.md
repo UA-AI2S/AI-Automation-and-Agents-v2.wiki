@@ -15,6 +15,9 @@ Each unit description includes guidance on how to approach the unit for maximum 
 
 **Duration:** 1.5 hours  |   **Learning Objectives:** LO 1, LO 2
 
+<details>
+  <summary>Click to expand</summary>
+
 This unit establishes the conceptual foundation for the entire course. Learners engage asynchronously with primary-source readings and curated video content before moving on to any interactive activity. Following Mayer's (2009) multimedia learning principles, the readings and videos are paired to deliver the same core concepts through complementary channels — text and visuals — to optimize dual-channel processing. Embedded self-check prompts activate Module 1 as a concrete experience before new content is introduced, consistent with Merrill's (2002) activation principle. The Diagnostic Survey at the start of the unit anchors the module in the learner's own professional context.
 
 **Diagnostic Self-Survey (10 min, ungraded)**
@@ -46,11 +49,16 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 - [n8n Official Documentation](http://docs.n8n.io) (a free, self-hostable workflow automation platform introduced in Module 2)
 - [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp) (accessible, rigorous introductions to AI concepts)
 
+</details>
+
 ***
 
 ## Unit 2:  Concept Quiz / Retrieval Check
 
 **Duration:** 0.5 hours  |   **Learning Objectives:** LO 1, LO 2
+
+<details>
+  <summary>Click to expand</summary>
 
 The concept quiz uses retrieval practice, one of the most empirically supported strategies for consolidating declarative knowledge (Roediger & Karpicke, 2006). The Illustrated Glossary Completion activity that precedes the quiz supports elaborative encoding across three representation levels (formal definition, own words, example), consistent with Craik and Lockhart's (1972) depth of processing framework. Together, these activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
 
@@ -73,11 +81,16 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 - Scenario: A system monitors a shared inbox, classifies each incoming message as a support ticket or a sales inquiry, routes it to the correct team, and logs the outcome in a spreadsheet — is this an AI agent? Explain in 1–2 sentences.
 - Which automation paradigm is most appropriate for a non-developer who wants to automate a repetitive email-routing task without installing Python? Provide one specific tool name.
 
+</details>
+
 ***
 
 ## Unit 3:   Guided Lab Exercise — Claude Desktop and Ollama Orientation
 
-**Duration:** 2.0 hours | **Learning Objectives:**LO 3 (primary), LO 4 (primary)
+**Duration:** 2.0 hours | **Learning Objectives:** LO 3 (primary), LO 4 (primary)
+
+<details>
+  <summary>Click to expand</summary>
 
 Unit 3 provides the course’s first hands-on experience. The two labs are sequenced to build
 intuition progressively: 
@@ -135,11 +148,16 @@ the agent + tool architecture introduced in this course?
 | :-- |
 | Submit the completed Lab Log (Lab A screenshots + observations) and the completed Model Behavior Observation form (Lab B, three interactions + synthesis paragraph). Submission is formative — ungraded but required to unlock Unit 4. Instructor feedback via automated rubric  within 24 hours. |
 
+</details>
+
 ***
 
 ## Unit 4: Hands-On Project — Workflow Audit
 
 **Duration:** 2.5 hours | **Learning Objectives:** LO 5 (primary), LO 6 (primary)
+
+<details>
+  <summary>Click to expand</summary>
 
 The Workflow Audit is the primary graded deliverable of Module 1 and the foundational portfolio
 artifact of the entire course. Its importance cannot be overstated: every subsequent module’s
@@ -189,11 +207,16 @@ at least two specific trade-off criteria from the Automation Paradigms Compariso
 | Submit the completed Workflow Mapping Template (3 workflows), the Two-Dimensional Assessment Matrix with written justifications, and the Paradigm Selection Reflection as a single document. Graded using the provided rubric: Completeness (25%), Accuracy and specificity of workflow mapping (25%), Assessment matrix reasoning (30%), Reflection quality (20%). This deliverable is returned in every subsequent module for extension and refinement.
 Free-Tier Note: All three workflows must be from your own practice; no tool installation is required for the mapping and assessment tasks. |
 
+</details>
+
 ***
 
 ## Unit 5: Case Study / Comparative Analysis — Automation Paradigms
 
 **Duration:** 1.0 hour | **Learning Objectives:** LO 7 (primary)
+
+<details>
+  <summary>Click to expand</summary>
 
 Unit 5 builds analytical capacity through two structured activities. Part A operationalizes
 Novak's (1990) concept mapping strategy at the evaluative level: the paradigm comparison
@@ -230,11 +253,16 @@ referencing at least one course concept
 - Deliverable: Submit the completed comparison diagram and the two written analyses
 (Part A reflection + Part B case analysis) as the Unit 5 formative submission
 
+</details>
+
 ***
 
 ## Unit 6: Peer Discussion and Metacognitive Reflection
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 8 (primary)
+
+<details>
+  <summary>Click to expand</summary>
 
 Unit 6 closes this experiential learning cycle by providing the structured space for
 reflective observation and abstract conceptualization after Units 3–5's concrete experiences. 
@@ -262,12 +290,12 @@ course.
 | :-- |
 | Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Claude Cowork or n8n applied to that workflow. Before beginning Module 2, read the Module 2 Instructor Introduction and ensure your Workflow Audit document is complete and legible — it becomes the anchor artifact for all subsequent module projects. |
 
-
+</details>
 
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 05/07/2026 (M. Cosi)
+Updated: 05/13/2026 (M. Cosi)
 
 <!-- 
 HOLD
