@@ -1,6 +1,16 @@
 
 # AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
 
+
+
+***
+
+Created: 05/10/2026 (C. Lizárraga) <br>
+Updated: 05/10/2026 (C. Lizárraga)
+
+
+<!--
+OLD
 ## 1. Executive Summary
 Module 3 represents a fundamental paradigm shift from "passive" Large Language Models (LLMs)—which excel at discrete, stateless tasks—to "stateful" agents capable of autonomous problem-solving. While traditional AI requires constant human direction, the architectures detailed in this briefing utilize sophisticated memory systems and external tool integrations to execute complex, multi-step goals.The objective of this module is to move beyond basic prompting to the engineering of personalized, persistent, and context-aware AI experiences. By synthesizing Retrieval-Augmented Generation (RAG) with the Model Context Protocol (MCP), developers will transform standalone models into agents that can reason, plan, and act within heterogeneous enterprise environments.
 
@@ -72,7 +82,4 @@ Connecting agents to enterprise systems via MCP creates a significant  **blast r
 
 The synthesis of memory, RAG, and MCP interoperability marks the transition from building interactive "chatbots" to architecting true "agents." By mastering these patterns, learners move into the realm of autonomous problem-solving. Professional success in this module is defined by the ability to move beyond implementation to objective, evidence-based architectural selection—choosing the right memory and retrieval patterns based on the specific constraints of the production environment.
 
-***
-
-Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 05/10/2026 (C. Lizárraga)
+-->
