@@ -1,7 +1,7 @@
 
 ## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=900>
 
 ***
 
@@ -257,7 +257,7 @@ leading indicator that would confirm the remediation's success in a follow-up ev
 ***
 
 Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 05/10/2026 (C. Lizárraga)
+Updated: 05/14/2026 (C. Lizárraga)
 
 
 <!--
