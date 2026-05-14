@@ -34,8 +34,8 @@ ________________________________________________________________________________
 
 **Course design**
 
-[**Development Plan**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Development-Plan)
-
-[**Formal Learning Design Document**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Formal-Learning-Design-Information)
+* [**Development Plan**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Development-Plan)
+* [**Course Syllabus v2.0](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf) 
+* [**Formal Learning Design Document**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Formal-Learning-Design-Information)
 
 ***
