@@ -1,5 +1,5 @@
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Choose_Your_AI_Automation_Powerhouse.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1_TheAIAgentLearningJourney.png" width=900>
 
 
 
