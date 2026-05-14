@@ -19,7 +19,7 @@
 ______________________________________________________________________________
 
 [**Module 3: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Overview)
-* [**Learning Path**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Learning-Path)
+* [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Conceptual-Landscape)
 * [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Supporting-Curated-Resources)
 ______________________________________________________________________________
 
