@@ -1,4 +1,4 @@
-# Briefing Document: Module 4 Learning Path — Building AI Agents
+## Building AI Agents: Multi-Agent Systems and Orchestration
 
 ## 1. Executive Summary
 The transition from instruction-based models to autonomous AI agents demands a paradigm shift in the engineering lifecycle. As established in the "Agent Quality" whitepaper, agentic quality is not a post-hoc testing phase but a foundational architectural pillar. This module moves beyond surface-level prompting to the structural orchestration of non-deterministic systems. By synthesizing reasoning, logic, and external tool interfaces, we transition from single-agent task execution to complex multi-agent coordination using Claude Code, LangGraph, and CrewAI. This architectural approach is a critical risk-mitigation strategy designed to manage the inherent unpredictability of autonomous software.
