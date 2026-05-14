@@ -20,6 +20,9 @@ applies a segmentation principle: texts are chunked with designated reading scop
 constrained to 15–20 minutes to maintain attentional sustainability consistent with evidence-
 based multimedia learning design.
 
+<details>
+  <summary>Click to expand</summary>
+
 **Assigned Readings**
 
 * Lewis, P. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP
@@ -59,6 +62,8 @@ are the most consequential design decisions made, and why?
 involves multiple product entities. Which LangChain memory type would you select, and
 what is the primary trade-off of that choice?
 
+</details>
+
 ***
 
 ## Unit 2: Concept Quiz / Retrieval Check
@@ -71,6 +76,9 @@ parametric/non-parametric distinction and the six-stage pipeline model before at
 on construction in Unit 3, and it identifies conceptual gaps that, if unaddressed, would produce
 systematic implementation errors (e.g., confusing chunk overlap with chunk size, or misidentifying
 which RAGAS metric targets which pipeline stage).
+
+<details>
+  <summary>Click to expand</summary>
 
 **Quiz Specifications**
 
@@ -103,6 +111,9 @@ accurate answers but frequently contradicts the source documents. Which RAGAS
 metric would most directly measure this failure mode, and what pipeline component is
 most likely responsible?
 
+
+</details>
+
 ***
 
 ## Unit 3: Guided Lab Exercise — RAG Pipeline and Memory Configuration
@@ -117,6 +128,9 @@ each component progressively, with each step building on the previous. The platf
 Colab (free tier). A complete alternative implementation path using open-source sentence-
 transformers and a locally hosted Ollama model is provided for learners without API access,
 ensuring zero-cost accessibility across all enrollment contexts.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Lab A — End-to-End RAG Pipeline Construction (~60 min | LO 3.4)**
 
@@ -156,6 +170,8 @@ recommendation for a specific deployment scenario where that memory type would b
 | :--  |
 | Submit the completed Colab notebook (.ipynb) with all cells executed and output visible, plus the completed Memory Comparison Table. This submission is formative — ungraded but required to unlock Unit 4. Automated rubric feedback is provided within 24 hours highlighting any incomplete pipeline stages or missing table entries |
 
+</details>
+
 ***
 
 
@@ -170,6 +186,9 @@ structure embodies an Active Experimentation phase: learners systematically vary
 parameters, collect structured data, and draw evidence-based conclusions — developing the
 scientific reasoning habits that identify as a core AI literacy
 competency. All artifacts become permanent entries in the Module Portfolio.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Task 1 — Chunking and Retrieval Optimization Experiment (~75 min | LO 3.6)**
 
@@ -227,6 +246,9 @@ review
 | :-- |
 | The combined deliverable — Optimization Experiment Log + Token Budget Management Report + Memory Architecture Brief Outline — constitutes the Module 3 Portfolio Submission (graded summative, together with the completed Memory Architecture Specification Brief submitted after Unit 6). Free-tier learners may substitute sentence-transformers + FAISS for any paid API embedding dependency, and Ollama for OpenAI generation. All evaluation rubrics apply equally to both implementation paths. |
 
+
+</details>
+
 ***
 
 ## Unit 5: Case Study / Comparative Analysis — RAG Evaluation and Failure Diagnosis
@@ -240,6 +262,9 @@ measurable — a critical support for the self-evaluation component of Zimmerman
 regulated learning framework. The degraded system diagnosis task then requires qualitative
 analytical reasoning to connect metric patterns to specific pipeline failure modes, developing the
 diagnostic competency that distinguishes expert AI practitioners from proficient implementers.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Part A — RAGAS Metric Interpretation (30 min | LO 3.7)**
 
@@ -279,6 +304,9 @@ reduce the failure frequency.
 * Deliverable: RAG Failure Diagnosis Report (minimum 400 words, structured rubric
 provided; submitted as summative — 20% of module grade)
 
+
+</details>
+
 ***
 
 
@@ -292,6 +320,9 @@ cohort. RAG architecture decisions are highly context-dependent — the optimal 
 for legal contracts differs substantially from that for clinical notes — making cross-domain peer
 feedback genuinely informative rather than merely social. The discussion prompt is structured to
 surface substantive architectural trade-offs rather than generic validation.
+
+<details>
+  <summary>Click to expand</summary>
 
 | Discussion Prompt |
 | :-- |
@@ -316,6 +347,7 @@ peer review, identified explicitly in a brief reflection paragraph appended to t
 | * Evaluation protocol design (20%): explicit RAGAS metric targets and remediation criteria specified for post-deployment monitoring |
 | * Writing quality and peer feedback integration (10%): academic register, clarity, and explicit incorporation of at least two peer review insights |
 
+</details>
 
 ***
 
