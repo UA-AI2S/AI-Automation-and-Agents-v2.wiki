@@ -123,6 +123,132 @@ any RAG system.
 
 ## Theme 3: Conversational Memory Management — Four Types, Four Trade-off Profiles
 
+An agent without memory cannot maintain context across conversation turns. Every exchange
+begins from scratch — the agent has no record of what was discussed, decided, or discovered in
+previous turns. For most professional applications — a document-review assistant, a research
+helper, a customer support agent — this statelessness produces frustrating, repetitive interactions
+that violate basic expectations of conversational coherence. LangChain provides four distinct
+memory types that address this problem with different engineering trade-offs. Selecting the right
+memory type for a given use case requires understanding these trade-offs precisely.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four-LangChain-Memory-Types.png" width=800>
+
+**LangGraph State Schema as an Alternative Memory Architecture**
+
+LangChain's ConversationChain provides a simplified single-agent memory interface.
+LangGraph, LangChain's framework for stateful multi-agent systems (introduced in Module 4),
+exposes a more explicit state schema that manages memory as a typed, structured graph node
+rather than as an opaque memory object. For production systems, the LangGraph state schema
+approach is preferable because it makes memory state explicit, testable, and auditable —
+properties that are essential for production reliability and for compliance with interpretability
+requirements such as the EU AI Act's Article 13.
+
+> [!NOTE]
+> **MEMORY TYPE SELECTION IS A COST-QUALITY TRADE-OFF** <br>
+> The memory type decision is not 'which memory type is best?' — it is 'which trade-off profile
+> matches this use case's constraints?' A conversational agent for a medical record review use
+> case has different requirements than a general customer support agent: the medical use case
+> requires complete fidelity (ConversationBufferMemory or EntityMemory) and will accept
+> higher token cost; the customer support use case serves thousands of long conversations
+> daily and cannot sustain the token cost of full buffer memory (ConversationSummaryMemory
+> or VectorStoreRetrieverMemory). The Module 3 Memory Configuration Lab requires you to
+> demonstrate both implementations and measure the quantitative difference in token
+> consumption at 4 and 8 conversation turns.
+
+**References**
+
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
+* LangChain Documentation — [`ConversationChain`](https://reference.langchain.com/python/langchain-classic/chains/conversation/base/ConversationChain), [Memory Types](https://docs.langchain.com/oss/python/concepts/memory), [LangGraph
+State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
+
+***
+
+## Theme 4: Retrieval Optimization and Context Window Management
+
+The context window of an LLM backbone is a finite resource. Every token consumed by retrieved
+context is a token unavailable for the user's query, prior conversation history, system instructions,
+and the model's own generated response. Managing this finite resource — deciding what to
+include, at what granularity, and through what retrieval strategy — is the optimization discipline
+that separates high-quality RAG systems from low-quality ones. Module 3 addresses this through
+two complementary optimization dimensions: chunking strategy selection and retrieval method
+selection.
+
+**Chunking Strategy Selection**
+
+Chunking is the most consequential single decision in RAG pipeline design (Gao et al., 2023).
+The chunk size and overlap parameters, and the splitting logic used, determine the granularity of
+information available to the retriever. Four primary chunking strategies exist:
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Chunking-Strategy-Selection.png" width=800>
+
+**Retrieval Method Selection and Context Compression**
+
+Beyond chunking, two further optimization levers determine context quality:
+
+* **Similarity Search vs. Maximum Marginal Relevance (MMR):** Standard similarity search
+retrieves the k chunks most semantically similar to the query — but if the corpus contains near-
+duplicate content (e.g., the same policy statement repeated across multiple documents), all k
+retrieved chunks may be near-identical, providing redundant context. MMR balances similarity
+to the query with dissimilarity to already-retrieved chunks, producing a diverse set of relevant
+context. MMR is preferred whenever the corpus has significant redundancy or whenever diverse
+perspectives on a query are desirable.
+* **Metadata Filtering:** Vector store metadata (document date, author, category, section header)
+can be used as pre-retrieval filters: 'retrieve only from documents tagged as Policy documents
+published after 2023.' Metadata filtering dramatically reduces the search space and improves
+precision for queries with implicit temporal or categorical constraints that are not captured in the
+query embedding.
+* **Re-ranking:** Post-retrieval re-ranking applies a cross-encoder model (more accurate but more
+expensive than the bi-encoder used for initial retrieval) to re-score and re-order the initially
+retrieved chunks before context injection. Re-ranking is an Advanced RAG technique that
+significantly improves retrieval precision at the cost of additional inference time.
+* **Context Compression (LLMLingua):** Context compression tools such as LLMLingua use a
+small LLM to compress each retrieved chunk by removing sentences that are not relevant to the
+specific query, before injecting into the generation context. This reduces context tokens while
+preserving information density — a particularly valuable optimization for chunks retrieved from
+long documents where only a portion of the chunk content is relevant to the specific query.
+
+| **THE OPTIMIZATION EXPERIMENT LOGIC** <br>
+| The Session 3 Optimization Experiment Lab is structured as controlled scientific inquiry: vary one parameter at a time (chunk size: 256 vs. 512 tokens; retrieval method: similarity vs. MMR), hold all others constant, and measure the impact on RAGAS metrics. This structure is not
+pedagogically arbitrary — it is the correct professional practice for RAG optimization. In production, practitioners who vary multiple parameters simultaneously cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. |
+
+**References:**
+
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32. Sections 5 (Advanced RAG patterns)
+* LangChain Expression Language [LCEL Documentation](https://www.langchain.com/blog/langchain-expression-language)
+* Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
+
+***
+
+## Theme 5: RAGAS Evaluation — From Subjective Impression to Structured, Reproducible Diagnosis
+
+Es et al. (2023) introduced RAGAS (RAG Assessment) to address a persistent problem in RAG
+development: evaluation was subjective, inconsistent, and expensive. Practitioners relied on
+human judgment to assess answer quality, but human judgment is slow, expensive, and difficult
+to reproduce across evaluators or time periods. RAGAS provides four automated metrics
+computed from the retrieved context, the generated answer, and optionally a ground-truth
+reference answer — enabling rapid, reproducible, and actionable evaluation that can be
+integrated into a CI/CD pipeline for continuous quality monitoring.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four-RAGAS-Metrics.png" width=800>
+
+**The Three Principal RAG Failure Modes**
+
+RAGAS metrics map systematically to three classes of RAG system failure, each with a distinct
+diagnostic signature and a distinct remediation strategy:
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
+
+The RAGAS Evaluation Report (LO 3.8, 25% of module grade) requires you to apply this
+diagnostic framework to a deliberately degraded RAG system — one exhibiting at minimum two
+failure modes — by running a structured evaluation protocol, producing a written report that ranks
+failure severity and justifies a prioritized remediation plan. The Remediation Design Brief (20% of
+module grade) then operationalizes the highest-priority remediation: specifying exactly what will
+change in the pipeline, predicting the expected RAGAS metric improvement, and identifying the
+leading indicator that would confirm the remediation's success in a follow-up evaluation.
+
+
+**References:**
+* Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
 
 
