@@ -1,3 +1,80 @@
+## No-Code Automation: Agent Reasoning Architectures and Tool Integration
+
+## Executive Summary
+
+Advances from the 'what is an agent' question settled in Module 1 to the more technically demanding question: how do modern LLM-based agents
+actually reason and act? The answer — far from obvious — requires understanding four distinct architectural paradigms for agent cognition, a principled discipline for integrating
+external tools into agent pipelines, and the analytical skills to read, critique, and improve the
+reasoning traces that agents produce. The central skill being developed here is architectural
+judgment: not just building agents that work, but choosing the right cognitive architecture for
+a given problem type, tool environment, and production context.
+Three critical takeaways define the module's contribution to your professional
+development:
+- Reasoning architectures are design choices, not fixed properties of LLMs. Chain-of-
+Thought, ReAct, Tree of Thoughts, and LATS are four distinct strategies for organizing
+how an agent reasons and acts. Each has quantified trade-offs in computational cost,
+accuracy, latency, and interpretability. Professional practitioners do not use the most
+powerful architecture by default — they match architecture to problem topology, risk
+profile, and production constraint.
+--Tool integration is a design discipline with its own failure modes. Providing an agent with
+tools does not guarantee that it uses them correctly. Tool descriptions are specifications
+that must be authored with the same rigor as API contracts. Poorly specified tools
+produce hallucinated tool calls, incorrect argument structures, and silent failures that are
+extremely difficult to debug in production. Module 2 gives you the vocabulary and the
+practice to design tools that agents can use reliably.
+- Reasoning trace interpretation is the diagnostic skill that separates effective AI
+practitioners from effective AI users. In production systems, when an agent fails — and
+they do fail — the reasoning trace is the primary diagnostic artifact. The ability to read a
+thought-action-observation cycle, identify where reasoning went wrong, and prescribe a
+AI Automation and Agents · Module 2: Agent Reasoning Architectures and Tool Integration · Student Briefing
+specific architectural or prompt fix is a high-value professional competency that most
+courses on AI skip entirely. Module 2 teaches it explicitly.
+
+By the end of this module, you will have implemented a multi-tool ReAct agent in LangChain,
+traced its reasoning cycle step-by-step, designed tool descriptions that produce reliable
+behavior, engineered prompts that control agent behavioral boundaries, and produced an
+Architectural Specification Brief that documents justified design choices for a realistic problem
+— the foundational artifact that Modules 3–5 will extend.
+
+***
+
+## The Conceptual Landscape
+
+The Module 2 source readings collectively introduce five interconnected frameworks that
+form the technical and analytical vocabulary of contemporary LLM-based agent design.
+These frameworks address how agents reason (Chain-of-Thought, ReAct, Tree of Thoughts,
+LATS), how they act through tools (AgentExecutor architecture), how their reasoning can be
+interpreted and critiqued (trace analysis), how their behavior can be shaped through language
+(prompt engineering), and how competing architectural choices are evaluated for production
+deployment (trade-off assessment). Each framework is introduced below at the level of analytical
+depth required for this module’s assessments.
+
+### Theme 1: The Four Reasoning Paradigms — From Chain-of-Thought to LATS
+
+The four reasoning paradigms in Module 2 represent a developmental arc in the field: each
+addresses specific limitations exposed by its predecessor. Understanding this arc — not merely
+the techniques themselves — is the key to knowing when each paradigm is appropriate. The
+progression from CoT to LATS is a progression from linear to branching, from reactive to
+deliberate, and from low-cost to high-cost reasoning.
+
+**Paradigm 1: Chain-of-Thought Prompting (Wei et al., 2022)**
+
+**References**
+* Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
+* Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629). arXiv preprint arXiv:2210.03629.
+* Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T., Cao, Y., & Narasimhan, K. (2023). [Tree of thoughts: Deliberate problem solving with large language models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). Advances in neural information processing systems, 36, 11809-11822.
+* Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406
+
+
+
+
+****
+
+Created: 05/10/2026 (C. Lizárraga) <br>
+Updated: 05/13/2026 (C. Lizárraga)
+
+<!--
+OLD
 <html><head></head><body>
 <h1>Module 2 Learning Path — Agent Reasoning Architectures and Tool Integration</h1>
 
@@ -136,5 +213,5 @@
 <p> Created: 05/10/2026 (C. Lizárraga) <br>
 Updated: 05/10/2026 (C. Lizárraga)
 </body></html>
-
+-->
 
