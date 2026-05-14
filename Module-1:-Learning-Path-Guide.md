@@ -1,4 +1,4 @@
-## From Prompts to Pipelines, Thinking Like an Automation Designer.
+## From Prompts to Pipelines: Thinking Like an Automation Designer.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/The_New_Frontier.png" width=900>
 
