@@ -1,6 +1,8 @@
 
 ## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=800>
+
 ***
 
 ## Executive Summary
