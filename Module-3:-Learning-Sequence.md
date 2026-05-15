@@ -327,8 +327,7 @@ surface substantive architectural trade-offs rather than generic validation.
 
 | Discussion Prompt |
 | :-- |
-| Post your Memory Architecture Specification Brief outline from Unit 4, Task 3. In your initial post, address two specific points: (1) the memory type(s) you selected and the most compelling argument for that choice relative to at least one alternative — specifically addressing the token cost vs. context fidelity trade-off for your target deployment context; and (2) the RAG pipeline configuration decision you found most difficult to resolve (e.g., optimal chunk size, embedding model choice, retrieval k). In your reply to at least one classmate,
-provide a substantive observation — either questioning an assumption in their architecture relative to their stated deployment context, or identifying a failure mode their design may not adequately address. Generic encouragement does not constitute an acceptable response.|
+| Post your Memory Architecture Specification Brief outline from Unit 4, Task 3. In your initial post, address two specific points: (1) the memory type(s) you selected and the most compelling argument for that choice relative to at least one alternative — specifically addressing the token cost vs. context fidelity trade-off for your target deployment context; and (2) the RAG pipeline configuration decision you found most difficult to resolve (e.g., optimal chunk size, embedding model choice, retrieval k). In your reply to at least one classmate, provide a substantive observation — either questioning an assumption in their architecture relative to their stated deployment context, or identifying a failure mode their design may not adequately address. Generic encouragement does not constitute an acceptable response.|
 
 **Summative Capstone: Memory Architecture Specification Brief (Final Submission)**
 
