@@ -26,6 +26,7 @@ ______________________________________________________________________________
 
 [**Module 4: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview)
 * [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Conceptual-Landscape)
+* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Learning-System)
 _______________________________________________________________________________
 
 [**Module 5: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
