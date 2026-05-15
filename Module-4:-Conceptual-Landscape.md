@@ -1,5 +1,7 @@
 ## Building AI Agents: Multi-Agent Systems and Orchestration
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI-Multi-Agent-Decision-Guide.png" width=900>
+
 ***
 
 ## Executive Summary
