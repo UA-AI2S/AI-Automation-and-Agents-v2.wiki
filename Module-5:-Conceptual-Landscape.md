@@ -42,6 +42,93 @@ evaluated only on accuracy cannot demonstrate safety. The Comprehensive AI Agent
 Proposal — the Module 5 and course capstone — requires students to demonstrate this
 integration across all five modules' learning.
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5-KeyContent-and-Skills.png" width=700>
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5-LearningOutcomes.png" width=700>
+
+***
+
+## Conceptual Landscape
+
+The five themes below constitute the intellectual architecture of Module 5. They are not
+independent topics — they are co-design requirements. A system that masters infrastructure but
+neglects observability cannot be debugged. A system with excellent evaluation but no governance
+documentation cannot be audited. Understanding these themes as an integrated whole, rather
+than a checklist of separate tasks, is the central cognitive demand of this module.
+
+## Theme 5.1: From Hidden Debt to Production Readiness — The Sculley Framework
+
+The most important conceptual contribution of Module 5 is the insight, articulated by Sculley et al.
+(2015), that machine learning systems — and by extension AI agent systems — carry forms of
+technical debt that are invisible in prototype environments and catastrophically expensive to
+address after production deployment. Sculley et al. identify five categories of hidden technical
+debt: (1) entanglement, in which changing any component of an ML system unexpectedly affects
+behavior across the system; (2) unstable data dependencies, in which upstream data changes
+silently corrupt model behavior; (3) feedback loops, in which a deployed model's outputs influence
+its future training inputs, creating drift; (4) configuration debt, in which the proliferation of
+undocumented configuration parameters makes systems brittle and unreproducible; and (5)
+undeclared consumers, in which downstream systems depend on model outputs without being
+tracked, making safe updates impossible.
+
+For AI agent systems, these debt categories manifest in characteristic ways. Entanglement
+appears when a prompt change to one agent in a multi-agent pipeline unexpectedly alters the
+behavior of downstream agents that depend on its output format. Unstable data dependencies
+appear when a RAG pipeline's retrieved context degrades silently because the underlying vector
+store was updated without revalidation. Feedback loops appear when an agent's outputs are used
+to fine-tune subsequent model versions without explicit evaluation of the fine-tuning's effect on
+task performance. Configuration debt appears when agent prompts, model selection parameters,
+temperature settings, and tool configurations are scattered across multiple files with no versioning
+discipline.
+
+The practical implication — and the organizing principle of Module 5 — is that production
+readiness is not a deployment concern. It is a design constraint that must be addressed from the
+first architectural decision. Beyer et al. (2016) generalize this insight through the concept of Site
+Reliability Engineering: the engineering discipline that applies software engineering methods to
+infrastructure and operations problems. For AI agent systems, SRE principles translate into
+explicit service level objectives (SLOs) for agent response time and accuracy, error budgets that
+define the acceptable rate of agent failures, and toil reduction through automation of routine
+operational tasks. Students who understand the Sculley framework and SRE principles before
+beginning Unit 3's containerization lab will design observability into their infrastructure rather than
+retrofitting it after deployment.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Sculley-Debt-Taxonomy.png" width=700>
+
+***
+
+## Theme 5.2: Production Infrastructure Architecture — The Technical Substrate
+
+Modern AI agent services require a production infrastructure stack that is qualitatively different
+from the development environments in which students have built agents during Modules 2–4. The
+development environment — a local Python environment running a single agent process — has
+none of the properties required for production: it does not scale horizontally, does not recover
+automatically from failures, does not provide traffic routing or rate limiting, and does not expose
+standardized health and metrics endpoints. Designing and deploying a production infrastructure
+stack is the engineering competency that transforms an agent that works into an agent service
+that can be trusted.
+
+The production infrastructure for AI agent services comprises four layers. The containerization
+layer, implemented with Docker, packages the agent application and its dependencies into a
+portable, reproducible image that runs identically in any environment. Docker's key contributions
+to production readiness are reproducibility (eliminating 'works on my machine' failures), isolation
+(preventing dependency conflicts between services), and portability (enabling deployment across
+cloud providers). The orchestration layer, implemented with Kubernetes (K8s), manages the
+deployment, scaling, and health of containerized agent services at scale. Kubernetes provides
+automatic horizontal pod autoscaling (HPA), which dynamically adjusts the number of running
+agent instances based on CPU, memory, or custom metrics such as request queue depth; rolling
+deployment updates that eliminate downtime during version changes; and automatic restart of
+failed pods, ensuring service continuity without manual intervention.
+
+The API gateway layer sits in front of the orchestrated agent services and provides traffic
+management capabilities that the agent application itself should not implement: authentication
+and authorization enforcement, rate limiting, request routing to the appropriate agent service
+version, SSL termination, and observability integration (emitting request/response metrics that
+feed into the observability stack). The autoscaling layer combines Kubernetes HPA with the API
+gateway's traffic metrics to ensure that agent service capacity matches demand — scaling out
+during peak loads and scaling in during low-demand periods to minimize infrastructure cost.
+Students must be able to design all four layers in their capstone proposal and explain the
+engineering rationale for each layer's configuration choices.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Production-Infrastructure-for-AI.png" width=700>
 
 
 
