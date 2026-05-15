@@ -130,6 +130,140 @@ engineering rationale for each layer's configuration choices.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Production-Infrastructure-for-AI.png" width=700>
 
+***
+
+## Theme 5.3: Multi-Dimensional Evaluation — Beyond Accuracy
+
+The most consequential methodological insight of Module 5 is that no single metric is sufficient
+for evaluating AI agent systems. Accuracy on a held-out task test set, the default evaluation
+approach imported from supervised machine learning, captures only one dimension of agent
+quality and systematically ignores dimensions that are critical for production deployment: cost
+efficiency, latency under load, robustness to distribution shift, calibration, and safety. Liang et al.
+(2022) establish this argument rigorously with the HELM (Holistic Evaluation of Language Models)
+benchmark, which evaluates language models across 42 scenarios and 7 metric categories —
+accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency — demonstrating that
+models that rank highly on accuracy often rank poorly on calibration or robustness, and that no
+single model dominates across all dimensions.
+
+For AI agent systems, multi-dimensional evaluation requires extending HELM's approach to
+include agent-specific dimensions absent from static language model benchmarks. Tool use
+accuracy measures whether the agent selects the correct tool for each sub-task and constructs
+syntactically and semantically correct tool calls. Reasoning trace quality — evaluable using LLM-
+as-judge methodology — measures whether the agent's reasoning steps are coherent, non-circular, and actually support the final output, or whether they are post-hoc rationalizations that
+happen to produce correct answers. Task completion rate under adversarial inputs measures
+robustness to prompt injection, ambiguous queries, and out-of-distribution inputs that are common
+in real user interactions but absent from clean benchmark test sets.
+
+LLM-as-judge methodology, in which a capable language model evaluates the outputs of the
+agent under test, addresses the fundamental problem that many agent output dimensions —
+reasoning quality, factual grounding, response coherence, instruction-following fidelity — cannot
+be evaluated with reference-based metrics because there is no single correct answer. The LLM-as-judge approach requires careful prompt engineering of the judge model to elicit consistent,
+calibrated evaluations; explicit criteria for each evaluated dimension; and validation of judge
+consistency by comparing judge scores on a sample of human-labeled outputs. CI/CD pipeline
+integration ensures that evaluation is not a one-time activity performed before initial deployment
+but a continuous process: every code commit, prompt change, or model version update triggers
+the full evaluation suite, and deployments that fail evaluation gates are automatically blocked.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Multi-DImensional-Evaluation-for-AIAgents.png" width=700>
+
+***
+
+## Theme 5.4: Observability — The Diagnostic Layer of Production AI
+
+Observability is the property of a system that makes its internal states inferable from its external
+outputs. In traditional software engineering, observability is provided by three signal types: logs
+(discrete timestamped records of events), metrics (numeric measurements of system state over
+time), and traces (records of a request's journey through all system components). For AI agent
+systems, observability requires extending this classical framework to capture agent-specific
+signals that do not exist in traditional software: the content and length of every prompt sent to the
+language model, the model's reasoning trace and tool calls, inter-agent message exchanges in
+multi-agent systems, token consumption per invocation, and the latency distribution across the
+full agent reasoning chain.
+
+LangSmith (LangChain, 2024) and LangFuse are the two primary observability platforms
+designed specifically for LLM application observability. Both instrument agent code to capture the
+full execution trace — prompt content, model response, tool calls, sub-agent invocations,
+retrieved context, final output — and expose this data through dashboards that enable debugging
+of individual failure cases and aggregated analysis of behavioral trends. LangSmith is tightly
+integrated with the LangChain ecosystem and provides native support for LangGraph multi-agent
+traces, making it the preferred observability tool for the frameworks used in Modules 2–4.
+LangFuse is framework-agnostic, open-source, and supports self-hosting — relevant for
+deployments where data sovereignty requirements prohibit sending prompt content to third-party
+observability services.
+
+OpenTelemetry (OTel) provides the standardized instrumentation layer that enables AI agent
+traces to be exported to any compatible observability backend. OpenTelemetry's key contribution
+is vendor neutrality: by instrumenting agent code with the OTel SDK rather than a proprietary
+SDK, practitioners can route trace data to LangSmith, LangFuse, Prometheus, Grafana, Datadog,
+or any other OTel-compatible backend without modifying application code. The practical
+observability implementation for Module 5 requires students to configure trace export, define
+custom span attributes for agent-specific signals (prompt tokens, completion tokens, tool name,
+retrieval latency), and design an alert configuration that detects the four primary production failure
+conditions: latency degradation above SLO threshold, error rate spike, token cost anomaly, and
+retrieval quality degradation.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Capstone-Observability-Implementation.png" width=700>
+
+***
+
+## Theme 5.5: Responsible AI — Regulatory Compliance and Governance Architecture
+
+The EU AI Act (2024) is the world's first comprehensive legal framework for AI systems and
+establishes binding obligations that apply to any AI system deployed in or affecting individuals in
+the European Union — regardless of where the developing organization is located. The Act
+classifies AI systems into four risk tiers, each with distinct obligations. The Unacceptable Risk tier
+prohibits AI systems that pose an unacceptable threat to fundamental rights: social scoring
+systems, real-time biometric surveillance in public spaces (with narrow exceptions), and AI
+systems that exploit psychological vulnerabilities. The High Risk tier encompasses AI systems
+used in consequential domains including employment, education, credit, law enforcement,
+migration, and critical infrastructure — and subjects these systems to mandatory conformity
+assessments, technical documentation requirements, human oversight mechanisms, and
+registration in a public EU database. The Limited Risk tier covers AI systems with transparency
+obligations: chatbots must disclose that users are interacting with an AI; deepfake content must
+be labeled as AI-generated. The Minimal Risk tier covers AI applications with no significant risk
+to rights or safety and requires no specific compliance actions.
+
+For AI agent systems, EU AI Act classification requires careful analysis of the system's actual
+deployment context, not its technical architecture. An agent that processes employment
+applications is High Risk regardless of its underlying architecture. An agent that provides
+customer service on a non-consequential domain is Minimal Risk. The practical classification
+process requires answering four questions: (1) What decisions or recommendations does the
+agent produce? (2) Do those decisions affect individuals in protected domains (employment,
+credit, education, law enforcement, health)? (3) What is the degree of human oversight over the
+agent's outputs before they affect individuals? (4) What is the potential harm magnitude if the
+agent produces a materially wrong output?
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAgents-Risk-Tiers.png" width=700>
+
+The NIST AI Risk Management Framework (NIST AI RMF, 2023) provides a structured
+methodology for identifying, assessing, and managing AI-specific risks in organizational contexts.
+The RMF comprises four functions organized as a continuous cycle. GOVERN establishes
+organizational policies, roles, and accountability structures for AI risk management — defining
+who is responsible for risk decisions and what principles guide those decisions. MAP identifies
+the AI system's intended uses, deployment context, and affected populations, and catalogs the
+risks specific to that context. MEASURE develops the metrics, testing protocols, and evaluation
+methodologies that produce evidence about the risk profile of the deployed system. MANAGE
+implements risk treatments — mitigations, transfer mechanisms, and acceptance decisions —
+based on the evidence produced by the MEASURE function and reviews their effectiveness on
+an ongoing basis.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/NIST-AI-RMF.png" width=700>
+
+Governance documentation translates risk assessment into accountable, auditable artifacts.
+Mitchell et al. (2019) establish the model card as the standard format for communicating a model's
+intended uses, limitations, evaluation results, and ethical considerations. Model cards answer the
+questions that responsible deployment requires: What task was this model trained on? What
+populations are underrepresented in the training data? What demographic groups show
+performance disparities? What uses are explicitly out of scope? System cards extend the model
+card concept to the full system — documenting not just the model's properties but the deployment
+context, the human oversight mechanism, the incident response procedure, and the data
+provenance chain that connects the system's outputs to their sources. Data provenance records
+document the origin, transformation history, and quality assessment of every data source that
+influences the agent's behavior — a requirement under the EU AI Act for High Risk systems and
+a good practice for all systems.
+
+
+
 
 
 ***
