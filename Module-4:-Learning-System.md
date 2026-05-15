@@ -1,5 +1,6 @@
 ## Building AI Agents: Multi-Agent Systems and Orchestration
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
 
 *** 
 
