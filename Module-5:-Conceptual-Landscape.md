@@ -46,6 +46,29 @@ integration across all five modules' learning.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5-LearningOutcomes.png" width=700>
 
+
+**References**
+
+* Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). [Site reliability engineering: How Google runs
+production systems](https://sre.google/sre-book/table-of-contents/). O'Reilly Media. 
+* European Parliament and Council of the European Union. (2024). [Regulation (EU) 2024/1689 of the
+European Parliament and of the Council laying down harmonised rules on artificial intelligence
+(Artificial Intelligence Act)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Official Journal of the European Union. 
+* Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y., Narayanan, D., Wu,
+Y., Kumar, A., Newman, B., Yuan, B., Yan, B., Zhang, C., Cosgrove, C., Manning, C. D., Ré, C.,
+Acosta-Navas, D., Hudson, D. A., … Koreeda, Y. (2022). [Holistic evaluation of language models](https://arxiv.org/pdf/2211.09110).
+arXiv:2211.09110. 
+* Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., &
+Gebru, T. (2019). [Model cards for model reporting](https://dl.acm.org/doi/10.1145/3287560.3287596). In Proceedings of the Conference on
+Fairness, Accountability, and Transparency (pp. 220–229). ACM.
+* National Institute of Standards and Technology. (2023). [Artificial intelligence risk management framework
+(AI RMF 1.0) (NIST AI 100-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). U.S. Department of Commerce.
+* Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo,
+J.-F., & Dennison, D. (2015). [Hidden technical debt in machine learning systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf). In Advances in
+Neural Information Processing Systems (NIPS 2015) (Vol. 28). Curran Associates.
+
+
+
 ***
 
 ## Conceptual Landscape
@@ -92,6 +115,7 @@ beginning Unit 3's containerization lab will design observability into their inf
 retrofitting it after deployment.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Sculley-Debt-Taxonomy.png" width=700>
+
 
 ***
 
