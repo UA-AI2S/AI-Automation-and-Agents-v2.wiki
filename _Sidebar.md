@@ -1,5 +1,7 @@
 **AI Automation and Agents**
 
+**Table of Contents**
+
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki)
 ------------------------------------------------------------------------------
 [**Module 1: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1)
@@ -31,6 +33,7 @@ _______________________________________________________________________________
 
 [**Module 5: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
 * [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Conceptual-Landscape)
+* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Learning-Sequence)
 
 ________________________________________________________________________________
 
