@@ -1,5 +1,6 @@
 ## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
 
 ***
 
@@ -21,6 +22,9 @@ encounter the primary source material for each concept directly — not through 
 summaries. The self-check prompts at the end of the unit activate students' prior work from
 Modules 1–4, establishing the continuity between the systems they have already built and the
 production deployment, evaluation, and governance practices this module introduces.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Assigned Readings** 
 
@@ -84,6 +88,7 @@ developer.
 operationalize with automated metrics, and why? How does the HELM benchmark
 approach this challenge?
 
+</details>
 
 ***
 
@@ -102,6 +107,9 @@ significant will instrument the wrong things. The quiz functions as a prerequisi
 conceptual readiness advance organizer principle: the quiz
 items serve as structural anchors that organize incoming implementation experience into coherent
 conceptual schemas.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Quiz Specifications**
 
@@ -136,6 +144,9 @@ distinction to monitoring an AI agent system's response latency?
 is particularly important for production AI agent systems compared to AI systems
 evaluated only in controlled benchmark conditions.
 
+
+</details>
+
 ***
 
 ## Unit 3: Guided Lab Exercise — Observability and Evaluation Pipeline
@@ -153,6 +164,9 @@ CI/CD evaluation pipeline, establishing the principle that evaluation in product
 process rather than a one-time benchmark exercise. Students use the same agent system
 throughout both labs, creating continuity between observability and evaluation — a deliberate
 design choice that reflects the integrated nature of production AI operations.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Lab A — LangSmith Observability Instrumentation (~60 min | LO 5.4)**
 
@@ -197,6 +211,8 @@ the injected regression, and explain the mechanism.
 | :-- |
 | Submit the completed Colab notebook (.ipynb) with all cells executed and visible output, the Observability Report (minimum 200 words), and the Pipeline Report including pre- and post-regression scores. This submission is formative — ungraded but required to unlock Unit 4. Automated rubric feedback is provided within 24 hours. |
 
+</details>
+
 ***
 
 ## Unit 4: Hands-On Project — Risk Assessment, Governance, and Proposal Initiation
@@ -214,6 +230,9 @@ begin synthesis and integration immediately rather than attempting it in a singl
 three tasks are designed as an integrated arc: risk identification (Task 1) informs governance
 documentation requirements (Task 2), which inform the governance plan section of the
 Comprehensive Proposal (Task 3).
+
+<details>
+  <summary>Click to expand</summary>
 
 **Task 1 — NIST AI RMF Risk Register Construction (~75 min | LO 5.6)**
 
@@ -283,6 +302,8 @@ draft) — submitted with Portfolio; refined after Unit 6 peer review
 | :-- |
 | The combined deliverable — NIST AI RMF Risk Register + Governance Gap Analysis + Comprehensive Proposal Outline — constitutes the Module 5 Portfolio Submission. All three tasks draw on open-source resources: the NIST AI RMF documentation and templates are freely available at nvlpubs.nist.gov; EU AI Act compliance checklists and model card templates are available through the AI Act Explorer and Hugging Face model card documentation. No paid tools are required. |
 
+</details>
+
 ***
 
 ## Unit 5: Case Study / Comparative Analysis — Evaluation and Governance Assessment
@@ -299,6 +320,9 @@ integrative reasoning rather than mechanical scoring. Part B develops regulatory
 capacity at a more advanced level than Unit 4's formative practice, requiring students to apply the
 EU Act's specific statutory provisions to a concrete case and produce a compliance analysis
 suitable for an organizational compliance review.
+
+<details>
+  <summary>Click to expand</summary>
 
 **Part A — 6-Dimension Agent Evaluation Report (30 min | LO 5.7)**
 
@@ -341,6 +365,8 @@ organizational role responsible for execution.
 * Deliverable: EU AI Act Governance Compliance Analysis (minimum 400 words,
 structured rubric provided; submitted as summative — 20% of module grade)
 
+</details>
+
 ***
 
 ## Unit 6: Peer Discussion and Course Capstone Submission
@@ -355,6 +381,9 @@ scientific), peer reviewers bring genuine domain-alternative perspectives that c
 infrastructure risks, governance blind spots, or evaluation omissions that the author's domain
 familiarity may obscure. The diversity of domains in the cohort is the mechanism through which the capstone benefits from the
 course's collective expertise.
+
+<details>
+  <summary>Click to expand</summary>
 
 | Discussion Prompt |
 | :-- |
@@ -381,6 +410,9 @@ appended to the document.
 | *  Production infrastructure design (20%): containerization strategy, API gateway configuration, deployment pattern selection with justification citing production engineering principles |
 |  *  Evaluation framework (20%): metrics specified across all six evaluation dimensions; CI/CD integration plan; deployment recommendation criteria |
 |  *  Responsible AI governance plan and peer feedback integration (20%): EU AI Act tier classification with justification; NIST RMF risk register summary; documentation artifacts specified; peer review insights incorporated explicitly |
+
+</details>
+
 
 ***
 
