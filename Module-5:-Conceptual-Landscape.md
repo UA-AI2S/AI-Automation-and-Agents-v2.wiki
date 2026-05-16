@@ -1,5 +1,7 @@
 ## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/From-Prototype-to-Production.png" width=900>
+
 
 ***
 
