@@ -92,7 +92,8 @@ methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/35608
    * Read: Section 3 (A Formal Description of Prompting) and Section 4 (Prompt Engineering). Focus on the four-component prompt architecture (instruction, context, input indicator, output indicator) and how each component influences model behavior.
    * Extract: How does Liu et al.'s four-component taxonomy map to the system prompt, tool description, few-shot examples, and output parser components of the AgentExecutor? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
 
-> [!TIP]<br>
+
+>[!TIP]
 > The most productive reading strategy for primary sources is what researchers call 'targeted
 > extraction': before opening the paper, write down the three questions you need the paper to
 > answer. Then read to answer those questions, not to understand every paragraph. For
