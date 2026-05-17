@@ -4,55 +4,145 @@
 
 ***
 
-The six units below operationalize the learning objectives defined in the Overview for this Module into a structured
-self-paced instructional sequence.
+## Module 2 Overview
+
+| HOW TO USE THIS GUIDE 
+| :-- |
+| This Activity Guide is your primary navigational document for Module 2. It describes — in precise, step-by-step terms — everything you are expected to read, build, analyze, and submit across the module's six units. Each unit specifies the Bloom's cognitive level at which you are working, the learning objectives being assessed, the estimated completion time, and exactly what you need to produce and submit. Follow the units in sequence: each unit builds on the artifacts and conceptual vocabulary established in the previous one. Do not skip ahead to Unit 4's implementation task before completing the Unit 2 quiz — the quiz verifies that your conceptual foundation is solid enough to support the lab work. |
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module2_Units_plan.png" width=700>
+
+
+| GRADE WEIGHT SUMMARY |
+| :-- |
+| * Concept Quiz (Unit 2): formative only — does not count toward module grade; unlimited retakes |
+| * Agent Instruction Log (Units 3–4): included in Module Portfolio — portfolio counts as 30% of module grade |
+| *  Benchmark Reflection Report (Unit 5, Part B): 20% of module grade |
+| * Annotated Trace Worksheet (Unit 5, Part A): formative — peer-reviewed in Unit 6; does not receive a numerical grade |
+| * Architectural Specification Brief (Unit 6 final submission): 50% of module grade; minimum 500 words |
+
+***
 
 
 ## Unit 1: Reading + Video Content
 
 **Duration:** 1.5 hours |  **Learning Objectives:** LO 1, LO 2, LO 3
 
-This unit establishes the conceptual vocabulary for the module. Learners engage asynchronously
-with primary literature and curated video content before proceeding to any hands-on activity. 
+**Unit 1: Conceptual Foundations — Reasoning Paradigms and Agent Architecture**
+
+This unit establishes the conceptual vocabulary you will need to work effectively in every
+subsequent unit. Before you write a single line of code or attempt the quiz, you must build accurate
+mental representations of the four primary agent reasoning paradigms (Chain-of-Thought, ReAct,
+Tree of Thoughts, LATS) and the component architecture of a tool-calling agent. The readings
+and videos in this unit were selected because they are the primary source materials — the papers
+and documentation that define the concepts, not secondary summaries. Working with primary
+sources is a graduate-level expectation.
 
 <details>
   <summary>Click to expand</summary>
 
-**Assigned Readings**
+### Step 1 Primary Readings — Focused Scope [~55 minutes]
 
+Read the designated sections only — do not attempt to read each paper in full. Graduate-
+level reading requires extraction of specific conceptual content, not complete coverage. For
+each reading, identify the key claim, the core structural mechanism, and the conditions under
+which the proposed approach excels or fails.
+
+**Reading 1 — Chain of Thought Prompting [~ 10 min]**
 * Wei, J. et al. (2022). [Chain-of-thought prompting elicits reasoning in large language
-models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). NeurIPS 2022. [Read: Abstract + Section 3]
+models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). NeurIPS 2022. 
+  * Read: Abstract + Section 3 (Chain-of-Thought Prompting). You may skim Section 4 (Experimental Setup) but are not required to read it in full.
+  * Extract: What is a reasoning trace in the CoT sense? What does CoT add to
+standard few-shot prompting? What task class shows the largest CoT benefit, and
+why?
+
+**Reading 2 — ReAct: Reason + Act [~ 12 min]**
 * Yao, S. et al. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629).
-ICLR 2023. [Read: Sections 1–2]
+ICLR 2023. 
+   * Read: Sections 1 and 2 (Introduction + ReAct: Synergizing Reasoning and Acting). 
+   * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? When does the loop terminate?
+
+**Reading 3 — Tree of Thoughts [~10 min]**
 * Yao, S. et al. (2023). [Tree of thoughts: Deliberate problem solving with large language
-models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). NeurIPS 2023. [Read: Sections 1–2]
+models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). NeurIPS 2023. 
+   * Read: Sections 1 and 2 (Introduction + Tree of Thoughts Framework).
+   * Extract: What problem does ToT solve that CoT and ReAct cannot? What does 'deliberate problem solving' mean in this context? What is the cost of this capability?
+
+**Reading 4 — LATS: Language Agent Tree Search [~8 min]**
+
 * Zhou, A. et al. (2023). [LATS: Language agent tree search unifies reasoning, acting, and
-planning](https://arxiv.org/pdf/2310.04406). arXiv:2310.04406. [Read: Abstract + Section 2]
+planning](https://arxiv.org/pdf/2310.04406). arXiv:2310.04406. 
+   * Read: Abstract + Section 2 (Language Agent Tree Search).
+   * Extract: What does LATS unify that prior approaches handle separately? What search strategy does LATS employ and what does that cost at inference time?
+
+**Reading 5 — LangChain AgentExecutor [~10 min]**
 * LangChain Documentation: [`AgentExecutor` Conceptual Guide and Tool Creation
 Reference](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).
+   * Read the entire AgentExecutor Conceptual Guide section. Pay particular attention to: the role of the tool registry, how tool descriptions are used for tool selection, and how the output parser converts LLM text to structured tool calls.
+
+**Reading 6 — Agent Architecture Taxonomy [~5 min]**
 * Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The
-Knowledge Engineering Review, 10(2). [Read: Section 2 — agent architecture
-taxonomy]
+Knowledge Engineering Review, 10(2). 
+    * Read: Section 2 (Agent architectures) only. Focus on the four properties of weak agency (autonomy, social ability, reactivity, pro-activeness) and how they manifest in LLM-based agents.
 
-**Curated Video Content (2 videos, ~30 min combined)**
+**Reading 7 — Prompt Engineering Survey [~10 min]**
 
-* "LangChain Agents Explained" — LangChain Official YouTube Channel (~20 min).
-Covers AgentExecutor, tool registration, and the full ReAct loop with code walkthrough.
-* "ReAct Pattern: Reasoning + Acting in LLMs" — freeCodeCamp YouTube Channel (~15
-min). Platform-agnostic conceptual explanation suitable for conceptual mapping to CoT
-and ToT paradigms.
+* Liu, P. et al. (2023). [Pre-train, prompt, and predict: A systematic survey of prompting
+methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/3560815). ACM Computing Surveys, 55(9), 1–35.
+   * Read: Section 3 (A Formal Description of Prompting) and Section 4 (Prompt Engineering). Focus on the four-component prompt architecture (instruction, context, input indicator, output indicator) and how each component influences model behavior.
+   * Extract: How does Liu et al.'s four-component taxonomy map to the system prompt, tool description, few-shot examples, and output parser components of the AgentExecutor? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
 
-**Metacognitive Self-Check Prompts (ungraded)**
+> [!TIP]<br>
+> The most productive reading strategy for primary sources is what researchers call 'targeted
+> extraction': before opening the paper, write down the three questions you need the paper to
+> answer. Then read to answer those questions, not to understand every paragraph. For
+> Readings 1–4, your three questions should always be: (1) What is the structural mechanism?
+> (2) What task class is it designed for? (3) What is the primary failure mode or cost? If you
+> finish a paper without being able to answer all three, re-read the introduction and conclusion before proceeding.
 
-After completing the readings and videos, respond to the following prompts in writing before
-proceeding to Unit 2. These responses are not submitted; they function as self-regulated learning
-checkpoints (Zimmerman, 2002) to activate prior knowledge and identify gaps.
-• In your own words, explain the key structural difference between Chain-of-Thought and
-ReAct. What does ReAct add to CoT, and what is the cost of that addition?
-• Sketch (on paper or digitally) the information flow through a tool-calling agent during a
-single reasoning episode, from initial query to final response.
-• Under what conditions would you select Tree of Thoughts over ReAct? Identify at least
-two concrete problem characteristics that would favor ToT.
+***
+
+### Step 2 Curated Video (2 videos, ~30 min combined)
+
+Watch both videos in sequence. The first provides an implementation-level walkthrough of
+LangChain's agent architecture — this is important for Unit 3's lab, not just conceptual
+understanding. The second provides a platform-agnostic conceptual explanation that maps
+cleanly to the paradigm distinctions you need for the Unit 2 quiz.
+
+**Video 1 — LangChain Agents Explained [~20 min]**
+* Source: LangChain Official YouTube Channel. Search: 'LangChain Agents Explained'.
+   * Watch focus: AgentExecutor loop, tool registration syntax, and the full ReAct reasoning trace with code. Pause when code appears — do not simply listen, read the code.
+   * Note specifically: how tool descriptions are formatted in Python, and how the AgentExecutor decides which tool to call next.
+
+**Video 2 — ReAct Pattern Explained [~15 min]**
+* Source: freeCodeCamp YouTube Channel. Search: 'ReAct Pattern Reasoning Acting LLMs'.
+   * Watch focus: the conceptual distinction between CoT and ReAct; the observation integration step; comparison with standard prompting.
+   * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
+
+***
+
+### Step 3 Metacognitive Self-Check Prompts [ ~5 min (ungraded)]
+
+Before moving to Unit 2, write brief answers to the three prompts below in a personal notes
+document or on paper. These are not submitted and will not be graded. Their purpose is to
+force active retrieval from memory — the single most effective study strategy for long-term
+retention. If you cannot answer a prompt without re-reading, that is important diagnostic
+information: return to the relevant reading before proceeding to the quiz.
+
+1. In your own words — without copying text from the readings — explain the key structural difference between Chain-of-Thought and ReAct. What specific capability does ReAct add, and what is the computational cost of that addition?
+2. Sketch a diagram showing the information flow through a tool-calling agent during a single reasoning episode. Your diagram must include: (a) the LLM backbone, (b) the tool registry, (c) the action executor, (d) the memory module, and (e) the direction and content of information passing between each pair of components.
+3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning — do not just restate the ToT paper's claims.
+
+***
+
+| SELF-CHECK BEFORE PROCEEDING |
+| :-- |
+| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain AgentExecutor documentation and re-watch Video 1 before taking the quiz — LO 3 (component identification and information flow) accounts for 3 of the 15 quiz questions. |
+
+| WHAT TO SUBMIT |
+| :-- |
+| No submission required for Unit 1. The three self-check responses are for your personal use only. However: retain your diagram from Self-Check Prompt 2 — you will use it as a reference artifact in Unit 3's lab. |
+
 
 </details>
 
