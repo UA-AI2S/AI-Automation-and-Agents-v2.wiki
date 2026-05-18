@@ -67,7 +67,17 @@ These activities ensure core vocabulary is encoded deeply enough to support the 
 
 **Activity 2a — Illustrated AI Glossary Completion (15 min, before the quiz)**
 
-Complete the provided 25-term glossary template in the LMS. Each entry has three cells: (1) a formal definition (from the readings), (2) a definition in your own words, and (3) one example from your work or studies. Terms: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, multi-agent system, LLM, context window, vector database, embedding, memory, RLHF, prompt injection, n8n, LangChain, LangGraph, CrewAI, Ollama, Cowork, Claude Code, workflow, artifact. Submit it before beginning the quiz; you will receive the model glossary after submission.
+Complete the provided 25-term glossary template in the LMS. Each entry has three cells: (1) a formal definition (from the readings), (2) a definition in your own words, and (3) one example from your work or studies. Here is the list of terms: 
+
+| Core Architecture | Memory and Data | Platforms and Tools | Safety and Governance |
+|---|---|---|---|
+| agent | context window | n8n | sandbox |
+| pipeline | vector database | LangChain | prompt injection |
+| trigger | embedding | LangGraph | RHLF |
+| tool call | memory | CrewAI | workflow |
+| orchestration | RAG | Ollama | |
+| multi-agent system | MCP | Claude Cowork | |
+| LLM | artifact | Claude Code | |
 
 **Activity 2b — Module 1 Concept Quiz (15 auto-graded questions)**
 
@@ -88,15 +98,15 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 
 ***
 
-## Unit 3:   Guided Lab Exercise — Claude Desktop and Ollama Orientation
+## Unit 3: Guided Lab Exercise — Claude Desktop and Ollama Orientation
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 1.3 (primary), LO 1.4 (primary)
 
 
 Unit 3 provides the course’s first hands-on experience. The two labs are sequenced to build
 intuition progressively: 
-* Lab A introduces a non-technical interface (Claude Desktop / n8n) and reinforces the concept of delegating a structured task to an AI system; 
-* Lab B introduces a local LLM (Ollama) and requires systematic observation of its behavior, developing
+* [Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) introduces a non-technical interface (Claude Desktop / n8n) and reinforces the concept of delegating a structured task to an AI system; 
+* [Lab B](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-B) introduces a local LLM (Ollama) and requires systematic observation of its behavior, developing
 the critical “Know AI” literacy competency: understanding LLM capabilities and limitations before
 working with agent frameworks in later modules. 
 
