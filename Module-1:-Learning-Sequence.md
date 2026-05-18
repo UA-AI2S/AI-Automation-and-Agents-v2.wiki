@@ -32,10 +32,10 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 - Ng, D. T. K., et al. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041. [Read the abstract and Section 3 on the four-pillar model (Know, Use, Evaluate, Create); approximately 6 pages.]
 - [Syllabus v2.0 Automation Landscape Overview](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf): covers the no-code, low-code, and code-first paradigms, with tool examples and comparison criteria.
 
-**Curated Video Content (2 videos, ~45 min combined)**
+**Curated Video Content (2 videos, ~32 min combined)**
 
-- "What are AI Agents?" — freeCodeCamp YouTube Channel (~25–30 min). Covers agent architecture, tool use, and the automation stack with accessible, application-oriented explanations. A structured note-taking template is provided in the LMS.
-- "AI Agents Explained" (or an equivalent Fireship automation-landscape overview; ~15–20 min). Provides a visual map of the automation ecosystem, from IFTTT/Zapier (no-code) through LangChain (low-code) to custom agent frameworks. Add five entries from Activity 4 to your note-taking template.
+- "[What are AI Agents?](https://www.youtube.com/watch?v=F8NKVhkZZWI)" - IBM Technology (~12 min). Covers agentic architecture concepts, components, logic and abilities that agentic systems have.
+- "[AI Agent Fundamentals](https://www.youtube.com/watch?v=GScUjc-A4yE)" - codebasics  (~20 min). Provides examples from which the video explains the framework of Agentic AI. Covers key concepts such as ReAct, multi-agent and multi-modal systems, introduces framework building systems such as Zapier, n8n and LangChain giving examples throughout the video.
 
 **Metacognitive Self-Check Prompts (ungraded — complete before Unit 2)**
 
