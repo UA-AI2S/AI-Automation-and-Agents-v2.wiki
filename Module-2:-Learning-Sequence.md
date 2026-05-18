@@ -92,15 +92,11 @@ methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/35608
    * Read: Section 3 (A Formal Description of Prompting) and Section 4 (Prompt Engineering). Focus on the four-component prompt architecture (instruction, context, input indicator, output indicator) and how each component influences model behavior.
    * Extract: How does Liu et al.'s four-component taxonomy map to the system prompt, tool description, few-shot examples, and output parser components of the AgentExecutor? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
 
+***
 
->[!TIP]
-> The most productive reading strategy for primary sources is what researchers call 'targeted extraction': before opening the paper, write
-> down the three questions you need the paper to
-> answer. Then read to answer those questions, not to understand every paragraph. For
-> Readings 1–4, your three questions should always be: (1) What is the structural mechanism?
-> (2) What task class is it designed for? (3) What is the primary failure mode or cost? If you
-> finish a paper without being able to answer all three, re-read the introduction and conclusion before proceeding.
->
+| HINT |
+| :-- |
+| The most productive reading strategy for primary sources is what researchers call 'targeted extraction': before opening the paper, write down the three questions you need the paper to answer. Then read to answer those questions, not to understand every paragraph. For Readings 1–4, your three questions should always be: (1) What is the structural mechanism? (2) What task class is it designed for? (3) What is the primary failure mode or cost? If you finish a paper without being able to answer all three, re-read the introduction and conclusion before proceeding. |
 
 ***
 
@@ -253,10 +249,11 @@ from memory before reading the explanatory note.
 | **Model answer (full credit):** <br>
 | *'CoT produces a sequence of reasoning steps entirely from the LLM's parametric knowledge — it cannot retrieve external information because it has no mechanism for tool invocation. ReAct extends CoT by interleaving reasoning steps with Action calls to external tools (e.g., a web search API), with the tool's output fed back as an Observation before the next reasoning step.' Full credit requires identifying both the limitation and the structural addition.* | 
 
+***
+
 | HINT |
 | :-- |
 | If you score below 80% on your first attempt, do not immediately re-take the quiz. Instead: read the explanatory feedback carefully for every question you missed, identify which reading the explanation cites, return to that reading for 10–15 minutes, and then retake. Random re-taking without targeted re-reading produces minimal score improvement and no conceptual retention. |
-
 
 | WHAT TO SUBMIT |
 | :-- |
