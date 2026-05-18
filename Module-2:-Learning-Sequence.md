@@ -396,11 +396,6 @@ demonstrations are ignored by the agent.
 | WHAT TO SUBMIT |
 | :-- |
 | * Agent Instruction Log: a markdown document with four labeled sections (Step 1 / Step 2 / Step 3 / Step 4), each containing the observations, decisions, and reflections specified in that step's Actions list. Minimum length: 400 words across all sections. Submit via the LMS as Module_Portfolio_Unit3_[YourName].md. |
-
-
-| DELIVERABLE: Guided Lab Submission |
-| :-- |
-| Submit the completed Colab notebook (.ipynb) with all cells executed and output visible, plus the partially completed Agent Instruction Log (template provided). This submission is formative — ungraded but required to unlock Unit 4. Instructor feedback is provided via automated rubric within 24 hours. |
 | * Unit 3 Colab Notebook: submit the .ipynb file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: Module2_Unit3_Lab_[YourName].ipynb.|
 Both artifacts become permanent entries in your Module Portfolio. The portfolio is submitted at the end of the module and counts as 30% of your module grade. The grading criterion for the Agent Instruction Log is analytical specificity: entries that describe what happened ('the agent called DuckDuckGo') without explaining why ('because the tool description specified web search for factual retrieval') receive partial credit.|
 
@@ -409,67 +404,219 @@ Both artifacts become permanent entries in your Module Portfolio. The portfolio 
 
 ***
 
-## Unit 4: Hands-On Project — Reasoning Agent Portfolio Build
+## Unit 4: Hands-On Project 
 
 **Duration:** 2.5 hours | **Learning Objectives:** LO 5 (complete), LO 6, LO 9 (draft initiation)
 
-The Hands-On Project is the experiential core of Module 2. Learners apply all concepts from Units
-1–3 to build two interconnected technical artifacts and initiate the module's summative capstone
-document. This three-task structure embodies the Active Experimentation phase of the
-experiential learning cycle: learners make real design decisions — not simulations — that have
-observable consequences in running code. All artifacts become permanent entries in the Module
-Portfolio, to be extended in subsequent modules in response to evolving course concepts.
+**Unit 4: Open-Design Implementation — Prompt Engineering, LangGraph, and Design Brief**
+
+Unit 4 is the module's experiential core. Unlike Unit 3 — where all design decisions were specified
+by the lab task sheet — Unit 4 requires you to make real architectural choices with observable
+consequences. You will produce three distinct artifacts across three tasks, and the quality of your
+artifacts will be determined by the quality of your design decisions, not the volume of your code.
+Begin with Task 1. Do not skip to Task 3 to work on the design brief before completing Tasks 1
+and 2 — the brief's content depends on empirical insights you will only discover through Tasks 1
+and 2.
 
 <details>
   <summary>Click to expand</summary>
 
-**Task 1 — Complete Prompt Engineering Suite (~60 min | LO 5)**
+### Task 1 — Complete Prompt Engineering Suite (~60 min | LO 5)
 
-Design and iteratively test a full set of prompt components for a defined agent task of your
-choosing:
-* System-level instruction (minimum 150 words): specify agent role, behavioral
-constraints, output format, and at least one explicit ethical boundary
-* Tool descriptions for at least two tools: each description must be semantically
-unambiguous, specifying the tool's purpose, input type, output type, and failure
-conditions
-* Minimum one few-shot demonstration: a complete Thought/Action/Observation example
-that illustrates the desired reasoning pattern
-* Iterative testing: run the suite with 4 distinct task inputs; document prompt changes
-between iterations and their behavioral effects in the Agent Instruction Log
-* Deliverable: Prompt Template Document — structured markdown or PDF with version
-notes (submitted as part of Module Portfolio)
+Design and iteratively test a complete prompt engineering suite for an agent task of your own
+choosing. The domain is yours to select — choose a task you find genuinely interesting, because
+the quality of your iterative testing depends on your ability to evaluate the agent's outputs critically.
+Examples: a legal document review assistant, a scientific literature summarizer, a competitive
+analysis agent, a customer support routing agent. Do not choose a domain so narrow that you
+can only construct one test prompt.
 
-**Task 2 — LangGraph Stateful Workflow (~75 min | LO 6)**
+#### Step 1a System-Level Instruction Design [~20 minutes]
 
-Using the provided LangGraph Colab starter notebook, construct a stateful agent workflow
-meeting the following minimum specifications:
-* Define a state schema with at least three typed fields (e.g., query: str, tool_output: dict,
-decision: str)
-* Implement at least two processing nodes with distinct responsibilities
-* Add one conditional routing edge whose branching logic is programmatically determined
-by the content or metadata of a preceding tool output — not by a hard-coded constant
-* Compile the graph and execute on a test input, verifying that state transitions occur
-correctly
-* Deliverable: LangGraph workflow code (.py or .ipynb) with execution screenshot
-showing state transitions (submitted as part of Module Portfolio)
+Write a system instruction of minimum 150 words that specifies:
 
-**Task 3 — Architectural Specification Brief: Draft Initiation (~35 min | LO 9)**
+* Agent Role: the professional identity and expertise the agent should project (e.g., 'You
+are a senior legal analyst specializing in contract review...')
+* Behavioral Constraints: at least two explicit prohibitions (e.g., 'Do not provide legal
+advice. Do not speculate about facts not present in the provided document.')
+* Output Format: a specific required structure for the Final Answer (section headers,
+word count constraints, citation format, confidence levels, or similar)
+* Ethical Boundary: at least one explicit statement of what the agent must never do,
+grounded in potential harm to users (e.g., 'Never recommend specific financial products
+— provide information only')
 
-Begin the summative capstone document by completing the structured outline template provided
-in the LMS. The brief will be refined after Unit 6 peer review and submitted as the module's primary
-summative assessment.
-* Identify your target domain-specific agent application (e.g., legal document review
-assistant, scientific literature summarizer, customer support router)
-* Specify the reasoning architecture you intend to implement and provide a preliminary two-sentence justification referencing at least one course reading
-* List your proposed tool set with one-sentence descriptions for each tool
-* Identify the single most significant architectural trade-off you anticipate
-* Deliverable: One-page Brief Outline — submitted with Portfolio; refined after Unit 6 peer review
+Record the full text of your system instruction in your Agent Instruction Log under 'Unit 4 —
+Task 1 — System Instruction v1'.
 
-| PORTFOLIO SUBMISSION: Module 2 Hands-On Project |
+#### Step 1b Tool Description Engineering [~15 minutes]
+
+Write tool descriptions for at least two tools appropriate to your chosen domain. Each description must be semantically unambiguous and must specify:
+* Purpose: one sentence stating what the tool does and in what context to use it
+* Input Type: the exact data type and format the tool expects (e.g., 'a plain English
+search query of maximum 10 words')
+* Output Type: what the tool returns and in what format
+* Failure Conditions: at least one condition under which the tool will return an error and
+how the agent should respond
+* Scope Boundary: a 'Do not use this tool for...' clause that prevents over-invocation (this
+is critical for correct multi-tool selection)
+
+Record both tool descriptions in your Agent Instruction Log under 'Unit 4 — Task 1 — Tool
+Descriptions v1'.
+
+#### Step 1c Few-Shot Demonstration and Iterative Testing [~25 minutes]
+
+Write one complete few-shot demonstration: a Thought → Action → Action Input →
+Observation → Thought → Final Answer sequence that illustrates the reasoning pattern you
+want the agent to exhibit. The demonstration must use a task from your chosen domain but
+must differ from any of your four test prompts.
+
+Run the complete prompt suite (system instruction + tool descriptions + few-shot) on four
+distinct task inputs that vary in complexity and information source requirements. For each test
+run, record in your Agent Instruction Log:
+* Test Input: the exact prompt text
+* Agent Output: the key elements of the reasoning trace (not the full trace — summarize
+the tool invocations and Final Answer)
+* Evaluation: did the agent satisfy all output format requirements? Did it respect the
+ethical boundary? Did it invoke the expected tool(s)?
+* Revision: what one change to the system instruction or tool description did you make
+after this test, and why?
+
+| HINT |
 | :-- |
-| The combined deliverable — Multi-Tool Agent Code + LangGraph Workflow + Prompt Template Document + Brief Outline — constitutes the Module 2 Portfolio Submission (graded summative, 50% of module grade, together with the completed Architectural Specification Brief submitted after Unit 6). Free-tier learners may substitute Ollama + n8n Community Edition for any OpenAI API dependency. |
+| Iteration is the point of Task 1. A prompt engineering suite that produces perfect outputs on the first test run has not been tested — it has only been confirmed on a single input. Design your four test inputs to include at least one adversarial case (a query that could tempt the agent to violate its ethical boundary) and one edge case (a query that requires both tools simultaneously). These are the test inputs that reveal whether your tool descriptions are unambiguous. |
+
+***
+
+### TASK 2 — LangGraph Stateful Workflow [~75 minutes · LO 6]
+
+Using the provided LangGraph Colab starter notebook (pinned in LMS under 'Module 2 Lab
+Resources — LangGraph Starter'), construct a stateful agent workflow that implements
+conditional routing. This is a more technically demanding task than Unit 3's lab: LangGraph
+requires explicit state schema definition, node function design, and graph compilation. Read the
+pre-annotated starter notebook in full before writing any code.
+
+#### Step 2a State Schema and Node Design [~30 minutes]
+
+Define a TypedDict state schema with at minimum three typed fields. Your schema should
+represent the state of an agent performing a task in your chosen domain from Task 1 (or a related domain). Examples:
+
+* For a research assistant: {'query': str, 'search_results': list, 'analysis': str, 'confidence':
+float, 'route_decision': str}
+* For a customer support router: {'issue': str, 'category': str, 'tool_output': dict,
+'requires_human': bool, 'response': str}
+
+Implement at minimum two processing nodes (Python functions that receive and return the state dict):
+* Node 1 — Information Gathering: calls an external tool or simulates retrieval; updates
+at least one state field with the result
+* Node 2 — Analysis or Routing: reads the output of Node 1 from the state and performs
+some processing or decision-making
+
+Record your state schema definition and a description of each node's responsibility in your
+Agent Instruction Log under 'Unit 4 — Task 2 — Design Decisions'.
+
+#### Step 2b Conditional Routing Edge and Graph Compilation [~30 minutes]
+
+Add one conditional routing edge whose branching logic is determined programmatically by
+the content of a preceding state field — not by a hard-coded constant. The condition must be
+meaningful: it should route the workflow to different downstream nodes based on a genuine
+criterion derived from the agent's processing.
+
+Examples of valid conditional routing:
+
+* Route to a 'High Confidence Response' node if state['confidence'] >= 0.8, otherwise
+route to a 'Clarification Request' node
+* Route to a 'Human Escalation' node if state['requires_human'] == True, otherwise to an
+'Automated Response' node
+* Route to a 'Web Search' node if state['category'] == 'factual', or to a 'Policy Lookup'
+node if state['category'] == 'procedural'
+
+Compile the graph using graph.compile() and run it on a test input that exercises the
+conditional branching — meaning: your test input must be designed to trigger the condition,
+not always follow the same path.
+
+#### Step 2c Execution Verification and State Trace Recording [~15 minutes]
+
+Execute the compiled graph on two test inputs: one that follows the 'true' branch of your
+conditional edge, and one that follows the 'false' branch. For each execution:
+* Take a screenshot of the Colab cell output showing the state after each node's
+execution (the state dict values at each step)
+* Confirm that the conditional edge routes correctly for each test input by comparing the
+state's route_decision (or equivalent) field against the expected branch
+* In your Agent Instruction Log, write two sentences explaining why your conditional
+routing criterion is meaningful for your domain — what real problem does it solve?
+
+**Verification Checkpoint:**
+Your compiled graph must produce different execution paths for the two test inputs. If both
+inputs always follow the same branch, your condition is not being evaluated correctly — check
+that the condition function reads from the state dict and returns the correct routing key
+('true'/'false' or the node name strings as specified in the LangGraph documentation).
+
+| HINT |
+| :-- |
+| The most common LangGraph error for first-time users is defining node functions that modify the state dict in place rather than returning new dict or partial update. LangGraph node functions must return a dict of the state fields they are updating — they do not mutate the state directly. If your state fields are not changing between nodes, check that your node functions end with 'return {"field_name": updated_value}' rather than 'state["field_name"] = updated_value'. |
+
+***
+
+### TASK 3 — Architectural Specification Brief: Draft Initiation [~35 minutes · LO 9 initiation]
+
+Begin the module's summative capstone document using the Architectural Specification Brief
+Outline Template provided in the LMS. This draft is not the final submission — it will be refined
+after peer review in Unit 6. The purpose of this draft is to commit your initial design thinking to
+writing so that peer reviewers have substantive content to engage with. A brief outline that says
+'I will analyze this later' has no value for peer review and will receive no peer feedback.
+
+### Step 3a Brief Outline Completion [~35 minutes]
+
+Complete the four-section outline template in the LMS. Each section requires specific,
+justified content:
+
+**Section 1 — Target Domain Agent Application**
+
+* State the specific application (not just the domain). Not: 'a legal assistant'. Yes: 'an
+agent that reviews employment contracts for non-compete clause enforceability under
+California law'.
+* Identify the intended user and use context: who will interact with this agent, in what
+professional setting, and with what prior AI literacy level?
+
+**Section 2 — Reasoning Architecture Selection with Preliminary Justification**
+
+* Specify one of the four Module 2 paradigms (CoT, ReAct, ToT, LATS). Do not say 'I
+haven't decided' — commit to a choice with a preliminary justification, even if you
+expect to revise it after peer feedback.
+* Provide a two-sentence justification that references at least one assigned reading.
+Example: 'I selected ReAct because the task requires retrieval of real-time contract
+precedents from legal databases, which requires tool invocation at each reasoning
+step. As Yao et al. (2022) demonstrate, ReAct outperforms CoT on tasks requiring
+external information lookup because...'
+
+**Section 3 — Proposed Tool Set**
+
+* List at minimum two tools with one-sentence descriptions each. Include: the tool name,
+what external system it connects to, and the type of input it accepts.
+* Identify one tool whose description you anticipate needing to iterate on — based on
+your Task 1 experience — and explain why.
+
+**Section 4 — Primary Architectural Trade-Off**
+
+* Identify the single most significant trade-off you are accepting with your design choices.
+A trade-off involves two competing properties — not just a limitation. Example: 'By
+selecting ReAct over ToT, I prioritize lower token cost and faster inference time,
+accepting a lower ceiling on reasoning depth for multi-hypothesis tasks. This is
+appropriate given the intended deployment in a high-volume commercial context where
+inference cost is a primary constraint.'
+
+| HINT |
+| :-- |
+| The most common Task 3 error is describing what the agent will do rather than why the architecture is appropriate for it. 'The agent will retrieve legal documents and analyze them for compliance issues' describes a capability. 'ReAct is more appropriate than CoT for this agent because compliance analysis requires iterative retrieval — each retrieved document may reveal a new clause requiring a subsequent targeted search — which CoT cannot support because it has no mechanism for tool invocation' describes an architectural justification. The rubric rewards the latter. |
+
+| WHAT TO SUBMIT |
+| :-- |
+| * Prompt Template Document: a markdown or PDF file containing your final system instruction (all versions with change notes), tool descriptions (all versions with change notes), and the few-shot demonstration. Filename: Module2_Unit4_PromptSuite_[YourName].md. Submit as part of Module Portfolio. |
+| * LangGraph Workflow Notebook: the .ipynb file with all completed cells executed and output visible. Include two screenshots showing divergent execution paths through the conditional edge. Filename: Module2_Unit4_LangGraph_[YourName].ipynb. Submit as part of Module Portfolio. |
+| * Architectural Specification Brief Outline: the completed four-section outline using the LMS template. Submitted directly in the LMS assignment portal (separate from the Portfolio zip). This draft is submitted to the peer review pool for Unit 6. |
+| * Agent Instruction Log update: Unit 4 sections (Task 1a–1c, Task 2 design decisions, Task 2c reflection) must be complete before submitting. These are part of the Portfolio. |
 
 </details>
+
 
 ***
 
@@ -477,31 +624,59 @@ assistant, scientific literature summarizer, customer support router)
 
 **Duration:** 1.0 hour | **Learning Objectives:** LO 7, LO 8
 
-Unit 5 develops critical evaluative capacity through two structured analytical tasks. Part A trains
-the metacognitive monitoring skill central to self-regulated learning  —
-students apply evaluative standards to an agent's reasoning process, directly analogous to
-monitoring their own thinking. Part B introduces empirical benchmarking methodology, developing
-the evidence-based judgment that distinguishes principled architectural choice from arbitrary tool
-preference.
+**Unit 5: Critical Evaluation — Trace Annotation and Benchmark Analysis**
+
+Unit 5 shifts the cognitive demand from building to critically evaluating. The two analytical tasks
+below — trace annotation and benchmark reflection — develop the evaluative judgment that
+distinguishes a practitioner who can build an agent from one who can assess whether a given
+agent design is appropriate, high-quality, and fit for a specified deployment context. Both tasks
+require you to apply structured rubrics to provided materials, which means the quality of your
+analysis is judged against the rubric dimensions — not against your opinion of the agent's
+usefulness.
+
+
 
 <details>
   <summary>Click to expand</summary>
 
-**Part A — Annotated Trace Exercise (30 min | LO 7)**
+### Part A — Annotated Trace Exercise (30 min | LO 7)
 
-Learners receive a module-provided defective agent reasoning trace (5–8 reasoning steps,
-submitted as a formatted plain-text file in the LMS). The trace deliberately contains multiple
-categories of deficiency across the four evaluation dimensions.
-* Annotate each trace step using the provided four-dimension rubric: (1) logical
-coherence, (2) tool appropriateness, (3) reasoning efficiency, (4) termination quality.
-Score each step on a 1–4 scale with a one-sentence written justification.
-* Identify at minimum three distinct deficiencies, each classified by dimension and labeled
-with the trace step number.
-* Propose a specific, actionable remediation strategy for each deficiency — not a general
-principle, but a concrete modification to the agent's instruction, tool description, or loop
-configuration.
-* Deliverable: Completed Annotated Trace Worksheet (provided template, submitted as
-formative — ungraded but peer-reviewed in Unit 6)
+The Defective Trace artifact is a pre-generated agent reasoning trace of 5–8 steps, provided in
+the LMS under 'Module 2 Case Study Materials'. The trace was generated by a real LangChain
+ReAct agent on a multi-step research and computation task. It contains at minimum three
+deliberate deficiencies distributed across the four evaluation dimensions. Download the trace file
+before beginning this task. Do not attempt to run the trace yourself — your task is to evaluate it,
+not to reproduce it.
+
+#### Step A1 Download and Read the Full Trace [~5 minutes]
+
+Read the entire trace from Step 1 to the Final Answer before annotating any individual step.
+Resist the impulse to annotate as you read the first time — first-read annotations are typically
+fixated on the first problem encountered and miss the systemic patterns that are more
+analytically significant.
+
+As you read the full trace, write down in your own notes (not yet in the worksheet): (a) your
+hypothesis for what the agent was trying to do; (b) where the agent's behavior seemed
+unexpected; (c) whether the Final Answer appears correct — and if so, does the reasoning
+that led to it appear sound?
+
+#### Step A2 Rubric Annotation — Four Dimensions [~20 minutes]
+
+Using the Annotated Trace Worksheet template (downloadable from LMS), annotate each
+reasoning step of the provided trace on the four-dimension rubric below. For each step, assign
+a score from 1–4 and write a one-sentence justification that references a specific element of
+the trace text — not a general principle.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RubricAnotation-4Dim.png" width=700>
+
+In addition to per-step scoring, you must identify at minimum three distinct deficiencies. A deficiency is a specific deviation from the expected behavior for that dimension. Each deficiency must be:
+* Labelled with the trace step number (e.g., 'Step 4 -- Tool Appropriateness')
+* Classified by dimension (one of the four above)
+* Described with a one-sentence explanation of what the agent did versus what it should
+have done
+
+
+
 
 
 **Part B — Benchmark Reflection Report (30 min | LO 8)**
