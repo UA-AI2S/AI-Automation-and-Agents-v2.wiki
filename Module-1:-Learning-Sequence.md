@@ -117,7 +117,7 @@ learners attempt the steps independently.
   <summary>Click to expand</summary>
 
 
-**Lab A — Claude Desktop Orientation (~60 min | LO 3)**
+**[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) — Claude Desktop Orientation (~60 min | LO 3)**
 
 Step-by-step guided lab with a provided checklist. An instructor-recorded walkthrough video is
 available for each step. Watch each segment before completing the step independently.
@@ -139,7 +139,7 @@ Lab Log Deliverable (formative): Paste all four screenshots into the provided La
 and complete the 'What I observed' field for each step. Submit to the LMS to unlock Unit 4.
 
 
-**Lab B — Ollama Local Model Setup and Observation (~60 min | LO 1.4)**
+**[Lab B](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-B) — Ollama Local Model Setup and Observation (~60 min | LO 1.4)**
 
 Step-by-step guided lab building intuition for LLM capabilities and limitations before learners work
 with agent frameworks in later modules.
