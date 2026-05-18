@@ -45,7 +45,7 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 
 **Curated Resources**
 
-- [LangChain: Introduction to Agents](http://python.langchain.com/docs/concepts/agents)] (a foundational reference used throughout the course)
+- [LangChain: Introduction to Agents](http://python.langchain.com/docs/concepts/agents) (a foundational reference used throughout the course)
 - [Ollama](http://ollama.com/) (enables free local model experimentation without a paid API subscription)
 - [n8n Official Documentation](http://docs.n8n.io) (a free, self-hostable workflow automation platform introduced in Module 2)
 - [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp) (accessible, rigorous introductions to AI concepts)
@@ -278,7 +278,7 @@ reflective observation and abstract conceptualization after Units 3–5's concre
   <summary>Click to expand</summary>
 
 
-| Discusion Forum Prompt |
+| Discussion Forum Prompt |
 | :-- |
 | Describe one workflow from your Workflow Audit that surprised you — either because it turned out to be a better automation candidate than you expected, or a worse one. What specifically made the difference? Reference at least one course concept from Module 1 in your post (e.g., rule-based specification, consequence severity, automation paradigm, agent loop, blast radius). Reply to at least one classmate's post by asking a clarifying question or offering an alternative assessment of their workflow's automation potential. Posts become visible to all learners after your initial submission (to prevent anchoring bias). |
 
@@ -306,7 +306,7 @@ course.
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 05/13/2026 (M. Cosi)
+Updated: 05/18/2026 (M. Cosi)
 
 <!-- 
 HOLD
