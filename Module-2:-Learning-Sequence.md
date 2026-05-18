@@ -770,36 +770,92 @@ not a generic statement that 'benchmarks are limited'.
 
 ***
 
-## Unit 6: Peer Discussion and Capstone Submission
+## Unit 6: Peer Discussion and Capstone
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 9 (peer review of brief outline)
 
-Unit 6 instantiates the Social Presence component of the Community of Inquiry framework: asynchronous peer exchange creates a connected learning community in which learners are not isolated in their self-paced work but benefit from the diverse
-analytical perspectives of their cohort. The discussion prompt is designed to surface genuine
-intellectual disagreement about architectural trade-offs, ensuring that peer exchanges produce
-substantive learning rather than social validation.
+**Unit 6: Peer Synthesis and Final Capstone Submission**
+
+Unit 6 has two components that are separable but related. The Peer Discussion is a structured
+asynchronous exchange designed to surface genuine intellectual disagreement about
+architectural trade-offs — it is not a forum for social validation or generic encouragement. The
+Architectural Specification Brief Final Submission is the module's primary summative artifact and
+should reflect both your independent design thinking from Unit 4 and the specific insights you
+gained from peer exchange in this unit.
 
 <details>
   <summary>Click to expand</summary>
 
-| Discussion Prompt |
+### COMPONENT A — Peer Discussion [30 minutes · L2–L4]
+
+** Discussion Prompt**
+| DISCUSSION PROMPT — ARCHITECTURAL TRADE-OFFS IN AGENT DESIGN |
 | :-- |
-| Post your Architectural Specification Brief outline from Unit 4, Task 3. In your initial post, address two specific points: (1) the reasoning architecture you selected and the single most compelling justification for that choice relative to at least one alternative architecture; and (2) the trade-off you found most difficult to resolve in your design. In your reply to at least one classmate, provide a specific, substantive observation — either questioning an assumption embedded in their architecture choice or identifying a deployment constraint they may not have considered. Generic encouragement does not constitute an acceptable response. |
+| Post an initial response of 150–200 words addressing the following question: **'Based on your Unit 4 implementation experience and the Unit 5 benchmark data, under what conditions — defined in terms of specific task characteristics, not general preferences — would you select ReAct over Tree of Thoughts? Identify one condition where you would make the opposite choice, and explain the architectural reasoning for each decision.'**<br> |
+| Your initial post must: (1) state your position in the first sentence; (2) reference at least one specific result from the Unit 5 benchmark data to support your claim; (3) identify the specific task characteristic (not the domain) that drives your recommendation; (4) acknowledge onecase where your recommendation would reverse, and explain why. |
 
-**Summative Capstone: Architectural Specification Brief (Final Submission)**
+**Response Requirements**
 
-Following peer feedback, complete and submit the full Architectural Specification Brief as the final
-summative artifact of Module 2 (minimum 500 words). Incorporate at least two specific insights
-from peer review into the final submission, identified explicitly in a brief reflection paragraph
-appended to the document.
+After posting your initial response, reply to at minimum two peers' posts with substantive
+engagement. Substantive engagement means all three of the following:
+* Reference a specific claim in your peer's post by quoting or paraphrasing it (do not just say
+'I agree with your point about ReAct')
+* Provide either: (a) an evidence-based extension of their argument ('Your claim about ToT
+for strategic planning is supported by the benchmark result for T7, which also shows...');
+OR (b) an evidence-based challenge ('I read your condition differently — the benchmark
+shows that ReAct actually outperforms ToT on T5, which is a planning task, because...')
+* Formulate a follow-up question that your peer could use to refine or stress-test their
+argument ('How would your recommendation change if the deployment context had a strict
+3-second latency budget per query?')
 
-| GRADING RUBRIC — Architectural Specification Brief (30% of module grade) |
+| HINT |
 | :-- |
-| - Reasoning architecture justification (25%): evidence-based rationale citing course literature |
-| - Tool set design and description quality (25%): precision, semantic completeness, error-case specification |
-| - Memory and state management strategy (20%): appropriate memory type(s) identified and justified |
-| - Trade-off analysis and deployment context (20%): at least two trade-offs explicitly acknowledged with deployment rationale |
-| - Writing quality and peer feedback integration (10%): clarity, academic register, explicit incorporation of peer review |
+| Genuine intellectual disagreement is the highest-value outcome of peer discussion in a self-paced course. If you agree completely with a peer's post, look more carefully — either they have made an implicit assumption you would not make, or they have over-generalized from the benchmark data to a broader claim. Challenge the assumption or the generalization constructively. Posts that only agree and add examples do not meet the substantive engagement standard.|
+
+**Trace Worksheet Peer Review**
+
+In addition to the discussion post, you will receive one peer's Annotated Trace Worksheet from
+Unit 5 for review. Review their worksheet using the following structured criteria:
+* Diagnosis Validity: did your peer correctly identify the deficiency as a tool appropriateness
+problem (vs. a coherence or efficiency problem)? If not, explain your alternative
+classification and your reasoning.
+* Remediation Specificity: is each proposed remediation concrete and actionable, or does it
+remain at the level of a general principle? Quote the specific remediation and assess it.
+* Missed Deficiency: identify one deficiency your peer did not annotate. Describe it using the
+four-dimension rubric vocabulary.
+
+Submit your trace worksheet review as a reply within the Unit 6 Peer Review thread in the LMS.
+Minimum 100 words.
+
+### COMPONENT B — Architectural Specification Brief: Final Submission [50% of module grade]
+
+Submit the complete and final version of your Architectural Specification Brief. This is the primary
+summative artifact for Module 2. It integrates all learning from Units 1–6 and requires you to
+demonstrate: (1) mastery of the four reasoning paradigm distinctions (LO 1); (2) principled
+architectural selection grounded in task analysis (LOs 1, 8); (3) tool design at the level of semantic
+precision (LOs 4, 5); (4) memory and state management strategy (LO 6); and (5) evidence-based
+trade-off analysis (LO 8, 9).
+
+**Brief Specifications**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ArchitecturalSpecificationBrief.png" width=700>
+
+**Grading Rubric -- Architectural Specification Brief
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/GradingRubric-ArchitecturalSpecificationBrief.png" width=800>
+
+| HINT |
+| :-- |
+| The single most differentiating criterion between a Distinguished and Proficient brief is the trade-off analysis. A trade-off is not a limitation ('ReAct is limited because it cannot backtrack'). A trade-off is a deliberate choice that accepts a cost in exchange for a benefit in a specific context ('By choosing ReAct over ToT, I accept a lower ceiling on reasoning depth in exchange for approximately 60–70% lower token cost per episode — as supported by the Unit 5 benchmark results for tasks T4 and T8 — which is appropriate because my deployment context processes 50,000 queries per day and inference cost is a primary operational constraint'). Quantify where possible. Cite the benchmark data you analyzed in Unit 5. |
+
+
+| WHAT TO SUBMIT |
+| :-- |
+| * Discussion Initial Post: submitted in LMS Peer Discussion thread (Unit 6). 150–200 words. Due before the reply deadline. |
+| * Two Peer Replies: each ≥100 words, substantive engagement as specified above. Due by the module deadline. |
+| * Trace Worksheet Peer Review: submitted as a reply in the Unit 6 Peer Review thread. ≥100 words covering the three review criteria above.|
+| * Architectural Specification Brief — Final Submission: PDF, ≥500 words, via LMS assignment portal. This is your primary summative artifact (50% of module grade).Filename: Module2_Brief_Final_[YourName].pdf. |
+| * Module Portfolio — Final Submission: a single ZIP archive containing: Module2_Unit3_Lab_[YourName].ipynb, Module_Portfolio_Unit3_[YourName].md (Agent Instruction Log), Module2_Unit4_PromptSuite_[YourName].md, Module2_Unit4_LangGraph_[YourName].ipynb, and the Unit 4 Agent Instruction Logsections. Submit via the LMS Portfolio portal. Portfolio counts as 30% of module grade. |
 
 
 </details>
@@ -807,4 +863,4 @@ appended to the document.
 ***
 
 Created: 05/13/2026 (C. Lizárraga) <br>
-Updated: 05/14/2026 (C. Lizárraga)
+Updated: 05/18/2026 (C. Lizárraga)
