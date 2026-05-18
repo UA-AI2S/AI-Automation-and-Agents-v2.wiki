@@ -699,7 +699,7 @@ reasoning."'
 | :-- |
 | Read the deficiency as a diagnostic symptom, not a judgment. Your job is not to say 'the agent is bad at reasoning' — it is to identify the architectural or prompt-level property that produced the symptom. Every symptom has a structural cause: a missing constraint, an ambiguous description, an unspecified termination condition, or a logical gap in the system prompt. Find the cause, and the remediation becomes straightforward. |
 
-
+***
 
 
 ### Part B — Benchmark Reflection Report (30 min | LO 8 |  20% of module grade) 
@@ -788,7 +788,7 @@ gained from peer exchange in this unit.
 
 ### COMPONENT A — Peer Discussion [30 minutes · L2–L4]
 
-** Discussion Prompt**
+**Discussion Prompt**
 | DISCUSSION PROMPT — ARCHITECTURAL TRADE-OFFS IN AGENT DESIGN |
 | :-- |
 | Post an initial response of 150–200 words addressing the following question: **'Based on your Unit 4 implementation experience and the Unit 5 benchmark data, under what conditions — defined in terms of specific task characteristics, not general preferences — would you select ReAct over Tree of Thoughts? Identify one condition where you would make the opposite choice, and explain the architectural reasoning for each decision.'**<br> |
@@ -827,6 +827,8 @@ four-dimension rubric vocabulary.
 Submit your trace worksheet review as a reply within the Unit 6 Peer Review thread in the LMS.
 Minimum 100 words.
 
+***
+
 ### COMPONENT B — Architectural Specification Brief: Final Submission [50% of module grade]
 
 Submit the complete and final version of your Architectural Specification Brief. This is the primary
@@ -840,7 +842,7 @@ trade-off analysis (LO 8, 9).
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ArchitecturalSpecificationBrief.png" width=700>
 
-**Grading Rubric -- Architectural Specification Brief
+**Grading Rubric -- Architectural Specification Brief**
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/GradingRubric-ArchitecturalSpecificationBrief.png" width=800>
 
