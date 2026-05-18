@@ -58,8 +58,6 @@ Before beginning any readings, complete the 12-question Diagnostic Knowledge Sur
 
 **Duration:** 0.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
-
-
 These activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
 
 <details>
@@ -102,7 +100,6 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 1.3 (primary), LO 1.4 (primary)
 
-
 Unit 3 provides the course’s first hands-on experience. The two labs are sequenced to build
 intuition progressively: 
 * [Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) introduces a non-technical interface (Claude Desktop / n8n) and reinforces the concept of delegating a structured task to an AI system; 
@@ -116,7 +113,6 @@ learners attempt the steps independently.
 <details>
   <summary>Click to expand</summary>
 
-
 **[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) — Claude Desktop Orientation (~60 min | LO 3)**
 
 Step-by-step guided lab with a provided checklist. An instructor-recorded walkthrough video is
@@ -126,14 +122,9 @@ available for each step. Watch each segment before completing the step independe
 Chat, Cowork, and Code tabs. Take a screenshot of the main interface with all three tabs visible.
 - Step 2 (15 min): Navigate to the Cowork tab. Grant folder access to the provided sample
 folder using the Connectors panel. Screenshot the folder access confirmation screen.
-- Step 3 (20 min): Submit the pre-written test instruction: 'List all .txt files in this folder and
-create a summary document named [[summary.md](http://summary.md/)](http://summary.md).' Review the output. Note what the
-agent did correctly and any unexpected behavior. Screenshot the output.
-- Step 4 (15 min): Submit one instruction of your own design to the Cowork tab — a
-simple file organization or document drafting task. Document the instruction you gave,
-what the agent produced, and one change you would make if you could revise the instruction.
-- Free-Tier Path: Substitute n8n Community Edition (cloud trial) for all Claude Desktop
-steps; the instructor-recorded walkthrough provides equivalent steps for n8n.
+- Step 3 (20 min): Submit the pre-written test instruction: 'List all `.txt` files in this folder and create a summary document named `summary.md`.' Review the output. Note what the agent did correctly and any unexpected behavior. Screenshot the output.
+- Step 4 (15 min): Submit one instruction of your own design to the Cowork tab — a simple file organization or document drafting task. Document the instruction you gave, what the agent produced, and one change you would make if you could revise the instruction.
+- Free-Tier Path: Substitute n8n Community Edition (cloud trial) for all Claude Desktop steps; the instructor-recorded walkthrough provides equivalent steps for n8n.
 
 Lab Log Deliverable (formative): Paste all four screenshots into the provided Lab Log template
 and complete the 'What I observed' field for each step. Submit to the LMS to unlock Unit 4.
@@ -143,21 +134,12 @@ and complete the 'What I observed' field for each step. Submit to the LMS to unl
 
 Step-by-step guided lab building intuition for LLM capabilities and limitations before learners work
 with agent frameworks in later modules.
-- Step 1 (20 min): Install Ollama on your local machine (macOS or Windows) following the
-provided checklist; run 'ollama pull llama3.2' to download the 3B-parameter model (free,
-no API key required). Screenshot the successful model installation confirmation.
-- Step 2 (10 min): Run Interaction 1 — a direct factual question about AI agents (e.g.,
-'What is the ReAct reasoning pattern?'). Complete the Model Behavior Observation
-form: What did you ask? What did the model return? Was the response accurate? What
+- Step 1 (20 min): Install Ollama on your local machine (macOS or Windows) following the provided checklist; run 'ollama pull llama3.2' to download the 3B-parameter model (free, no API key required). Screenshot the successful model installation confirmation.
+- Step 2 (10 min): Run Interaction 1 — a direct factual question about AI agents (e.g., 'What is the ReAct reasoning pattern?'). Complete the Model Behavior Observation form: What did you ask? What did the model return? Was the response accurate? What
 would an agent with web search access do differently here?
-- Step 3 (10 min): Run Interaction 2 — a multi-step reasoning prompt (e.g., 'Plan the steps
-needed to automate my weekly status report process'). Complete the Observation form.
-• Step 4 (10 min): Run Interaction 3 — a question where the model should acknowledge
-uncertainty (e.g., 'What are the current prices of LangChain API tokens?'). Complete the
-Observation form, noting specifically whether and how the model signals uncertainty.
-- Step 5 (10 min): Write a three-sentence synthesis: What is one thing a local LLM can do
-well without tool access? What is one critical thing it cannot do? How does this motivate
-the agent + tool architecture introduced in this course?
+- Step 3 (10 min): Run Interaction 2 — a multi-step reasoning prompt (e.g., 'Plan the steps needed to automate my weekly status report process'). Complete the Observation form.
+- Step 4 (10 min): Run Interaction 3 — a question where the model should acknowledge uncertainty (e.g., 'What are the current prices of LangChain API tokens?'). Complete the Observation form, noting specifically whether and how the model signals uncertainty.
+- Step 5 (10 min): Write a three-sentence synthesis: What is one thing a local LLM can do well without tool access? What is one critical thing it cannot do? How does this motivate the agent + tool architecture introduced in this course?
 
 | DELIVERABLE: Guided Lab Submission |
 | :-- |
@@ -171,27 +153,19 @@ the agent + tool architecture introduced in this course?
 
 **Duration:** 2.5 hours | **Learning Objectives:** LO 1.5 (primary), LO 1.6 (primary)
 
-
-The Workflow Audit is the primary graded deliverable of Module 1 and the foundational portfolio
-artifact of the entire course. Its importance cannot be overstated: every subsequent module’s
-Hands-On Project asks learners to return to one of these three workflows and attempt to automate
-it using that module’s tools. The quality and specificity of the workflows documented here
-determine the quality of all subsequent applied work. 
+The Workflow Audit is the primary graded deliverable of Module 1 and the foundational portfolio artifact of the entire course. Its importance cannot be overstated: every subsequent module’s Hands-On Project asks learners to return to one of these three workflows and attempt to automate
+it using that module’s tools. The quality and specificity of the workflows documented here determine the quality of all subsequent applied work. 
 
 <details>
   <summary>Click to expand</summary>
 
-
 **Preliminary Activity — Guided Workflow Mapping Exercise (~30 min)**
 
-Before creating your own workflow maps, work through the provided sample workflow scenario
-using the Workflow Mapping Template. The scenario: 'An administrative coordinator reviews
-incoming vendor invoices received by email, extracts key fields (vendor name, amount, due date),
-cross-references a shared spreadsheet to check for duplicate payments, and forwards approved
-invoices to the accounting team with a summary note.' Map this workflow — trigger, steps, tools,
-conditionals, output — using the step-by-step instructor annotations. The completed model map is
-revealed section-by-section after each step. Then annotate your map with preliminary automation
-potential scores. This serves as a scaffolded rehearsal for the Workflow Audit Project.
+Before creating your own workflow maps, work through the provided sample workflow scenario using the Workflow Mapping Template. The scenario: 
+
+*An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields (vendor name, amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note.*
+
+Map this workflow — trigger, steps, tools, conditionals, output — using the step-by-step instructor annotations. The completed model map is revealed section-by-section after each step. Then annotate your map with preliminary automation potential scores. This serves as a scaffolded rehearsal for the Workflow Audit Project.
 
 **Task 1 — Three Workflow Maps (~60 min | LO 1.5)**
 
@@ -233,14 +207,7 @@ Free-Tier Note: All three workflows must be from your own practice; no tool inst
 **Duration:** 1.0 hour | **Learning Objectives:** LO 1.7 (primary)
 
 
-Unit 5 builds analytical capacity through two structured activities. Part A operationalizes
-a concept mapping strategy at the evaluative level: the paradigm comparison
-diagram is not merely a knowledge-organization tool, but the evidentiary foundation for the written
-trade-off analysis that follows. Part B presents a real-world automation failure case, requiring
-learners to apply the assessment framework from Unit 4 retroactively — the analytical skill needed
-for Module 5's responsible AI audit capstone. Together, these activities develop higher-order
-evaluative judgment that distinguishes a practitioner who can follow a tutorial from one who can
-select and justify a platform choice for a novel organizational context.
+Unit 5 builds analytical capacity through two structured activities. Part A operationalizes a concept mapping strategy at the evaluative level: the paradigm comparison diagram is not merely a knowledge-organization tool, but the evidentiary foundation for the written trade-off analysis that follows. Part B presents a real-world automation failure case, requiring learners to apply the assessment framework from Unit 4 retroactively — the analytical skill needed for Module 5's responsible AI audit capstone. Together, these activities develop higher-order evaluative judgment that distinguishes a practitioner who can follow a tutorial from one who can select and justify a platform choice for a novel organizational context.
 
 <details>
   <summary>Click to expand</summary>
@@ -248,28 +215,19 @@ select and justify a platform choice for a novel organizational context.
 
 **Part A — Automation Paradigms Comparison Diagram (30 min | LO 1.7)**
 
-Complete the provided partially-filled comparison diagram. The diagram has three columns (No-
-Code, Low-Code, Code-First) and six rows (primary tools, target user profile, setup effort,
-flexibility, cost, and data governance). Eight of the 36 cells are pre-filled as anchor examples;
-complete the remaining 28 using course readings and Unit 1 video content.
-- After completing the diagram, review the instructor-prepared model diagram (released
-automatically upon submission) and annotate any cells where your analysis differs
-- Select the top-ranked workflow from your Unit 4 Workflow Audit. Using the completed
-comparison diagram as evidence, write a 150-word trade-off analysis justifying the most appropriate paradigm for that workflow. Cite at least two specific cells from the diagram as evidence.
+Complete the provided partially-filled comparison diagram. The diagram has three columns (No-Code, Low-Code, Code-First) and six rows (primary tools, target user profile, setup effort, flexibility, cost, and data governance). Eight of the 36 cells are pre-filled as anchor examples; complete the remaining 28 using course readings and Unit 1 video content.
+
+- After completing the diagram, review the instructor-prepared model diagram (released automatically upon submission) and annotate any cells where your analysis differs 
+- Select the top-ranked workflow from your Unit 4 Workflow Audit. Using the completed comparison diagram as evidence, write a 150-word trade-off analysis justifying the most appropriate paradigm for that workflow. Cite at least two specific cells from the diagram as evidence.
 
 **Part B — Automation Failure Case Analysis (30 min | LO 1.7)**
 
-Read the provided 1-page summary of a documented automation failure case (from a published
-incident report or a composite case drawn from publicly available sources). The case describes
-an automated workflow that produced unexpected or harmful outputs in an organizational context.
-- Identify the workflow's automation paradigm (no-code, low-code, or code-first) based on
-the evidence in the case
-- Apply the two-dimensional assessment framework from Unit 4: what would the rule-
-based and consequence severity scores have been for this workflow? Were the original
-automation decisions appropriate given those scores?
-- Name at minimum one safeguard that would have prevented or mitigated the failure,
-referencing at least one course concept
+Read the provided 1-page summary of a documented automation failure case (from a published incident report or a composite case drawn from publicly available sources). The case describes an automated workflow that produced unexpected or harmful outputs in an organizational context.
+- Identify the workflow's automation paradigm (no-code, low-code, or code-first) based on the evidence in the case
+- Apply the two-dimensional assessment framework from Unit 4: what would the rule-based and consequence severity scores have been for this workflow? Were the original automation decisions appropriate given those scores?
+- Name at minimum one safeguard that would have prevented or mitigated the failure, referencing at least one course concept
 - Deliverable: Submit the completed comparison diagram and the two written analyses
+
 (Part A reflection + Part B case analysis) as the Unit 5 formative submission
 
 </details>
@@ -281,12 +239,10 @@ referencing at least one course concept
 **Duration:** 0.5 hours | **Learning Objectives:** LO 1.8 (primary)
 
 
-Unit 6 closes this experiential learning cycle by providing the structured space for
-reflective observation and abstract conceptualization after Units 3–5's concrete experiences. 
+Unit 6 closes this experiential learning cycle by providing the structured space for reflective observation and abstract conceptualization after Units 3–5's concrete experiences. 
 
 <details>
   <summary>Click to expand</summary>
-
 
 | Discussion Forum Prompt |
 | :-- |
@@ -296,16 +252,8 @@ reflective observation and abstract conceptualization after Units 3–5's concre
 
 Complete the two-part reflective activity. This submission is private — visible only to you and the
 instructor — and is not graded for content, only completion.
-- Part 1 — Learning Journal (three prompts): (a) Which of the five module-specific skills
-do you feel most confident about, and what specific evidence from this module supports
-that assessment? (b) Which skill do you feel least confident about, and what would you
-need to understand or practice to improve? (c) Name one concept from Module 1 that
-connects directly to a specific challenge in your current professional or academic role.
-- Part 2 — Self-Assessment Checklist: Rate each of the five Module 1 Specific Skills (Skill
-1.1–1.5) as 'Achieved,' 'Partially Achieved,' or 'Not Yet Achieved.' For each rating, write
-one sentence of evidence — a specific activity outcome that supports your rating. This
-checklist will be returned to you in Module 5 to observe your growth across the full
-course.
+- Part 1 — Learning Journal (three prompts): (a) Which of the five module-specific skills do you feel most confident about, and what specific evidence from this module supports that assessment? (b) Which skill do you feel least confident about, and what would you need to understand or practice to improve? (c) Name one concept from Module 1 that connects directly to a specific challenge in your current professional or academic role.
+- Part 2 — Self-Assessment Checklist: Rate each of the five Module 1 Specific Skills (Skill 1.1–1.5) as 'Achieved,' 'Partially Achieved,' or 'Not Yet Achieved.' For each rating, write one sentence of evidence — a specific activity outcome that supports your rating. This checklist will be returned to you in Module 5 to observe your growth across the full course.
 
 | FORWARD LINK: Module 2 Preparation |
 | :-- |
