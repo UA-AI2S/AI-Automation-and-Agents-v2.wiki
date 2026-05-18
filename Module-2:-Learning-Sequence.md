@@ -264,38 +264,146 @@ from memory before reading the explanatory note.
 
 ***
 
-## Unit 3: Guided Lab Exercise — Multi-Tool ReAct Agent
+## Unit 3: Guided Lab Exercise 
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 4 (primary), LO 5 (introductory)
 
-This structured, step-by-step exercise walks learners through building their first multi-tool ReAct
-agent using LangChain's `AgentExecutor`. The lab is scaffolded using a worked-example: all boilerplate and configuration code is pre-written and annotated; learners extend starter code at each step, progressively increasing complexity. The
-platform is Google Colab (free tier), ensuring zero-cost accessibility. All steps include a free-tier
-alternative path using Ollama for local model hosting.
+**Unit 3: Building Your First Multi-Tool ReAct Agent**
+
+This unit is the module's first implementation experience. You will build a working multi-tool
+LangChain ReAct agent, starting from a pre-annotated Google Colab starter notebook and
+progressively extending it across four structured steps. This is a scaffolded lab — all configuration
+code is pre-written, and you extend it at defined points. Do not modify the pre-written code outside
+the designated extension zones: the scaffolding is designed to isolate the learning objective of
+each step, and modifying it will obscure which design decision produced which behavioral
+outcome.
+Throughout the lab, you will maintain an Agent Instruction Log — a structured markdown
+document where you record every design decision you make, every unexpected behavior you
+observe, and your hypothesis for why the behavior occurred. This log is not a transcript of the
+code — it is a record of your thinking. It is the primary evidence that you engaged with the lab
+analytically rather than mechanically.
 
 <details>
   <summary>Click to expand</summary>
 
-**Lab Step Sequence**
-* Step 1 — Environment Setup (30 min): Install dependencies via pip in Colab; configure
-API key (or launch Ollama locally); run the provided single-tool web-search agent
-baseline; inspect the full output trace and identify the Thought/Action/Observation
-pattern.
-* Step 2 — Multi-Tool Extension (40 min): Add a Python REPL (Read-Evaluate-Print-Loop) tool to the existing agent;
-test agent tool-selection behavior with three provided task prompts of varying
-complexity; document in the Agent Instruction Log which tool was invoked for each
-prompt and why the agent selected it.
-* Step 3 — Error Handling Patterns (30 min): Deliberately trigger a tool failure by passing
-a malformed input; observe agent recovery behavior; implement the provided error-
-handling wrapper in the tool definition; confirm the agent now degrades gracefully.
-* Step 4 — Prompt Component Workshop (20 min): Modify the system instruction with
-one targeted change (e.g., add an output format constraint); observe the behavioral
-delta; test one few-shot demonstration example; record all observations in the Agent
-Instruction Log.
+| PLATFORM SETUP — READ BEFORE STARTING |
+| :-- |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). The Colab starter notebook for Unit 3 is pinned in the LMS course materials under 'Module 2 Lab Resources'. Click 'Open in Colab' and make a personal copy to your Google Drive before beginning Step 1. |
+
+***
+
+### Step 1 Environment Setup and Baseline Agent Inspection [30 minutes]
+
+Open the Unit 3 Colab notebook. Read all pre-written cells and their annotation comments
+before running any cell. Running code you do not understand will prevent you from diagnosing
+errors at Step 2.
+
+**Actions:**
+
+1. Run the dependency installation cell: pip install langchain langchain-openai duckduckgo-search. Confirm all packages install without errors.
+2. Add your OpenAI API key to the designated cell. If using Ollama, follow the Ollama alternative path in the notebook (Section 1B). Verify the key is valid by running the model connectivity test cell.
+3. Run the pre-built single-tool web-search agent. The agent should respond to the provided test prompt: 'What were the three most significant AI research papers published in the last 30 days?' Observe the full output in the cell below.
+4. In your Agent Instruction Log, record: (a) the exact text of the Thought in the first reasoning step; (b) which tool was invoked; (c) what the Observation contained; (d) whether the loop terminated with a Final Answer or required multiple iterations. Use
+these exact field labels in your log.
+
+**Verification Checkpoint:**
+
+Your agent output should contain at minimum: one 'Thought:' label, one 'Action:' label
+specifying 'duckduckgo_search', one 'Action Input:' label with a search query string, one
+'Observation:' label with search results, and one 'Final Answer:' label. If any of these are
+missing, the agent is not running the ReAct pattern correctly — re-check your API key and
+tool registration code before proceeding.
+
+| HINT |
+| :-- |
+| If your agent produces a 'Final Answer' immediately on the first step without invoking the search tool, your system prompt is too directive. The pre-written system prompt should say 'Use the search tool to find current information before answering' — verify this text is present. If the Observation contains an error message from DuckDuckGo, wait 30 seconds and retry — the free DuckDuckGo API has rate limits |
+
+***
+
+### Step 2 Multi-Tool Extension — Adding a Python REPL [40 minutes]
+
+You will now extend the single-tool agent to a multi-tool agent by adding a Python REPL tool.
+The REPL tool allows the agent to execute arbitrary Python code within the Colab
+environment and observe the result. This transforms the agent from a search-only system
+into one capable of computation, data manipulation, and numerical reasoning.
+
+**Actions:**
+
+5. Locate the tool extension zone in the notebook (marked with '# STUDENT EXTENSION POINT — Step 2'). Uncomment the Python REPL tool cell and register it in the tool list alongside the web search tool. The code for the REPL tool is pre-written; you register it by adding it to the tools=[] list.
+6. Test the agent on the three provided task prompts in sequence. Do not modify the prompts — they are designed to reveal tool selection behavior:
+   * Prompt A: 'What is the current population of Tokyo, and what is 3.7% of that number?' (Expected: search tool for population, REPL for computation)
+   * Prompt B: 'Calculate the compound interest on a $10,000 principal at 5.25% annual rate over 8 years.' (Expected: REPL only — no search required)
+   * Prompt C: 'Find today's exchange rate between USD and EUR, then calculate how much EUR you would receive for $2,500.' (Expected: search for rate, REPL for calculation)
+7. In your Agent Instruction Log, create a table with three rows (one per prompt) and four columns: Prompt Label | Tools Invoked (in sequence) | Why the Agent Selected That Tool | Did It Match Your Prediction? For each row, provide at least one sentence explaining the agent's tool selection reasoning based on the tool descriptions in the code.
+8. Modify one tool description with a deliberate ambiguity — for example, change the REPL tool description from 'Use for numerical calculations and Python code execution' to 'Use for advanced tasks'. Run Prompt A again and record whether tool selection changed in your Agent Instruction Log.
+
+**Verification Checkpoint:**
+
+Confirm that Prompt B invokes only the Python REPL and does not make a web search call.
+If the agent searches the web for compound interest formula before computing, the REPL
+tool description is not clearly specifying that mathematical computation is within its scope.
+Update the tool description to be more explicit and re-run.
+
+| HINT |
+| :--- |
+| Tool selection is controlled entirely by the tool description text, not by the task complexity. If the agent is not selecting the tool you expect, read its description as the LLM would: does the description unambiguously tell the model when to use this tool versus when not to? Add a 'Do not use this tool for...' constraint if the tool is being over-invoked. This is the central practical insight of LO 5, and you will apply it directly in Unit 4 Task 1. |
+
+***
+
+### Step 3 Error Handling — Deliberate Failure and Recovery [30 minutes]
+
+Production agents must degrade gracefully when tools fail. In this step, you will deliberately
+introduce a tool failure and observe the default recovery behavior, then implement the pre-
+written error handling wrapper to produce graceful degradation.
+
+**Actions:**
+
+9. Trigger a tool failure by passing a malformed input to the Python REPL tool. Use the provided trigger prompt: 'Run the following code: import nonexistent_module; nonexistent_module.do_something()'. Record the full error message and the agent's subsequent behavior in your Agent Instruction Log. Does the agent retry? Report the error? Loop? Produce a hallucinated answer?
+10. Locate the error handling wrapper in the notebook (Section 3 — Error Handling Template). It wraps the tool's execution in a try/except block and returns a structured error message if execution fails: {'status': 'error', 'message': str(e), 'recommendation': 'Try a different approach or reformulate the query'}. Implement this wrapper by replacing the raw REPL tool definition with the wrapped version as instructed.
+11. Re-run the trigger prompt. Confirm that the agent now receives the structured error object as its Observation and responds by either attempting an alternative approach or producing an informative Final Answer that acknowledges the limitation.
+12. In your Agent Instruction Log, record: (a) the agent's behavior before the wrapper (unhandled failure mode); (b) the agent's behavior after the wrapper (graceful degradation); (c) your assessment of whether the graceful degradation response was
+useful to a hypothetical end user. Verification Checkpoint: After implementing the wrapper, the agent should never produce a raw Python traceback in its Final Answer. If it still does, the wrapper is not being applied to the tool execution call —
+verify that the tool definition uses the wrapped version, not the original function.
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| The most common Step 3 error is implementing the wrapper as a decorator on the tool function but not updating the tool registration. If you define @error_handler on the function but still pass the original function to the tools list, the wrapper has no effect. Check that tools=[wrapped_search, wrapped_repl] (using the wrapped versions) not tools=[search, repl] (using the originals).|
+
+***
+
+### Step 4 Prompt Component Workshop — System Instruction and Few-Shot [20 minutes]
+
+This step introduces prompt engineering as an implementation skill, preparing you for Unit 4Task 1. You will make one targeted change to the system prompt and observe the behavioral effect. This is not a full prompt engineering exercise — that is Unit 4's task. This step
+establishes the principle that system instructions directly control agent behavior and that changes must be testable and reversible.
+
+**Actions:**
+
+13. Locate the system instruction in the notebook (Section 4 — System Prompt Template). The default instruction is: 'You are a helpful research assistant. Use the available tools to answer the user's question accurately. Always search for current information before
+making factual claims.' Read it carefully.
+14. Add one output format constraint to the system instruction. For example: 'Always structure your Final Answer with: (1) a direct answer in the first sentence, (2) supporting evidence cited from your search results, (3) a confidence assessment on a scale of Low / Medium / High.' Re-run Prompt A from Step 2 and record the behavioral change in your Agent Instruction Log.
+15. Add one few-shot demonstration using the format provided in the notebook (Section 4B — Few-Shot Template). The demonstration must be a complete Thought → Action → Action Input → Observation → Thought → Final Answer sequence. Use a different task
+than your test prompts. Run Prompt C again and assess whether the few-shot example influenced the agent's reasoning trace format.
+16. Record in your Agent Instruction Log: (a) the exact text of your output format constraint; (b) how the agent's Final Answer changed (quote both the pre-change and post-change outputs); (c) whether the few-shot demonstration was mimicked in the agent's
+reasoning trace structure.
+
+**Verification Checkpoint:**
+
+If your few-shot demonstration does not appear to influence the agent's format, check that it
+is syntactically formatted exactly as a Human/AI turn pair in the LangChain few-shot template
+— not as a plain text example in the system instruction. Syntactically incorrect few-shot
+demonstrations are ignored by the agent.
+
+| WHAT TO SUBMIT |
+| :-- |
+| * Agent Instruction Log: a markdown document with four labeled sections (Step 1 / Step 2 / Step 3 / Step 4), each containing the observations, decisions, and reflections specified in that step's Actions list. Minimum length: 400 words across all sections. Submit via the LMS as Module_Portfolio_Unit3_[YourName].md. |
+
 
 | DELIVERABLE: Guided Lab Submission |
 | :-- |
 | Submit the completed Colab notebook (.ipynb) with all cells executed and output visible, plus the partially completed Agent Instruction Log (template provided). This submission is formative — ungraded but required to unlock Unit 4. Instructor feedback is provided via automated rubric within 24 hours. |
+| * Unit 3 Colab Notebook: submit the .ipynb file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: Module2_Unit3_Lab_[YourName].ipynb.|
+Both artifacts become permanent entries in your Module Portfolio. The portfolio is submitted at the end of the module and counts as 30% of your module grade. The grading criterion for the Agent Instruction Log is analytical specificity: entries that describe what happened ('the agent called DuckDuckGo') without explaining why ('because the tool description specified web search for factual retrieval') receive partial credit.|
+
 
 </details>
 
