@@ -675,23 +675,96 @@ In addition to per-step scoring, you must identify at minimum three distinct def
 * Described with a one-sentence explanation of what the agent did versus what it should
 have done
 
+### Step A3 Remediation Proposals [~5 minutes]
+
+For each of your identified deficiencies, propose a specific, actionable remediation strategy.
+The remediation must be concrete: it must specify what exactly would be changed in the
+agent's architecture, system prompt, or tool description. Unacceptable remediations:
+* 'The agent should reason more carefully' — this is a general principle, not an
+actionable fix
+* 'Use a better model' — changing the model is not an architectural fix and does not
+address the cause of a structural reasoning failure
+
+Acceptable remediation examples:
+* 'The Step 4 tool argument error results from the search tool description not specifying
+that queries must be 10 words or fewer. Remediation: add the constraint "Queries must
+be a phrase of 5–10 words — do not pass a full sentence" to the tool description.'
+* 'The Step 6 logical coherence failure (Thought ignores the Observation) results from
+the system prompt not instructing the agent to explicitly reference retrieved data before
+forming a new hypothesis. Remediation: add the instruction "Before forming your next
+Thought, explicitly cite the key fact from the preceding Observation that informs your
+reasoning."'
+
+| HINT |
+| :-- |
+| Read the deficiency as a diagnostic symptom, not a judgment. Your job is not to say 'the agent is bad at reasoning' — it is to identify the architectural or prompt-level property that produced the symptom. Every symptom has a structural cause: a missing constraint, an ambiguous description, an unspecified termination condition, or a logical gap in the system prompt. Find the cause, and the remediation becomes straightforward. |
 
 
 
 
-**Part B — Benchmark Reflection Report (30 min | LO 8)**
+### Part B — Benchmark Reflection Report (30 min | LO 8 |  20% of module grade) 
 
-Learners review a pre-executed benchmark dataset provided by the instructor, comparing Chain-
-of-Thought versus ReAct across 10 structured reasoning tasks. The dataset reports task
-accuracy, mean token consumption per episode, and average latency for each architecture.
-* Analyze which architecture performed better on which task type and propose a
-mechanistic explanation grounded in the structural differences between CoT and ReAct.
-* Identify two specific deployment scenarios in which the benchmark results would alter
-the architectural recommendation — explain the reasoning for each.
-* Acknowledge one methodological limitation of the benchmark (e.g., task scope, model
-dependency, evaluation metric validity) and discuss its implications for generalizability.
-* Deliverable: Benchmark Reflection Report (300 words minimum, structured rubric
-provided; submitted as summative — 20% of module grade)
+The pre-executed benchmark dataset is available in the LMS under 'Module 2 Case Study
+Materials — Benchmark Data'. The dataset is structured analogously to established agent
+evaluation benchmarks such as GAIA (Mialon et al., 2023) — which tests general AI assistants
+on real-world tasks requiring multi-step tool use — and HotpotQA (Yang et al., 2018) — a multi-
+hop question answering benchmark requiring synthesis across multiple retrieved sources. The
+Module 2 dataset contains results from 10 structured reasoning tasks (T1–T10) run on two
+architectures: Chain-of-Thought (CoT) and ReAct. Task types span single-step retrieval
+(analogous to HotpotQA single-hop), multi-hop synthesis (analogous to HotpotQA multi-hop), and
+open-ended tool-use chains (analogous to GAIA Level 1 tasks). For each task, the dataset reports
+task accuracy (0–1), mean token consumption per episode, and average latency in seconds.
+You are not required to reproduce the benchmark. You are required to analyze the provided
+results, formulate evidence-based conclusions, and write a structured reflection report of
+minimum 300 words. Familiarity with GAIA and HotpotQA is expected: both are discussed in your
+Module 2 assigned readings and will appear in the Module 5 evaluation benchmark survey. Use
+the structure below.
+
+#### Step B1 Benchmark Analysis — Write Your Report [~25 minutes]
+
+Your Benchmark Reflection Report must address all three of the following analytical
+questions. Use the section headers below in your submission.
+
+**Section 1 — Performance Analysis and Mechanistic Explanation [~120 words]**
+
+Identify the task type(s) on which each architecture performed better. Do not simply state
+'ReAct was better on task T3' — explain mechanistically why the structural difference between
+CoT and ReAct would produce that performance difference on that specific task type. Your
+explanation must reference the structural properties of the architectures (from your Unit 1
+readings), not just the benchmark numbers.
+
+**Section 2 — Deployment Scenario Analysis [~120 words]**
+
+Describe two specific deployment scenarios in which the benchmark results would alter your
+architectural recommendation — meaning: scenarios where the performance difference is
+large enough to be decision-relevant. For each scenario, explain: (a) the operational context;
+(b) which architecture the benchmark recommends for that context; (c) the specific metric(s)
+that drive the recommendation. Scenarios must be concrete: 'a high-volume customer support
+system processing 10,000 queries per day with a $0.002 per-query cost cap' is concrete; 'a
+business application' is not.
+
+**Section 3 — Methodological Limitation [~60 words]**
+
+Identify one specific methodological limitation of this benchmark and explain its implications
+for the generalizability of the conclusions. The limitation must be specific to the design of this
+benchmark (task scope, model dependency, evaluation metric validity, sample size, etc.) —
+not a generic statement that 'benchmarks are limited'.
+
+***
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| Part B is the only Unit 5 artifact that is graded numerically (20% of module grade). The rubric has three dimensions matching the three report sections. The most common reason for losing points in Section 1 is describing what happened (CoT scored lower on T7) without explaining why the structural difference between the two architectures would produce that outcome. Section 1 rubric: (4) mechanistic explanation grounded in paradigm structure + reading citation; (3) reasonable explanation but not grounded in reading; (2) description without explanation; (1) incorrect or absent. |
+
+| HINT |
+| :-- |
+| For Section 3, the single most defensible methodological limitation of any benchmark comparing two architectures on 10 tasks is model dependency: the benchmark results may reflect properties of the specific model used (e.g., GPT-4o) rather than the architecture itself. A different model may show different relative performance across the same architectures. This is worth one focused paragraph — explain what model dependency means, why it matters here, and how a researcher would test whether the conclusion is model-dependent. |
+
+| WHAT TO SUBMIT |
+| :-- |
+| * Annotated Trace Worksheet: completed worksheet using the provided LMS template. All trace steps scored on all four dimensions with one-sentence justifications. Three or more deficiencies identified and classified. Three or more remediation proposals. Submitted as formative — not graded numerically, but peer-reviewed in Unit 6. Filename: Module2_Unit5_TraceWorksheet_[YourName].pdf. |
+| * Benchmark Reflection Report: minimum 300 words, structured with the three section headers specified above. Submitted as a separate document in the LMS assignment portal. This submission receives a numerical grade (20% of module grade). Filename: Module2_Unit5_BenchmarkReport_[YourName].pdf. |
+
 
 </details>
 
