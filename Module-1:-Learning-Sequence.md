@@ -290,7 +290,7 @@ learners attempt the steps independently.
 <details>
   <summary>Click to expand</summary>
 
-**[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) — Claude Desktop Orientation (~60 min | LO 3)**
+**[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) — Claude Desktop Orientation (~60 min | LO 1.3)**
 
 Step-by-step guided lab with a provided checklist. An instructor-recorded walkthrough video is
 available for each step. Watch each segment before completing the step independently.
@@ -330,12 +330,123 @@ would an agent with web search access do differently here?
 
 **Duration:** 2.5 hours | **Learning Objectives:** LO 1.5 (primary), LO 1.6 (primary)
 
-The Workflow Audit is the primary graded deliverable of Module 1 and the foundational portfolio artifact of the entire course. Its importance cannot be overstated: every subsequent module’s Hands-On Project asks learners to return to one of these three workflows and attempt to automate
-it using that module’s tools. The quality and specificity of the workflows documented here determine the quality of all subsequent applied work. 
+**Unit 4: Workflow Audit Project**
+
+The Workflow Audit Project is the primary graded deliverable of Module 1 and the most consequential portfolio
+artifact of the entire course. Every subsequent module's Hands-On Project asks you to return to one of the three
+workflows you document here and attempt to automate it using that module's tools and frameworks. The quality,
+specificity, and analytical rigor of what you produce in Unit 4 determines the quality of five successive modules of
+applied work. This is not hyperbole: instructors consistently identify vague, generic workflow maps from Module 1
+as the root cause of weak project submissions in Modules 3–5.
+
+| INSTRUCTOR NOTE |
+| :-- |
+| The three workflows you document in Task 1 must come from your own professional or academic practice. 'I receive emails and respond to them' is not a workflow — it is a category. 'Every Monday morning, I check three supplier portals, extract last week's order status updates, copy them into a shared Google Sheet, and email the summary to the operations lead — a process that takes 35 minutes and has no judgment-dependent steps after I identify which orders are overdue' is a workflow. The level of specificity required for Task 1 is the level at which someone who has never done your job could reproduce the process without asking you a clarifying question. |
 
 <details>
   <summary>Click to expand</summary>
 
+### Step P0 Preliminary Activity — Guided Workflow Mapping Exercise [ ~30 minutes ]
+
+Before beginning your own workflow maps, work through the provided sample workflow using the
+Workflow Mapping Template. The sample scenario:
+
+>  An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields
+> (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate
+> payments, and forwards approved invoices to the accounting team with a summary note.
+
+The instructor annotations walk you through the mapping step by step — the model completed map is
+revealed section-by-section after you attempt each component. Then annotate your map with
+preliminary automation potential scores using the two-dimensional framework from Task 2. This
+preliminary activity has two purposes: (1) it provides a worked example of the mapping format so you
+can apply it to your own workflows without structural uncertainty; and (2) it exposes the most common
+mapping errors before they appear in your graded submission.
+
+**Workflow Mapping Template — Required Fields (per workflow)**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/WorkflowMapping-Template.png" width=700>
+
+### Step 1 Task 1 — Three Workflow Maps [ ~60 minutes · LO 1.5 ]
+
+Using the Workflow Mapping Template, document three repetitive, multi-step processes from your own
+professional or academic practice. Apply all five required fields to each workflow. Guidance on
+choosing workflows:
+
+* Choose workflows you currently do at least once per week — the higher the frequency, the higher the
+automation ROI potential, and the more data you will have for the time estimate.
+* Choose workflows that cross at least two tools or systems — a process that stays entirely within one
+application is unlikely to benefit from agent automation.
+* Choose at least one workflow from each of two different domains: one professional workflow (work or
+research) and one administrative or coordination workflow.
+
+The minimum level of specificity is: another person who has never done your job could follow your
+workflow map as a procedure and produce the same output without asking you a single clarifying
+question. If a step says 'check the spreadsheet,' it is underspecified. 'Open the shared Google Sheet
+at [URL], filter column C for entries where Status = Pending, and copy the matching rows to a new tab
+labeled [current date]' is correctly specified.
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| The most common Task 1 failure is confusing a category of activity with a workflow. 'I respond to customer emails' is a category. 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias — a process taking approximately 20 minutes with no ambiguous cases more than once per week' is a workflow. If your workflow map would require fewer than four steps to complete, you have described a task, not a workflow. Choose a larger process. |
+
+### Step 2 Task 2 — Two-Dimensional Automation Assessment Matrix [ ~60 minutes · LO 1.6 ]
+
+For each of your three mapped workflows, complete the two-dimensional automation potential
+assessment using the scoring framework below. This framework operationalizes the 'blast radius'
+analysis introduced in the Automation Landscape Overview reading.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>
+
+For each workflow, write a minimum 100-word justification explaining your rule-based and
+consequence severity scores. The justification must use at minimum four of the following course-
+specific terms: rule-based, high-stakes, reversibility, trigger, blast radius, automation potential,
+conditional branch, orchestration. Vague justifications — 'This workflow has medium automation
+potential because some steps require judgment' — do not meet the standard. Specific justifications —
+'Step 3 (cross-referencing the duplicate payment spreadsheet) is fully rule-based because the duplicate
+detection criterion is binary: invoice number appears more than once in column A, yes or no. The
+consequence severity is 4 because an undetected duplicate payment is a financial error with external
+vendor impact that requires manual reversal and notification — reversibility exists but is costly.' — meet
+the standard.
+
+After completing scores for all three workflows: (1) rank them by automation potential score from
+highest to lowest; and (2) identify your lowest-ranked workflow by name and write one sentence
+explaining why it is a poor automation candidate — what specific property of the workflow produces
+the low score?
+
+### Step 3 Task 3 — Paradigm Selection Reflection [ ~30 minutes ]
+
+Write a 200-word reflection on your top-ranked workflow from Task 2 — the workflow with the highest
+automation potential score. Address the following question:
+
+> For this workflow, which automation paradigm — no-code, low-code, or code-first — is most
+> likely appropriate, and why? Reference at least two specific trade-off criteria from the
+> Automation Paradigms Comparison Diagram (Unit 5) and name one specific tool as your
+> recommended implementation platform.
+
+The two trade-off criteria you reference must be drawn from the six dimensions in the Unit 5 Paradigm
+Comparison Diagram (primary tools, target user profile, setup effort, flexibility, cost, data governance).
+You may complete Unit 5 before finalizing this reflection if you choose — the Unit 5 diagram is the
+evidence base for this task. If you complete Task 3 before Unit 5, leave a placeholder and return to it
+after Unit 5 Part A.
+
+| HINT |
+| :-- |
+| The most common Task 3 error is selecting a paradigm based on general preference rather than the specific properties of the workflow. 'I would choose no-code because it is easier' is not a justified paradigm selection. 'I would choose no-code (specifically n8n Community Edition) because: (1) the workflow requires no custom logic beyond conditional routing, which n8n's visual node editor handles without Python; and (2) the data involved is internal-only with no third-party API authentication requirements, so data governance risk is low — the primary data governance concern for no-code (routing data through vendor servers) does not apply to a self-hosted n8n deployment' is a justified selection. |
+
+**Workflow Audit Project — Grading Rubric**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
+
+| GRADED DELIVERABLE — SUBMISSION CHECKLIST |
+| :-- |
+| * Workflow Mapping Template — Three completed workflow maps with all required fields. Each workflow from genuine professional or academic practice. |
+| * Two-Dimensional Assessment Matrix — Three workflows scored on both dimensions; formula applied; 100-word minimum justification per workflow using ≥4 course terms; lowest-candidate identification. |
+| * Paradigm Selection Reflection — 200-word minimum; ≥2 diagram criteria cited; one specific tool named and justified. |
+| * Submit as a single document. Filename: Module1_Unit4_WorkflowAudit_[YourName].pdf. Graded using the rubric above. Returned in every subsequent module for extension. |
+
+
+
+----
 **Preliminary Activity — Guided Workflow Mapping Exercise (~30 min)**
 
 Before creating your own workflow maps, work through the provided sample workflow scenario using the Workflow Mapping Template. The scenario: 
