@@ -182,14 +182,31 @@ placed each tool in its position.
 
 **Duration:** 0.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
-These activities ensure core vocabulary is encoded deeply enough to support the applied work of Units 3–4.
+**Unit 2: Illustrated Glossary and Concept Mastery Quiz**
+
+Unit 2 has two sequential components: a glossary completion activity that encodes 25 technical terms at three depth
+levels, followed by the Module 1 Concept Mastery Quiz. Complete them in order — the glossary activity is not
+optional pre-work, it is the study mechanism that makes the quiz score meaningful. Both activities are open-book:
+you may refer to your Unit 1 notes and readings. The quiz has two attempts with the best score retained and a 70%
+passing threshold. Learners who score below 70% on attempt 1 receive targeted remediation links before attempt 2.
 
 <details>
   <summary>Click to expand</summary>
 
-**Activity 2a — Illustrated AI Glossary Completion (15 min, before the quiz)**
+### Step 2a Illustrated AI Glossary Completion [ ~15 minutes (required before quiz) ]
 
-Complete the provided 25-term glossary template in the LMS. Each entry has three cells: (1) a formal definition (from the readings), (2) a definition in your own words, and (3) one example from your work or studies. Here is the list of terms: 
+Download the 25-term Illustrated AI Glossary template from the LMS. Each term has three cells you
+must complete: (1) the formal definition drawn directly from your Unit 1 readings or the LangChain
+documentation; (2) the definition restated in your own words, as if explaining it to a colleague who has
+not taken the course; and (3) one concrete example from your own work or studies. Submit the
+completed glossary before beginning the quiz — you receive the instructor's model glossary after
+submission.
+
+**Glossary Terms (25 Terms Across the AI Automation Vocabulary)**
+
+The 25 terms are organized by conceptual cluster. Completing them in cluster order rather than
+alphabetical order helps build associative networks between related concepts — which is precisely
+what the quiz's scenario-classification questions test.
 
 | Core Architecture | Memory and Data | Platforms and Tools | Safety and Governance |
 |---|---|---|---|
@@ -201,20 +218,56 @@ Complete the provided 25-term glossary template in the LMS. Each entry has three
 | multi-agent system | MCP | Claude Cowork | |
 | LLM | artifact | Claude Code | |
 
-**Activity 2b — Module 1 Concept Quiz (15 auto-graded questions)**
 
-- Format: 15 questions — 6 multiple-choice definition questions, 4 scenario-classification questions, 3 sequencing questions, 2 short-answer comparisons (20 words each)
+| HINT |
+| :-- |
+| When writing the 'own words' column, imagine explaining the term to a senior manager who uses AI tools but has not studied their architecture. If your explanation requires another technical term from the list, your explanation is too technical — revise it until a non-specialist could understand it. This constraint is not a simplification exercise; it is the professional communication skill that distinguishes a practitioner from a specialist. The glossary entries you write here are the basis for your Unit 6 discussion post and your Module 5 responsible AI audit report. |
+
+### Step 2b Module 1 Concept Mastery Quiz [ ~15 minutes ]
+
+The Module 1 Concept Mastery Quiz is open-book — you may refer to your Unit 1 notes and completed
+glossary — but operates under a 30-minute recommended window. Retrieval under mild time pressure
+is the mechanism that builds durable conceptual encoding (Roediger & Karpicke, 2006). You have two
+attempts; the best score is retained. The 70% passing threshold (11/15 correct) is the minimum
+demonstrated competency for proceeding to Unit 3's implementation labs with a functional conceptual
+foundation.
+
+**Quiz Format**
+
+- Format: 15 questions — 6 multiple-choice definition questions, 4 scenario-classification questions, 3 sequencing questions, 2 short-answer comparisons (20 words maximum)
 - Topics: AI agent definition and boundaries (LO 1.1), agent loop sequencing (LO 1.1), automation paradigm tool-matching (LO 1.2), trade-off classification by paradigm (LO 1.2), agent-vs-non-agent scenario classification
 - Passing threshold: 70%; two attempts permitted with best score recorded; learners who score below 70% on attempt 1 receive targeted remediation links (specific reading sections and glossary entries) before attempt 2
 - Immediate feedback: detailed explanations provided after each attempt, citing specific readings
 
 **Representative Sample Questions**
 
-- Which of the following best describes an AI agent, as opposed to a standard chatbot? (a) It produces longer responses; (b) It can take actions, use tools, and complete multi-step tasks on behalf of the user; (c) It has a larger context window; (d) It is trained on more data
-- Arrange the following tools from least to most technical user requirements: (a) LangGraph; (b) Claude Cowork; (c) n8n; (d) Claude Code
-- Short answer: In one sentence, explain why 'cost' and 'data governance' are critical dimensions when choosing between no-code and code-first automation paradigms.
-- Scenario: A system monitors a shared inbox, classifies each incoming message as a support ticket or a sales inquiry, routes it to the correct team, and logs the outcome in a spreadsheet — is this an AI agent? Explain in 1–2 sentences.
-- Which automation paradigm is most appropriate for a non-developer who wants to automate a repetitive email-routing task without installing Python? Provide one specific tool name.
+Practice answering each sample from memory before reading the explanatory note. This is the retrieval
+practice mechanism; looking up the answer before attempting it defeats the purpose.
+
+| Q1 [MC — Definition]: |
+| :-- |
+| Which of the following best describes an AI agent as opposed to a standard LLM chatbot? (A) It produces longer responses; (B) It can take actions, use tools, and complete multi-step tasks on behalf of the user; (C) It has a larger context window; (D) It is trained on more data. |
+| *Answer: Correct: (B). An AI agent has autonomy, tool access, and the capacity to act — it affects the world beyond the conversation. Options A, C, and D describe LLM properties that are irrelevant to the agent/chatbot distinction. Key reading: LangChain Conceptual Guide; Wooldridge & Jennings (1995) property of autonomy.* |
+
+| Q2 [Sequencing]: |
+| :-- |
+| Arrange the following automation paradigms from least to most technical user requirement: (A) LangGraph; (B) Claude Cowork; (C) n8n; (D) Claude Code. |
+| *Answer: Correct order: B (least) → C → A → D (most). Claude Cowork is a no-code natural-language interface. n8n requires visual workflow construction. LangGraph requires Python and agent architecture knowledge. Claude Code requires direct API/CLI proficiency. Key reading: Syllabus v2.0 Automation Landscape Overview.*|
+
+| Q3 [Scenario]: |
+| :-- |
+| A system monitors a shared inbox, classifies each incoming message as a support ticket or a sales inquiry, routes it to the correct team, and logs the outcome in a spreadsheet. Is this an AI agent? Classify and justify in 1–2 sentences.|
+| *Answer: Most likely a pipeline or chain, not an agent. The system performs a deterministic sequence of steps (classify → route → log) without tool use, environmental feedback, or the capacity to deviate from the sequence based on external observations. It lacks autonomy and reactivity in Wooldridge & Jennings' (1995) sense. It would become an agent if it could, for example, query an external database to resolve ambiguous classifications and modify its routing logic based on outcomes.* |
+
+| Q4 [Short Answer — 20 words max]: |
+| :-- |
+| In one sentence, explain why 'data governance' is a critical criterion when selecting between no-code and code-first automation paradigms.|
+| *Answer: Model answer: No-code platforms route data through vendor servers, while code-first solutions can keep data local — critical when data is confidential or regulated. Key reading: Automation Landscape Overview; Syllabus v2.0.*|
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| If you score below 70% on your first attempt, do not immediately re-take the quiz. Read the explanatory feedback carefully for every question you missed. Each feedback entry cites the specific reading section that addresses the misconception. Return to that reading for 10 minutes, then retake. Random re-taking without targeted re-reading produces negligible score improvement. Students who enter Unit 3 with unresolved misconceptions about the agent loop or paradigm taxonomy produce lab logs with fundamental errors that are expensive to correct.|
+
 
 </details>
 
