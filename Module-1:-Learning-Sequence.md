@@ -446,46 +446,6 @@ after Unit 5 Part A.
 
 
 
-----
-**Preliminary Activity — Guided Workflow Mapping Exercise (~30 min)**
-
-Before creating your own workflow maps, work through the provided sample workflow scenario using the Workflow Mapping Template. The scenario: 
-
-*An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields (vendor name, amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note.*
-
-Map this workflow — trigger, steps, tools, conditionals, output — using the step-by-step instructor annotations. The completed model map is revealed section-by-section after each step. Then annotate your map with preliminary automation potential scores. This serves as a scaffolded rehearsal for the Workflow Audit Project.
-
-**Task 1 — Three Workflow Maps (~60 min | LO 1.5)**
-
-Identify three repetitive, multi-step processes from your own professional or academic practice.
-These must be real workflows from your actual work or studies — not generic or hypothetical
-examples. Using the Workflow Mapping Template, document each workflow:
-- Trigger: what initiates this process (an email arriving, a calendar event, a file appearing, a recurring time)?
-- Sequential steps: minimum four steps, each naming the specific tool or system touched and the input/output format
-- Conditional branches: identify at least one decision point ('if X, then Y; else Z') in at least two of the three workflows
-- Output: the final deliverable or state change that signals the process is complete
-- Time estimate: how many minutes or hours this workflow currently takes per week, and how you derived that estimate
-
-**Task 2 — Two-Dimensional Automation Assessment Matrix (~60 min | LO 1.6)**
-
-For each of the three mapped workflows, complete the two-dimensional automation assessment:
-- Rule-based specification score (1–5): how completely can each step be specified in advance without human judgment? (1 = highly ambiguous / requires expert judgment; 5 = fully rule-based / every decision can be pre-specified)
-- Consequence severity score (1–5): how severe would the consequences be if the automation made an error? (1 = easily reversible / no external impact; 5 = irreversible / significant financial, legal, or reputational consequences)
-- Automation potential score: calculate as Rule-Based Score ÷ (Consequence Severity + 1) to penalize high-stakes errors
-- Written justification: minimum 100 words per workflow explaining each score, using at minimum four course-specific terms (rule-based, high-stakes, reversibility, trigger, blast radius)
-- Rank all three workflows by automation potential and identify one that is a poor automation candidate with a specific explanation of why
-
-**Task 3 — Paradigm Selection Reflection (~30 min)**
-
-Write a 200-word reflection on your top-ranked workflow: for this workflow, which automation
-paradigm — no-code, low-code, or code-first — is most likely appropriate, and why? Reference 
-at least two specific trade-off criteria from the Automation Paradigms Comparison Diagram (Unit 5) and one tool by name as your recommended implementation platform.
-
-| GRADED DELIVERABLE: Workflow Audit Project |
-| :-- |
-| Submit the completed Workflow Mapping Template (3 workflows), the Two-Dimensional Assessment Matrix with written justifications, and the Paradigm Selection Reflection as a single document. Graded using the provided rubric: Completeness (25%), Accuracy and specificity of workflow mapping (25%), Assessment matrix reasoning (30%), Reflection quality (20%). This deliverable is returned in every subsequent module for extension and refinement.
-Free-Tier Note: All three workflows must be from your own practice; no tool installation is required for the mapping and assessment tasks. |
-
 </details>
 
 ***
@@ -495,28 +455,101 @@ Free-Tier Note: All three workflows must be from your own practice; no tool inst
 **Duration:** 1.0 hour | **Learning Objectives:** LO 1.7 (primary)
 
 
-Unit 5 builds analytical capacity through two structured activities. Part A operationalizes a concept mapping strategy at the evaluative level: the paradigm comparison diagram is not merely a knowledge-organization tool, but the evidentiary foundation for the written trade-off analysis that follows. Part B presents a real-world automation failure case, requiring learners to apply the assessment framework from Unit 4 retroactively — the analytical skill needed for Module 5's responsible AI audit capstone. Together, these activities develop higher-order evaluative judgment that distinguishes a practitioner who can follow a tutorial from one who can select and justify a platform choice for a novel organizational context.
+**Unit 5: Automation Paradigms Comparison and Failure Case Analysis**
+
+Unit 5 develops analytical capacity through two structured activities. Part A constructs the Automation Paradigms
+Comparison Diagram — a 3×6 evidence matrix that serves as the formal basis for the paradigm selection argument
+in Task 3 of Unit 4. Part B applies the two-dimensional automation assessment framework from Unit 4 retroactively
+to a real automation failure, developing the evaluative judgment needed for Module 5's responsible AI audit
+capstone. Both activities are formative — not graded for numerical score — but the comparison diagram is directly
+referenced in your Unit 4 Task 3 reflection and your Unit 6 discussion post.
+
 
 <details>
   <summary>Click to expand</summary>
 
 
-**Part A — Automation Paradigms Comparison Diagram (30 min | LO 1.7)**
+### Part A — Automation Paradigms Comparison Diagram [30 min | LO 1.7]
 
-Complete the provided partially-filled comparison diagram. The diagram has three columns (No-Code, Low-Code, Code-First) and six rows (primary tools, target user profile, setup effort, flexibility, cost, and data governance). Eight of the 36 cells are pre-filled as anchor examples; complete the remaining 28 using course readings and Unit 1 video content.
+#### Step A1 Complete the Provided Partially-Filled Comparison Diagram [ ~20 minutes ]
 
-- After completing the diagram, review the instructor-prepared model diagram (released automatically upon submission) and annotate any cells where your analysis differs 
-- Select the top-ranked workflow from your Unit 4 Workflow Audit. Using the completed comparison diagram as evidence, write a 150-word trade-off analysis justifying the most appropriate paradigm for that workflow. Cite at least two specific cells from the diagram as evidence.
+Download the Automation Paradigms Comparison Diagram template from the LMS. The diagram has
+three columns (No-Code, Low-Code, Code-First) and six rows (primary tools, target user profile, setup
+effort, flexibility, cost, and data governance). Eight of the 36 cells are pre-filled as anchor examples.
+Complete the remaining 28 cells using your Unit 1 readings, Video 2 notes, and the Automation
+Landscape Overview.
 
-**Part B — Automation Failure Case Analysis (30 min | LO 1.7)**
+**Diagram Structure — Anchor Examples and Completion Guidance**
 
-Read the provided 1-page summary of a documented automation failure case (from a published incident report or a composite case drawn from publicly available sources). The case describes an automated workflow that produced unexpected or harmful outputs in an organizational context.
-- Identify the workflow's automation paradigm (no-code, low-code, or code-first) based on the evidence in the case
-- Apply the two-dimensional assessment framework from Unit 4: what would the rule-based and consequence severity scores have been for this workflow? Were the original automation decisions appropriate given those scores?
-- Name at minimum one safeguard that would have prevented or mitigated the failure, referencing at least one course concept
-- Deliverable: Submit the completed comparison diagram and the two written analyses
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/DiagramStructure-Guidance.png" width=700>
 
-(Part A reflection + Part B case analysis) as the Unit 5 formative submission
+After submitting your completed diagram, the LMS releases the instructor-prepared model diagram.
+Review it and annotate any cells where your analysis differs from the model. Annotation format: 'My
+answer: [your answer]. Model answer: [model answer]. Difference: [explanation of why the answers
+differ — what source material supports each interpretation?]'
+
+| HINT |
+| :-- |
+| The data governance row is the most frequently incomplete row in student submissions. The key insight is not about security features of each platform — it is about data routing architecture. In a no-code platform (e.g., Zapier), your data passes through Zapier's servers on its way from source to destination. In a code-first self-hosted agent (e.g., LangGraph on your own server), data stays on your infrastructure. This distinction matters enormously for HIPAA-covered health data, FERPA-covered student records, and proprietary business information. Frame your data governance answer around the question: 'Where does data physically travel in this paradigm?' |
+
+### Step A2 150-Word Trade-Off Analysis [ ~10 minutes ]
+
+Using the completed comparison diagram as evidence, write a 150-word trade-off analysis justifying
+the most appropriate paradigm for the top-ranked workflow from your Unit 4 Workflow Audit. If you
+have not yet completed Unit 4 Task 3, complete this step first — the diagram you build here is the
+evidentiary basis for that task.
+
+Cite at minimum two specific cells from the diagram as evidence. The citation format is: '[Row] —
+[Paradigm]: [your cell content].' For example: 'Data Governance — Code-First: data never leaves your
+environment if self-hosted' is a cell citation. A trade-off analysis must acknowledge what you give up:
+if you choose no-code, you must explain what flexibility or data governance constraint you accept in
+exchange for lower setup effort and cost.
+
+### PART B — Automation Failure Case Analysis [ ~30 minutes · LO 1.7 ]
+
+Download the provided 1-page automation failure case summary from the LMS ('Module1_Unit5_FailureCase.pdf').
+The case describes a documented organizational automation failure in which an automated workflow produced
+unexpected outputs with real organizational consequences. The source is either a published incident report or a
+composite case drawn from publicly available sources.
+
+#### Step B1 Paradigm Identification and Retrospective Assessment [ ~20 minutes ]
+
+Read the case summary once without annotating. Then complete the following analysis:
+1. Paradigm identification: Based on the evidence in the case, identify whether the failed automation
+was no-code, low-code, or code-first. Quote at least one specific detail from the case that supports
+your classification.
+2. Retrospective two-dimensional assessment: Apply the assessment framework from Unit 4. What
+would the rule-based specification score (1–5) have been for this workflow, given what the case
+reveals about its decision structure? What would the consequence severity score have been?
+Calculate the automation potential score using the formula. Were the original automation decisions
+appropriate given those scores — and if not, what does this suggest about the decision-making
+process that produced them?
+3. Safeguard identification: Name at minimum one safeguard that would have prevented or mitigated the
+failure. The safeguard must be specific — not 'better testing' — and must reference at least one
+course concept. Examples of specific safeguards: a human approval checkpoint at the step where the
+automation exceeded its decision authority; a consequence severity re-assessment that would have
+reclassified the workflow as high-stakes and triggered additional review; a blast radius analysis that
+identified the external stakeholder impact before deployment.
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| The most common error in Part B is applying the two-dimensional framework to the failure event rather than to the workflow as designed before deployment. The question is not 'what were the scores after we know it failed?' — it is 'what would a careful analyst have scored this workflow before it was deployed, if they had used this framework?' The case contains enough information to make this pre-deployment assessment. Apply the framework prospectively, as if you are the analyst reviewing the automation proposal before it goes live. |
+
+#### Step B2 Written Analysis — Deliverable [ ~10 minutes ]
+
+Write your Part B analysis as a structured response with three clearly labeled sections corresponding
+to the three prompts in Step B1. Total length: 200–300 words. Submit together with your completed
+comparison diagram as the Unit 5 formative submission.
+
+
+| DELIVERABLE — SUBMISSION CHECKLIST |
+| :-- |
+| * Automation Paradigms Comparison Diagram: completed template with all 36 cells filled; annotated cells where your analysis differs from the instructor model diagram. Filename: Module1_Unit5_ParadigmDiagram_[YourName].pdf.|
+| * Part A Trade-Off Analysis: 150-word minimum; ≥2 diagram cell citations; explicit acknowledgment of the trade-off accepted in choosing the recommended paradigm. |
+| * Part B Failure Case Analysis: three labeled sections addressing paradigm identification, retrospective assessment (scores + formula), and safeguard identification with course concept reference. |
+
+
+
 
 </details>
 
