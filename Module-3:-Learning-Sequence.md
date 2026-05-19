@@ -176,19 +176,23 @@ cost, context fidelity, or entity tracking accuracy).
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 3.1, LO 3.2, LO 3.3
 
-The concept quiz operationalizes retrieval practice. In a self-paced RAG module,
-this unit serves two critical functions: it confirms that learners have internalized the
-parametric/non-parametric distinction and the six-stage pipeline model before attempting hands-
-on construction in Unit 3, and it identifies conceptual gaps that, if unaddressed, would produce
-systematic implementation errors (e.g., confusing chunk overlap with chunk size, or misidentifying
-which RAGAS metric targets which pipeline stage).
+**Unit 2: Concept Mastery Quiz — RAG, Parametric Memory, and Memory Types**
+
+The Unit 2 Concept Mastery Quiz confirms that you have internalized the parametric/non-parametric distinction, the
+six-stage RAG pipeline model, and the four LangChain memory types before attempting hands-on pipeline
+construction in Unit 3. The quiz is open-book — you may refer to your notes, your personal memory type reference
+table, and your RAG Pipeline Diagram template — but is timed at 30 minutes to encourage genuine recall rather
+than passive lookup. This timed open-book format is grounded in retrieval practice research: Karpicke & Roediger
+(2008) demonstrate that active recall under mild time constraint produces stronger long-term retention than passive
+re-reading, even when the material is available for reference. The 80% passing threshold (12/15 correct) is required
+before Unit 3 access is unlocked; unlimited retakes are permitted with randomized question order.
 
 <details>
   <summary>Click to expand</summary>
 
 **Quiz Specifications**
 
-* Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each)
+* Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each), Open-book, 30-minute recommended window.
 * Topics: parametric vs. non-parametric memory distinction (LO 3.1), RAG pipeline stage
 identification and design consequences (LO 3.2), memory type comparison across four
 criteria (LO 3.3)
@@ -196,26 +200,44 @@ criteria (LO 3.3)
 order
 * Feedback: detailed explanations provided immediately after each attempt, citing specific
 readings and documentation
-* Accessibility: available 24/7 on the LMS; compatible with assistive technologies
 
-**Representative Sample Questions**
+**Representative Sample Questions — Study Guide**
 
-* Which stage of the RAG pipeline is responsible for converting raw text into numerical
-representations that capture semantic meaning? (a) Document ingestion (b) Text
-splitting (c) Embedding generation (d) Augmented generation
-* An agent is deployed to answer questions about a company's internal policy documents,
-updated weekly. Why is non-parametric memory essential for this use case rather than
-relying on the LLM's parametric knowledge?
-* Short answer: Name the LangChain memory type that is most token-efficient for very
-long conversation sessions and explain the trade-off it makes to achieve that efficiency.
-* In a RAG pipeline, which configuration change would most directly improve context
-recall — the proportion of relevant documents retrieved from the total relevant set? (a)
-Increasing chunk overlap (b) Increasing the number of retrieved chunks (k) (c) Switching
-to a smaller embedding model (d) Reducing the chunk size
-* Short answer: A developer reports that their RAG system produces contextually
-accurate answers but frequently contradicts the source documents. Which RAGAS
-metric would most directly measure this failure mode, and what pipeline component is
-most likely responsible?
+Practice answering each sample from memory before reading the model answer. If you cannot answer a question
+without looking up the source, identify which reading addresses that concept and re-read that section before
+attempting the quiz.
+
+| Q1 [MC — LO 3.2]: |
+| :-- |
+| **Which stage of the RAG pipeline is responsible for converting raw text into numerical representations that capture semantic meaning? (A) Document ingestion; (B) Text splitting; (C) Embedding generation; (D) Augmented generation** |
+| * Answer: Correct: (C) Embedding generation. The embedding model converts text chunks into high-dimensional vectors where semantic similarity corresponds to geometric proximity. Option A (ingestion) loads raw documents. Option B (splitting) breaks documents into chunks. Option D (augmented generation) produces the final answer. Key reading: Gao et al. (2023), Section 3; Video 1.* |
+
+| Q2 [MC — LO 3.2]: |
+| :-- |
+| **In a RAG pipeline, which configuration change would most directly improve context recall — the proportion of relevant documents retrieved from the total relevant set? (A) Increasing chunk overlap; (B) Increasing the number of retrieved chunks (k); (C) Switching to a smaller embedding model; (D) Reducing the chunk size** |
+| *Answer: Correct: (B) Increasing k. Context recall measures how much of the relevant information in the corpus is included in the retrieved context. Retrieving more chunks (higher k) directly increases recall by widening the retrieval net. Options A and D affect context granularity; Option C degrades embedding quality. Key reading: Gao et al. (2023); Es et al. (2023).* |
+
+|Q3 [MC — LO 3.1]: |
+| :-- |
+| **An agent is deployed to answer questions about a company's internal policy documents, updated weekly. Why is non-parametric memory essential for this use case rather than relying on the LLM's parametric knowledge? (A) The LLM cannot read PDFs; (B) Parametric knowledge is frozen at training time and cannot reflect post-training document updates; (C) The LLM has no access to the internet; (D) Non-parametric memory is always more accurate** |
+| *Answer: Correct: (B). Parametric knowledge is encoded in model weights during training and cannot be updated without retraining. Weekly policy document updates require knowledge that postdates the model's training cutoff and must therefore reside in an updatable external retrieval index. Options A and C are implementation constraints, not architectural limitations. Option D is categorically false. Key reading: Lewis et al. (2020); Bommasani et al. (2021), Section 2.1.* |
+
+| Q4 [Short Answer — LO 3.3]: |
+| :-- |
+| **Name the LangChain memory type that is most token-efficient for very long conversation sessions and explain the trade-off it makes to achieve that efficiency.** |
+| *Answer: ConversationSummaryMemory achieves token efficiency by replacing the verbatim conversation history with a running summary generated by the LLM. The trade-off is context fidelity: entity-specific details and exact phrasing are lost when compressed into the summary, which can produce coreference errors in entity-dense conversations. Key reading: LangChain Memory Conceptual Guide; Video 2.* |
+
+
+| Q14 [Short Answer — LO 3.2 + 3.3]: |
+| :--- |
+| **A developer reports that their RAG system produces contextually accurate answers but frequently contradicts the source documents. Which RAGAS metric most directly measures this failure mode, and what pipeline component is most likely responsible?** |
+| *Answer: Faithfulness measures the degree to which generated answers are grounded in the retrieved context — a low faithfulness score indicates hallucination (the generator produces claims not supported by retrieved documents). The most likely responsible component is the generator prompt: if the system prompt does not instruct the LLM to answer only from the provided context, the LLM defaults to its parametric knowledge. Key reading: Es et al. (2023), Sections 1–2.* |
+
+***
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| If you score below 80% on your first attempt, read the explanatory feedback for every question you missed before re-taking. Each feedback entry cites the specific reading section addressing the misconception. The most common first-attempt errors are: (1) confusing chunk overlap with chunk size — overlap reduces the loss of context at chunk boundaries but does not affect the size of individual chunks; (2) confusing context precision with context recall — precision measures the proportion of retrieved chunks that are relevant; recall measures the proportion of relevant chunks that were retrieved. These two errors reliably produce misconfigured RAG pipelines in Unit 3.|
 
 
 </details>
