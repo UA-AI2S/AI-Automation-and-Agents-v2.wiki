@@ -4,9 +4,27 @@
 
 ****
 
-The six-unit sequence below is not a checklist. It is a sequenced learning system. Each unit builds the cognitive capacity required for the next. When units are rushed or skipped, gaps form and compound as the module progresses. The strategic guidance explains why the sequence is designed this way, so you can engage with each unit as an active learning partner rather than a passive consumer.
+This Activity Guide is your primary navigational document for Module 1. It describes — in step-by-step terms —
+everything you are expected to read, build, analyze, and submit across the module's six units. Module 1 is the
+foundational gateway of the course: every subsequent module presupposes the mental models, vocabulary, and
+real-world workflow documentation you produce here. Follow the units in sequence. Do not skip ahead to Unit 4's
+Workflow Audit before completing the Unit 3 labs — the labs build the tool intuition that makes the audit analytically
+meaningful.
 
-Each unit description includes guidance on how to approach the unit for maximum learning value. It is not just a description of what to do. It explains why the design works the way it does.
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1_Units_Plan.png" width=700>
+
+(*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Unit 5 is formative but peer-reviewed in Unit 6.
+
+| Grade Weight Summary |
+| :-- |
+| Workflow Audit Project (Unit 4). Primary module grade — see Unit 4 rubric |
+| Discussion Forum Post + Peer Reply (Unit 6). Completion grade (graded for participation, not content quality) |
+| Lab Submissions (Units 3, 5, 6).  Formative only — required for portfolio, not graded numerically  |
+| Concept Quiz (Unit 2). Formative only — two attempts; best score retained |
+
+| INSTRUCTOR NOTE |
+| :-- |
+| Module 1 is the only module where the primary graded deliverable — the Workflow Audit Project — is returned to you in every subsequent module for extension and refinement. The quality and specificity of the three workflow maps you produce in Unit 4 directly determines the quality of your applied work in Modules 2 through 5. Treat the Workflow Audit as a long-term professional asset, not a single-module assignment.|
 
 ***
 
