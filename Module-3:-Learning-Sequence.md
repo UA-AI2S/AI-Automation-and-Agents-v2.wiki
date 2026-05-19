@@ -538,126 +538,223 @@ explains why the mechanism you expected did not produce the observed outcome.
 | :-- |
 | The mechanistic explanation is the most analytically demanding component of the Experiment Log. A mechanistic explanation specifies the causal pathway: 'Switching to MMR retrieval improved mean score from 2.7 to 3.1 because the query set contains several multi-faceted questions requiring evidence from multiple document sections. Similarity search retrieved four semantically similar chunks from the same passage, providing redundant context. MMR's diversity penalty selected chunks from four distinct sections, providing the breadth of evidence the LLM needed to answer completely.' This is mechanistic because it names the mechanism (diversity penalty) and the specific pathway from mechanism to outcome (breadth of evidence). 'MMR was better because it is more diverse' is descriptive, not mechanistic.| 
 
+***
 
+### Task 2 Context Window and Token Budget Analysis [ ~45 minutes · LO 3.5 extended ]
 
----
-Aqui 
+Using your best-performing RAG chain configuration from Task 1 (the configuration with the highest
+mean evaluation score), profile its token consumption across 10 query-response pairs using the
+provided token profiling utility in the Lab Notebook. This profiling data is the empirical foundation of
+your Token Budget Management Report.
 
-----
+1. Profile the baseline chain: run 10 query-response pairs and compute mean input tokens, mean output
+tokens, and mean total tokens per turn. Record all three values.
+2. Identify the single largest source of token consumption. Compare: (a) the retrieved context block (k=4
+chunks × chunk_size tokens); (b) the conversation history buffer if memory is enabled; (c) the system
+prompt. Identify which component accounts for the largest proportion of total input tokens.
+3. Propose one concrete token reduction strategy targeting the largest-consumption component. Do not
+propose a general approach — propose a specific implementation: 'reduce k from 4 to 2', 'switch from
+ConversationBufferMemory to ConversationSummaryMemory', or 'compress the system prompt from
+350 tokens to under 150 tokens by removing the examples section.'
+4. Implement the proposed strategy in your notebook and re-profile the same 10 queries. Record new
+mean token values. Calculate percentage reduction in total tokens per turn.
+5. Assess quality impact: run the 10 evaluation queries from Task 1 on the reduced-token configuration.
+Record mean score. Compare to the Task 1 baseline mean score for this configuration.
 
-**Task 1 — Chunking and Retrieval Optimization Experiment (~75 min | LO 3.6)**
+Token Budget Management Report (maximum 1 page): Present all five steps above as a structured
+report with sections: Baseline Profile, Largest Consumption Source, Proposed Strategy,
+Implementation Results (before/after token counts + percentage reduction), and Quality Impact
+Assessment. Reference the token data from your Unit 3 Memory Comparison Table as context for your
+memory-related findings.
 
-Using the baseline RAG pipeline from Unit 3 and the provided shared evaluation corpus, conduct
-a controlled parameter variation experiment:
-* Experiment run 1 — Fixed-size chunking: set chunk_size=256, chunk_overlap=25; run
-the provided 10-query evaluation set; record answer quality scores using the provided
-rubric (1–4 scale per query) and compute mean score.
-* Experiment run 2 — Larger fixed-size chunking: set chunk_size=512,
-chunk_overlap=50; repeat evaluation; record and compare scores.
-* Experiment run 3 — MMR retrieval: keep chunk_size=512; switch retriever from
-similarity search to MMR (lambda_mult=0.5); repeat evaluation; note qualitative
-differences in answer diversity.
-* Experiment run 4 — Metadata-filtered retrieval (optional extension): add a document
-source metadata filter; evaluate on 5 domain-specific queries; record precision
-improvement.
-* Deliverable: Optimization Experiment Log (structured template provided) with all four
-runs, raw scores, mean scores, and a two-paragraph evidence-based conclusion
-identifying the single configuration change that produced the largest quality improvement
-and explaining the mechanism.
-
-**Task 2 — Context Window and Token Budget Analysis (~45 min | LO 3.5 extended)**
-
-Using your Unit 3 memory comparison data as a starting point, design a token budget
-management strategy for a high-volume deployment scenario:
-* Profile the token consumption of your best-performing RAG chain across 10 query-
-response pairs using the provided profiling utility; compute mean input tokens, mean
-output tokens, and mean total tokens per turn.
-* Identify the single largest source of token consumption (retrieved context, conversation
-history, or system prompt); propose one concrete reduction strategy (e.g., context
-compression, retrieval k reduction, summary memory substitution).
-* Implement the proposed strategy and re-profile; record before and after token counts
-and assess any impact on answer quality.
-* Deliverable: Token Budget Management Report (one page maximum) documenting
-profile results, proposed strategy, implementation, and measured impact — submitted as
-part of Module Portfolio.
-
-**Task 3 — Memory Architecture Specification Brief: Draft Initiation (~30 min | LO 3.9)**
-
-Begin the summative capstone document by completing the structured outline template provided
-in the LMS. The brief will be refined after Unit 6 peer review and submitted as the module's primary
-summative assessment.
-* Identify your target domain-specific conversational agent application (e.g., clinical trial
-literature assistant, regulatory compliance chatbot, personalized tutoring system)
-* Specify the memory type(s) you intend to implement and provide a preliminary two-
-sentence justification addressing session length and entity complexity requirements
-* Outline your proposed RAG pipeline configuration: embedding model, vector store
-choice, chunking strategy, and retrieval method
-* Identify the single most significant architectural trade-off you anticipate and describe the
-deployment context that motivates your design priority
-* Deliverable: One-page Brief Outline — submitted with Portfolio; refined after Unit 6 peer
-review
-
-| PORTFOLIO SUBMISSION: Module 3 Hands-On Project |
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
 | :-- |
-| The combined deliverable — Optimization Experiment Log + Token Budget Management Report + Memory Architecture Brief Outline — constitutes the Module 3 Portfolio Submission (graded summative, together with the completed Memory Architecture Specification Brief submitted after Unit 6). Free-tier learners may substitute sentence-transformers + FAISS for any paid API embedding dependency, and Ollama for OpenAI generation. All evaluation rubrics apply equally to both implementation paths. |
+| The most common Task 2 error is proposing a token reduction strategy that makes the system unusable. Reducing k from 4 to 2 saves roughly 50% of the retrieved context tokens — but if your Task 1 data shows that k=4 already retrieves marginal context (mean score 2.5/4), reducing to k=2 may push the system below useful quality. Your Quality Impact Assessment must address this risk explicitly. If the token reduction degrades mean score by more than 0.5 points (on a 1–4 scale), your report must explain why the token saving is worth the quality cost — or propose an alternative strategy.|
+
+***
+
+### Task 3 Memory Architecture Specification Brief — Draft Initiation [ ~30 minutes · LO 3.9 ]
+
+Begin the capstone deliverable by completing the structured Brief Outline template (downloadable from
+LMS as 'Module3_Brief_Outline_Template.docx'). The Brief Outline is a one-page scaffold that you will
+expand into the full Memory Architecture Specification Brief after receiving peer feedback in Unit 6.
+The outline has four required sections:
+
+**Section 1 — Target Application**
+
+Identify the specific domain-specific conversational agent application you are designing. Examples:
+clinical trial literature assistant, regulatory compliance chatbot, personalized tutoring system for
+graduate-level statistics, internal knowledge management agent for a law firm. Be specific about the
+domain — 'a customer service bot' is too generic; 'a B2B SaaS customer service agent handling tier-1
+billing and account configuration queries with access to a 2,000-page product documentation corpus'
+is sufficiently specific.
+
+**Section 2 — Memory Type Selection**
+
+Specify the memory type(s) you intend to implement. Write a preliminary two-sentence justification
+addressing: (1) session length — how many turns per conversation does your target application
+require, and how does that inform memory type selection? (2) entity complexity — how many distinct
+named entities (products, users, accounts, concepts) must be tracked across a typical session? Your
+justification must reference specific data from your Unit 3 Memory Comparison Table.
+
+**Section 3 — RAG Pipeline Configuration**
+
+Specify your proposed RAG pipeline configuration across four dimensions: embedding model choice
+(OpenAI text-embedding-3-small, sentence-transformers/all-MiniLM-L6-v2, or equivalent) with
+justification; vector store choice (Chroma, FAISS, Pinecone) with deployment context justification;
+chunking strategy (chunk_size, chunk_overlap, splitter type) informed by your Task 1 experiment
+results; retrieval method (similarity search, MMR, metadata-filtered) with the specific lambda_mult or
+filter parameter you plan to use.
+
+**Section 4 — Primary Architectural Trade-Off**
+
+Identify the single most significant architectural trade-off in your design — the design decision where
+accepting a cost in one dimension is necessary to achieve a benefit in another. Describe the
+deployment context property that motivates your priority. Example: 'The primary trade-off is token cost
+vs. context fidelity in the memory architecture. The target deployment processes 500 sessions per hour
+with an average 12-turn conversation — at ConversationBufferMemory's token growth rate (observed:
+[your Unit 3 data]), this yields [calculated] tokens per session at peak, which exceeds our [specified]
+cost target by [percentage]. ConversationSummaryMemory reduces this to [calculated] tokens per
+session, at the cost of [specific fidelity degradation observed in Unit 3 Turn 9 entity recall test].'
+
+| HINT |
+| :-- |
+| The most common Task 3 error is writing a generic brief outline that could describe any RAG system rather than the specific application you named in Section 1. Every sentence in the outline should contain at least one application-specific detail. A configuration decision that is justified by 'it works well for RAG' is not justified — it must be justified by a specific property of your target domain, your expected corpus characteristics, or your deployment constraints. The peer reviewer in Unit 6 will be reading your outline against your stated application context.|
+
+| SUMMATIVE SUBMISSION |
+| :-- |
+| * Optimization Experiment Log: completed template with all four experiment runs (or three if Run 4 was skipped), raw scores, mean scores per run, and two-paragraph conclusion. Filename: Module3_Unit4_ExperimentLog_[YourName].pdf. |
+| * Token Budget Management Report: maximum one page; five structured sections; before/after token counts with percentage reduction; quality impact assessment referencing Task 1 mean scores. Filename: Module3_Unit4_TokenReport_[YourName].pdf. |
+| * Memory Architecture Brief Outline: one page; four sections completed with application-specific content; memory type justification references Unit 3 Memory Comparison Table data. Filename: Module3_Unit4_BriefOutline_[YourName].pdf. |
+
 
 
 </details>
 
 ***
 
-## Unit 5: Case Study / Comparative Analysis — RAG Evaluation and Failure Diagnosis
+## Unit 5: Case Study / Comparative Analysis 
 
 **Duration:** 1.0 hour | **Learning Objectives:** LO 3.7, LO 3.8
 
-Unit 5 develops evaluative capacity through two structured analytical tasks that move learners
-beyond implementation toward principled quality judgment. The RAGAS evaluation protocol (Es
-et al., 2023) provides quantitative metric scaffolding, making implicit quality standards explicit and
-measurable — a critical support for the self-evaluation component of Zimmerman's (2002) self-
-regulated learning framework. The degraded system diagnosis task then requires qualitative
-analytical reasoning to connect metric patterns to specific pipeline failure modes, developing the
-diagnostic competency that distinguishes expert AI practitioners from proficient implementers.
+**Unit 5: RAGAS Evaluation and RAG Failure Mode Diagnosis**
+
+Unit 5 shifts the cognitive demand from building and optimizing to evaluating and diagnosing. Two structured tasks
+develop the evaluative capacity that distinguishes expert AI practitioners: Part A applies the RAGAS framework to
+interpret a pre-run evaluation report, connecting metric scores to specific pipeline components and proposing
+concrete remediations; Part B requires you to diagnose a deliberately misconfigured RAG system, identify injected
+failure modes from observed outputs, and specify targeted remediations. Both deliverables are graded summatively:
+Part A carries 25% of the module grade, Part B carries 20%.
 
 <details>
   <summary>Click to expand</summary>
 
-**Part A — RAGAS Metric Interpretation (30 min | LO 3.7)**
+### PART A — RAGAS Metric Interpretation [ ~30 minutes · LO 3.7 · 25% of module grade ]
 
-Learners receive a pre-run RAGAS evaluation report for a provided RAG system test set (20
-query-response pairs with source documents). The report includes all four RAGAS metrics:
-faithfulness, answer relevance, context precision, and context recall.
-* For each of the four RAGAS metrics, write a one-sentence interpretation of the provided
-score in plain language — what does this score mean for the user experience of this
-RAG system?
-* Identify the two metrics showing the lowest scores. For each, identify the pipeline
-component most likely responsible (retriever configuration, text splitting strategy, or
-generator prompt) and provide a mechanistic explanation grounded in how that
-component affects the specific metric.
-* Propose one concrete, implementable remediation for each of the two weakest metrics
-— not a general principle, but a specific configuration change (e.g., increase k from 3 to
-6, switch from fixed-size to recursive splitter, add a re-ranking step).
-* Deliverable: RAGAS Interpretation Worksheet (structured template provided, submitted
-as summative — 25% of module grade)
+Download the pre-run RAGAS evaluation report from the LMS ('Module3_Unit5_RAGASReport.pdf'). The report
+contains RAGAS evaluation results for a provided RAG system test set: 20 query-response pairs with retrieved
+source documents. The report includes scores for all four RAGAS metrics.
 
-**Part B — Degraded RAG System Diagnosis (30 min | LO 3.8)**
+#### Step A1 Four-Metric Plain-Language Interpretation [ ~10 minutes ]
 
-Learners receive access to a deliberately misconfigured RAG system (provided as a Colab
-notebook) exhibiting two injected failure modes from the following set: hallucination (generator
-ignores retrieved context), retrieval failure (vector store returns semantically unrelated chunks),
-context overflow (retrieved context exceeds the effective context window), and semantic drift
-(entity coreference breaks across conversation turns).
-* Run the provided degraded system on the diagnostic query set (10 queries); observe the
-system outputs alongside the retrieved source documents.
-* Identify the two injected failure modes from the observed output patterns; for each, cite
-at least two specific output examples as evidence.
-* Rank the two failure modes by severity (impact on end-user task completion) and justify
-the ranking with reference to the deployment context specified in the diagnostic
-scenario.
-* For each failure mode, specify a remediation strategy — a concrete configuration
-change to the RAG pipeline — and explain the expected mechanism by which it would
-reduce the failure frequency.
-* Deliverable: RAG Failure Diagnosis Report (minimum 400 words, structured rubric
-provided; submitted as summative — 20% of module grade)
+For each of the four RAGAS metrics, write one sentence interpreting the provided score in plain
+language — what does this specific score mean for the end-user experience of this RAG system? The
+sentence must be written for a non-technical stakeholder who has not read the RAGAS paper. Avoid restarting the metric definition - interpret score.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RAGAS-Metric.png" width=700>
+
+#### Step A2 Weakest Metric Diagnosis and Remediation [ ~20 minutes ]
+
+Identify the two metrics showing the lowest scores in the provided report. For each of the two weakest
+metrics:
+1. Identify the pipeline component most likely responsible. Your diagnosis must specify which of the
+three primary components is implicated: retriever configuration (k value, retriever type, embedding
+model), text splitting strategy (chunk_size, chunk_overlap, splitter type), or generator prompt (system
+instruction, context injection format, answer grounding instruction).
+2. Provide a mechanistic explanation grounded in how that specific component affects the metric. The
+explanation must specify the causal pathway — not 'context precision is low because retrieval is poor'
+but 'context precision is low because k=6 retrieves six chunks when the answer requires only one or
+two — the additional chunks introduce semantically adjacent but question-irrelevant content that
+inflates the retrieved context while reducing precision.'
+3. Propose one concrete, implementable remediation — a specific configuration change, not a general
+principle. Examples of acceptable remediations: increase k from 3 to 6; switch from fixed-size splitting
+to recursive character splitting with sentence-aware separators; add the instruction 'Answer only from
+the provided context; if the context does not contain sufficient information, state this explicitly' to the
+system prompt; add a re-ranking step using CrossEncoderReranker after initial retrieval.
+
+| HINT |
+| :-- |
+| The RAGAS metric pair that most clearly reveals a mechanistic relationship is context precision + context recall: they have an inherent retrieval trade-off. Increasing k improves context recall (more relevant chunks are retrieved) but often degrades context precision (more irrelevant chunks are also retrieved). If both precision and recall are low, the problem is not k — it is the embedding model or the chunk granularity. Identifying whether the precision-recall relationship follows the expected trade-off pattern is the diagnostic signal that distinguishes an embedding/chunking problem from a k-setting problem. |
+
+| SUMMATIVE SUBMISSION |
+| :-- |
+| * RAGAS Interpretation Worksheet: completed using the provided LMS template. Four plain-language metric interpretations (one sentence each). Two lowest-metric diagnoses with: pipeline component identified, mechanistic explanation, and one concrete remediation per metric. Filename:
+Module3_Unit5_RAGASWorksheet_[YourName].pdf. 25% of module grade. |
+
+***
+
+### PART B — Degraded RAG System Diagnosis [ ~30 minutes · LO 3.8 · 20% of module grade]
+
+Download the deliberately misconfigured RAG system Colab notebook from the LMS
+('Module3_Unit5_DegradedSystem.ipynb'). The notebook implements a RAG pipeline with two injected failure
+modes drawn from the following set: hallucination (generator ignores retrieved context), retrieval failure (vector store
+returns semantically unrelated chunks), context overflow (retrieved context exceeds the effective context window),
+and semantic drift (entity coreference breaks across conversation turns). You must identify which two failure modes
+are present from the observed outputs alone.
+
+#### Step B1 Run the Diagnostic Query Set and Observe Outputs [ ~10 minutes ]
+
+Open the degraded system notebook in Google Colab. Run all cells in order — do not modify any
+configuration. The system will execute the 10 provided diagnostic queries. For each query, examine
+both the generated answer and the retrieved source documents displayed in the output.
+While running, maintain a running observation log in a separate document. For each query, note: (1)
+whether the generated answer is consistent with the retrieved source documents; (2) whether the
+retrieved documents appear semantically relevant to the query; (3) whether the answer is coherent in
+isolation (regardless of source document grounding); (4) whether any entity names from earlier in the
+conversation are referenced correctly.
+
+#### Step B2 Identify the Two Injected Failure Modes with Evidence [ ~10 minutes ]
+
+From the observed output patterns, identify the two injected failure modes. For each failure mode you
+identify:
+1. Name the failure mode from the provided set (hallucination, retrieval failure, context overflow,
+semantic drift).
+2. Cite at least two specific output examples as evidence. Quote the relevant portion of the generated
+answer or retrieved document, identify the query number, and explain what specific observable
+characteristic of that output is diagnostic of the failure mode — not just 'the answer was wrong' but
+'Query 6: the generated answer states that [specific claim] but the retrieved source document at
+chunk 2 explicitly states the opposite, indicating the generator did not ground its response in the
+provided context.'
+3. Explain the mechanistic cause: which specific configuration parameter in the degraded notebook
+produces this failure mode? (You may inspect the notebook configuration cells to identify what was
+deliberately misconfigured.)
+
+|  COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| The most common Part B error is identifying failure modes from the answer quality alone rather than from the output pattern. Hallucination and retrieval failure can produce identical-looking bad answers — the answer is wrong. The diagnostic distinction is: in hallucination, the retrieved source documents contain the correct answer but the generator ignores them. In retrieval failure, the retrieved documents do not contain the relevant information, so the generator cannot ground its answer even if it wanted to. You must examine the source documents alongside the generated answer for every query to make this distinction correctly. |
+
+#### Step B3 Severity Ranking and Remediation Strategy [ ~10 minutes ]
+
+Rank the two identified failure modes by severity — the degree to which each failure mode impairs
+end-user task completion in the deployment context specified in the diagnostic scenario header in the
+notebook.
+1. State your severity ranking (which failure mode is more severe) and justify it with reference to the
+deployment context. The justification must reference a specific property of the deployment context —
+not 'hallucination is always more severe' but 'in a medical information retrieval context, hallucination is
+more severe than retrieval failure because hallucinated clinical claims could lead to patient safety
+decisions not supported by evidence, whereas retrieval failure produces an 'I cannot find information
+on this topic' response that a clinician can recognize as incomplete and escalate.'
+2. For each failure mode, specify a remediation strategy: a concrete configuration change to the RAG
+pipeline and the expected mechanism by which it would reduce the failure frequency. Your
+remediation must be specific enough to implement in code.
+
+RAG Failure Diagnosis Report: minimum 400 words, structured with three labeled sections: (1) Failure
+Mode Identification with Evidence; (2) Severity Ranking with Deployment-Context Justification; (3)
+Remediation Strategies. Submit as a PDF.
+
+| SUMMATIVE SUBMISSION |
+| :-- |
+| * RAG Failure Diagnosis Report: minimum 400 words; three labeled sections; two failure modes identified with ≥2 specific output citations each; mechanistic cause for each; severity ranking justified against deployment context; two concrete remediations. Filename: Module3_Unit5_DiagnosisReport_[YourName].pdf. 20% of module grade.|
 
 
 </details>
