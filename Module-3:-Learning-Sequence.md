@@ -473,13 +473,77 @@ Module Portfolio and initiate the capstone brief that is completed after Unit 6 
 | :-- |
 | Tasks 1, 2, and 3 build on each other. Task 1 identifies your best-performing pipeline configuration. Task 2 profiles that configuration's token consumption to inform your token budget strategy. Task 3 uses both the configuration results and the token data as the evidentiary foundation for your capstone brief outline. Complete them in order. |
 
+### Task 1 Chunking and Retrieval Optimization Experiment [ ~75 minutes · LO 3.6 ]
+
+Using the baseline RAG pipeline from Unit 3 and the provided shared evaluation corpus (20 domain-
+specific queries with reference answers, available in the LMS as 'Module3_EvalSet.json'), conduct a
+controlled 4-run parameter variation experiment. Change one variable at a time — this is a controlled
+experiment, not an exploratory search.
+
+**Experiment Run 1 — Small Fixed-Size Chunking (Baseline)**
+
+* Configuration: chunk_size=256, chunk_overlap=25, retriever=similarity search, k=4
+   * Task: Run the provided 10-query evaluation set from Module3_EvalSet.json. For each query,
+score the answer quality on the provided 1–4 rubric (1=incorrect or hallucinated; 2=partially
+correct; 3=correct but incomplete; 4=complete and grounded in retrieved context).
+   * Record: individual query scores (10 values) and the mean score across all 10 queries. Record in
+the Optimization Experiment Log template.
+
+**Experiment Run 2 — Larger Fixed-Size Chunking**
+
+* Configuration: chunk_size=512, chunk_overlap=50, retriever=similarity search, k=4
+   *  Task: Re-run the same 10-query evaluation set. Record individual scores and mean score.
+   *  Observation: For at least two queries, compare the chunks retrieved in Run 1 vs. Run 2. Note
+whether larger chunks provided more complete context or introduced more irrelevant content into
+the retrieved context.
+
+**Experiment Run 3 — MMR Retrieval**
+
+* Configuration: chunk_size=512, chunk_overlap=50, retriever=MMR (Maximal Marginal Relevance),
+lambda_mult=0.5, k=4
+   * Task: Run the same evaluation set. MMR balances similarity to the query with diversity among
+retrieved chunks — at lambda_mult=0.5, equal weight is given to relevance and diversity.
+   * Implementation: vectorstore.as_retriever(search_type='mmr', search_kwargs={'k': 4,
+'lambda_mult': 0.5})
+   *  Observation: Note qualitative differences in the diversity of retrieved chunks compared to Run 2.
+Record at least one query where MMR retrieval returned a meaningfully different set of source
+documents than similarity search, and whether this improved or degraded answer quality.
+
+**Experiment Run 4 — Metadata-Filtered Retrieval (Optional Extension)**
+
+* Configuration: chunk_size=512, chunk_overlap=50, retriever=similarity search with source metadata
+filter 
+   * Task: Apply a document source filter to restrict retrieval to a specific document in the multi-
+document corpus from Step A4. Evaluate on 5 domain-specific queries that should only draw
+answers from that document.
+   * Implementation: retriever = vectorstore.as_retriever(search_kwargs={'filter': {'source':
+'Module3_Lab_Corpus.pdf'}, 'k': 4})
+
+**Optimization Experiment Log — Required Entries**
+
+| Run | chunk_size | Retriever Type | Mean Score (1-4) | Key Observation |
+| :-- | :--: | :--: | :--: | :-- |
+| Run 1 - Small chunks | *[Record]* | *[Record]* | *[Record]* | *[write observation]* |
+| Run 2 - Larger chunks | *[Record]* | *[Record]* | *[Record]* | *[write observation]* |
+| Run 3 - MMR retrieval | *[Record]* | *[Record]* | *[Record]* | *[write observation]* |
+| Run 4 - Metadata filter (opt) | *[Record]* | *[Record]* | *[Record]* | *[write observation]* |
+
+Conclusion paragraph (required — 2 paragraphs minimum): Paragraph 1 identifies the single
+configuration change that produced the largest quality improvement between any two runs and explains
+the mechanistic reason — why does that specific parameter change affect retrieval quality in the way
+your data shows? Paragraph 2 identifies one configuration change that did not improve quality and
+explains why the mechanism you expected did not produce the observed outcome.
+
+| HINT |
+| :-- |
+| The mechanistic explanation is the most analytically demanding component of the Experiment Log. A mechanistic explanation specifies the causal pathway: 'Switching to MMR retrieval improved mean score from 2.7 to 3.1 because the query set contains several multi-faceted questions requiring evidence from multiple document sections. Similarity search retrieved four semantically similar chunks from the same passage, providing redundant context. MMR's diversity penalty selected chunks from four distinct sections, providing the breadth of evidence the LLM needed to answer completely.' This is mechanistic because it names the mechanism (diversity penalty) and the specific pathway from mechanism to outcome (breadth of evidence). 'MMR was better because it is more diverse' is descriptive, not mechanistic.| 
 
 
 
+---
+Aqui 
 
-
-
-
+----
 
 **Task 1 — Chunking and Retrieval Optimization Experiment (~75 min | LO 3.6)**
 
