@@ -4,64 +4,169 @@
 
 ***
 
-The six units below operationalize the learning objectives defined in the Module's Overview into a structured
-self-paced instructional sequence.
+This Activity Guide is your primary navigational document for Module 3. It describes — in step-by-step terms —
+every reading, implementation task, experiment, and submission you are expected to complete across the six units.
+Module 3 addresses the most consequential architectural gap exposed in Module 2: agents that reason powerfully
+but forget everything and know only what was encoded in their training data. Retrieval-Augmented Generation
+(RAG) and conversational memory architectures resolve this gap — and this module equips you to design, build,
+evaluate, and specify production-ready versions of both.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module3_Units_Plan.png" width=700>
+
+(*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Summative assessments: RAGAS
+Interpretation Worksheet (Unit 5, 25%), RAG Failure Diagnosis Report (Unit 5, 20%), Memory Architecture
+Specification Brief (Unit 6 final, 30%).
+
+| Grade Weight Summary |
+| :-- |
+| RAGAS Interpretation Worksheet (Unit 5, Part A), 25% of module grade -- summative |
+| RAG Failure Diagnosis Report (Unit 5, Part B), 20% of module grade -- summative |
+| Memory Architecture Specification Brief (Unit 6), 30% of module grade -- summative |
+| Module Portafolio: Experiment Log + Token Report + Brief Outline (Unit 4), Portfolio grade -- required artifact collection |
+| Concept Quiz (Unit 2), Formative only -- 80% threshold gates Uni 3 access |
+| Colab Notebook + Memory Comparison Table (Unit 3),  Formative  -- required to unlock Uni 4 |
+
+| INSTRUCTOR NOTE |
+| :-- |
+| Module 3's primary summative artifact — the Memory Architecture Specification Brief — mirrors the professional deliverable a machine learning engineer would produce when proposing a RAG-enhanced agent to an organizational stakeholder. Every unit builds toward this brief: readings provide the conceptual vocabulary, labs provide implementation evidence, experiments provide optimization data, and the RAGAS evaluation provides the quality metrics you will cite in your evaluation protocol. Follow the units in sequence; each unit produces artifacts referenced directly in the next.|
+
+***
+
 
 ## Unit 1: Reading + Video Content
 
 **Duration:** 1.5 hours | **Learning Objectives:** LO 3.1, LO 3.2, LO 3.3
 
-This unit establishes the conceptual vocabulary for Module 3. A recurring limitation encountered
-in Module 2's benchmarking activities — the agent's inability to recall prior interactions or draw on
-private, domain-specific knowledge — directly motivates the content here. Learners engage
-asynchronously with primary RAG literature and curated video content, connecting Module 2's
-tool-calling architecture to the new concept of non-parametric memory. The reading selection
-applies a segmentation principle: texts are chunked with designated reading scopes
-(specified sections and abstracts) rather than full-paper reads, and video durations are
-constrained to 15–20 minutes to maintain attentional sustainability consistent with evidence-
-based multimedia learning design.
+**Unit 1: Conceptual Foundations — Parametric Memory, RAG, and Conversational Memory**
+
+Module 2 exposed a structural limitation of stateless agent architectures: agents that reason through Chain-of-
+Thought, ReAct, or LangGraph workflows still know only what was encoded in their training data at the time of
+model training, and they forget every prior interaction the moment a context window closes. Unit 1 addresses this
+limitation directly. Before building a single line of pipeline code, you must develop accurate mental representations
+of three distinct concepts: parametric vs. non-parametric memory, the six-stage RAG pipeline, and the four
+LangChain conversational memory types. Confusing any of these in Unit 3 produces systematically misconfigured
+implementations that generate plausible-looking but incorrect outputs.
 
 <details>
   <summary>Click to expand</summary>
 
-**Assigned Readings**
+### Step 1 Assigned Readings — Five Targeted Sources [ ~50 minutes ]
 
+Read the designated sections only. Use the targeted extraction strategy: before opening each paper,
+write down the two questions you need it to answer, then read to answer those questions. Graduate-
+level reading is selective extraction, not comprehensive coverage.
+
+**Reading 1 — Lewis et al. (2020): The Original RAG Paper [~12 min]**
 * Lewis, P. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP
-tasks. NeurIPS 2020. [Read: Abstract + Sections 1–2]
+tasks. NeurIPS 2020. 
+   * Read: Abstract + Sections 1–2 (introduction to RAG models)
+   * Extract: (1) What problem does RAG solve that a parametric-only LLM cannot? (2) What are thetwo distinct memory components in the RAG architecture (parametric memory = model weights; non-parametric memory = retrieval index)? (3) What is the formal definition of RAG as Lewis et al. describe it — a combination of what two types of component?
+
+**Reading 2 — Gao et al. (2023): RAG Survey [~15 min]**
 * Gao, Y. et al. (2023). Retrieval-augmented generation for large language models: A
-survey. arXiv:2312.10997. [Read: Sections 1–3]
+survey. arXiv:2312.10997. 
+   * Read: Sections 1–3 (Introduction, Background, and RAG Framework).
+   * Extract: (1) The six stages of the RAG pipeline as Gao et al. enumerate them. (2) The distinction between naive RAG, advanced RAG, and modular RAG — which does this module's lab implement? (3) The two main retrieval quality dimensions (context precision and context recall)
+and how each maps to a specific pipeline design decision.
+
+**Reading 3 — Bommasani et al. (2021): Foundation Models [~8 min]**
 * Bommasani, R. et al. (2021). On the opportunities and risks of foundation models.
-arXiv:2108.07258. [Read: Section 2.1 on parametric vs. non-parametric knowledge]
+arXiv:2108.07258. 
+   * Read: Section 2.1 only — parametric vs. non-parametric knowledge in foundation models.
+   * Extract: The precise definition of parametric knowledge (encoded in model weights, fixed at training time) vs. non-parametric knowledge (stored externally, retrievable at inference time, updatable without retraining). Write one concrete example from a domain you work in —
+healthcare, legal, finance, education — where non-parametric memory would be essential and parametric memory alone would be insufficient.
+
+**Reading 4 — LangChain Memory Conceptual Guide [~10 min]**
 * LangChain Documentation: Memory conceptual guide — ConversationBufferMemory,
 ConversationSummaryMemory, ConversationEntityMemory,
 VectorStoreRetrieverMemory. [python.langchain.com/docs/concepts/memory]
+   * Read the full Memory section of the LangChain Conceptual Guide. Focus on: (1) how each of the
+four memory types stores and retrieves context; (2) the token cost implications of each type
+across a multi-turn conversation; (3) the scenarios in which each type is optimal.
+   * Create a personal reference table while reading: four rows (one per memory type), three columns — storage mechanism, token cost profile, optimal deployment scenario. This table is the primary
+study aid for the Unit 2 quiz's memory comparison questions.
+
+**Reading 5 — Es et al. (2023): RAGAS Framework [~5 min]**
 * Es, S. et al. (2023). RAGAS: Automated evaluation of retrieval augmented generation.
-arXiv:2309.15217. [Read: Abstract + Sections 1–2 to preview evaluation framework]
+arXiv:2309.15217. 
+   * Read: Abstract + Sections 1–2. This is a preview read — you will apply RAGAS in detail in Unit 5.
+Your goal here is to understand what the four RAGAS metrics (faithfulness, answer relevance,
+context precision, context recall) measure and why automated evaluation of RAG systems is non-
+trivial.
+   * Extract: What does each of the four RAGAS metrics measure, in one sentence each? Which
+metric captures the failure mode of an LLM generating a plausible answer that contradicts the
+retrieved source documents?
 
-**Curated Video Content (2 videos, ~35 min combined)**
+| HINT |
+| :-- |
+| The single most important conceptual distinction in Module 3 is parametric vs. non-parametric memory. Every subsequent concept — RAG pipeline stages, memory types, chunking strategies, RAGAS metrics — is a specific instantiation of this one distinction. If you can answer the question 'why is non-parametric memory necessary for a RAG agent supporting a weekly-updated policy document corpus?' in two precise sentences without referring to your notes, you have the foundational understanding required to make all subsequent implementation decisions correctly. |
 
-* "Retrieval Augmented Generation (RAG) Explained" — IBM Technology YouTube
-Channel (~18 min). Covers the full RAG pipeline — document ingestion, embeddings,
-vector stores, retrieval, and augmented generation — with clear visual diagrams
-appropriate for conceptual mapping to LO 3.2.
-* "LangChain Memory Types Explained" — LangChain Official YouTube Channel (~18
-min). Walks through the four principal memory types with code examples, directly
-supporting LO 3.3 and the Unit 3 lab.
+***
 
-**Metacognitive Self-Check Prompts (ungraded)**
+### Step 2 Curated Video Content [ ~35 minutes ]
 
-After completing the readings and videos, respond to the following prompts in writing before
-proceeding to Unit 2. These responses are not submitted; they function as self-regulated learning
-checkpoints (Zimmerman, 2002) to consolidate conceptual understanding and surface gaps
-before the implementation units.
-* In your own words, explain the difference between parametric and non-parametric
-memory. Give one concrete example from a professional domain (e.g., healthcare, legal,
-finance) where non-parametric memory would be essential.
-* Trace the flow of a user query through the six stages of a RAG pipeline. At which stage
-are the most consequential design decisions made, and why?
-* You need to maintain context across a 30-minute customer service conversation that
-involves multiple product entities. Which LangChain memory type would you select, and
-what is the primary trade-off of that choice?
+Watch both videos in sequence. Before pressing play on Video 1, download the RAG Pipeline Diagram
+template from the LMS — a blank six-stage diagram you will fill in as you watch. Completing the
+diagram during the video is the primary learning mechanism; watching without filling in the template
+produces substantially lower retention.
+
+**Video 1 — Retrieval-Augmented Generation (RAG) Explained [~18 min]**
+* Source: IBM Technology YouTube Channel. Search: 'Retrieval Augmented Generation RAG
+Explained IBM Technology'.
+   * Watch focus: The full RAG pipeline — document ingestion, text splitting, embedding generation,
+vector store indexing, semantic retrieval, and augmented generation — with the visual diagrams.
+Pause at each pipeline stage and fill in that stage's cell in your template before continuing.
+   * Diagram target: After Video 1, your template must show all six pipeline stages, the data format at
+the input and output of each stage (raw text → chunks → embeddings → index → retrieved
+chunks → augmented prompt → answer), and the name of the LangChain component
+responsible for each stage (PyPDFLoader, RecursiveCharacterTextSplitter, embedding model,
+Chroma, retriever, RetrievalQA chain).
+
+**Video 2 — LangChain Memory Types Explained [~18 min]**
+
+* Source: LangChain Official YouTube Channel. Search: 'LangChain Memory Types Explained'.
+   * Watch focus: The four memory types with code examples. Pay particular attention to the token
+counter demonstrations — the concrete numbers shown for token consumption at turn 4 vs. turn
+8 for ConversationBufferMemory vs. ConversationSummaryMemory are the quantitative intuition
+you need for the Unit 3 lab and the Token Budget Management Report in Unit 4.
+   * After Video 2, add the token cost data from the video demonstrations to your personal reference
+table from Reading 4. You should now have a complete four-row reference table populated from
+both the documentation and the video examples.
+
+
+### Step 3 Metacognitive Self-Check Prompts [ ~10 minutes (ungraded) ]
+
+After completing all readings and videos, write brief answers to the three prompts below in a personal
+notes document. These are not submitted. Their purpose is to surface conceptual gaps before the Unit
+2 quiz — if you cannot answer a prompt without re-reading, that gap will produce a systematic
+implementation error in Unit 3.
+
+**Prompt 1 — Parametric vs. Non-Parametric Memory**
+
+In your own words, explain the difference between parametric and non-parametric memory. Give one
+concrete example from a professional domain — healthcare, legal, finance, or education — where
+non-parametric memory would be essential. Your answer should be precise enough that a colleague
+could use it to correctly classify any given knowledge source as parametric or non-parametric.
+
+**Prompt 2 — RAG Pipeline Trace**
+
+Trace the flow of a user query through the six stages of a RAG pipeline. At which stage are the most
+consequential design decisions made — the decisions that most affect the quality of the final answer
+— and why? Your answer must name the specific stage and explain the causal mechanism by which
+a design decision at that stage propagates to answer quality.
+
+**Prompt 3 — Memory Type Selection**
+
+You need to maintain context across a 30-minute customer service conversation that involves multiple
+product entities. The conversation involves a customer returning to the same session across two
+separate contacts. Which LangChain memory type would you select, and what is the primary trade-off
+of that choice? Your answer must name the memory type and the specific trade-off dimension (token
+cost, context fidelity, or entity tracking accuracy).
+
+***
+| SELF-CHECK BEFORE PROCEEDING |
+| :-- |
+| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If Prompt 2 (pipeline trace) reveals any stage you cannot name or describe, return to the RAG Pipeline Diagram template and verify it is complete. The Unit 2 quiz tests all six pipeline stages (LO 3.2), and questions about which stage affects context recall vs. context precision require stage-level precision, not general familiarity.|
 
 </details>
 
