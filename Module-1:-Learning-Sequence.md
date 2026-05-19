@@ -560,21 +560,95 @@ comparison diagram as the Unit 5 formative submission.
 **Duration:** 0.5 hours | **Learning Objectives:** LO 1.8 (primary)
 
 
-Unit 6 closes this experiential learning cycle by providing the structured space for reflective observation and abstract conceptualization after Units 3–5's concrete experiences. 
+**Unit 6: Peer Discussion and Learning Journal — Module 1 Close**
+
+Unit 6 closes the Module 1 experiential learning cycle by providing structured space for reflective observation and
+abstract conceptualization after the concrete experiences of Units 3–5 (Kolb, 1984). The peer discussion
+instantiates Social Presence in the self-paced format (Garrison, Anderson & Archer, 2000): you are not an isolated
+individual completing tasks but a member of a professional learning community whose distributed observations
+about real workflow automation candidates constitute genuine collective intelligence. The Learning Journal and
+Self-Assessment Checklist activate Zimmerman's (2002) self-reflection phase — and the checklist returns to you in
+Module 5 to enable observation of your own growth arc across the course.
 
 <details>
   <summary>Click to expand</summary>
 
-| Discussion Forum Prompt |
+### Step 1 Discussion Forum — Workflow Automation Insight [ ~20 minutes ]
+
+Submit your initial discussion post to the Module 1 Forum in the LMS. Your post becomes visible to all
+learners only after you submit — this prevents anchoring bias from early posts shaping all subsequent
+contributions.
+
+**Discussion Prompt**
+
+Describe one workflow from your Workflow Audit that surprised you — either because it turned out to
+be a better automation candidate than you expected, or a worse one. What specifically made the
+difference? **Reference at least one course concept from Module 1** in your post (e.g., rule-based
+specification, consequence severity, automation paradigm, agent loop, blast radius).
+
+Reply to at least one classmate's post by asking a clarifying question or offering an alternative
+assessment of their workflow's automation potential.
+
+**Post Requirements**
+
+* Initial post: 100–150 words. Name the workflow. State whether it was a better or worse candidate than
+expected. Identify the specific property (rule-based score, consequence severity, or a particular step's
+judgment requirement) that drove the surprise.
+* Peer reply: 50–80 words. Either ask one specific clarifying question about your classmate's
+assessment ('You scored the consequence severity at 3 — what specific reversal mechanism did you
+assume that brought the score down from 5?') or offer an alternative assessment citing the course
+framework.
+
+| INSTRUCTOR NOTE |
 | :-- |
-| Describe one workflow from your Workflow Audit that surprised you — either because it turned out to be a better automation candidate than you expected, or a worse one. What specifically made the difference? Reference at least one course concept from Module 1 in your post (e.g., rule-based specification, consequence severity, automation paradigm, agent loop, blast radius). Reply to at least one classmate's post by asking a clarifying question or offering an alternative assessment of their workflow's automation potential. Posts become visible to all learners after your initial submission (to prevent anchoring bias). |
+| The discussion post is graded for completion, not content quality. However, posts that only offer generic affirmation ('Great analysis! I agree that automation is interesting') do not meet the substantive engagement standard for peer reply. An engaged peer reply demonstrates that you read and analyzed the classmate's specific workflow — name their workflow and their scores in your reply. |
 
-**Learning Journal and Self-Assessment Checklist**
+### Step 2 Learning Journal — Three Reflective Prompts [ ~10 minutes ]
 
-Complete the two-part reflective activity. This submission is private — visible only to you and the
-instructor — and is not graded for content, only completion.
-- Part 1 — Learning Journal (three prompts): (a) Which of the five module-specific skills do you feel most confident about, and what specific evidence from this module supports that assessment? (b) Which skill do you feel least confident about, and what would you need to understand or practice to improve? (c) Name one concept from Module 1 that connects directly to a specific challenge in your current professional or academic role.
-- Part 2 — Self-Assessment Checklist: Rate each of the five Module 1 Specific Skills (Skill 1.1–1.5) as 'Achieved,' 'Partially Achieved,' or 'Not Yet Achieved.' For each rating, write one sentence of evidence — a specific activity outcome that supports your rating. This checklist will be returned to you in Module 5 to observe your growth across the full course.
+Complete the two-part Learning Journal in the LMS. This submission is private — visible only to you
+and the instructor — and is graded for completion only, not content quality. Answer each prompt with
+genuine reflection: the instructor reads these to calibrate Module 2 instruction to the cohort's actual
+conceptual state.
+
+**Part 1 — Three Journal Prompts**
+
+a) Which of the five module-specific skills do you feel most confident about after completing Module
+1? Identify one specific artifact from this module (a workflow map, a lab log entry, a quiz answer, a
+glossary entry) that constitutes evidence for that confidence assessment.
+
+b) Which module-specific skill do you feel confident about? What specific concept or technique 
+would you need to understand more deeply or practice more deliberately to develop that skill? Be
+as concrete as possible: not 'I need to understand agents better' but 'I need to understand how the
+tool registry in LangChain's AgentExecutor determines which tool to call when two tools have
+overlapping descriptions.'
+
+c) Name one concept from Module 1 that connects directly to a specific challenge in your current
+professional or academic role. Describe the connection in two sentences: what is the challenge,
+and how does the Module 1 concept reframe or illuminate it?
+
+### Step 3 Self-Assessment Checklist — Five Module 1 Skills [ ~5 minutes ]
+
+Rate each of the five Module 1-specific skills below as 'Achieved,' 'Partially Achieved,' or 'Not Yet
+Achieved.' For each rating, write one sentence of evidence — a specific activity outcome that supports
+your rating. Generic evidence ('I completed all activities') does not meet the standard. Specific evidence
+('I correctly identified all four properties of weak agency in the Unit 2 quiz scenario-classification
+questions without re-reading the paper' or 'My Task 2 justifications for Workflow 2 used only three
+course terms rather than the required four — I noticed this during submission') meets the standard.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1-SpecificCompetencies.png" width=700>
+
+| INSTRUCTOR NOTE |
+| :-- |
+| This Self-Assessment Checklist will be returned to you in Module 5. At that point, you will be asked to re-rate the same five skills based on your Module 5 experience, and write a 200-word reflection comparing your Module 1 self-assessment to your Module 5 self-assessment. The most valuable outcome of this exercise is noticing the difference between what you thought you understood in Module 1 and what you actually understood — which only becomes visible in retrospect after applying the skills in more complex contexts. |
+
+| DELIVERABLE — SUBMISSION CHECKLIST |
+| :-- |
+| * Discussion Forum: initial post (100–150 words; names workflow; cites ≥1 course concept; states the specific property that drove the surprise) + peer reply (50–80 words; substantively addresses classmate's specific workflow and scores).|
+| * Learning Journal: three prompts answered with specific evidence. Private submission visible only to you and instructor. |
+| * Self-Assessment Checklist: five skills rated with one-sentence specific evidence per rating. Retained for Module 5 comparative reflection.|
+
+
+
 
 | FORWARD LINK: Module 2 Preparation |
 | :-- |
