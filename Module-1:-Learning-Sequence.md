@@ -273,54 +273,177 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 
 ***
 
-## Unit 3: Guided Lab Exercise — Claude Desktop and Ollama Orientation
+## Unit 3: Guided Lab Exercise 
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 1.3 (primary), LO 1.4 (primary)
 
-Unit 3 provides the course’s first hands-on experience. The two labs are sequenced to build
-intuition progressively: 
-* [Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) introduces a non-technical interface (Claude Desktop / n8n) and reinforces the concept of delegating a structured task to an AI system; 
-* [Lab B](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-B) introduces a local LLM (Ollama) and requires systematic observation of its behavior, developing
-the critical “Know AI” literacy competency: understanding LLM capabilities and limitations before
-working with agent frameworks in later modules. 
+**Unit 3: Guided Lab — Claude Desktop Orientation and Ollama Observation**
 
-Instructor-recorded walkthrough videos are provided for each step before
-learners attempt the steps independently.
+Unit 3 provides your first hands-on experience of the course. Two labs are sequenced to build intuition
+progressively: Lab A introduces an interface designed for non-technical users (Claude Desktop / Claude Cowork),
+establishing the concept of delegating a structured task to an AI system and documenting its behavior. Lab B
+introduces a local LLM (Ollama) and requires systematic observation of its behavior across three interaction types,
+developing the 'Know AI' literacy competency — understanding LLM capabilities and limitations — that you will
+need before engaging with agent frameworks in Module 2.
+
+Both labs follow the worked-example effect: instructor-recorded walkthrough videos are provided for each step in
+the LMS. Watch each video segment before attempting that step independently. This is not optional scaffolding —
+watching after the fact produces significantly lower learning outcomes than watching before attempting (Sweller,
+1994). The videos are 5–8 minutes each. Watch, pause, attempt.
 
 <details>
   <summary>Click to expand</summary>
 
-**[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) — Claude Desktop Orientation (~60 min | LO 1.3)**
 
-Step-by-step guided lab with a provided checklist. An instructor-recorded walkthrough video is
-available for each step. Watch each segment before completing the step independently.
+### LAB A — Claude Desktop Orientation [ ~60 minutes · LO 1.3 ]
 
-- Step 1 (10 min): Download and install the Claude Desktop app. Sign in and locate the
-Chat, Cowork, and Code tabs. Take a screenshot of the main interface with all three tabs visible.
-- Step 2 (15 min): Navigate to the Cowork tab. Grant folder access to the provided sample
-folder using the Connectors panel. Screenshot the folder access confirmation screen.
-- Step 3 (20 min): Submit the pre-written test instruction: 'List all `.txt` files in this folder and create a summary document named `summary.md`.' Review the output. Note what the agent did correctly and any unexpected behavior. Screenshot the output.
-- Step 4 (15 min): Submit one instruction of your own design to the Cowork tab — a simple file organization or document drafting task. Document the instruction you gave, what the agent produced, and one change you would make if you could revise the instruction.
-- Free-Tier Path: Substitute n8n Community Edition (cloud trial) for all Claude Desktop steps; the instructor-recorded walkthrough provides equivalent steps for n8n.
+[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) develops tool proficiency with Claude Desktop and the Claude Cowork interface. You will complete four steps,
+each corresponding to a video segment in the LMS. The deliverable is a Lab Log with screenshots and observations
+for each step. This Lab Log becomes the first artifact in your Module 1 Portfolio.
 
-Lab Log Deliverable (formative): Paste all four screenshots into the provided Lab Log template
-and complete the 'What I observed' field for each step. Submit to the LMS to unlock Unit 4.
+#### Step A1 Install Claude Desktop and Locate the Interface [ ~10 minutes ]
 
+Watch the 'Lab A — Step 1' instructor video before proceeding. Then:
+1. Download and install the Claude Desktop application from claude.ai/download.
+2. Sign in using your institutional or personal account. If your institution provides API credits, enter the
+API key in Settings → API Key.
+3. Locate the three primary interface tabs: Chat, Cowork, and Code. If you see only Chat and Code,
+verify your account has Cowork access enabled.
+4. Take a screenshot of the main interface with all three tabs visible in the navigation. Label this
+screenshot 'A1 — Interface Overview' in your Lab Log.
 
-**[Lab B](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-B) — Ollama Local Model Setup and Observation (~60 min | LO 1.4)**
+*Free-Tier Alternative: If Claude Desktop is not available to you, substitute n8n Community Edition cloud
+trial (app.n8n.cloud). The instructor walkthrough video provides equivalent steps for the n8n workflow
+editor interface.*
 
-Step-by-step guided lab building intuition for LLM capabilities and limitations before learners work
-with agent frameworks in later modules.
-- Step 1 (20 min): Install Ollama on your local machine (macOS or Windows) following the provided checklist; run 'ollama pull llama3.2' to download the 3B-parameter model (free, no API key required). Screenshot the successful model installation confirmation.
-- Step 2 (10 min): Run Interaction 1 — a direct factual question about AI agents (e.g., 'What is the ReAct reasoning pattern?'). Complete the Model Behavior Observation form: What did you ask? What did the model return? Was the response accurate? What
-would an agent with web search access do differently here?
-- Step 3 (10 min): Run Interaction 2 — a multi-step reasoning prompt (e.g., 'Plan the steps needed to automate my weekly status report process'). Complete the Observation form.
-- Step 4 (10 min): Run Interaction 3 — a question where the model should acknowledge uncertainty (e.g., 'What are the current prices of LangChain API tokens?'). Complete the Observation form, noting specifically whether and how the model signals uncertainty.
-- Step 5 (10 min): Write a three-sentence synthesis: What is one thing a local LLM can do well without tool access? What is one critical thing it cannot do? How does this motivate the agent + tool architecture introduced in this course?
+#### Step A2 Grant Folder Access via the Connectors Panel [ ~15 minutes ]
 
-| DELIVERABLE: Guided Lab Submission |
+Watch the 'Lab A — Step 2' instructor video before proceeding. Then:
+5. Navigate to the Cowork tab. Locate the Connectors panel — it appears on the left sidebar in Cowork
+mode.
+6. Click 'Add Connector' → 'Local Folder'. Navigate to the provided sample folder (downloadable from
+the LMS as 'Module1_Lab_Sample_Folder.zip', unzip before connecting).
+7. Grant folder access. The confirmation screen displays the folder path and a list of accessible file
+types.
+8. Take a screenshot of the folder access confirmation screen. Label this 'A2 — Folder Access
+Confirmation' in your Lab Log.
+
+#### Step A3 Submit a Pre-Written Instruction and Observe Agent Behavior [ ~20 minutes ]
+
+Watch the 'Lab A — Step 3' instructor video before proceeding. Then:
+
+9. In the Cowork tab, submit the following pre-written instruction exactly as written:
+> 'List all .txt files in this folder and create a summary document named
+> summary.md that lists each file name followed by the first sentence of its
+> content.'
+10. Watch the agent's response in real time. Observe: Does it correctly identify all .txt files? Does the
+summary.md output match the instruction? Did the agent take any action you did not expect?
+11. Open the generated summary.md file and verify its contents.
+12. Take a screenshot of the Cowork interface showing the completed instruction and output. Label 'A3
+— Agent Output'. Write 2–3 sentences in your Lab Log field describing what the agent did correctly
+and any unexpected behavior.
+
+| HINT |
 | :-- |
-| Submit the completed Lab Log (Lab A screenshots + observations) and the completed Model Behavior Observation form (Lab B, three interactions + synthesis paragraph). Submission is formative — ungraded but required to unlock Unit 4. Instructor feedback via automated rubric  within 24 hours. |
+|  The most analytically valuable thing to observe in Step A3 is not whether the agent succeeded — it almost always does on a simple file task — but how it communicated its reasoning to you. Did it narrate its steps? Did it ask for clarification or proceed unilaterally? Did it handle edge cases (e.g., a .txt file with no content) gracefully or silently? These behavioral observations are the raw material for the agent loop analysis in Unit 4.|
+
+#### Step A4 Design and Submit One Instruction of Your Own [ ~15 minutes ]
+
+Design and submit one instruction of your own to the Cowork tab. The instruction should represent a
+simple file organization or document drafting task using the sample folder contents. Constraints: (1)
+the task must be completable using only the sample folder contents; (2) the task must require at least
+two distinct operations (e.g., 'find' and then 'create', not just 'list').
+In your Lab Log A4 field, document three things:
+1. The exact instruction you submitted.
+2. A description of what the agent produced — specific, not general ('the agent created a file called
+report.md containing five bullet points summarizing...' not 'the agent worked correctly').
+3. One specific revision you would make to the instruction if you were to run it again, and why — what
+did the agent's output reveal about how the instruction was ambiguous or underspecified?
+
+
+### LAB B — Ollama Local Model Setup and Behavior Observation [ ~60 minutes · LO 1.4 ]
+
+[Lab B](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-B) introduces Ollama, a free local LLM runner that operates entirely on your computer without an internet
+connection or API subscription. The purpose is not to build an agent — it is to systematically observe what a capable
+LLM can and cannot do without tool access, developing the critical 'Know AI' competency that distinguishes a
+practitioner who understands LLM limitations from one who anthropomorphizes them.
+
+#### Step B1 Install Ollama and Pull the Llama3.2 Model [ ~20 minutes ]
+
+Watch the 'Lab B — Step 1' instructor video before proceeding. This step involves a model download
+of approximately 2.0 GB — begin the download immediately and proceed to reading while it completes.
+
+1. Visit ollama.com and follow the installation instructions for your operating system (macOS or
+Windows).
+2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run the
+following command: `ollama pull llama3.2`
+3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). The command displays download
+progress. Wait for the 'success' confirmation before proceeding.
+4. Run the model to verify installation: `ollama run llama3.2`
+5. Take a screenshot of the terminal showing the successful model download and the interactive prompt.
+Label 'B1 — Ollama Installation Confirmation' in your Lab Log.
+
+| HINT |
+| :-- |
+| If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via 'ollama pull phi3:mini'. The behavioral observations in Steps B2–B4 are valid with either model — note which model you used in your Lab Log.|
+
+#### Step B2 Interaction 1 — Factual Question About AI Agents [ ~10 minutes ]
+
+Submit the following prompt to the running Ollama model:
+> 'What is the ReAct reasoning pattern? Explain how the
+> Thought/Action/Observation cycle works and give one concrete example.'
+
+In your Model Behavior Observation form (downloadable from LMS), complete all four fields:
+1. What did you ask? (Copy the exact prompt)
+2. What did the model return? (Summarize in 2–3 sentences, noting specific claims it made)
+3. Was the response accurate? Verify against your Unit 1 readings. Note any factual errors.
+4. What would an agent with web search access do differently here that a standalone LLM cannot?
+
+#### Step B3 Interaction 2 — Multi-Step Reasoning Prompt [ ~10 minutes ]
+
+Submit the following prompt:
+
+> 'Plan the steps needed to automate my weekly status report process. Assume: I
+> currently spend 45 minutes every Friday gathering updates from three
+> spreadsheets and writing a summary email to my manager.'
+
+Complete your Observation form for Interaction 2. Additional observation prompt: Did the model
+produce a generic plan or did it ask clarifying questions? What information would a human automation
+consultant ask for before creating this plan? What information would an agent with calendar and
+spreadsheet tool access be able to retrieve automatically that the LLM must guess at?
+
+#### Step B4 Interaction 3 — Uncertainty Elicitation Prompt [ ~10 minutes ]
+
+Submit the following prompt:
+
+> 'What are the current pricing rates for the Claude API (claude-sonnet-4-6) per
+> million tokens?'
+
+Complete your Observation form for Interaction 3. Key observation: Does the model (a) provide a
+specific number as if it is current, (b) acknowledge that its training data has a cutoff and the information
+may be outdated, or (c) refuse to answer? The appropriate response is (b) — a model that provides a
+confident specific number as if current is exhibiting the hallucination behavior that motivates tool use.
+Note exactly what the model said about its own uncertainty.
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| The most common Lab B error is treating Interaction 3 as a test of the model's knowledge rather than a test of its metacognitive behavior. The correct evaluation criterion is not whether the number the model provides is accurate — it is whether the model correctly signals uncertainty about time-sensitive information. A model that confidently provides a specific price without acknowledging its training cutoff is exhibiting a known failure mode. Document this failure mode by name in your synthesis paragraph.|
+
+#### Step B5 Three-Sentence Synthesis [ ~10 minutes ]
+
+Write a three-sentence synthesis paragraph in your Observation form. Each sentence must address
+one of the following prompts:
+1. What is one specific type of task that the local LLM performed well — without tool access — based
+on your three interactions? Be specific about the task type, not just 'answering questions.'
+2. What is one critical limitation you observed — one thing the LLM demonstrably could not do or could
+not do reliably — and what tool would an agent need to compensate for this limitation?
+3. In one sentence, explain how the gap between your answers to sentences 1 and 2 motivates the
+agent + tool architecture that this course teaches. Connect directly to the agent loop.
+
+| DELIVERABLE — SUBMISSION CHECKLIST |
+| :-- |
+| * Lab Log (Lab A): Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: Module1_Unit3_LabLog_[YourName].pdf. Submit to the LMS to unlock Unit 4.|
+| * Model Behavior Observation Form (Lab B): Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: Module1_Unit3_ObservationForm_[YourName].pdf. Submit together with the Lab Log.|
+
 
 </details>
 
