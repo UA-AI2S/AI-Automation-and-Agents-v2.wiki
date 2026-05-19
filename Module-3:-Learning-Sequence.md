@@ -453,20 +453,33 @@ Turn 9 entity recall test.
 ***
 
 
-## Unit 4: Hands-On Project — RAG Optimization and Architecture Design
+## Unit 4: Hands-On Project 
 
-**Duration:** 2.5 hours | **Learning Objectives:** LO 3.5 (extended), LO 3.6, LO 3.9 (draft initiation)
+**Duration:** 2.5 hours | **Learning Objectives:** LO 3.5 (extended), LO 3.6, LO 3.9 (draft initiation)\
 
-The Hands-On Project is the experiential core of Module 3. Learners advance from the guided
-pipeline of Unit 3 to independent design and optimization, making real configuration decisions
-with observable consequences in retrieval quality and token consumption. This three-task
-structure embodies an Active Experimentation phase: learners systematically vary
-parameters, collect structured data, and draw evidence-based conclusions — developing the
-scientific reasoning habits that identify as a core AI literacy
-competency. All artifacts become permanent entries in the Module Portfolio.
+
+**Unit 4: Hands-On Project — RAG Optimization, Token Budget, and Architecture Brief Draft**
+
+Unit 4 advances from the guided pipeline of Unit 3 to independent design and optimization. You will systematically
+vary RAG configuration parameters, collect structured performance data, and draw evidence-based conclusions —
+developing the scientific reasoning habits that distinguish a practitioner who can configure a RAG system from one
+who understands why specific configurations produce specific quality outcomes. All three tasks contribute to the
+Module Portfolio and initiate the capstone brief that is completed after Unit 6 peer review.
 
 <details>
   <summary>Click to expand</summary>
+
+| INSTRUCTOR NOTE |
+| :-- |
+| Tasks 1, 2, and 3 build on each other. Task 1 identifies your best-performing pipeline configuration. Task 2 profiles that configuration's token consumption to inform your token budget strategy. Task 3 uses both the configuration results and the token data as the evidentiary foundation for your capstone brief outline. Complete them in order. |
+
+
+
+
+
+
+
+
 
 **Task 1 — Chunking and Retrieval Optimization Experiment (~75 min | LO 3.6)**
 
