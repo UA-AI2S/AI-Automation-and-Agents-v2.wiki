@@ -766,43 +766,79 @@ Remediation Strategies. Submit as a PDF.
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 3.9 (peer review and final submission)
 
-Unit 6 instantiates a Social Presence component of the Community of Inquiry framework: asynchronous peer exchange creates a connected learning
-community in which learners benefit from the diverse domain application perspectives of their
-cohort. RAG architecture decisions are highly context-dependent — the optimal chunking strategy
-for legal contracts differs substantially from that for clinical notes — making cross-domain peer
-feedback genuinely informative rather than merely social. The discussion prompt is structured to
-surface substantive architectural trade-offs rather than generic validation.
+**Unit 6: Peer Discussion and Memory Architecture Specification Brief — Final Submission**
+
+Unit 6 closes Module 3 with two activities: a structured peer discussion in which you share your capstone brief
+outline and provide substantive architectural feedback to a classmate; and the final submission of the Memory
+Architecture Specification Brief — the module's primary summative artifact. The peer discussion is not a formality:
+RAG architecture decisions are highly context-dependent, and cross-domain feedback from classmates working on
+different application domains will surface assumptions in your design that internal review cannot. Incorporate at
+least two specific insights from peer review into your final brief.
+
 
 <details>
   <summary>Click to expand</summary>
 
-| Discussion Prompt |
+### Step 1 Peer Discussion — Share Brief Outline and Provide Architectural Feedback [ ~20 minutes ]
+
+Post your Memory Architecture Brief Outline from Unit 4, Task 3 to the Module 3 Discussion Forum.
+After posting, read at least one classmate's outline before composing your reply.
+
+**Initial Post Requirements**
+
+Your initial post must address two specific points. Posts that do not address both will not receive
+participation credit.
+1. Memory type selection argument: State which memory type(s) you selected for your target application
+and present the most compelling argument for that choice relative to at least one alternative. Your
+argument must specifically address the token cost vs. context fidelity trade-off for your deployment
+context, referencing quantitative data from your Unit 3 Memory Comparison Table (e.g.,
+'ConversationSummaryMemory's token cost at turn 8 was [X] vs. ConversationBufferMemory's [Y],
+representing a [Z]% reduction, which is sufficient for our [N] sessions-per-hour volume target').
+2. Most difficult RAG configuration decision: Identify the RAG pipeline configuration decision you found
+most difficult to resolve — optimal chunk size, embedding model selection, retrieval method, or k
+value — and describe how your Task 1 experiment data informed your final choice. If the data was
+ambiguous or the experiment did not definitively answer the question, state that explicitly.
+
+**Peer Reply Requirements**
+
+Reply to at least one classmate's outline. Your reply must provide a substantive observation — one of
+two acceptable response types:
+* Question an assumption: identify one assumption in your classmate's architecture that may not hold
+for their stated deployment context. Quote the specific assumption from their outline and explain what
+property of their deployment context makes the assumption questionable.
+* Identify an unaddressed failure mode: identify one RAG failure mode (hallucination, retrieval failure,
+context overflow, semantic drift) that your classmate's described architecture may not adequately
+address, and explain why their configuration makes that failure mode more likely.
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
 | :-- |
-| Post your Memory Architecture Specification Brief outline from Unit 4, Task 3. In your initial post, address two specific points: (1) the memory type(s) you selected and the most compelling argument for that choice relative to at least one alternative — specifically addressing the token cost vs. context fidelity trade-off for your target deployment context; and (2) the RAG pipeline configuration decision you found most difficult to resolve (e.g., optimal chunk size, embedding model choice, retrieval k). In your reply to at least one classmate, provide a substantive observation — either questioning an assumption in their architecture relative to their stated deployment context, or identifying a failure mode their design may not adequately address. Generic encouragement does not constitute an acceptable response.|
+| Generic encouragement does not constitute an acceptable peer reply. 'Great outline, I like your memory selection!' is not a substantive architectural observation. Your reply must demonstrate that you read the specific application, the specific memory type, and the specific RAG configuration your classmate described — not a generic RAG architecture. The peer review standard is: would a practitioner reading this reply receive actionable feedback for improving their system? |
 
-**Summative Capstone: Memory Architecture Specification Brief (Final Submission)**
+### Step 2 Memory Architecture Specification Brief — Final Submission [ ~10 minutes (writing) + peer feedback integration ]
 
-Following peer feedback, complete and submit the full Memory Architecture Specification Brief as
-the primary summative artifact of Module 3 (minimum 600 words). The brief must specify: (a)
-memory type(s) selected with justification relative to session length and entity complexity; (b) RAG
-pipeline configuration including embedding model, vector store, chunking strategy, and retrieval
-method; (c) token budget management strategy; and (d) post-deployment evaluation protocol with
-explicit reference to RAGAS or equivalent metrics. Incorporate at least two specific insights from
-peer review, identified explicitly in a brief reflection paragraph appended to the document.
+Following peer feedback, complete and submit the full Memory Architecture Specification Brief as the
+primary summative artifact of Module 3. Expand the one-page outline from Unit 4, Task 3 into a
+complete specification of minimum 600 words.
 
-| GRADING RUBRIC — Memory Architecture Specification Brief (30% of module grade) |
+**Required Sections (all four must be present with substantive content)**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Unit6-RequiredSections.png" width=700>
+
+**Memory Architecture Specification Brief — Grading Rubric (30% of module grade)**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Unit6-MemoryArchitecture.png" width=700>
+
+| SUMMATIVE SUBMISSION |
 | :-- |
-| * Memory type selection and justification (25%): evidence-based rationale addressing session length, entity complexity, and token budget constraints |
-| *  RAG pipeline configuration (25%): complete specification of embedding model, vector store, chunking strategy, and retrieval method with deployment-grounded justification |
-| *  Token budget management strategy (20%): concrete, implementable approach with quantitative reference to token profiling from Unit 4 |
-| * Evaluation protocol design (20%): explicit RAGAS metric targets and remediation criteria specified for post-deployment monitoring |
-| * Writing quality and peer feedback integration (10%): academic register, clarity, and explicit incorporation of at least two peer review insights |
+| * Discussion Forum: initial post addressing both required points (memory type selection with quantitative trade-off data; most difficult configuration decision with experiment reference) + substantive peer reply (assumption challenge or failure mode identification).|
+| * Memory Architecture Specification Brief: minimum 600 words; all five sections (a)–(e) present with substantive content; peer feedback integration paragraph quoting ≥2 specific insights; application-specific throughout. Filename: Module3_Unit6_MemoryBrief_[YourName].pdf. 30% of module grade. |
+
 
 </details>
 
 ***
 
 Created: 05/14/2026 (C. Lizárraga) <br>
-Updated: 05/14/2026 (C. Lizárraga) 
+Updated: 05/18/2026 (C. Lizárraga) 
 
 
