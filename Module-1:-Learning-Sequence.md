@@ -32,41 +32,147 @@ meaningful.
 
 **Duration:** 1.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
 
+**Unit 1: Conceptual Foundations — Agents, Automation, and the Tool Stack**
 
-
-This unit establishes the conceptual foundation for the entire course. Learners engage asynchronously with primary-source readings and curated video content before moving on to any interactive activity. 
+Unit 1 provides the conceptual foundation for the entire course. Before you write a single prompt, run a single tool,
+or map a single workflow, you need accurate mental representations of three constructs that every subsequent
+module takes for granted: the agent loop, the automation paradigm taxonomy, and the difference between an AI
+agent and a chatbot, script, or pipeline. The readings and videos in this unit were selected because they are the
+closest available primary and secondary sources for these concepts — not summaries, not blog posts. Work with
+the actual papers and documentation. Graduate-level literacy means engaging with the source.
 
 <details>
   <summary>Click to expand</summary>
 
-**Diagnostic Self-Survey (10 min, ungraded)**
+### Step 1 Diagnostic Self-Survey [ ~10 minutes (before readings) ]
 
-Before beginning any readings, complete the 12-question Diagnostic Knowledge Survey in the LMS. The survey covers prior experience with automation tools, definitions of agent vs. chatbot vs. script, comfort level with Python, and one open-ended prompt: 'Name one repetitive task at work or school that you wish you could hand off.' Your responses inform the metacognitive work of Unit 6 and are visible to the instructor before Module 2 begins. Immediate summary feedback compares your responses with the cohort (anonymized).
+Complete the 12-question Diagnostic Knowledge Survey in the LMS before opening any readings.
+This is ungraded and takes approximately 10 minutes. The survey covers: prior experience with
+automation tools, your current working definition of 'AI agent,' comfort level with Python, and one open-
+ended prompt — 'Name one repetitive task at work or school that you wish you could hand off.' Do not
+look up answers before completing it. The survey's purpose is to capture your current mental models
+before instruction begins, which is the baseline the course uses to measure growth.
 
-**Assigned Readings**
+Your responses are visible to the instructor before Module 2 begins. Immediately after submission, you
+receive anonymized cohort summary feedback comparing your prior experience profile to the rest of
+the class. This comparison is genuinely informative: learners consistently misjudge their relative
+experience level before seeing peer data. Read the feedback carefully — it calibrates your
+expectations for how much technical detail will be assumed versus explicitly taught.
 
-- LangChain Conceptual Guide — ["What Are Agents?"](http://python.langchain.com/docs/concepts/agents). Covers the agent loop, tool use, and the difference between chains and agents. Estimated reading time: 20 min.
-- Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The Knowledge Engineering Review, 10(2), 115–152. [Read Section 2 on agent properties: autonomy, social ability, reactivity, and pro-activeness; approximately 8 pages.]
-- Ng, D. T. K., et al. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041. [Read the abstract and Section 3 on the four-pillar model (Know, Use, Evaluate, Create); approximately 6 pages.]
-- [Syllabus v2.0 Automation Landscape Overview](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf): covers the no-code, low-code, and code-first paradigms, with tool examples and comparison criteria.
+The open-ended prompt ('Name one repetitive task you wish you could hand off') seeds the most
+important deliverable in the course: the Workflow Audit Project in Unit 4. Write something real. The
+quality of your Unit 4 submission depends entirely on choosing genuine workflows from your practice,
+not generic examples. The survey is your first opportunity to start identifying those workflows.
 
-**Curated Video Content (2 videos, ~32 min combined)**
+### Step 2 Assigned Readings — Focused Scope [ ~35 minutes ]
 
-- "[What are AI Agents?](https://www.youtube.com/watch?v=F8NKVhkZZWI)" - IBM Technology (~12 min). Covers agentic architecture concepts, components, logic and abilities that agentic systems have.
-- "[AI Agent Fundamentals](https://www.youtube.com/watch?v=GScUjc-A4yE)" - codebasics  (~20 min). Provides examples from which the video explains the framework of Agentic AI. Covers key concepts such as ReAct, multi-agent and multi-modal systems, introduces framework building systems such as Zapier, n8n and LangChain giving examples throughout the video.
+Read the designated sections only. For each reading, use the targeted extraction strategy: before
+opening the document, write down the three questions you need it to answer. Read to answer those
+questions, not to cover every paragraph. Graduate-level reading is selective, not comprehensive.
 
-**Metacognitive Self-Check Prompts (ungraded — complete before Unit 2)**
+**Reading 1 — LangChain Conceptual Guide: What Are Agents? [~20 min]**
+- LangChain Conceptual Guide — ["What Are Agents?"](http://python.langchain.com/docs/concepts/agents). Covers the agent loop, tool use, and the difference between chains and agents. 
+   * Read the full Conceptual Guide section. This is not an academic paper — it is the authoritative
+implementation reference for the agent framework used throughout the course.
+   * Extract: (1) The precise definition of the agent loop — perceive, plan, act, observe — as
+LangChain operationalizes it. (2) What distinguishes a 'chain' from an 'agent' in LangChain's
+architecture. (3) The role of tool calling: how an agent selects, invokes, and receives output from
+a tool.
 
-- In your own words, what is the difference between a chatbot and an AI agent? Write one sentence that distinguishes them precisely.
-- Sketch the agent loop from memory, without looking at your notes. Label each stage with what happens there.
-- From the automation landscape, place the following tools in order from least to most technical: n8n, LangGraph, Claude Cowork, Claude Code, CrewAI.
+**Reading 2 — Wooldridge & Jennings (1995): Intelligent Agents [~8 min]**
+- Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The Knowledge Engineering Review, 10(2), 115–152. 
+   * Read: Section 2 only — agent properties: autonomy, social ability, reactivity, pro-activeness.
+Approximately 8 pages.
+   * Extract: The four properties of 'weak agency' and how each maps to an observable behavior in an
+LLM-based agent. Note: Wooldridge & Jennings (1995) pre-dates LLMs. The point is not to
+memorize their taxonomy but to use it as analytical vocabulary for distinguishing agents from non-
+agent systems.
+
+**Reading 3 — Ng et al. (2021): AI Literacy Framework [~6 min]**
+- Ng, D. T. K., et al. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041. 
+   * Read: Abstract + Section 3 — the four-pillar AI literacy model (Know, Use, Evaluate, Create).
+Approximately 6 pages.
+   * Extract: What does each pillar mean as a measurable behavioral competency? How does this
+course's six-unit structure map to the four pillars? (Unit 1 → Know; Units 3–4 → Use; Unit 5 →
+Evaluate; Module 5 capstone → Create.)
+
+**Reading 4 — Automation Landscape Overview [~5 min]**
+
+- [Syllabus v2.0 Automation Landscape Overview](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf). Covers the no-code,
+low-code, and code-first automation paradigms with tool examples and the six comparison criteria
+used in Unit 5's Paradigm Comparison Diagram.
+   * Extract: The name, primary target user, setup requirement, and one representative tool for each
+of the three paradigms. These four data points per paradigm are the minimum vocabulary for the
+Unit 2 quiz.
+
+| HINT |
+| :-- |
+| The most common Unit 1 error is reading for coverage rather than extraction. You do not need to understand every sentence of Wooldridge & Jennings (1995) — it is a 1995 multi-agent systems survey paper, and much of it predates modern LLMs entirely. Your task is to extract the four properties of weak agency (autonomy, social ability, reactivity, pro-activeness) and verify that you can apply each property to a concrete LLM-agent behavior. If you can do that after reading Section 2, you are done with Reading 2. Close the paper and move on. |
+
+### Step 3 Curated Video Content [ ~45 minutes ]
+
+Watch both videos in sequence. Download the structured note-taking template from the LMS before
+pressing play on Video 1. The template has designated fields for each concept — fill it in while
+watching, not from memory afterward. Pause when the presenter introduces a new tool or framework
+and write its name, its paradigm category (no-code, low-code, or code-first), and one distinguishing
+feature before resuming.
+
+**Video 1 — What Are AI Agents? [~25–30 min]**
+
+- "[What are AI Agents?](https://www.youtube.com/watch?v=F8NKVhkZZWI)" - IBM Technology (~12 min). 
+   * Watch focus: The agent loop (perceive → plan → act → observe), tool use with concrete
+examples, and the automation stack from simple scripts to multi-agent systems. This video is
+longer but accessible — do not skip it because it feels introductory. The application-oriented
+framing is intentional: it provides the intuition that makes the theoretical readings from Step 2
+immediately meaningful.
+   * Note-taking target: Add at least five entries to your note-taking template from this video. Each
+entry must include the concept name, a brief definition in your own words, and one example.
+
+**Video 2 — Automation Landscape Overview [~15–20 min]**
+- "[AI Agent Fundamentals](https://www.youtube.com/watch?v=GScUjc-A4yE)" - codebasics  (~20 min). 
+   * Watch focus: The visual map of the automation ecosystem from IFTTT/Zapier (no-code) through
+n8n/LangChain (low-code) to custom agent frameworks (code-first). This video's primary value is
+schema-building — it gives you a spatial mental representation of where each tool sits in the
+ecosystem.
+   * Note-taking target: Add five more entries from this video. After watching, verify that your note-
+taking template includes at least one tool name in each of the three paradigm categories.
+
+### Step 4 Metacognitive Self-Check Prompts [ ~10 minutes (ungraded) ]
+
+Before moving to Unit 2, write brief answers to the three prompts below in a personal notes document
+or on paper. These are not submitted and will not be graded. Their purpose is to force active retrieval
+from memory — if you cannot answer a prompt without re-reading, that is critical diagnostic information.
+Return to the relevant reading before taking the Unit 2 quiz.
+
+**Prompt 1 — Agent vs. Non-Agent Boundary**
+
+In your own words, what is the difference between a chatbot and an AI agent? Write one precise
+sentence that would allow a colleague who has not taken this course to correctly classify a new system
+as one or the other.
+
+**Prompt 2 — Agent Loop Diagram**
+
+Close your notes. Sketch the agent loop from memory — label each stage and write one sentence
+describing what happens at that stage. If you cannot reproduce the loop without looking, re-read the
+LangChain Conceptual Guide section on the agent loop before proceeding.
+
+**Prompt 3 — Paradigm Placement**
+
+Place the following tools in order from least to most technical user requirement: n8n, LangGraph,
+Claude Cowork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
+placed each tool in its position.
+
+| SELF-CHECK BEFORE PROCEEDING |
+| :-- |
+| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If Prompt 2 (agent loop from memory) reveals gaps, re-read the LangChain Conceptual Guide — the agent loop is the most heavily tested concept in the Unit 2 quiz (LO 1, 5 of 15 questions). If Prompt 3 (paradigm placement) reveals uncertainty, re-read the Automation Landscape Overview reading and your notes from Video 2. |
+
 
 **Curated Resources**
 
-- [LangChain: Introduction to Agents](http://python.langchain.com/docs/concepts/agents) (a foundational reference used throughout the course)
-- [Ollama](http://ollama.com/) (enables free local model experimentation without a paid API subscription)
-- [n8n Official Documentation](http://docs.n8n.io) (a free, self-hostable workflow automation platform introduced in Module 2)
-- [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp) (accessible, rigorous introductions to AI concepts)
+- [LangChain: Introduction to Agents](http://python.langchain.com/docs/concepts/agents). Authorative reference for agent architecture; used in subsequent modules
+- [Ollama](http://ollama.com/). Free local model experimentation; introduced in Unit 3 Lab B
+- [n8n Official Documentation](http://docs.n8n.io). Free, self-hostable workflow automation platform introduced in Unit 3
+- [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp). Accessible, rigorous introductions to AI concepts used throughout the course
 
 </details>
 
