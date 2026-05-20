@@ -771,7 +771,7 @@ course terms rather than the required four — I noticed this during submission'
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 05/18/2026 (M. Cosi)
+Updated: 05/19/2026 (M. Cosi)
 
 <!-- 
 HOLD
