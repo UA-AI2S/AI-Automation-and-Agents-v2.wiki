@@ -1,4 +1,4 @@
-## Welcome to the AI Automation and Agents wiki.
+## Welcome to the AI Automation and Agents Course.
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI_Automation_Agents.png" width=900>
 
