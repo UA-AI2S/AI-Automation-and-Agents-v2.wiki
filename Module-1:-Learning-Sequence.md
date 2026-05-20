@@ -285,15 +285,16 @@ watching after the fact produces significantly lower learning outcomes than watc
   <summary>Click to expand</summary>
 
 
-### LAB A - Claude Desktop Orientation [~60 minutes · LO 1.3]
+### LAB A - Claude Desktop Orientation [~60 minutes - LO 1.3]
 
-[Lab A](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-A) develops tool proficiency with Claude Desktop and the Claude Cowork interface. You will complete four steps,
+Lab A develops tool proficiency with Claude Desktop and the Claude Cowork interface. You will complete four steps,
 each corresponding to a video segment in the LMS. The deliverable is a Lab Log with screenshots and observations
 for each step. This Lab Log becomes the first artifact in your Module 1 Portfolio.
 
 #### Step A1 Install Claude Desktop and Locate the Interface [~10 minutes]
 
 Watch the 'Lab A - Step 1' instructor video before proceeding. Then:
+
 1. Download and install the Claude Desktop application from claude.ai/download.
 2. Sign in using your institutional or personal account. If your institution provides API credits, enter the
 API key in Settings → API Key.
@@ -309,10 +310,11 @@ editor interface.*
 #### Step A2 Grant Folder Access via the Connectors Panel [~15 minutes]
 
 Watch the 'Lab A - Step 2' instructor video before proceeding. Then:
+
 5. Navigate to the Cowork tab. Locate the Connectors panel - it appears on the left sidebar in Cowork
 mode.
 6. Click 'Add Connector' → 'Local Folder'. Navigate to the provided sample folder (downloadable from
-the LMS as 'Module1_Lab_Sample_Folder.zip', unzip before connecting).
+the LMS as `Module1_Lab_Sample_Folder.zip`, unzip before connecting).
 7. Grant folder access. The confirmation screen displays the folder path and a list of accessible file
 types.
 8. Take a screenshot of the folder access confirmation screen. Label this 'A2 - Folder Access
@@ -323,15 +325,10 @@ Confirmation' in your Lab Log.
 Watch the 'Lab A - Step 3' instructor video before proceeding. Then:
 
 9. In the Cowork tab, submit the following pre-written instruction exactly as written:
-> 'List all .txt files in this folder and create a summary document named
-> summary.md that lists each file name followed by the first sentence of its
-> content.'
-10. Watch the agent's response in real time. Observe: Does it correctly identify all .txt files? Does the
-summary.md output match the instruction? Did the agent take any action you did not expect?
+> 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
+10. Watch the agent's response in real time. Observe: Does it correctly identify all .txt files? Does the summary.md output match the instruction? Did the agent take any action you did not expect?
 11. Open the generated summary.md file and verify its contents.
-12. Take a screenshot of the Cowork interface showing the completed instruction and output. Label 'A3
-- Agent Output'. Write 2–3 sentences in your Lab Log field describing what the agent did correctly
-and any unexpected behavior.
+12. Take a screenshot of the Cowork interface showing the completed instruction and output. Label 'A3 - Agent Output'. Write 2–3 sentences in your Lab Log field describing what the agent did correctly and any unexpected behavior.
 
 | HINT |
 | :-- |
@@ -351,9 +348,9 @@ report.md containing five bullet points summarizing...' not 'the agent worked co
 did the agent's output reveal about how the instruction was ambiguous or underspecified?
 
 
-### LAB B - Ollama Local Model Setup and Behavior Observation [~60 minutes · LO 1.4]
+### LAB B - Ollama Local Model Setup and Behavior Observation [~60 minutes - LO 1.4]
 
-[Lab B](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Unit-3-Lab-B) introduces Ollama, a free local LLM runner that operates entirely on your computer without an internet
+Lab B introduces Ollama, a free local LLM runner that operates entirely on your computer without an internet
 connection or API subscription. The purpose is not to build an agent - it is to systematically observe what a capable
 LLM can and cannot do without tool access, developing the critical 'Know AI' competency that distinguishes a
 practitioner who understands LLM limitations from one who anthropomorphizes them.
@@ -431,8 +428,8 @@ agent + tool architecture that this course teaches. Connect directly to the agen
 
 | DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| * Lab Log (Lab A): Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: Module1_Unit3_LabLog_[YourName].pdf. Submit to the LMS to unlock Unit 4.|
-| * Model Behavior Observation Form (Lab B): Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: Module1_Unit3_ObservationForm_[YourName].pdf. Submit together with the Lab Log.|
+| * Lab Log (Lab A): Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: `Module1_Unit3_LabLog_[YourName].pdf`. Submit to the LMS to unlock Unit 4.|
+| * Model Behavior Observation Form (Lab B): Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: `Module1_Unit3_ObservationForm_[YourName].pdf`. Submit together with the Lab Log.|
 
 
 </details>
@@ -479,7 +476,7 @@ mapping errors before they appear in your graded submission.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/WorkflowMapping-Template.png" width=700>
 
-### Step 1 Task 1 - Three Workflow Maps [~60 minutes · LO 1.5]
+### Step 1 Task 1 - Three Workflow Maps [~60 minutes - LO 1.5]
 
 Using the Workflow Mapping Template, document three repetitive, multi-step processes from your own
 professional or academic practice. Apply all five required fields to each workflow. Guidance on
@@ -502,7 +499,7 @@ labeled [current date]' is correctly specified.
 | :-- |
 | The most common Task 1 failure is confusing a category of activity with a workflow. 'I respond to customer emails' is a category. 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias - a process taking approximately 20 minutes with no ambiguous cases more than once per week' is a workflow. If your workflow map would require fewer than four steps to complete, you have described a task, not a workflow. Choose a larger process. |
 
-### Step 2 Task 2 - Two-Dimensional Automation Assessment Matrix [~60 minutes · LO 1.6]
+### Step 2 Task 2 - Two-Dimensional Automation Assessment Matrix [~60 minutes - LO 1.6]
 
 For each of your three mapped workflows, complete the two-dimensional automation potential
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
@@ -554,7 +551,7 @@ after Unit 5 Part A.
 | * Workflow Mapping Template - Three completed workflow maps with all required fields. Each workflow from genuine professional or academic practice. |
 | * Two-Dimensional Assessment Matrix - Three workflows scored on both dimensions; formula applied; 100-word minimum justification per workflow using ≥4 course terms; lowest-candidate identification. |
 | * Paradigm Selection Reflection - 200-word minimum; ≥2 diagram criteria cited; one specific tool named and justified. |
-| * Submit as a single document. Filename: Module1_Unit4_WorkflowAudit_[YourName].pdf. Graded using the rubric above. Returned in every subsequent module for extension. |
+| * Submit as a single document. Filename: `Module1_Unit4_WorkflowAudit_[YourName].pdf`. Graded using the rubric above. Returned in every subsequent module for extension. |
 
 
 
@@ -617,9 +614,9 @@ environment if self-hosted' is a cell citation. A trade-off analysis must acknow
 if you choose no-code, you must explain what flexibility or data governance constraint you accept in
 exchange for lower setup effort and cost.
 
-### PART B - Automation Failure Case Analysis [~30 minutes · LO 1.7]
+### PART B - Automation Failure Case Analysis [~30 minutes - LO 1.7]
 
-Download the provided 1-page automation failure case summary from the LMS ('Module1_Unit5_FailureCase.pdf').
+Download the provided 1-page automation failure case summary from the LMS (`Module1_Unit5_FailureCase.pdf`).
 The case describes a documented organizational automation failure in which an automated workflow produced
 unexpected outputs with real organizational consequences. The source is either a published incident report or a
 composite case drawn from publicly available sources.
@@ -656,7 +653,7 @@ comparison diagram as the Unit 5 formative submission.
 
 | DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| * Automation Paradigms Comparison Diagram: completed template with all 36 cells filled; annotated cells where your analysis differs from the instructor model diagram. Filename: Module1_Unit5_ParadigmDiagram_[YourName].pdf.|
+| * Automation Paradigms Comparison Diagram: completed template with all 36 cells filled; annotated cells where your analysis differs from the instructor model diagram. Filename: `Module1_Unit5_ParadigmDiagram_[YourName].pdf`.|
 | * Part A Trade-Off Analysis: 150-word minimum; ≥2 diagram cell citations; explicit acknowledgment of the trade-off accepted in choosing the recommended paradigm. |
 | * Part B Failure Case Analysis: three labeled sections addressing paradigm identification, retrospective assessment (scores + formula), and safeguard identification with course concept reference. |
 
