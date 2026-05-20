@@ -15,11 +15,11 @@
 
 | GRADE WEIGHT SUMMARY |
 | :-- |
-| * Concept Quiz (Unit 2): formative only — does not count toward module grade; unlimited retakes |
-| * Agent Instruction Log (Units 3–4): included in Module Portfolio — portfolio counts as 30% of module grade |
-| *  Benchmark Reflection Report (Unit 5, Part B): 20% of module grade |
-| * Annotated Trace Worksheet (Unit 5, Part A): formative — peer-reviewed in Unit 6; does not receive a numerical grade |
-| * Architectural Specification Brief (Unit 6 final submission): 50% of module grade; minimum 500 words |
+| Concept Quiz (Unit 2): formative only — does not count toward module grade; unlimited retakes |
+| Agent Instruction Log (Units 3–4): included in Module Portfolio — portfolio counts as 30% of module grade |
+| Benchmark Reflection Report (Unit 5, Part B): 20% of module grade |
+| Annotated Trace Worksheet (Unit 5, Part A): formative — peer-reviewed in Unit 6; does not receive a numerical grade |
+| Architectural Specification Brief (Unit 6 final submission): 50% of module grade; minimum 500 words |
 
 ***
 
@@ -100,21 +100,19 @@ methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/35608
 
 ***
 
-### Step 2 Curated Video (2 videos, ~30 min combined)
+### Step 2 Curated Video (2 videos, ~20 min combined)
 
 Watch both videos in sequence. The first provides an implementation-level walkthrough of
 LangChain's agent architecture — this is important for Unit 3's lab, not just conceptual
 understanding. The second provides a platform-agnostic conceptual explanation that maps
 cleanly to the paradigm distinctions you need for the Unit 2 quiz.
 
-**Video 1 — LangChain Agents Explained [~20 min]**
-* Source: LangChain Official YouTube Channel. Search: 'LangChain Agents Explained'.
-   * Watch focus: AgentExecutor loop, tool registration syntax, and the full ReAct reasoning trace with code. Pause when code appears — do not simply listen, read the code.
+* **Video 1: "[LangChain Agents in 2025](https://www.youtube.com/watch?v=Gi7nqB37WEY)"** - James Briggs, Aurelio AI (~20 min)
+   * Watch focus: introduction to tools, tool integration, and AgentExecutor loop. Pause when code appears — do not simply listen, read the code.
    * Note specifically: how tool descriptions are formatted in Python, and how the AgentExecutor decides which tool to call next.
 
-**Video 2 — ReAct Pattern Explained [~15 min]**
-* Source: freeCodeCamp YouTube Channel. Search: 'ReAct Pattern Reasoning Acting LLMs'.
-   * Watch focus: the conceptual distinction between CoT and ReAct; the observation integration step; comparison with standard prompting.
+* **Video 2 — [Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)** - Sam Witteveen (~20 min)
+   * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
    * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
 
 ***
