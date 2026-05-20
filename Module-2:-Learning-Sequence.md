@@ -111,7 +111,7 @@ cleanly to the paradigm distinctions you need for the Unit 2 quiz.
    * Watch focus: introduction to tools, tool integration, and AgentExecutor loop. Pause when code appears — do not simply listen, read the code.
    * Note specifically: how tool descriptions are formatted in Python, and how the AgentExecutor decides which tool to call next.
 
-* **Video 2 — [Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)** - Sam Witteveen (~20 min)
+* **Video 2 — "[Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)"** - Sam Witteveen (~20 min)
    * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
    * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
 
