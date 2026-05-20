@@ -109,7 +109,7 @@ Unit 2 quiz.
 | :-- |
 | The most common Unit 1 error is reading for coverage rather than extraction. You do not need to understand every sentence of Wooldridge & Jennings (1995) — it is a 1995 multi-agent systems survey paper, and much of it predates modern LLMs entirely. Your task is to extract the four properties of weak agency (autonomy, social ability, reactivity, pro-activeness) and verify that you can apply each property to a concrete LLM-agent behavior. If you can do that after reading Section 2, you are done with Reading 2. Close the paper and move on. |
 
-### Step 3 Curated Video Content [ ~45 minutes ]
+### Step 3 Curated Video Content [ ~35 minutes ]
 
 Watch both videos in sequence. Download the structured note-taking template from the LMS before
 pressing play on Video 1. The template has designated fields for each concept — fill it in while
@@ -117,23 +117,13 @@ watching, not from memory afterward. Pause when the presenter introduces a new t
 and write its name, its paradigm category (no-code, low-code, or code-first), and one distinguishing
 feature before resuming.
 
-**Video 1 — What Are AI Agents? [~25–30 min]**
-
-- "[What are AI Agents?](https://www.youtube.com/watch?v=F8NKVhkZZWI)" - IBM Technology (~12 min). 
-   * Watch focus: The agent loop (perceive → plan → act → observe), tool use with concrete
-examples, and the automation stack from simple scripts to multi-agent systems. This video is
-longer but accessible — do not skip it because it feels introductory. The application-oriented
-framing is intentional: it provides the intuition that makes the theoretical readings from Step 2
-immediately meaningful.
+- **Video 1: "[What are AI Agents?](https://www.youtube.com/watch?v=F8NKVhkZZWI)"** - IBM Technology (~12 min). 
+   * Watch focus: Covers agentic architecture concepts, components, logic and abilities that agentic systems have.
    * Note-taking target: Add at least five entries to your note-taking template from this video. Each
 entry must include the concept name, a brief definition in your own words, and one example.
 
-**Video 2 — Automation Landscape Overview [~15–20 min]**
-- "[AI Agent Fundamentals](https://www.youtube.com/watch?v=GScUjc-A4yE)" - codebasics  (~20 min). 
-   * Watch focus: The visual map of the automation ecosystem from IFTTT/Zapier (no-code) through
-n8n/LangChain (low-code) to custom agent frameworks (code-first). This video's primary value is
-schema-building — it gives you a spatial mental representation of where each tool sits in the
-ecosystem.
+- **Video 2: "[AI Agent Fundamentals](https://www.youtube.com/watch?v=GScUjc-A4yE)"** - codebasics  (~20 min). 
+   * Watch focus: Provides examples from which the video explains the framework of Agentic AI. Covers key concepts such as ReAct, multi-agent and multi-modal systems, introduces framework building systems such as Zapier, n8n and LangChain giving examples throughout the video.
    * Note-taking target: Add five more entries from this video. After watching, verify that your note-
 taking template includes at least one tool name in each of the three paradigm categories.
 
@@ -474,9 +464,9 @@ as the root cause of weak project submissions in Modules 3–5.
 Before beginning your own workflow maps, work through the provided sample workflow using the
 Workflow Mapping Template. The sample scenario:
 
->  An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields
-> (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate
-> payments, and forwards approved invoices to the accounting team with a summary note.
+|Scenario|
+|:---|
+| An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note. |
 
 The instructor annotations walk you through the mapping step by step — the model completed map is
 revealed section-by-section after you attempt each component. Then annotate your map with
@@ -541,10 +531,9 @@ the low score?
 Write a 200-word reflection on your top-ranked workflow from Task 2 — the workflow with the highest
 automation potential score. Address the following question:
 
-> For this workflow, which automation paradigm — no-code, low-code, or code-first — is most
-> likely appropriate, and why? Reference at least two specific trade-off criteria from the
-> Automation Paradigms Comparison Diagram (Unit 5) and name one specific tool as your
-> recommended implementation platform.
+|Question|
+|:---|
+|For this workflow, which automation paradigm — no-code, low-code, or code-first — is most likely appropriate, and why? Reference at least two specific trade-off criteria from the Automation Paradigms Comparison Diagram (Unit 5) and name one specific tool as your recommended implementation platform. |
 
 The two trade-off criteria you reference must be drawn from the six dimensions in the Unit 5 Paradigm
 Comparison Diagram (primary tools, target user profile, setup effort, flexibility, cost, data governance).
