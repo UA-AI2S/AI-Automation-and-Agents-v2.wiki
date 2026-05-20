@@ -117,7 +117,7 @@ cleanly to the paradigm distinctions you need for the Unit 2 quiz.
 
 ***
 
-### Step 3 Metacognitive Self-Check Prompts [ ~5 min (ungraded)]
+### Step 3 Metacognitive Self-Check Prompts [~5 min (ungraded)]
 
 Before moving to Unit 2, write brief answers to the three prompts below in a personal notes
 document or on paper. These are not submitted and will not be graded. Their purpose is to
@@ -298,7 +298,7 @@ errors at Step 2.
 
 **Actions:**
 
-1. Run the dependency installation cell: pip install langchain langchain-openai duckduckgo-search. Confirm all packages install without errors.
+1. Run the dependency installation cell: `pip install langchain langchain-openai duckduckgo-search`. Confirm all packages install without errors.
 2. Add your OpenAI API key to the designated cell. If using Ollama, follow the Ollama alternative path in the notebook (Section 1B). Verify the key is valid by running the model connectivity test cell.
 3. Run the pre-built single-tool web-search agent. The agent should respond to the provided test prompt: 'What were the three most significant AI research papers published in the last 30 days?' Observe the full output in the cell below.
 4. In your Agent Instruction Log, record: (a) the exact text of the Thought in the first reasoning step; (b) which tool was invoked; (c) what the Observation contained; (d) whether the loop terminated with a Final Answer or required multiple iterations. Use
@@ -356,12 +356,13 @@ written error handling wrapper to produce graceful degradation.
 
 **Actions:**
 
-9. Trigger a tool failure by passing a malformed input to the Python REPL tool. Use the provided trigger prompt: 'Run the following code: import nonexistent_module; nonexistent_module.do_something()'. Record the full error message and the agent's subsequent behavior in your Agent Instruction Log. Does the agent retry? Report the error? Loop? Produce a hallucinated answer?
-10. Locate the error handling wrapper in the notebook (Section 3 — Error Handling Template). It wraps the tool's execution in a try/except block and returns a structured error message if execution fails: {'status': 'error', 'message': str(e), 'recommendation': 'Try a different approach or reformulate the query'}. Implement this wrapper by replacing the raw REPL tool definition with the wrapped version as instructed.
+9. Trigger a tool failure by passing a malformed input to the Python REPL tool. Use the provided trigger prompt: 'Run the following code: `import nonexistent_module; nonexistent_module.do_something()`'. Record the full error message and the agent's subsequent behavior in your Agent Instruction Log. Does the agent retry? Report the error? Loop? Produce a hallucinated answer?
+10. Locate the error handling wrapper in the notebook (Section 3 — Error Handling Template). It wraps the tool's execution in a try/except block and returns a structured error message if execution fails: `{'status': 'error', 'message': str(e), 'recommendation': 'Try a different approach or reformulate the query'}`. Implement this wrapper by replacing the raw REPL tool definition with the wrapped version as instructed.
 11. Re-run the trigger prompt. Confirm that the agent now receives the structured error object as its Observation and responds by either attempting an alternative approach or producing an informative Final Answer that acknowledges the limitation.
-12. In your Agent Instruction Log, record: (a) the agent's behavior before the wrapper (unhandled failure mode); (b) the agent's behavior after the wrapper (graceful degradation); (c) your assessment of whether the graceful degradation response was
-useful to a hypothetical end user. Verification Checkpoint: After implementing the wrapper, the agent should never produce a raw Python traceback in its Final Answer. If it still does, the wrapper is not being applied to the tool execution call —
-verify that the tool definition uses the wrapped version, not the original function.
+12. In your Agent Instruction Log, record: 
+   * (a) the agent's behavior before the wrapper (unhandled failure mode); 
+   * (b) the agent's behavior after the wrapper (graceful degradation); 
+   * (c) your assessment of whether the graceful degradation response was useful to a hypothetical end user. Verification Checkpoint: After implementing the wrapper, the agent should never produce a raw Python traceback in its Final Answer. If it still does, the wrapper is not being applied to the tool execution call — verify that the tool definition uses the wrapped version, not the original function.
 
 | COMMON MISTAKE — READ BEFORE SUBMITTING |
 | :-- |
@@ -376,8 +377,7 @@ establishes the principle that system instructions directly control agent behavi
 
 **Actions:**
 
-13. Locate the system instruction in the notebook (Section 4 — System Prompt Template). The default instruction is: 'You are a helpful research assistant. Use the available tools to answer the user's question accurately. Always search for current information before
-making factual claims.' Read it carefully.
+13. Locate the system instruction in the notebook (Section 4 — System Prompt Template). The default instruction is: 'You are a helpful research assistant. Use the available tools to answer the user's question accurately. Always search for current information before making factual claims.' Read it carefully.
 14. Add one output format constraint to the system instruction. For example: 'Always structure your Final Answer with: (1) a direct answer in the first sentence, (2) supporting evidence cited from your search results, (3) a confidence assessment on a scale of Low / Medium / High.' Re-run Prompt A from Step 2 and record the behavioral change in your Agent Instruction Log.
 15. Add one few-shot demonstration using the format provided in the notebook (Section 4B — Few-Shot Template). The demonstration must be a complete Thought → Action → Action Input → Observation → Thought → Final Answer sequence. Use a different task
 than your test prompts. Run Prompt C again and assess whether the few-shot example influenced the agent's reasoning trace format.
@@ -393,9 +393,9 @@ demonstrations are ignored by the agent.
 
 | WHAT TO SUBMIT |
 | :-- |
-| * Agent Instruction Log: a markdown document with four labeled sections (Step 1 / Step 2 / Step 3 / Step 4), each containing the observations, decisions, and reflections specified in that step's Actions list. Minimum length: 400 words across all sections. Submit via the LMS as Module_Portfolio_Unit3_[YourName].md. |
-| * Unit 3 Colab Notebook: submit the .ipynb file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: Module2_Unit3_Lab_[YourName].ipynb.|
-Both artifacts become permanent entries in your Module Portfolio. The portfolio is submitted at the end of the module and counts as 30% of your module grade. The grading criterion for the Agent Instruction Log is analytical specificity: entries that describe what happened ('the agent called DuckDuckGo') without explaining why ('because the tool description specified web search for factual retrieval') receive partial credit.|
+| **Agent Instruction Log**: a markdown document with four labeled sections (Step 1 / Step 2 / Step 3 / Step 4), each containing the observations, decisions, and reflections specified in that step's Actions list. Minimum length: 400 words across all sections. Submit via the LMS as `Module_Portfolio_Unit3_[YourName].md`. |
+| **Unit 3 Colab Notebook**: submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Unit3_Lab_[YourName].ipynb`.|
+| Both artifacts become permanent entries in your Module Portfolio. The portfolio is submitted at the end of the module and counts as 30% of your module grade. The grading criterion for the Agent Instruction Log is analytical specificity: entries that describe what happened ('the agent called DuckDuckGo') without explaining why ('because the tool description specified web search for factual retrieval') receive partial credit.|
 
 
 </details>
@@ -484,7 +484,7 @@ after this test, and why?
 
 ***
 
-### TASK 2 — LangGraph Stateful Workflow [~75 minutes · LO 6]
+### TASK 2 — LangGraph Stateful Workflow [~75 minutes - LO 6]
 
 Using the provided LangGraph Colab starter notebook (pinned in LMS under 'Module 2 Lab
 Resources — LangGraph Starter'), construct a stateful agent workflow that implements
@@ -497,10 +497,8 @@ pre-annotated starter notebook in full before writing any code.
 Define a TypedDict state schema with at minimum three typed fields. Your schema should
 represent the state of an agent performing a task in your chosen domain from Task 1 (or a related domain). Examples:
 
-* For a research assistant: {'query': str, 'search_results': list, 'analysis': str, 'confidence':
-float, 'route_decision': str}
-* For a customer support router: {'issue': str, 'category': str, 'tool_output': dict,
-'requires_human': bool, 'response': str}
+* For a research assistant: `{'query': str, 'search_results': list, 'analysis': str, 'confidence': float, 'route_decision': str}`
+* For a customer support router: `{'issue': str, 'category': str, 'tool_output': dict, 'requires_human': bool, 'response': str}`
 
 Implement at minimum two processing nodes (Python functions that receive and return the state dict):
 * Node 1 — Information Gathering: calls an external tool or simulates retrieval; updates
@@ -554,7 +552,7 @@ that the condition function reads from the state dict and returns the correct ro
 
 ***
 
-### TASK 3 — Architectural Specification Brief: Draft Initiation [~35 minutes · LO 9 initiation]
+### TASK 3 — Architectural Specification Brief: Draft Initiation [~35 minutes - LO 9 initiation]
 
 Begin the module's summative capstone document using the Architectural Specification Brief
 Outline Template provided in the LMS. This draft is not the final submission — it will be refined
@@ -608,10 +606,10 @@ inference cost is a primary constraint.'
 
 | WHAT TO SUBMIT |
 | :-- |
-| * Prompt Template Document: a markdown or PDF file containing your final system instruction (all versions with change notes), tool descriptions (all versions with change notes), and the few-shot demonstration. Filename: Module2_Unit4_PromptSuite_[YourName].md. Submit as part of Module Portfolio. |
-| * LangGraph Workflow Notebook: the .ipynb file with all completed cells executed and output visible. Include two screenshots showing divergent execution paths through the conditional edge. Filename: Module2_Unit4_LangGraph_[YourName].ipynb. Submit as part of Module Portfolio. |
-| * Architectural Specification Brief Outline: the completed four-section outline using the LMS template. Submitted directly in the LMS assignment portal (separate from the Portfolio zip). This draft is submitted to the peer review pool for Unit 6. |
-| * Agent Instruction Log update: Unit 4 sections (Task 1a–1c, Task 2 design decisions, Task 2c reflection) must be complete before submitting. These are part of the Portfolio. |
+| **Prompt Template Document**: a markdown or PDF file containing your final system instruction (all versions with change notes), tool descriptions (all versions with change notes), and the few-shot demonstration. Filename: `Module2_Unit4_PromptSuite_[YourName].md`. Submit as part of Module Portfolio. |
+| **LangGraph Workflow Notebook**: the `.ipynb` file with all completed cells executed and output visible. Include two screenshots showing divergent execution paths through the conditional edge. Filename: `Module2_Unit4_LangGraph_[YourName].ipynb`. Submit as part of Module Portfolio. |
+| **Architectural Specification Brief Outline**: the completed four-section outline using the LMS template. Submitted directly in the LMS assignment portal (separate from the Portfolio zip). This draft is submitted to the peer review pool for Unit 6. |
+| **Agent Instruction Log update**: Unit 4 sections (Task 1a–1c, Task 2 design decisions, Task 2c reflection) must be complete before submitting. These are part of the Portfolio. |
 
 </details>
 
@@ -760,8 +758,8 @@ not a generic statement that 'benchmarks are limited'.
 
 | WHAT TO SUBMIT |
 | :-- |
-| * Annotated Trace Worksheet: completed worksheet using the provided LMS template. All trace steps scored on all four dimensions with one-sentence justifications. Three or more deficiencies identified and classified. Three or more remediation proposals. Submitted as formative — not graded numerically, but peer-reviewed in Unit 6. Filename: Module2_Unit5_TraceWorksheet_[YourName].pdf. |
-| * Benchmark Reflection Report: minimum 300 words, structured with the three section headers specified above. Submitted as a separate document in the LMS assignment portal. This submission receives a numerical grade (20% of module grade). Filename: Module2_Unit5_BenchmarkReport_[YourName].pdf. |
+| **Annotated Trace Worksheet**: completed worksheet using the provided LMS template. All trace steps scored on all four dimensions with one-sentence justifications. Three or more deficiencies identified and classified. Three or more remediation proposals. Submitted as formative — not graded numerically, but peer-reviewed in Unit 6. Filename: `Module2_Unit5_TraceWorksheet_[YourName].pdf`. |
+| **Benchmark Reflection Report**: minimum 300 words, structured with the three section headers specified above. Submitted as a separate document in the LMS assignment portal. This submission receives a numerical grade (20% of module grade). Filename: `Module2_Unit5_BenchmarkReport_[YourName].pdf`. |
 
 
 </details>
@@ -784,7 +782,7 @@ gained from peer exchange in this unit.
 <details>
   <summary>Click to expand</summary>
 
-### COMPONENT A — Peer Discussion [30 minutes · L2–L4]
+### COMPONENT A — Peer Discussion [30 minutes - L2–L4]
 
 **Discussion Prompt**
 | DISCUSSION PROMPT — ARCHITECTURAL TRADE-OFFS IN AGENT DESIGN |
@@ -851,11 +849,11 @@ trade-off analysis (LO 8, 9).
 
 | WHAT TO SUBMIT |
 | :-- |
-| * Discussion Initial Post: submitted in LMS Peer Discussion thread (Unit 6). 150–200 words. Due before the reply deadline. |
-| * Two Peer Replies: each ≥100 words, substantive engagement as specified above. Due by the module deadline. |
-| * Trace Worksheet Peer Review: submitted as a reply in the Unit 6 Peer Review thread. ≥100 words covering the three review criteria above.|
-| * Architectural Specification Brief — Final Submission: PDF, ≥500 words, via LMS assignment portal. This is your primary summative artifact (50% of module grade).Filename: Module2_Brief_Final_[YourName].pdf. |
-| * Module Portfolio — Final Submission: a single ZIP archive containing: Module2_Unit3_Lab_[YourName].ipynb, Module_Portfolio_Unit3_[YourName].md (Agent Instruction Log), Module2_Unit4_PromptSuite_[YourName].md, Module2_Unit4_LangGraph_[YourName].ipynb, and the Unit 4 Agent Instruction Logsections. Submit via the LMS Portfolio portal. Portfolio counts as 30% of module grade. |
+| **Discussion Initial Post**: submitted in LMS Peer Discussion thread (Unit 6). 150–200 words. Due before the reply deadline. |
+| **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. Due by the module deadline. |
+| **Trace Worksheet Peer Review**: submitted as a reply in the Unit 6 Peer Review thread. ≥100 words covering the three review criteria above.|
+| **Architectural Specification Brief** — Final Submission: PDF, ≥500 words, via LMS assignment portal. This is your primary summative artifact (50% of module grade).Filename: `Module2_Brief_Final_[YourName].pdf`. |
+| **Module Portfolio** — Final Submission: a single ZIP archive containing: `Module2_Unit3_Lab_[YourName].ipynb`, `Module_Portfolio_Unit3_[YourName].md` (Agent Instruction Log), `Module2_Unit4_PromptSuite_[YourName].md`, `Module2_Unit4_LangGraph_[YourName].ipynb`, and the Unit 4 Agent Instruction Logsections. Submit via the LMS Portfolio portal. Portfolio counts as 30% of module grade. |
 
 
 </details>
@@ -863,4 +861,4 @@ trade-off analysis (LO 8, 9).
 ***
 
 Created: 05/13/2026 (C. Lizárraga) <br>
-Updated: 05/18/2026 (C. Lizárraga)
+Updated: 05/20/2026 (M. Cosi)
