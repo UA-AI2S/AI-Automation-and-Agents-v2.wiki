@@ -295,16 +295,15 @@ for each step. This Lab Log becomes the first artifact in your Module 1 Portfoli
 
 Watch the 'Lab A - Step 1' instructor video before proceeding. Then:
 
-1. Download and install the Claude Desktop application from claude.ai/download.
-2. Sign in using your institutional or personal account. If your institution provides API credits, enter the
-API key in Settings → API Key.
+1. Download and install the Claude Desktop application from [claude.com/download](https://claude.com/download).
+2. Sign in using your institutional or personal account. If your institution provides API credits, enter the API key in Settings → API Key.
 3. Locate the three primary interface tabs: Chat, Cowork, and Code. If you see only Chat and Code,
 verify your account has Cowork access enabled.
 4. Take a screenshot of the main interface with all three tabs visible in the navigation. Label this
 screenshot 'A1 - Interface Overview' in your Lab Log.
 
 *Free-Tier Alternative: If Claude Desktop is not available to you, substitute n8n Community Edition cloud
-trial (app.n8n.cloud). The instructor walkthrough video provides equivalent steps for the n8n workflow
+trial ([app.n8n.cloud](app.n8n.cloud)). The instructor walkthrough video provides equivalent steps for the n8n workflow
 editor interface.*
 
 #### Step A2 Grant Folder Access via the Connectors Panel [~15 minutes]
@@ -360,12 +359,9 @@ practitioner who understands LLM limitations from one who anthropomorphizes them
 Watch the 'Lab B - Step 1' instructor video before proceeding. This step involves a model download
 of approximately 2.0 GB - begin the download immediately and proceed to reading while it completes.
 
-1. Visit ollama.com and follow the installation instructions for your operating system (macOS or
-Windows).
-2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run the
-following command: `ollama pull llama3.2`
-3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). The command displays download
-progress. Wait for the 'success' confirmation before proceeding.
+1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (macOS or Windows).
+2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run the following command: `ollama pull llama3.2`
+3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). The command displays download progress. Wait for the 'success' confirmation before proceeding.
 4. Run the model to verify installation: `ollama run llama3.2`
 5. Take a screenshot of the terminal showing the successful model download and the interactive prompt.
 Label 'B1 - Ollama Installation Confirmation' in your Lab Log.
@@ -377,8 +373,7 @@ Label 'B1 - Ollama Installation Confirmation' in your Lab Log.
 #### Step B2 Interaction 1 - Factual Question About AI Agents [~10 minutes]
 
 Submit the following prompt to the running Ollama model:
-> 'What is the ReAct reasoning pattern? Explain how the
-> Thought/Action/Observation cycle works and give one concrete example.'
+> 'What is the ReAct reasoning pattern? Explain how the Thought/Action/Observation cycle works and give one concrete example.'
 
 In your Model Behavior Observation form (downloadable from LMS), complete all four fields:
 1. What did you ask? (Copy the exact prompt)
@@ -390,9 +385,7 @@ In your Model Behavior Observation form (downloadable from LMS), complete all fo
 
 Submit the following prompt:
 
-> 'Plan the steps needed to automate my weekly status report process. Assume: I
-> currently spend 45 minutes every Friday gathering updates from three
-> spreadsheets and writing a summary email to my manager.'
+> 'Plan the steps needed to automate my weekly status report process. Assume: I currently spend 45 minutes every Friday gathering updates from three spreadsheets and writing a summary email to my manager.'
 
 Complete your Observation form for Interaction 2. Additional observation prompt: Did the model
 produce a generic plan or did it ask clarifying questions? What information would a human automation
@@ -403,8 +396,7 @@ spreadsheet tool access be able to retrieve automatically that the LLM must gues
 
 Submit the following prompt:
 
-> 'What are the current pricing rates for the Claude API (claude-sonnet-4-6) per
-> million tokens?'
+> 'What are the current pricing rates for the Claude API (claude-sonnet-4-6) per million tokens?'
 
 Complete your Observation form for Interaction 3. Key observation: Does the model (a) provide a
 specific number as if it is current, (b) acknowledge that its training data has a cutoff and the information
@@ -413,6 +405,7 @@ confident specific number as if current is exhibiting the hallucination behavior
 Note exactly what the model said about its own uncertainty.
 
 | COMMON MISTAKE - READ BEFORE SUBMITTING |
+|:---|
 | The most common Lab B error is treating Interaction 3 as a test of the model's knowledge rather than a test of its metacognitive behavior. The correct evaluation criterion is not whether the number the model provides is accurate - it is whether the model correctly signals uncertainty about time-sensitive information. A model that confidently provides a specific price without acknowledging its training cutoff is exhibiting a known failure mode. Document this failure mode by name in your synthesis paragraph.|
 
 #### Step B5 Three-Sentence Synthesis [~10 minutes]
@@ -428,8 +421,8 @@ agent + tool architecture that this course teaches. Connect directly to the agen
 
 | DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| * Lab Log (Lab A): Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: `Module1_Unit3_LabLog_[YourName].pdf`. Submit to the LMS to unlock Unit 4.|
-| * Model Behavior Observation Form (Lab B): Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: `Module1_Unit3_ObservationForm_[YourName].pdf`. Submit together with the Lab Log.|
+| **Lab Log (Lab A)**: Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: `Module1_Unit3_LabLog_[YourName].pdf`. Submit to the LMS to unlock Unit 4.|
+| **Model Behavior Observation Form (Lab B)**: Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: `Module1_Unit3_ObservationForm_[YourName].pdf`. Submit together with the Lab Log.|
 
 
 </details>
@@ -548,10 +541,10 @@ after Unit 5 Part A.
 
 | GRADED DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| * Workflow Mapping Template - Three completed workflow maps with all required fields. Each workflow from genuine professional or academic practice. |
-| * Two-Dimensional Assessment Matrix - Three workflows scored on both dimensions; formula applied; 100-word minimum justification per workflow using ≥4 course terms; lowest-candidate identification. |
-| * Paradigm Selection Reflection - 200-word minimum; ≥2 diagram criteria cited; one specific tool named and justified. |
-| * Submit as a single document. Filename: `Module1_Unit4_WorkflowAudit_[YourName].pdf`. Graded using the rubric above. Returned in every subsequent module for extension. |
+| **Workflow Mapping Template** - Three completed workflow maps with all required fields. Each workflow from genuine professional or academic practice. |
+| **Two-Dimensional Assessment Matrix** - Three workflows scored on both dimensions; formula applied; 100-word minimum justification per workflow using ≥4 course terms; lowest-candidate identification. |
+| **Paradigm Selection Reflection** - 200-word minimum; ≥2 diagram criteria cited; one specific tool named and justified. |
+| **Submit as a single document**. Filename: `Module1_Unit4_WorkflowAudit_[YourName].pdf`. Graded using the rubric above. Returned in every subsequent module for extension. |
 
 
 
@@ -594,8 +587,7 @@ Landscape Overview.
 
 After submitting your completed diagram, the LMS releases the instructor-prepared model diagram.
 Review it and annotate any cells where your analysis differs from the model. Annotation format: 'My
-answer: [your answer]. Model answer: [model answer]. Difference: [explanation of why the answers
-differ - what source material supports each interpretation?]'
+answer: [your answer]. Model answer: [model answer]. Difference: [explanation of why the answers differ - what source material supports each interpretation?]'
 
 | HINT |
 | :-- |
@@ -653,9 +645,9 @@ comparison diagram as the Unit 5 formative submission.
 
 | DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| * Automation Paradigms Comparison Diagram: completed template with all 36 cells filled; annotated cells where your analysis differs from the instructor model diagram. Filename: `Module1_Unit5_ParadigmDiagram_[YourName].pdf`.|
-| * Part A Trade-Off Analysis: 150-word minimum; ≥2 diagram cell citations; explicit acknowledgment of the trade-off accepted in choosing the recommended paradigm. |
-| * Part B Failure Case Analysis: three labeled sections addressing paradigm identification, retrospective assessment (scores + formula), and safeguard identification with course concept reference. |
+| **Automation Paradigms Comparison Diagram**: completed template with all 36 cells filled; annotated cells where your analysis differs from the instructor model diagram. Filename: `Module1_Unit5_ParadigmDiagram_[YourName].pdf`.|
+| **Part A Trade-Off Analysis**: 150-word minimum; ≥2 diagram cell citations; explicit acknowledgment of the trade-off accepted in choosing the recommended paradigm. |
+| **Part B Failure Case Analysis**: three labeled sections addressing paradigm identification, retrospective assessment (scores + formula), and safeguard identification with course concept reference. |
 
 
 
@@ -752,14 +744,14 @@ course terms rather than the required four - I noticed this during submission') 
 
 | DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| * Discussion Forum: initial post (100–150 words; names workflow; cites ≥1 course concept; states the specific property that drove the surprise) + peer reply (50–80 words; substantively addresses classmate's specific workflow and scores).|
-| * Learning Journal: three prompts answered with specific evidence. Private submission visible only to you and instructor. |
-| * Self-Assessment Checklist: five skills rated with one-sentence specific evidence per rating. Retained for Module 5 comparative reflection.|
+| **Discussion Forum**: initial post (100–150 words; names workflow; cites ≥1 course concept; states the specific property that drove the surprise) + peer reply (50–80 words; substantively addresses classmate's specific workflow and scores).|
+| **Learning Journal**: three prompts answered with specific evidence. Private submission visible only to you and instructor. |
+| **Self-Assessment Checklist**: five skills rated with one-sentence specific evidence per rating. Retained for Module 5 comparative reflection.|
 
 
 
 
-| FORWARD LINK: Module 2 Preparation |
+| FORWARD LINK: [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview) Preparation |
 | :-- |
 | Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Claude Cowork or n8n applied to that workflow. Before beginning Module 2, read the Module 2 Instructor Introduction and ensure your Workflow Audit document is complete and legible - it becomes the anchor artifact for all subsequent module projects. |
 
@@ -768,7 +760,7 @@ course terms rather than the required four - I noticed this during submission') 
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 05/19/2026 (M. Cosi)
+Updated: 05/20/2026 (M. Cosi)
 
 <!-- 
 HOLD
