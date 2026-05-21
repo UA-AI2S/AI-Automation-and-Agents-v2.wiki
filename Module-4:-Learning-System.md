@@ -565,9 +565,9 @@ schema design, or termination condition — not a prompt change).
 | SUMMATIVE SUBMISSION |
 | :-- |
 | * AutoGen or CrewAI notebook (.ipynb) with all cells executed and visible output. Filename: Module4_Unit4_AltFramework_[YourName].ipynb. |
-| Framework Comparison Report (minimum 200 words, four-dimension structure). Submit as a PDF or embedded in the notebook as a markdown cell. Filename:Module4_Unit4_FrameworkReport_[YourName].pdf. |
+| * Framework Comparison Report (minimum 200 words, four-dimension structure). Submit as a PDF or embedded in the notebook as a markdown cell. Filename:Module4_Unit4_FrameworkReport_[YourName].pdf. |
 | * Completed Benchmark Results Table with all four metrics recorded for both runs and the coordination overhead ratio calculated. Filename: Module4_Unit4_BenchmarkTable_[YourName].pdf. |
-| MAS Architecture Specification Outline — one page maximum, four sections completed. Filename: Module4_Unit4_MASOutline_[YourName].pdf.|
+| * MAS Architecture Specification Outline — one page maximum, four sections completed. Filename: Module4_Unit4_MASOutline_[YourName].pdf.|
 
 </details>
 
