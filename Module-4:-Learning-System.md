@@ -52,6 +52,8 @@ entry point that reduces the novelty overhead of an architecturally dense domain
 <details>
   <summary>Click to expand</summary>
 
+***
+
 ### ASSIGNED READINGS (5 Sources · approx. 90 minutes)
 
 
@@ -168,6 +170,8 @@ window is designed to reward genuine internalization over passive lookup.
 <details>
   <summary>Click to expand</summary>
 
+***
+
 **Quiz Specifications**
 
 * Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each), Open-book, 30 min-recommended window.
@@ -240,6 +244,7 @@ any implementation step.
 
 <details>
   <summary>Click to expand</summary>
+
 ***
 
 ### LAB A — Two-Agent Hierarchical System [ ~60 minutes · LO 4.4 ]
@@ -439,6 +444,8 @@ require this portfolio's benchmark data and implementation experience as their e
 <details>
   <summary>Click to expand</summary>
 
+***
+
 ### Task 1 Alternative Framework Implementation and Comparison [ ~70 minutes · LO 4.6 ]
 
 Implement a multi-agent workflow equivalent to the Unit 3 three-role pipeline (Researcher, Analyst,
@@ -587,6 +594,8 @@ design choice adds demonstrable value over simpler alternatives.
 
 <details>
   <summary>Click to expand</summary>
+
+***
 
 ### PART A — Coordination Failure Diagnosis [ ~30 minutes · LO 4.7 · 30% of module grade ]
 
@@ -824,6 +833,6 @@ reflection paragraph appended to the document.
 ***
 
 Created: 05/14/2026 (C. Lizárraga) <br>
-Updated: 05/15/2026 (C. Lizárraga)
+Updated: 05/21/2026 (C. Lizárraga)
 
 
