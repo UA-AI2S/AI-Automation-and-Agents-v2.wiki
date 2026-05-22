@@ -186,27 +186,27 @@ attempting the quiz.
 
 | Q1 [MC - LO 4.1]: |
 | :-- |
-| A multi-agent system is experiencing a scenario where Agent A is waiting for output from Agent B, but Agent B is waiting for input from Agent A that can only be produced after B's output is received. This is an example of which coordination failure mode? (A) Task duplication;(B) Communication bottleneck; (C) Coordination deadlock; (D) Contradictory output |
+| **A multi-agent system is experiencing a scenario where Agent A is waiting for output from Agent B, but Agent B is waiting for input from Agent A that can only be produced after B's output is received. This is an example of which coordination failure mode? (A) Task duplication;(B) Communication bottleneck; (C) Coordination deadlock; (D) Contradictory output** |
 | *Answer: Correct: (C) Coordination deadlock. The defining characteristic of deadlock is mutual dependency - two agents each waiting on the other with no external mechanism to break the cycle. Task duplication (A) occurs when multiple agents independently complete the same sub-task. Communication bottleneck (B) is a throughput constraint, not a circular wait. Contradictory output (D) involves agents producing conflicting results. Key reading: Stone & Veloso (2000), Section 2; Cemri et al. (2026), Sections 1, 4.* |
 
 | Q2 [MC - LO 4.2]: |
 | :-- |
-| In a LangGraph supervisor-worker system, which component is responsible for determining which specialist agent receives the next sub-task delegation? (A) The state schema; (B) The supervisor agent's routing logic; (C) The specialist agent's tool registry; (D) The message queue |
+| **In a LangGraph supervisor-worker system, which component is responsible for determining which specialist agent receives the next sub-task delegation? (A) The state schema; (B) The supervisor agent's routing logic; (C) The specialist agent's tool registry; (D) The message queue** |
 | *Answer: Correct: (B) The supervisor agent's routing logic, implemented as a conditional edge function. The state schema (A) defines the data structure shared between agents - it stores results but does not make routing decisions. The specialist's tool registry (C) determines what actions that agent can take, not which agent is selected. LangGraph does not use a message queue (D); inter-agent communication occurs through shared state. Key reading: LangGraph Documentation; Wu et al. (2023).* |
 
 | Q3 [MC - LO 4.3]: |
 | :-- |
-| Which coordination architecture is best suited for a complex task where subtasks must be completed in strict sequential order, each consuming the output of the previous? (A) Peer collaboration network; (B) Market-mechanism allocation; (C) Role-based sequential pipeline; (D) Hierarchical supervisor-worker |
+| **Which coordination architecture is best suited for a complex task where subtasks must be completed in strict sequential order, each consuming the output of the previous? (A) Peer collaboration network; (B) Market-mechanism allocation; (C) Role-based sequential pipeline; (D) Hierarchical supervisor-worker** |
 | *Answer: Correct: (C) Role-based sequential pipeline. Sequential pipelines are explicitly designed for ordered task chains with defined input-output interfaces between roles - the output of each stage is the input of the next. Peer collaboration (A) supports parallel, non-ordered coordination. Market-mechanism (B) allocates tasks dynamically, not sequentially. Hierarchical supervisor-worker (D) supports decomposition and aggregation but does not enforce strict ordering between specialist agents. Key reading: Stone & Veloso (2000), Section 3; Hong et al. (2023).*|
 
 | Q4 [Short Answer - LO 4.1]: |
 | :-- |
-| Identify two task characteristics that would make a multi-agent pipeline clearly preferable to a single ReAct agent, and explain the mechanism by which multi-agent architecture addresses each characteristic.|
+| **Identify two task characteristics that would make a multi-agent pipeline clearly preferable to a single ReAct agent, and explain the mechanism by which multi-agent architecture addresses each characteristic.**|
 | *Answer: Strong answers identify two of: (1) Task exceeds a single context window - multi-agent architecture decomposes the task across agents, each processing a manageable sub-context, so no single agent is constrained by token limits; (2) Parallel subtask execution - independent subtasks can be assigned to concurrent agents, reducing wall-clock latency proportionally to the degree of parallelism; (3) Adversarial quality control - a dedicated critic agent introduces a second evaluation pass that single-agent self-critique cannot replicate because the generator and evaluator share the same parameter space and systematic biases. A complete answer names the mechanism (not just the benefit). Key reading: Wu et al. (2023); Cemri et al. (2026).* |
 
 | Q5 [Short Answer - LO 4.3]: |
 | :-- |
-| Explain why adding more agents to a system does not necessarily improve performance, and identify one specific condition under which increasing agent count would actively degrade output quality.|
+| **Explain why adding more agents to a system does not necessarily improve performance, and identify one specific condition under which increasing agent count would actively degrade output quality.**|
 | *Answer: Performance is not monotonic in agent count because each additional agent introduces coordination overhead: additional inter-agent token cost (messages must be formatted, transmitted, and parsed), additional routing latency, and additional surface area for coordination failures. A specific condition where increasing agent count degrades quality: when the task is a single-domain question with a well-defined correct answer, a peer collaboration network with three agents produces an aggregation step where agents must reconcile potentially conflicting outputs - and if any agent's parametric knowledge is incorrect, the reconciliation process may propagate the error or produce contradictory output rather than catching it. Key reading: Cemri et al. (2026), Section 4; Wu et al. (2023).*|
 
 
