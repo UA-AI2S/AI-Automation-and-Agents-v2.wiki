@@ -694,7 +694,7 @@ accuracy scoring. Explain the implication of this limitation for how readers sho
 **Unit 6: Peer Design Review and MAS Architecture Specification**
 
 Unit 6 instantiates a social learning principle through structured peer critique of capstone
-architecture designs.] Multi-agent system design is inherently context-dependent: the optimal coordination
+architecture designs. Multi-agent system design is inherently context-dependent: the optimal coordination
 architecture for a legal document review pipeline differs substantially from that for a software development
 automation system. The diversity of learner domain applications in this cohort ensures that peer feedback is
 substantively informative - each reviewer brings genuine domain knowledge and alternative architectural
