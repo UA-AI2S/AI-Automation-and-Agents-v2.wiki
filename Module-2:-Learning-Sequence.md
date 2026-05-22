@@ -560,7 +560,7 @@ after peer review in Unit 6. The purpose of this draft is to commit your initial
 writing so that peer reviewers have substantive content to engage with. A brief outline that says
 'I will analyze this later' has no value for peer review and will receive no peer feedback.
 
-### Step 3a Brief Outline Completion [~35 minutes]
+#### Step 3a Brief Outline Completion [~35 minutes]
 
 Complete the four-section outline template in the LMS. Each section requires specific,
 justified content:
@@ -671,7 +671,7 @@ In addition to per-step scoring, you must identify at minimum three distinct def
 * Described with a one-sentence explanation of what the agent did versus what it should
 have done
 
-### Step A3 Remediation Proposals [~5 minutes]
+#### Step A3 Remediation Proposals [~5 minutes]
 
 For each of your identified deficiencies, propose a specific, actionable remediation strategy.
 The remediation must be concrete: it must specify what exactly would be changed in the
