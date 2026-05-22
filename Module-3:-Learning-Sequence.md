@@ -50,6 +50,8 @@ implementations that generate plausible-looking but incorrect outputs.
 <details>
   <summary>Click to expand</summary>
 
+***
+
 ### Step 1 Assigned Readings - Five Targeted Sources [~50 minutes]
 
 Read the designated sections only. Use the targeted extraction strategy: before opening each paper,
@@ -184,6 +186,8 @@ before Unit 3 access is unlocked; unlimited retakes are permitted with randomize
 <details>
   <summary>Click to expand</summary>
 
+***
+
 **Quiz Specifications**
 
 * Format: 15 questions - 10 multiple choice, 5 short answer (1–2 sentences each), Open-book, 30-minute recommended window.
@@ -258,6 +262,8 @@ run them first and verify successful installation before proceeding to any imple
 
 <details>
   <summary>Click to expand</summary>
+
+***
 
 ### Lab A - End-to-End RAG Pipeline Construction (~60 min | LO 3.4)
 
@@ -461,6 +467,8 @@ Module Portfolio and initiate the capstone brief that is completed after Unit 6 
 <details>
   <summary>Click to expand</summary>
 
+***
+
 | INSTRUCTOR NOTE |
 | :-- |
 | Tasks 1, 2, and 3 build on each other. Task 1 identifies your best-performing pipeline configuration. Task 2 profiles that configuration's token consumption to inform your token budget strategy. Task 3 uses both the configuration results and the token data as the evidentiary foundation for your capstone brief outline. Complete them in order. |
@@ -639,6 +647,8 @@ Part A carries 25% of the module grade, Part B carries 20%.
 <details>
   <summary>Click to expand</summary>
 
+***
+
 ### PART A - RAGAS Metric Interpretation [~30 minutes - LO 3.7 - 25% of module grade]
 
 Download the pre-run RAGAS evaluation report from the LMS ('Module3_Unit5_RAGASReport.pdf'). The report
@@ -767,6 +777,8 @@ least two specific insights from peer review into your final brief.
 
 <details>
   <summary>Click to expand</summary>
+
+***
 
 ### Step 1 Peer Discussion - Share Brief Outline and Provide Architectural Feedback [~20 minutes]
 
