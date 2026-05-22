@@ -4,89 +4,202 @@
 
 ***
 
-The six units below operationalize the learning objectives defined for Module 5 into a structured
-self-paced instructional sequence.
+This Activity Guide is your primary navigational document for Module 5, the course capstone. It describes — in
+step-by-step terms — every reading, implementation task, risk assessment, evaluation report, and submission you
+are expected to complete across the six units. Module 5 addresses the production realities that follow the build
+phase covered in Modules 1–4: how do you deploy an AI agent system safely, evaluate it rigorously across multiple
+quality dimensions, and govern it in compliance with the emerging regulatory environment? The culminating
+deliverable — the Comprehensive AI Agent System Proposal — synthesizes all five modules into a single
+professional artifact that mirrors the document an AI systems architect would present to a technical review board.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5_Units_Plan.png" width=700>
+
+(*) Unit 3 is formative (ungraded) but required to unlock Unit 4. Summative assessments: 6-Dimension Evaluation
+Report (Unit 5 Part A, 25%), EU AI Act Governance Compliance Analysis (Unit 5 Part B, 20%), Comprehensive AI
+Agent System Proposal (Unit 6 final, 30%).
+
+| GRADE WEIGHT SUMMARY |
+| :-- |
+| 6-Dimension Agent Evaluation Report (Unit 5, Part A), 25% of module grade — summative|
+| EU AI Act Governance Compliance Analysis (Unit 5, Part B), 20% of module grade — summative |
+| Comprehensive AI Agent System Proposal (Unit 6 - Course Capstone), 30% of module grade — summative |
+|  Module Portfolio: Risk Register + Gap Analysis + Proposal Outline (Unit 4). Portfolio grade — required artifact collection |
+| Concept Quiz (Unit 2). Formative only — 80% threshold gates Unit 3 access  |
+| Lab Notebook + Observability Report + Pipeline Report (Unit 3). Formative — required to unlock Unit 4 |
+
+| INSTRUCTOR NOTE |
+| :-- |
+| Module 5 is the course capstone: the Comprehensive AI Agent System Proposal (LO 5.9) integrates all five modules — agent architecture (Modules 1–2), memory and RAG (Module 3), multi-agent coordination (Module 4), and production infrastructure, evaluation, and governance (Module 5). Every unit in this module produces an artifact that feeds directly into the capstone: Lab A traces become the basis for your observability evaluation; the risk register informs the governance plan; the gap analysis sharpens your compliance documentation requirements. Follow the units in strict sequence. This is not a module where individual units can be completed in isolation. |
 
 ## Unit 1: Reading + Video Content
 
 **Duration:** 1.5 hours | **Learning Objectives:**  LO 5.1, LO 5.2, LO 5.3
 
-This unit establishes the three conceptual foundations required for the implementation labs:
-production infrastructure architecture, EU AI Act regulatory classification, and multi-dimensional
-AI evaluation frameworks. The readings are deliberately sequenced from technical operations
-(Sculley et al., 2015; Beyer et al., 2016) through regulatory governance (EU Parliament, 2024;
-NIST, 2023) to evaluation methodology (Liang et al., 2022; Chang et al., 2024), mirroring the
-professional progression from build to govern to measure. Reading scopes are targeted to specific
-sections to reduce extraneous cognitive load (Mayer, 2009) while ensuring that students
-encounter the primary source material for each concept directly — not through secondary
-summaries. The self-check prompts at the end of the unit activate students' prior work from
-Modules 1–4, establishing the continuity between the systems they have already built and the
-production deployment, evaluation, and governance practices this module introduces.
+**Unit 1: Production Infrastructure, Governance Regulation, and Evaluation Frameworks**
+
+Unit 1 establishes the three conceptual foundations that the implementation labs, risk assessment tasks, and
+capstone proposal all depend upon: (1) the technical architecture of a production AI agent stack; (2) the EU AI Act's
+regulatory classification system and compliance obligations; and (3) multi-dimensional evaluation frameworks for
+production AI systems. The readings are sequenced deliberately — from technical operations (Sculley et al., 2015;
+Beyer et al., 2016) through regulatory governance (EU Parliament, 2024; NIST, 2023) to evaluation methodology
+(Liang et al., 2022; Chang et al., 2024; Mitchell et al., 2019) — mirroring the professional progression from build to
+govern to measure. Each reading directly supplies vocabulary and frameworks you will apply in the lab and project
+units; missing any reading will create implementation blind spots in Units 3–5.
 
 <details>
   <summary>Click to expand</summary>
 
-**Assigned Readings** 
+### ASSIGNED READINGS (7 Sources · approx. 90 minutes)
 
-* Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V.,
-Young, M., Crespo, J.-F., & Dennison, D. (2015). Hidden technical debt in machine
-learning systems. Advances in Neural Information Processing Systems, 28. [Read:
-Sections 1–3: technical debt taxonomy, infrastructure dependencies, and feedback loops
-in ML systems]
-* Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). Site reliability engineering: How
-Google runs production systems. O'Reilly Media. [Read: Chapters 1–2: SRE principles
-and production operations; Chapter 6: monitoring and alerting frameworks]
-* EU Parliament. (2024). Regulation (EU) 2024/1689 laying down harmonised rules on
-artificial intelligence (Artificial Intelligence Act). Official Journal of the European Union.
-[Read: Articles 5–7: prohibited AI practices and high-risk AI classifications; Annex III:
-high-risk use cases]
-* NIST. (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0). National
-Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1 [Read:
-Core Framework sections: Govern, Map, Measure, Manage functions and sub-
-categories]
-* Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y.,
+**Reading 1: Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V.,
+Young, M., Crespo, J.-F., & Dennison, D. (2015). [Hidden technical debt in machine
+learning systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf)**. Advances in Neural Information Processing Systems, 28. 
+
+*Scope: Read Sections 1–3: technical debt taxonomy, infrastructure dependencies, and feedback loops in ML
+systems.* <br>
+Reading Note: Sculley et al. (2015) identify the infrastructure and operational dependencies — data pipelines,
+configuration management, monitoring, and serving infrastructure — that accumulate as hidden technical debt in
+production ML systems. For each debt category described in Section 2, note whether your Module 3 or Module 4
+agent implementations already exhibit that form of debt. This self-diagnostic directly feeds the infrastructure gap
+identification in the Unit 1 self-check prompt.
+
+
+**Reading 2: Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). [Site reliability engineering: How
+Google runs production systems](https://www.google.com/books/edition/Site_Reliability_Engineering/tYrPCwAAQBAJ?hl=en&gbpv=1&dq=Site+reliability+engineering:+How+Google+runs+production+systems.&pg=PT28&printsec=frontcover)**. O'Reilly Media. [
+
+*Scope: Read Chapters 1–2 (SRE principles and production operations) and Chapter 6 (monitoring and alerting
+frameworks).* <br>
+Reading Note: The SRE framework introduces the Service Level Indicator (SLI) / Service Level Objective (SLO) /
+Service Level Agreement (SLA) hierarchy that governs production monitoring. For an AI agent system, the SLI is
+the actual measurement (e.g., p90 latency = 2.3 seconds); the SLO is the target threshold (e.g., p90 latency < 3
+seconds); the SLA is the contractual commitment. This distinction is tested in the Unit 2 quiz and applied in the
+observability report in Unit 3. Build a personal glossary of the six SRE terms you encounter most frequently — it is
+your primary reference during the LangSmith instrumentation lab.
+
+**Reading 3: EU Parliament. (2024). [Regulation (EU) 2024/1689 laying down harmonised rules on
+artificial intelligence (Artificial Intelligence Act)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#enc_1)**. Official Journal of the European Union.
+
+*Scope: Read Articles 5–7 (prohibited AI practices and high-risk AI classifications) and Annex III (high-risk use
+cases).* <br>
+Reading Note: The EU AI Act establishes a four-tier risk classification: unacceptable risk (prohibited), high risk (strict
+compliance obligations), limited risk (transparency obligations), and minimal risk (no specific obligations). Articles
+5–7 define these tiers. For the Unit 1 self-check, you will classify four AI agent applications — one per tier. The
+single most common misclassification error is placing credit assessment, employment screening, and healthcare
+diagnostic systems in 'limited risk' when Articles 6–7 and Annex III explicitly designate these as high-risk. The Annex
+III use case list is your primary classification reference.
+
+
+**Reading 4: NIST. (2023). [Artificial Intelligence Risk Management Framework (AI RMF 1.0)](https://doi.org/10.6028/NIST.AI.100-1). National
+Institute of Standards and Technology.
+
+*Scope: Read Core Framework sections: Govern, Map, Measure, and Manage functions and sub-categories.*<br>
+Reading Note: The NIST AI RMF organizes risk management into four interdependent core functions: Govern
+(establishing organizational accountability), Map (contextualizing and categorizing AI risks), Measure (analyzing
+and assessing risk), and Manage (prioritizing and responding to risk). You will apply all four functions in Unit 4's risk
+register construction. Familiarize yourself with at least two sub-categories within each function before proceeding
+to Unit 4 — the risk register template references these sub-categories directly. The ethical grounding for the RMF's
+risk taxonomy draws on foundational AI ethics scholarship including Floridi et al. (2018) and Jobin et al. (2019) on
+AI governance principles.
+
+**Reading 5: Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y.,
 Narayanan, D., Wu, Y., Kumar, A., Newman, B., Bhat, B., Abbe, E., Finn, C., Hashimoto,
-T., Henderson, P., Jurafsky, D., Khattab, O., Koreeda, Y., … Potts, C. (2022). Holistic
-evaluation of language models. arXiv:2211.09110. [Read: Sections 1–3: evaluation
-philosophy, taxonomy of scenarios, and metrics framework]
-* Chang, Y., Wang, X., Wang, J., Wu, Y., Yang, L., Zhu, K., Chen, H., Yi, X., Wang, C.,
-Wang, Y., Ye, W., Zhang, Y., Chang, Y., Yu, P. S., Yang, Q., & Xie, X. (2024). A survey
-on evaluation of large language models. ACM Transactions on Intelligent Systems and
-Technology, 15(3). [Read: Section 2: evaluation task taxonomy; Section 4: evaluation
-methodology and benchmark limitations]
-* Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E.,
-Raji, I. D., & Gebru, T. (2019). Model cards for model reporting. Proceedings of the ACM
-Conference on Fairness, Accountability, and Transparency (FAccT '19), 220–229.
-[Read: Full paper: model card framework and documentation template]
+T., Henderson, P., Jurafsky, D., Khattab, O., Koreeda, Y., … Potts, C. (2022). [Holistic
+evaluation of language models](https://arxiv.org/abs/2211.09110)**. arXiv:2211.09110. 
 
-**Curated Video Content (2 videos, ~35 min combined)**
+*Scope: Read Sections 1–3: evaluation philosophy, taxonomy of scenarios, and metrics framework.* <br>
+Reading Note: HELM (Holistic Evaluation of Language Models, Liang et al., 2022) provides the benchmark
+framework that operationalizes multi-dimensional evaluation. The key insight is that no single metric captures overall
+system quality — HELM evaluates across scenarios (task types), metrics (accuracy, calibration, robustness,
+fairness, efficiency), and models simultaneously. The five evaluation dimensions in LO 5.3 map directly to HELM's
+metrics taxonomy. For each HELM scenario type described in Section 2, identify which of the five evaluation
+dimensions it primarily tests — this mapping is the conceptual core of the Unit 2 quiz.
 
-* "Deploying LLM Applications in Production" — LangChain / LangSmith Official YouTube
-Channel (~20 min). Covers containerization patterns for agent deployments, LangSmith
-tracing setup, and production monitoring dashboards — directly supporting LO 5.1 and
-LO 5.4.
-University of Arizona Global Campus — Spring 2026 | Self-Paced Edition | Page 14
-AI Automation and Agents | Module 5: Production Deployment, Evaluation, and Responsible AI
-*  "AI Governance and the EU AI Act: What Developers Need to Know" — AI governance
-practitioner video (~15 min). Provides a practitioner-oriented overview of the four-tier risk
-classification and the practical compliance obligations for developers — directly
-supporting LO 5.2.
+**Reading 6: Chang, Y., Wang, X., Wang, J., Wu, Y., Yang, L., Zhu, K., Chen, H., Yi, X., Wang, C.,
+Wang, Y., Ye, W., Zhang, Y., Chang, Y., Yu, P. S., Yang, Q., & Xie, X. (2024). [A survey
+on evaluation of large language models](https://dl.acm.org/doi/pdf/10.1145/3641289).** ACM Transactions on Intelligent Systems and
+Technology, 15(3). 
 
-**Metacognitive Self-Check Prompts (ungraded)**
+*Scope: Read Section 2 (evaluation task taxonomy) and Section 4 (evaluation methodology and benchmark
+limitations).* <br>
+Reading Note: Chang et al. (2024) provide a comprehensive survey that contextualizes HELM within the broader
+evaluation literature. Section 4's discussion of benchmark limitations is directly relevant to Unit 5's evaluative task:
+you will be required to acknowledge one methodological limitation of the evaluation data you are given and explain
+its implication for the confidence of your deployment recommendation. Read Section 4 before completing Unit 5
+Part A.
 
-After completing the readings and videos, respond to the following prompts before proceeding to
-Unit 2. 
-* Consider the agent system you built in Module 4 (or a system from an earlier module).
-What would be required to deploy it as a production service? Identify at least three
-infrastructure gaps between your current implementation and a production-grade
-deployment.
-* Classify one AI agent application from each of the four EU AI Act risk tiers, drawing from
-professional domains relevant to your own background. For each classification, identify
-the single most significant compliance obligation the Act imposes on the system
-developer.
-* Review the five evaluation dimensions from LO 5.3. Which dimension is most difficult to
-operationalize with automated metrics, and why? How does the HELM benchmark
-approach this challenge?
+
+**Reading 7: Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E.,
+Raji, I. D., & Gebru, T. (2019). [Model cards for model reporting](https://dl.acm.org/doi/pdf/10.1145/3287560.3287596)**. Proceedings of the ACM Conference on Fairness, Accountability, and Transparency (FAccT '19), 220–229.
+
+*Scope: Full paper: model card framework and documentation template.* <br>
+Reading Note: Model Cards (Mitchell et al., 2019) are the primary documentation artifact for AI model transparency
+and accountability. The model card framework directly informs the documentation artifacts section of the
+Comprehensive AI Agent System Proposal (LO 5.9). As you read, draft a skeleton model card for the agent system
+you built in Module 4 — this prototype becomes the documentation foundation for your capstone proposal's
+governance section.
+
+### CURATED VIDEO CONTENT (2 Videos · approx. 35 minutes)
+
+
+**Video 1: Video 1: Deploying LLM Applications in Production (~20 minutes)**
+
+Source: LangChain / LangSmith Official YouTube Channel. This video covers containerization patterns for agent
+deployments, LangSmith tracing setup, and production monitoring dashboards. Watch with your LangSmith
+documentation open alongside — the video demonstrates the trace capture API you will use in Unit 3 Lab A. Note
+specifically: (a) how LangSmith captures structured metadata at each invocation boundary; (b) what deployment
+pattern (blue-green, canary, rolling) the presenter recommends for LLM applications with stochastic outputs; (c)
+what the presenter identifies as the most operationally significant latency metric for production LLM systems (hint:
+it is not mean latency).
+
+
+**Video 2: AI Governance and the EU AI Act — What Developers Need to Know (~15 minutes)**
+
+Source: AI governance practitioner series. This video provides a practitioner-oriented overview of the EU AI Act's
+four-tier risk classification and the practical compliance obligations for developers building AI agent systems. Pay
+attention to the presenter's discussion of which documentation artifacts the Act specifically requires for high-risk
+systems — these requirements directly constrain the governance plan section of your Comprehensive Proposal.
+
+| SELF-CHECK BEFORE PROCEEDING |
+| :-- |
+| After completing all readings and videos, respond to the three prompts below in a personal notes document before proceeding to Unit 2. These self-check prompts connect the new production and governance content to the systems you have already designed across Modules 1–4 (Zimmerman,
+2002). A common error is to treat Unit 1 readings as background theory and skip the self-check — students who do this consistently struggle with the Unit 3 LangSmith lab because they have not translated the Beyer et al. (2016) SLI/SLO framework into concrete observability targets for their own agent systems.|
+
+**Metacognitive Self-Check Prompts (Ungraded)**
+
+Write two to four sentences per prompt in your personal notes. These responses are not submitted — their purpose
+is to surface infrastructure and governance gaps in your prior implementations before you encounter them as
+implementation obstacles in Units 3 and 4.
+
+**Prompt 1 — Infrastructure Gap Audit**
+
+Consider the agent system you built in Module 4 (or any system from Modules 1–3). What would be required to
+deploy it as a production service serving 100 concurrent users? Identify at least three specific infrastructure gaps
+between your current notebook/Colab implementation and a production-grade deployment — draw on Sculley et al.
+(2015) and Beyer et al. (2016) for the gap taxonomy. For each gap, identify which component from LO 5.1's
+infrastructure stack (containerization, API gateway, autoscaling, load balancing, secrets management) would close
+it.
+
+**Prompt 2 — EU AI Act Risk Tier Classification**
+
+Classify one AI agent application from each of the four EU AI Act risk tiers (unacceptable risk, high risk, limited risk,
+minimal risk), drawing from professional domains relevant to your own background or research area. For each
+classification, cite the specific Article or Annex III use case list criterion that drives your classification — not a general
+description — and identify the single most significant compliance obligation the Act imposes on the system
+developer under that tier.
+
+**Prompt 3 — Hardest Evaluation Dimension**
+
+Review the five evaluation dimensions from LO 5.3 (task performance accuracy, safety and alignment, resource
+efficiency, robustness under distribution shift, fairness and bias). Which dimension is most difficult to operationalize
+with fully automated metrics for an AI agent system, and why? Specifically, what property of that evaluation
+dimension makes automated measurement unreliable or insufficient? How does the HELM benchmark framework
+(Liang et al., 2022) approach this challenge, and what does it sacrifice to make the dimension measurable?
+
+| HINT |
+| :-- |
+|  Prompt 3 is the most analytically demanding. The instinct is to identify 'fairness and bias' as the hardest to measure — and this is a reasonable answer, but an incomplete one. The more precise answer identifies what specific measurement challenge the dimension poses: fairness requires a reference distribution of 'fair outcomes' that does not exist as an objective ground truth; different fairness metrics
+(demographic parity, equalized odds, individual fairness) are mathematically incompatible; and production AI agents generate free-form outputs that do not decompose into demographic-group comparisons as cleanly as classifier outputs. A strong answer to Prompt 3 names the measurement
+challenge precisely, not just the dimension.|
 
 </details>
 
