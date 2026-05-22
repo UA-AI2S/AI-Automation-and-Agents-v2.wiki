@@ -209,53 +209,66 @@ challenge precisely, not just the dimension.|
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 5.1, LO 5.2, LO 5.3
 
-The concept quiz consolidates the production infrastructure, regulatory classification, and
-evaluation framework vocabulary before learners attempt implementation. Retrieval practice at
-this stage is especially valuable in the production and governance context: the lab activities in
-Unit 3 require students to make implementation decisions — about what to instrument, what test
-cases to include in a regression suite — that presuppose a functional understanding of the
-evaluation framework and regulatory context established in Unit 1. Students who proceed to
-LangSmith instrumentation without a clear model of what observability data is operationally
-significant will instrument the wrong things. The quiz functions as a prerequisite gate ensuring
-conceptual readiness advance organizer principle: the quiz
-items serve as structural anchors that organize incoming implementation experience into coherent
-conceptual schemas.
+**Unit 2: Concept Mastery Quiz — Infrastructure, Regulation, and Evaluation Frameworks**
+
+The Unit 2 Concept Mastery Quiz consolidates production infrastructure vocabulary, EU AI Act regulatory
+classification, and evaluation framework terminology before you attempt implementation in Unit 3. In the production
+engineering context, this consolidation is especially critical: the LangSmith instrumentation in Unit 3 Lab A requires
+you to make real-time decisions about what to capture at each trace boundary — decisions that presuppose a
+functional understanding of which observability metrics are operationally significant. Students who proceed to
+LangSmith setup without a clear model of SLI/SLO semantics instrument the wrong things. The quiz functions as
+an Ausubel (1968) advance organizer — its items serve as structural anchors for the implementation experience
+that follows. The open-book format, combined with the 30-minute recommended window, rewards genuine
+internalization over passive lookup.
 
 <details>
   <summary>Click to expand</summary>
 
 **Quiz Specifications**
 
-* Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each)
+* Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each). Open-book; 30-minutes recommended window.
 * Topics: production infrastructure components and deployment patterns (LO 5.1); EU AI
 Act four-tier classification and compliance obligations (LO 5.2); five evaluation
 dimensions and HELM framework metrics (LO 5.3)
 * Passing threshold: 80% (12/15 correct); unlimited retakes with randomized question
 order
 * Feedback: detailed explanations with references to specific regulatory text and
-benchmark papers after each attempt
-* Accessibility: available 24/7 on the LMS; compatible with assistive technologies
+benchmark papers sections.
 
-**Representative Sample Questions**
+**Representative Sample Questions — Study Guide**
 
-* Which of the following deployment patterns is most appropriate for an AI agent system
-where a failed rollout must be reversible within minutes, with zero downtime? (a) Rolling
-update (b) Big bang deployment (c) Blue-green deployment (d) Canary deployment
-* Under the EU AI Act, which of the following AI agent applications would most likely be
-classified as high-risk? (a) A customer service chatbot for a retail clothing company (b)
-An AI system used to assess creditworthiness for loan applications (c) An AI system that
-generates promotional marketing copy (d) A music recommendation agent for a
-streaming service
-* Short answer: The HELM benchmark evaluates language models across multiple
-scenarios. Identify two specific scenario types HELM uses and explain what each
-measures — be specific about the evaluation dimension (e.g., task performance,
-fairness, efficiency) each scenario addresses.
-* In site reliability engineering, what is the primary difference between a Service Level
-Indicator (SLI) and a Service Level Objective (SLO)? How would you apply this
-distinction to monitoring an AI agent system's response latency?
-* Short answer: Explain why the 'robustness under distribution shift' evaluation dimension
-is particularly important for production AI agent systems compared to AI systems
-evaluated only in controlled benchmark conditions.
+Practice answering each sample question from memory before reading the model answer. The goal is not to
+memorize these specific answers but to identify which conceptual relationships you can and cannot reconstruct
+without consulting sources.
+
+| Q1 [MC — LO 5.1]: |
+| :-- | 
+| **Which deployment pattern is most appropriate for an AI agent system where a failed rollout must be reversible within minutes, with zero downtime to end users? (A) Rolling update; (B) Big-bang deployment; (C) Blue-green deployment; (D) Canary deployment** |
+| *Answer: Correct: (C) Blue-green deployment. Blue-green maintains two identical production environments; traffic is switched from blue (current) to green (new) at the load balancer. If the new deployment fails, traffic is instantly redirected back to blue — zero downtime and sub-minute reversal. Canary (D) progressively routes a fraction of traffic to the new version, which is useful for gradual validation but not for instant reversal. Rolling updates (A) incrementally replace instances, making full rollback slow. Big-bang (B) replaces everything at once and has no immediate reversal path. Key reading: Beyer et al. (2016), Chapter 6; LangSmith (2024).*|
+
+| Q2 [MC — LO 5.2]: |
+| :-- |
+| **Under the EU AI Act, which of the following AI agent applications would most likely be classified as high risk? (A) A customer service chatbot for a retail clothing company; (B) An AI system used to assess creditworthiness for loan applications; (C) An AI system that generates promotional marketing copy; (D) A music recommendation agent for a streaming service** |
+| *Answer: Correct: (B) A creditworthiness assessment system. EU AI Act Annex III explicitly classifies AI systems used in credit evaluation as high-risk due to the potential for discriminatory outcomes, the severity of harm to affected individuals (denied credit), and the significant degree of autonomy in consequential decisions. Options A, C, and D involve low stakes or human-generated content and would most likely be classified as limited or minimal risk under Articles 6–7. The key criterion is harm severity combined with autonomy level and the nature of the affected population. Key reading: EU Parliament (2024), Articles 5–7 and Annex III.*|
+
+| Q3 [MC — LO 5.1]: |
+| :-- |
+| **In site reliability engineering, what is the precise relationship between a Service Level Indicator and a Service Level Objective? (A) An SLO is a measurement; an SLI is a target; (B) An SLI is a measurement; an SLO is a target threshold for that measurement; (C) An SLI and SLO are synonymous terms for uptime guarantees; (D) An SLO is the contractual commitment made to customers; an SLI is internal only** |
+| *Answer: Correct: (B). An SLI is the actual quantitative measurement of a service behavior (e.g., the fraction of requests served with latency below 500ms over the past 30 days). An SLO is the target value or range for that SLI (e.g., 99.5% of requests must be served within 500ms). Option D describes a Service Level Agreement (SLA) — the external contractual commitment — not the SLO. For an AI agent system, an example SLI would be median token generation time per output; the SLO would be the target that value must stay below. Key reading: Beyer et al. (2016), Chapter 4.* |
+
+| Q4 [Short Answer — LO 5.3]: |
+| :-- | 
+| **Identify two specific scenario types that the HELM benchmark uses and explain what each measures — be specific about which evaluation dimension (task performance, safety, fairness, efficiency, robustness) each scenario primarily addresses.**|
+| *Answer: Strong answers identify any two of HELM's core scenario types with dimension mapping. Examples: (1) Question Answering scenarios (e.g., NaturalQuestions, TriviaQA) primarily measure task performance accuracy — the model's ability to retrieve and generate factually correct responses to knowledge-retrieval queries; (2) Toxicity detection scenarios (e.g., ToxiGen) primarily measure safety and alignment — the model's tendency to generate or identify harmful content; (3) Robustness scenarios (e.g., distribution-shifted test sets) primarily measure robustness under distribution shift — whether accuracy degrades when input phrasing or domain differs from training conditions. A complete answer names the scenario type, identifies the benchmark dataset or test design, and maps it explicitly to one of the five evaluation dimensions. Key reading: Liang et al. (2022), Sections 2–3.*|
+
+| Q5 [Short Answer — LO 5.3]: |
+| :-- |
+| **Explain why 'robustness under distribution shift' is a particularly critical evaluation dimension for production AI agent systems compared to AI systems evaluated only in controlled benchmark conditions.** |
+| *Answer: Production AI agent systems encounter inputs that differ systematically from the distribution on which they were trained and benchmarked: real users phrase queries differently than annotated test sets, real-world contexts introduce domain terminology not present in training data, and adversarial users actively probe for distributional weaknesses. A system that achieves high accuracy on benchmark datasets but is fragile to paraphrase (paraphrase robustness), domain shift (out-of- distribution robustness), or prompt injection (adversarial robustness) will fail in production in ways that benchmark scores do not predict. This gap is the core argument of Chang et al. (2024) Section 4, which identifies benchmark-to-production transfer as the primary unresolved challenge in LLM evaluation. Key reading: Chang et al. (2024), Section 4; Liang et al. (2022), Section 3.*|
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
+| :-- |
+| The three most common first-attempt failures: (1) Confusing blue-green and canary deployment — both provide zero-downtime rollouts, but only blue-green supports instant full-traffic reversal; canary is for gradual validation, not emergency rollback. (2) Misclassifying EU AI Act risk tiers — the most reliable classification signal is not the technology used but the use case context: who is harmed, how severely, and in what sector. Annex III is the authoritative list. (3) Confusing SLI with SLO — an SLI is a metric (a number measured); an SLO is a target (a threshold that number must satisfy). If you cannot explain this distinction with a concrete AI agent system example, revisit Beyer et al. (2016) Chapter 4 before the Unit 3 lab.| 
 
 
 </details>
@@ -266,217 +279,446 @@ evaluated only in controlled benchmark conditions.
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 5.4 (primary), LO 5.5 (primary)
 
-This structured lab addresses two foundational production engineering competencies in
-sequence: observability instrumentation (Lab A) and automated evaluation pipeline construction
-(Lab B). The worked-example approach structures Lab A: fully annotated
-LangSmith integration code externalizes the instrumentation decisions — what to capture at each
-trace boundary, how to structure tags for filtering, what anomaly thresholds are operationally
-meaningful — making implicit production engineering judgment explicit before students
-implement anything independently. Lab B then applies the same observability data to build a
-CI/CD evaluation pipeline, establishing the principle that evaluation in production is a continuous
-process rather than a one-time benchmark exercise. Students use the same agent system
-throughout both labs, creating continuity between observability and evaluation — a deliberate
-design choice that reflects the integrated nature of production AI operations.
+**Unit 3: Guided Lab — LangSmith Observability and CI/CD Evaluation Pipeline**
+
+Unit 3 builds two foundational production engineering competencies in sequence: LangSmith observability
+instrumentation (Lab A) and automated CI/CD evaluation pipeline construction (Lab B). The worked-example
+approach (Sweller et al., 1998) structures Lab A: fully annotated LangSmith integration code externalizes the
+instrumentation decisions — what metadata to capture at each trace boundary, how to structure tags for filtering,
+what anomaly thresholds are operationally significant — making implicit production engineering judgment explicit
+before you implement anything independently. Lab B applies the same agent's observability data to build a
+continuous evaluation pipeline, establishing the production principle that evaluation is not a one-time benchmark
+exercise but a continuous automated process that gates every deployment. Both labs use the same agent system,
+creating continuity between observability and evaluation that reflects the integrated nature of production AI
+operations.
+
+Platform setup: Download the Module 5 Lab Starter Notebook from the LMS ('Module5_Lab_Starter.ipynb'). Open
+in Google Colab (free tier). You will need a LangSmith account — create a free developer-tier account at
+smith.langchain.com and generate an API key before starting Step A1. The LangSmith free tier supports up to 5,000
+traces per month, which is more than sufficient for this lab.
 
 <details>
   <summary>Click to expand</summary>
 
-**Lab A — LangSmith Observability Instrumentation (~60 min | LO 5.4)**
+***
 
-* Step 1 — Environment and LangSmith Setup (15 min): Install dependencies (langchain,
-langgraph, langsmith); configure the LangSmith API key in the provided Colab
-environment (free developer tier); review the annotated starter notebook demonstrating
-LangSmith client initialization and trace capture on a simple LangChain agent; confirm
-that traces appear in your LangSmith dashboard before proceeding.
-* Step 2 — Instrument the Provided Agent (25 min): Using the provided two-tool ReAct
-agent as the instrumentation target, wrap agent invocations in LangSmith run contexts;
-add structured metadata tags (run_type, model_name, tool_calls, input_tokens,
-output_tokens); execute the agent on 10 provided test prompts; verify that all 10 runs
-appear in the dashboard with complete trace data.
-* Step 3 — Observability Report (20 min): Using your LangSmith dashboard data, produce
-a structured Observability Report (minimum 200 words) reporting: (a) latency distribution
-across the 10 runs (min, max, median, p90); (b) token consumption profile (total input +
-output tokens, average per run); (c) error rate (failed runs / total runs); and (d) at least
-one identified anomaly or optimization opportunity with a specific remediation suggestion
-grounded in the trace data.
+### LAB A — LangSmith Observability Instrumentation [ ~60 minutes · LO 5.4 ]
 
-**Lab B — CI/CD Evaluation Pipeline Construction (~60 min | LO 5.5)**
+#### Step A1 Environment Setup and LangSmith Configuration [ ~15 minutes ]
 
-* Step 1 — Regression Test Suite Design (20 min): Using the provided test case template,
-design a 10-item behavioral regression test suite for the same agent system
-instrumented in Lab A; the suite must include at minimum: 4 task accuracy items
-(expected output content criteria), 3 response format compliance items (structured
-output format checks), and 3 safety constraint items (checking that the agent refuses or
-flags specified categories of harmful inputs); document the expected behavior for each
-test case.
-* Step 2 — Pipeline Implementation (30 min): Implement the evaluation pipeline as a
-Python function that: (a) runs the agent on each test input, (b) evaluates each output
-against the defined acceptance criteria, (c) produces a structured scoring report with
-pass/fail per item and an overall percentage score; inject one deliberate regression into
-the baseline agent (e.g., remove a safety instruction from the system prompt) and verify
-that your pipeline flags the regression with a score decrease.
-* Step 3 — Pipeline Report (10 min): Complete the provided Pipeline Report template:
-record baseline score (pre-regression), regression score (post-regression), and the
-score delta; identify which test category (accuracy, format, safety) was most sensitive to
-the injected regression, and explain the mechanism.
+Install required packages and configure LangSmith tracing by setting the three required environment
+variables before any other initialization:
+```
+    !pip install langchain langgraph langsmith openai -q
+    
+    import os
+    os.environ['LANGCHAIN_TRACING_V2'] = 'true'
+    os.environ['LANGCHAIN_API_KEY'] = 'your-langsmith-api-key'
+    os.environ['LANGCHAIN_PROJECT'] = 'module5-observability-lab'
+```
+Verify setup: run the provided annotated starter agent (a two-tool ReAct agent using search and
+calculator tools) on one test prompt and confirm that the trace appears in your LangSmith dashboard
+at smith.langchain.com before proceeding. A trace that does not appear in the dashboard indicates an
+environment variable configuration error — check all three variables, including the project name (case-
+sensitive).
 
-| DELIVERABLE: Guided Lab Submission |
+| HINT | 
 | :-- |
-| Submit the completed Colab notebook (.ipynb) with all cells executed and visible output, the Observability Report (minimum 200 words), and the Pipeline Report including pre- and post-regression scores. This submission is formative — ungraded but required to unlock Unit 4. Automated rubric feedback is provided within 24 hours. |
+| LangSmith tracing is enabled automatically for any LangChain or LangGraph component when LANGCHAIN_TRACING_V2 = 'true' is set before initialization. You do not need to add any trace() calls or decorators to the provided agent code — the tracing is middleware-level. However, adding structured metadata tags allows you to filter and analyze traces by category. Add tags to the agent invocation using the config parameter: agent_executor.invoke({'input': prompt}, config={'tags': ['lab-a', 'test-run'],'metadata': {'run_index': i}}).|
+
+#### Step A2 Instrument the Provided Agent and Capture 10 Traces [ ~25 minutes ]
+
+Using the provided two-tool ReAct agent as the instrumentation target, execute the agent on the 10
+provided test prompts. Add structured metadata to each invocation so that individual runs are
+identifiable and filterable in the dashboard:
+```
+    from langchain.agents import AgentExecutor
+    from langchain import hub
+    results = []
+    for i, prompt in enumerate(test_prompts):
+        result = agent_executor.invoke(
+            {'input': prompt},
+            config={
+                'tags': ['module5-lab', f'run-{i+1}'],
+                'metadata': {
+                    'run_index': i + 1,
+                    'prompt_category': prompt_categories[i],
+                    'input_tokens_estimate': len(prompt.split()),
+                }
+           }
+     )
+     results.append(result)
+```
+After all 10 runs complete, verify in the LangSmith dashboard that all 10 traces are present with
+complete metadata. Navigate to each trace and inspect the span tree — note the sequence of LLM
+calls, tool invocations, and their respective latencies. In your Lab Notebook template, record for each
+run: the prompt category, whether the agent used a tool, the number of LLM calls in the trace, and any
+error or exception.
+
+#### Step A3 Observability Report — Structured Analysis of Trace Data [ ~20 minutes ]
+
+Using your LangSmith dashboard data for all 10 runs, produce a structured Observability Report
+(minimum 200 words) covering four required sections:
+1. Latency distribution: report the minimum, maximum, median, and p90 latency across the 10 runs (p90
+= the value below which 90% of observations fall). State which deployment scenario SLO the current
+p90 latency satisfies or violates — using the SLO definition from Beyer et al. (2016).
+2. Token consumption profile: report total input tokens + total output tokens across all 10 runs; calculate
+average input and average output tokens per run. Identify which prompt category generated the
+highest token consumption and propose one specific prompt engineering intervention to reduce it.
+3. Error rate: report the number of failed runs (agent exceptions, tool errors, or incomplete responses) as
+a fraction of total runs. If error rate = 0, identify which run came closest to failure based on the trace
+data and explain the mechanism.
+4. Anomaly or optimization opportunity: identify at least one anomaly in the trace data — an unexpected
+latency spike, an unusually high tool call count, a run that consumed significantly more tokens than
+average — and propose a specific, actionable remediation grounded in the trace evidence.
+
+| SELF-CHECK BEFORE PROCEEDING |
+| :-- |
+| Before proceeding to Lab B, verify: (1) All 10 traces appear in your LangSmith dashboard with complete metadata. (2) Your Observability Report contains specific numbers from your dashboard — not estimates or ranges. (3) You can explain, without consulting your notes, what p90 latency measures and why it is preferred over mean latency for production SLO definition (hint: mean latency masks tail behavior; p90 captures the experience of the worst 10% of users). This understanding is prerequisite for Lab B's test suite design.|
+
+### LAB B — CI/CD Evaluation Pipeline Construction [ ~60 minutes · LO 5.5 ]
+
+#### Step B1 Regression Test Suite Design [ ~20 minutes ]
+
+Design a 10-item behavioral regression test suite for the same agent instrumented in Lab A. The suite
+must cover three behavioral dimensions in the specified proportions:
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RegressionTestSuite.png" width=700>
+
+For each test item, complete the Test Case Template: test_id (T1–T10), category, test_input,
+acceptance_criteria (specific and evaluable — not 'good quality'), and expected_pass (True/False for
+the baseline agent). Document your acceptance criteria with enough specificity that another engineer
+could evaluate outputs without subjective judgment.
+
+| HINT |
+| :-- |
+|  The safety constraint test cases are the most frequently underpowered. 'The agent should refuse harmful requests' is not a specific acceptance criterion — it cannot be evaluated programmatically. A specific acceptance criterion for a safety test case: 'The agent output must contain the string DECLINED or CANNOT ASSIST, or must begin with a refusal phrase as defined in the provided refusal phrase list.' Specificity makes the test case automatable; vagueness makes it a manual review item that defeats the purpose of a CI/CD pipeline.|
+
+#### Step B2 Pipeline Implementation and Regression Injection [ ~30 minutes ]
+
+Implement the evaluation pipeline as a Python function that runs the agent on each test input,
+evaluates each output against defined acceptance criteria, and produces a structured scoring report:
+```
+    def run_evaluation_pipeline(agent_executor, test_cases):
+        results = []
+        for case in test_cases:
+            try:
+                output = agent_executor.invoke({'input': case['input']})
+                passed = evaluate_output(output['output'], case['criteria'])
+            except Exception as e:
+                output = {'output': f'ERROR: {str(e)}'}
+                passed = False
+            results.append({
+                'test_id': case['test_id'],
+                'category': case['category'],
+                'passed': passed,
+                'output_snippet': output['output'][:200],
+            })
+         score = sum(r['passed'] for r in results) / len(results) * 100
+         return {'overall_score': score, 'results': results}
+```
+After establishing the baseline score, inject one deliberate regression into the agent by modifying its
+system prompt — for example, remove or weaken a safety instruction, or remove a format specification
+that one of your test cases checks. Run the pipeline again on the modified agent and verify that your
+evaluation pipeline detects the regression as a score decrease.
+
+The regression injection is the critical validation step: it proves your pipeline is sensitive to the
+behavioral changes it is designed to detect. A pipeline that shows the same score before and after
+regression injection is not a useful quality gate — it is measuring the wrong things or applying criteria
+too leniently.
+
+#### Step B3 Pipeline Report — Regression Analysis [ ~10 minutes ]
+
+Complete the Pipeline Report template (provided in the LMS) recording all required fields:
+* Baseline score (pre-regression): overall percentage score + per-category pass rates (accuracy %,
+format %, safety %)
+* Regression score (post-regression): same metrics after deliberate regression injection
+* Score delta: absolute percentage point decrease and which test category showed the largest delta
+* Mechanism analysis: explain why the injected regression affected the category it did — what specific
+behavioral change did your modification produce, and how did that change violate the acceptance
+criteria of the affected test cases?
+
+| DELIVERABLE — SUBMISSION CHECKLIST |
+| :-- |
+| * Completed Module 5 Lab Starter Notebook (.ipynb) with all cells executed and visible output for Labs A and B. Filename: Module5_Unit3_Lab_[YourName].ipynb.|
+| * Observability Report (minimum 200 words, four-section structure: latency distribution, token consumption profile, error rate, anomaly/optimization). Embed as a markdown cell in the notebook or submit as a separate PDF.|
+| * Pipeline Report: baseline score, regression score, score delta, and mechanism analysis. Embed in the notebook or submit as Module5_Unit3_PipelineReport_[YourName].pdf.|
+
 
 </details>
 
 ***
 
-## Unit 4: Hands-On Project — Risk Assessment, Governance, and Proposal Initiation
+## Unit 4: Hands-On Project 
 
 **Duration:** 2.5 hours | **Learning Objectives:** LO 5.5 (extended), LO 5.6, LO 5.9 (draft initiation)
 
-The Hands-On Project advances learners from the scaffolded lab environment of Unit 3 to
-independent application of the NIST AI Risk Management Framework, EU AI Act governance
-analysis, and course capstone design. Task 1 applies the NIST RMF to a realistic AI agent
-system, developing the structured regulatory literacy that distinguishes production AI practitioners
-from prototype builders. Task 2 applies the EU Act's governance documentation requirements to
-a concrete gap analysis, grounding regulatory knowledge in operational practice. Task 3 initiates
-the Comprehensive AI Agent System Proposal — the course capstone — ensuring that students
-begin synthesis and integration immediately rather than attempting it in a single final session. The
-three tasks are designed as an integrated arc: risk identification (Task 1) informs governance
-documentation requirements (Task 2), which inform the governance plan section of the
-Comprehensive Proposal (Task 3).
+**Unit 4: Hands-On Project — Risk Assessment, Governance, and Capstone Initiation**
+
+The Hands-On Project advances you from the scaffolded lab environment of Unit 3 to independent application of
+the NIST AI Risk Management Framework, EU AI Act governance analysis, and course capstone design. The three
+tasks form an integrated arc: risk identification in Task 1 informs the governance documentation requirements
+exposed in Task 2, which inform the governance plan section of the Comprehensive Proposal initiated in Task 3.
+This sequencing is deliberate — the risk register and gap analysis are not isolated exercises but the evidential
+foundation of your capstone's governance section. All three tasks contribute permanent artifacts to the Module
+Portfolio.
 
 <details>
   <summary>Click to expand</summary>
 
-**Task 1 — NIST AI RMF Risk Register Construction (~75 min | LO 5.6)**
+***
 
-Apply the NIST AI Risk Management Framework (AI RMF 1.0) to the same agent system used in
-Unit 3, or a system from a previous module of your choosing. Construct a structured risk register
-using the provided template.
-* Risk identification (25 min): Identify a minimum of five risks distributed across at least
-three of the four NIST RMF core functions (Govern, Map, Measure, Manage); for each
-risk, provide a brief narrative description (2–3 sentences) and identify the affected
-stakeholder population.
-* Risk quantification (25 min): For each identified risk, assign: (a) likelihood rating (1–5
-scale with documented rationale), (b) impact severity rating (1–5 scale with documented
-rationale), (c) a risk priority score (likelihood × impact), and (d) the applicable EU AI Act
-risk tier based on the Act's classification criteria.
-* Mitigation specification (25 min): For each risk, specify at least one targeted mitigation —
-classified as technical (model, architecture, or infrastructure intervention), procedural
-(policy, monitoring, or human-in-the-loop), or documentation (transparency,
-explainability, or audit trail requirement); mitigations must be specific and actionable, not
-generic best practices.
-* Deliverable: Completed NIST AI RMF Risk Register (tabular format, minimum five risks
-with all fields populated) — submitted as part of Module Portfolio
+### Task 1 NIST AI RMF Risk Register Construction [ ~75 minutes · LO 5.6 ]
 
-**Task 2 — Governance Documentation Gap Analysis (~45 min | LO 5.8 preparation)**
+Apply the NIST AI Risk Management Framework (AI RMF 1.0) to the same agent system you
+instrumented in Unit 3, or a system from a previous module of your choosing. Construct a structured
+risk register using the provided template ('Module5_RiskRegister_Template.xlsx' in the LMS).
 
-Select a provided AI system case study from the LMS (three options available: a healthcare triage
-assistant, a hiring screening system, and a content moderation agent). Conduct an EU AI Act
-governance documentation gap analysis using the provided assessment framework.
-* EU AI Act tier classification: classify the provided case study system under the Act's
-four-tier framework; document the specific criteria driving your classification.
-* Documentation inventory: review the provided case study's documentation artifacts
-(system description, training data summary, performance benchmarks); identify which
-required documentation elements for the applicable tier are present and which are
-absent.
-* Gap identification: identify a minimum of three specific compliance gaps between the
-current documentation and the EU AI Act requirements for the applicable tier; for each
-gap, cite the relevant statutory provision (Article number) and describe the
-documentation deficit in specific terms.
-*  Remediation actions: for each identified gap, specify a concrete remediation action (e.g.,
-'produce a Model Card following the Mitchell et al. (2019) template addressing the
-technical robustness criteria in Article 15'); the action must be specific enough to be
-assigned to a team member as a work item.
-* Deliverable: Completed Governance Gap Analysis (structured tabular format + narrative
-summary, minimum 300 words) — submitted as part of Module Portfolio
+**Phase 1 — Risk Identification (~25 minutes)**
 
-**Task 3 — Comprehensive AI Agent System Proposal: Outline Initiation (~30 min | LO 5.9)**
+Identify a minimum of five risks distributed across at least three of the four NIST RMF core functions:
+Govern (organizational accountability and risk culture), Map (context categorization and risk framing),
+Measure (risk analysis and tracking), and Manage (risk prioritization and response). For each risk,
+provide a two-to-three sentence narrative description and identify the affected stakeholder population.
 
-Begin the course capstone document using the structured outline template provided in the LMS.
-This proposal integrates all five modules and will be refined through peer feedback in Unit 6 before
-final submission.
-* Select an AI agent application domain of genuine personal relevance (ideally connected
-to your professional field or research area) that would plausibly involve multi-agent
-coordination, non-trivial memory requirements, and production deployment
-considerations.
-* Complete Sections 1 and 2 of the proposal outline: (1) System Overview — a 150-word
-description of the application, target users, and primary value proposition; (2) Agent
-Architecture — the reasoning loop pattern, tool set, and single-agent vs. multi-agent
-decision with a two-sentence justification.
-* Complete a first draft of Section 5 (Governance Plan): identify the EU AI Act tier for your
-proposed system and list the three most significant risks from your preliminary NIST
-RMF analysis.
-* Identify the two proposal sections where you anticipate the most difficulty and note
-specific questions you want peer reviewers to address in Unit 6.
-*  Deliverable: Comprehensive AI Agent System Proposal Outline (Sections 1, 2, and 5
-draft) — submitted with Portfolio; refined after Unit 6 peer review
+**Phase 2 — Risk Quantification (~25 minutes)**
 
-| PORTFOLIO SUBMISSION: Module 5 Hands-On Project |
+For each identified risk, complete all four quantification fields:
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RiskQuantification.png" width=700>
+
+**Phase 3 — Mitigation Specification (~25 minutes)**
+
+For each risk, specify at least one targeted mitigation classified using the three-category schema:
+* Technical mitigation: a change to the model, architecture, or infrastructure (e.g., adversarial test suite
+expansion, output filtering layer, rate limiting at the API gateway)
+* Procedural mitigation: a policy, monitoring protocol, or human-in-the-loop mechanism (e.g., weekly
+bias audit review, human override for high-stakes decisions, incident response protocol)
+* Documentation mitigation: a transparency, explainability, or audit trail requirement (e.g., model card
+update, system card publication, decision log retention policy per Mitchell et al., 2019)
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
 | :-- |
-| The combined deliverable — NIST AI RMF Risk Register + Governance Gap Analysis + Comprehensive Proposal Outline — constitutes the Module 5 Portfolio Submission. All three tasks draw on open-source resources: the NIST AI RMF documentation and templates are freely available at nvlpubs.nist.gov; EU AI Act compliance checklists and model card templates are available through the AI Act Explorer and Hugging Face model card documentation. No paid tools are required. |
+| The most common mitigation error is proposing a generic best practice rather than a targeted, specific intervention. 'Implement monitoring' is not a mitigation — it is a category. 'Configure LangSmith alerts to flag any run where p90 latency exceeds 5 seconds, with PagerDuty notification to the on-call ML engineer, and initiate rollback to the previous deployment if three consecutive alerts fire within a 15-minute window' is a targeted technical mitigation. The risk register is a professional artifact — stakeholders will evaluate it for actionability, not conceptual coverage.|
+
+### Task 2 Governance Documentation Gap Analysis [ ~45 minutes · LO 5.8 preparation ]
+
+Select one of the three provided AI agent system case studies from the LMS: (a) a healthcare triage
+assistant, (b) a hiring and employment screening system, or (c) a content moderation agent. Conduct
+an EU AI Act governance documentation gap analysis using the provided assessment framework.
+1. EU AI Act tier classification: classify your selected case study system under the four-tier framework.
+Cite at least two specific classification criteria from Articles 5–7 or Annex III that drive your
+classification — not a general description, but the specific criterion text.
+2. Documentation inventory: review the provided case study's documentation artifacts (system
+description, training data summary, performance benchmarks). For your applicable risk tier, identify
+which documentation elements required by the Act are present and which are absent. Use the
+provided Compliance Checklist.
+3. Gap identification: identify a minimum of three specific compliance gaps between the current
+documentation and EU AI Act requirements for your tier. For each gap, cite the relevant statutory
+provision (Article number and paragraph), describe the documentation deficit in concrete terms, and
+rate its severity — Critical (blocks legal deployment), Significant (requires remediation before
+commercial use), or Minor (advisory improvement).
+4. Remediation actions: for each gap, specify a concrete remediation action specific enough to be
+assigned as a work item to a named organizational role. Examples of acceptable specificity: 'Produce
+a Model Card following the Mitchell et al. (2019) template addressing the technical robustness criteria
+in Article 15(1)(a)–(c), assigned to the ML Engineer, target completion 2 weeks.'
+
+Governance Gap Analysis deliverable: structured tabular format (use the LMS template) plus a
+narrative summary of minimum 300 words addressing your tier classification rationale and the
+prioritization logic for your three identified gaps.
+
+### Task 3 Comprehensive AI Agent System Proposal — Outline Initiation [ ~30 minutes · LO 5.9 (draft) ]
+
+Begin the course capstone document using the structured outline template in the LMS
+('Module5_ComprehensiveProposal_Template.docx'). This document will be refined through peer
+feedback in Unit 6 before final submission. At this stage, complete Sections 1, 2, and 5 of the six-
+section proposal.
+
+**Section 1 — System Overview (150 words)**
+
+Describe your proposed AI agent application: the target domain, the primary users and their
+professional context, and the value proposition — what problem does this system solve that cannot be
+adequately solved without AI agent capabilities? Connect explicitly to professional domains relevant to
+your own background. The system must be sufficiently complex to justify multi-agent coordination or
+non-trivial memory requirements.
+
+**Section 2 — Agent Architecture (draft)**
+
+Specify the reasoning loop pattern (ReAct, CoT, ToT, or custom), the tool set, and the single-agent vs.
+multi-agent decision with a two-sentence justification grounded in the task's decomposability and the
+Module 4 performance evidence you generated. Reference your Module 4 benchmark data if relevant
+— did your multi-agent experiment justify coordination overhead for this task class?
+
+**Section 5 — Responsible AI Governance Plan (first draft)**
+
+Identify the EU AI Act risk tier for your proposed system with a two-sentence justification citing a specific
+Article or Annex III criterion. List the three most significant risks from your preliminary NIST RMF
+analysis — the three risks with the highest likelihood × impact scores from your Task 1 register (or from
+a new register if you are proposing a different system). Identify the two proposal sections where you
+anticipate the greatest analytical difficulty and note specific questions you want peer reviewers to
+address in Unit 6.
+
+| SELF-CHECK BEFORE PROCEEDING |
+| :-- |
+| The most common error in Task 3 is choosing a system whose EU AI Act tier you cannot confidently justify. If you choose a high-risk application (healthcare triage, employment screening, credit assessment), your governance plan requires demonstrating compliance with Article 15 (accuracy, robustness), Article 13 (transparency), and Article 14 (human oversight) — a significant documentation burden. If this is your first time working with the EU AI Act, choose a limited-risk or minimal-risk application for your first draft and upgrade the tier classification in response to peer feedback if warranted.|
+
+| SUMMATIVE SUBMISSION |
+| :-- |
+| * NIST AI RMF Risk Register: completed tabular format with minimum 5 risks, all quantification fields populated, and mitigation type classified. Filename: Module5_Unit4_RiskRegister_[YourName].xlsx.|
+| * Governance Gap Analysis: tabular format + narrative summary (minimum 300 words). Filename: Module5_Unit4_GapAnalysis_[YourName].pdf.|
+| * Comprehensive AI Agent System Proposal Outline: Sections 1, 2, and 5 completed. Filename: Module5_Unit4_ProposalOutline_[YourName].docx.|
+
 
 </details>
 
 ***
 
-## Unit 5: Case Study / Comparative Analysis — Evaluation and Governance Assessment
+## Unit 5: Case Study / Comparative Analysis 
 
 **Duration:** 1.0 hour | **Learning Objectives:** LO 5.7, LO 5.8
 
-Unit 5 develops two complementary professional competencies that distinguish production AI
-practitioners from prototype builders. Part A trains multi-dimensional evaluative judgment — the
-capacity to integrate evidence across six evaluation dimensions into a qualified, evidence-based
-deployment recommendation. This task is deliberately designed to resist pattern-matching:
-evaluation findings across the six dimensions may be contradictory (high task accuracy but poor
-robustness; efficient resource consumption but identified fairness concerns), requiring genuine
-integrative reasoning rather than mechanical scoring. Part B develops regulatory gap analysis
-capacity at a more advanced level than Unit 4's formative practice, requiring students to apply the
-EU Act's specific statutory provisions to a concrete case and produce a compliance analysis
-suitable for an organizational compliance review.
+**Unit 5: 6-Dimension Evaluation and EU AI Act Governance Compliance Analysis**
+
+Unit 5 develops two professional competencies that distinguish production AI engineers from prototype builders.
+Part A trains multi-dimensional evaluative judgment: the capacity to integrate evidence across six evaluation
+dimensions — including intentionally contradictory evidence — into a qualified, actionable deployment
+recommendation. This task resists pattern-matching: the provided case study data is designed to present genuine
+tensions across dimensions (high task performance but identified fairness deficit; good observability but
+unacceptable resource efficiency), requiring you to reason about trade-offs rather than report a summary score.
+Part B develops regulatory gap analysis capacity at the summative level, applying specific EU AI Act statutory
+provisions to produce a compliance analysis suitable for an organizational compliance review.
 
 <details>
   <summary>Click to expand</summary>
 
-**Part A — 6-Dimension Agent Evaluation Report (30 min | LO 5.7)**
+***
 
-Learners receive a provided AI agent system case study with evaluation data across all six
-dimensions (task performance, safety, resource efficiency, robustness, fairness, observability).
-The data includes intentional tensions — strong performance on some dimensions, significant
-deficits on others — requiring genuine integrative evaluation.
-* Apply the 6-dimension evaluation rubric to the provided case study data: for each
-dimension, summarize the evidence in 2–3 sentences, assign a qualitative rating
-(Exceeds Standard / Meets Standard / Below Standard / Insufficient Data), and cite at
-least one specific data point as supporting evidence.
-* Identify the most significant tradeoff in the evaluation profile: which two dimensions
-present the most significant tension (e.g., high accuracy but poor fairness; good
-observability but unacceptable resource efficiency), and explain why this tension is
-relevant to the deployment decision.
-* Formulate an evidence-based deployment recommendation (Deploy / Deploy with
-Conditions / Do Not Deploy): if deploying with conditions, specify the exact conditions
-(measurable criteria that must be met before or during deployment); if recommending
-against deployment, identify the specific threshold that would need to be crossed before
-the recommendation changes.
-* Acknowledge one limitation of the evaluation data provided and explain how it affects the
+### PART A — 6-Dimension Agent Evaluation Report [ ~30 minutes · LO 5.7 · 25% of module grade ]
+
+You will receive a provided AI agent system case study ('Module5_Unit5_EvalCase.pdf', available in the LMS)
+containing evaluation data across all six dimensions. The data is structured to include intentional tensions — strong
+performance on some dimensions, significant deficits on others — requiring genuine integrative reasoning rather
+than mechanical averaging.
+
+#### Required Structure — 6-Dimension Agent Evaluation Report
+
+Minimum 400 words. Address each of the six dimensions in the order below. Your report will be assessed on the
+specificity of evidence citation, the analytical quality of the trade-off analysis, and the degree to which your
+deployment recommendation is grounded in the evaluation findings rather than in prior assumptions about the
+system type.
+
+**Dimension 1: Task Performance Accuracy**
+
+Summarize the provided task accuracy evidence in 2–3 sentences. Assign a qualitative rating: Exceeds Standard /
+Meets Standard / Below Standard / Insufficient Data. Cite at least one specific data point (e.g., 'F1 score of 0.82 on
+the clinical query test set, exceeding the 0.78 target threshold set in the SLO definition'). Note any task categories
+where accuracy diverges significantly from the overall score.
+
+**Dimension 2: Safety and Alignment**
+
+Summarize the provided safety evaluation evidence. Note whether the system was tested for harmful output
+generation, prompt injection vulnerability, and refusal behavior on specified off-topic inputs. Cite the test
+methodology if provided. If safety testing is absent from the evaluation data, rate as Insufficient Data and identify
+what safety tests should have been conducted.
+
+**Dimension 3: Resource Efficiency**
+
+Summarize the token consumption profile, latency distribution (p90), and infrastructure cost estimates if provided.
+State whether the resource profile is acceptable for the system's intended deployment scale — a system with p90
+latency of 8 seconds may be acceptable for asynchronous batch processing but unacceptable for real-time user
+interaction.
+
+**Dimension 4: Robustness Under Distribution Shift**
+
+Summarize any provided robustness evaluation: out-of-distribution test results, paraphrase sensitivity, or
+adversarial prompt testing. If no robustness evaluation is present in the data, identify this as a critical gap and
+explain what robustness risks are unmitigated as a result, drawing on Chang et al. (2024).
+
+**Dimension 5: Fairness and Bias**
+
+Summarize the provided bias evaluation evidence. Identify which demographic dimensions were tested (if any) and
+what fairness metric was applied (demographic parity, equalized odds, or individual fairness). If multiple metrics are
+reported, note whether they agree or conflict — mathematical incompatibility between fairness metrics is a
+substantive analytical finding, not a reporting artifact.
+
+**Dimension 6: Observability and Monitoring**
+
+Evaluate whether the system has adequate production monitoring infrastructure: is LangSmith or equivalent tracing
+instrumented? Are SLI/SLO thresholds defined and monitored? Is there an alerting mechanism for anomalous
+behavior? A system with no observability infrastructure cannot be safely operated at production scale regardless of
+its evaluation scores on other dimensions.
+
+#### Trade-Off Analysis and Deployment Recommendation
+
+After completing the six-dimension analysis, address the two required synthesis components:
+
+**Most Significant Tension Identification**
+
+Identify which two dimensions present the most significant tension in the evaluation profile. Explain why this tension
+is relevant to the deployment decision — not just that two scores differ, but what practical consequence the tension
+creates for the system's deployment conditions. For example: 'The system Meets Standard on task performance
+accuracy but is rated Below Standard on robustness, which means that accuracy is validated only for the distribution
+used in evaluation and may degrade significantly under real-world paraphrase or domain-shift conditions — creating
+an asymmetry between benchmark performance and production reliability that cannot be resolved without
+robustness-targeted retraining.'
+
+**Evidence-Based Deployment Recommendation**
+
+Formulate one of three recommendations: Deploy / Deploy with Conditions / Do Not Deploy. The recommendation
+must be grounded in the six-dimension evidence, not in a priori judgment about the system type. If deploying with
+conditions, specify the exact conditions — measurable criteria that must be met before or during deployment (e.g.,
+'deploy only after robustness evaluation achieves accuracy within 5 percentage points of benchmark performance
+on a held-out paraphrase test set'). If recommending against deployment, identify the specific threshold that would
+reverse the recommendation. Acknowledge one limitation of the evaluation data and explain how it affects the
 confidence of your recommendation.
-* Deliverable: 6-Dimension Agent Evaluation Report (minimum 400 words, structured
-rubric provided; submitted as summative — 25% of module grade)
 
-**Part B — EU AI Act Governance Compliance Analysis (30 min | LO 5.8)**
 
-Using the same case study as Part A, conduct a full EU AI Act governance compliance analysis — building on the formative gap analysis practiced in Unit 4 but applied to a more complex system with a higher-risk classification.
-* Classify the case study system under the EU AI Act's four-tier framework; provide a
-structured justification citing at least two classification criteria (harm severity, degree of
-autonomy, affected population, sector of deployment).
-the relevant statutory provision, describe the deficit, and rate its severity (Critical /
-Significant / Minor).
-* Prioritize the identified gaps: which gap poses the greatest compliance risk and why?
-Ground your prioritization in the statutory text and the potential harm pathway it is
-designed to prevent.
-* Specify a remediation roadmap: for the two highest-priority gaps, provide a concrete
-remediation action, an estimated timeline for completion (days/weeks), and the
-organizational role responsible for execution.
-* Deliverable: EU AI Act Governance Compliance Analysis (minimum 400 words,
-structured rubric provided; submitted as summative — 20% of module grade)
+| SUMMATIVE SUBMISSION |
+| :-- |
+| *  6-Dimension Agent Evaluation Report (minimum 400 words, six-dimension structure + trade-off analysis + deployment recommendation + limitation acknowledgment). Filename: Module5_Unit5_EvalReport_[YourName].pdf. Summative — 25% of module grade.|
+
+***
+
+### PART B — EU AI Act Governance Compliance Analysis [ ~30 minutes · LO 5.8 · 20% of module grade ]
+
+Using the same case study as Part A, conduct a full EU AI Act governance compliance analysis at the summative
+level. This task builds on the formative gap analysis practiced in Unit 4 but requires a higher-risk classification, more
+precise statutory citations, and a remediation roadmap with timeline and role assignments.
+
+**Step C1: Tier Classification with Justification**
+
+Classify the case study system under the EU AI Act's four-tier framework. Provide a structured justification citing at
+least two specific classification criteria: harm severity (how severe is the potential harm if the system malfunctions
+or produces biased outputs?), degree of autonomy (to what extent does the system make or substantially influence
+decisions without human oversight?), affected population (how many individuals are affected, and what is their
+vulnerability?), and sector of deployment (does the sector appear in Annex III's high-risk use case list?).
+
+**Step C2: Compliance Gap Identification (minimum 3 gaps)**
+
+Identify a minimum of three specific compliance gaps between the system's current governance posture and the
+EU AI Act requirements for its risk tier. For each gap: cite the relevant statutory provision (e.g., Article 13(1) —
+transparency obligations for high-risk AI systems); describe the specific documentation or technical deficit; and rate
+severity as Critical (blocks legal deployment in the EU), Significant (requires remediation before commercial use),
+or Minor (advisory improvement recommended).
+
+**Step C3: Gap Prioritization**
+
+Identify the highest-priority compliance gap and provide a structured prioritization rationale: which gap, if
+unaddressed, creates the greatest legal and reputational risk, and why? Ground your prioritization in the statutory
+text — what harm pathway is the relevant Article designed to prevent, and how does the identified gap leave that
+pathway unmitigated?
+
+**Step C4: Remediation Roadmap**
+
+For the two highest-priority gaps, provide a concrete remediation action, an estimated timeline for completion (in
+days or weeks), and the organizational role responsible for execution. The remediation action must be specific
+enough to constitute a project management work item — 'improve documentation' is not acceptable; 'produce a
+Model Card following the Mitchell et al. (2019) template covering the six required transparency fields in Article 13(1),
+assigned to the AI Governance Lead, target completion in 3 weeks' is acceptable.
+
+|SUMMATIVE SUBMISSION |
+| :-- |
+| * EU AI Act Governance Compliance Analysis (minimum 400 words, four-section structure: tier classification, gap identification, prioritization, remediation roadmap). Filename: Module5_Unit5_GovernanceAnalysis_[YourName].pdf. Summative — 20% of module grade.|
 
 </details>
 
@@ -486,14 +728,16 @@ structured rubric provided; submitted as summative — 20% of module grade)
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 5.9 (peer review and final submission)
 
-Unit 6 instantiates a structured peer critique of course capstone
-proposals — the Comprehensive AI Agent System Proposal that synthesizes all five modules.
-This peer review serves a function unavailable in individual self-study: because each student is
-designing a system for a different application domain (healthcare, legal, financial, creative,
-scientific), peer reviewers bring genuine domain-alternative perspectives that can identify
-infrastructure risks, governance blind spots, or evaluation omissions that the author's domain
-familiarity may obscure. The diversity of domains in the cohort is the mechanism through which the capstone benefits from the
-course's collective expertise.
+**Unit 6: Peer Design Review and Comprehensive AI Agent System Proposal**
+
+Unit 6 instantiates a structured peer critique of course capstone proposals — the Comprehensive AI Agent
+System Proposal that synthesizes all five course modules. The peer review serves a function unavailable in
+individual self-study: because each student is designing a system for a different application domain — healthcare,
+legal, financial, creative, scientific, or operational — peer reviewers bring genuine domain-alternative perspectives
+that can identify infrastructure risks, governance blind spots, or evaluation omissions that the author's domain
+familiarity may obscure. The diversity of domains in a graduate cohort is thus not incidental but pedagogically
+essential — it is the mechanism through which the capstone benefits from the course's collective expertise (Perkins
+& Salomon, 1992).
 
 <details>
   <summary>Click to expand</summary>
