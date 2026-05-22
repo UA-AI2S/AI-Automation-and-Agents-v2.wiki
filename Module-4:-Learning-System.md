@@ -81,7 +81,7 @@ roles (product manager, architect, engineer) - provides a concrete instantiation
 pipeline pattern from Stone and Veloso (2000). The input-output interface specification for each role directly informs
 the Role Specification template you will complete in Unit 3 Lab B.
 
-**Reading 4: LangGraph Documentation - [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture) and [Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor)**.
+**Reading 4: LangGraph Documentation - [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture)** and **[Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor)**.
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680. 
 
 *Scope: Full read - this is your primary implementation reference for Unit 3.* <br>
@@ -90,7 +90,7 @@ and the supervisor-worker pattern walkthrough. Construct a personal cheat sheet 
 you will use most frequently in Lab A: StateGraph(), add_node(), add_edge(), add_conditional_edges(), and
 compile(). This cheat sheet is your most valuable resource during the Unit 3 lab.
 
-**Reading 5: Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., ... & Stoica, I. (2026). [Why do multi-agent llm systems fail?](https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf). Advances in Neural Information Processing Systems, 38.
+**Reading 5: Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., ... & Stoica, I. (2026). [Why do multi-agent llm systems fail?](https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf)**. Advances in Neural Information Processing Systems, 38.
 *Scope: Read Section 1 and Section 4 about the Multi-Agent System Failure Taxonomy (MAST).* <br>
 Reading Note: Pay attention to the  proposed systematic classification of failures for MAST-Data, resulting in 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.
 
@@ -642,8 +642,9 @@ independently.
 
 | COMMON MISTAKE - READ BEFORE SUBMITTING |
 | :-- |
-|  The most frequent high-cost error in the Diagnosis Report is proposing a prompt change as a structural intervention. Adding 'Do not duplicate tasks' to the supervisor prompt does not constitute a structural mitigation - it is an instruction that can be ignored, misunderstood, or overridden by the LLM. A structural mitigation modifies the system's architecture so that the failure condition cannot arise
-regardless of what the LLM outputs: for example, a state field that tracks which sub-tasks have been assigned, checked by the routing function before each delegation, prevents task duplication structurally because the routing logic enforces uniqueness - not because the agent is instructed to avoid duplication. |
+|  The most frequent high-cost error in the Diagnosis Report is proposing a prompt change as a structural intervention. Adding 'Do not duplicate tasks' to the supervisor prompt does not constitute a structural mitigation - it is an instruction that can be ignored, misunderstood, or overridden by the LLM. A structural mitigation modifies the system's architecture so that the failure condition cannot arise regardless of what the LLM outputs: for example, a state field that tracks which sub-tasks have been assigned, checked by the routing function before each delegation, prevents task duplication structurally because the routing logic enforces uniqueness - not because the agent is instructed to avoid duplication. |
+
+***
 
 ### PART B - Multi-Agent vs. Single-Agent Comparative Evaluation [ ~30 minutes · LO 4.8 · 25% of module grade ]
 
@@ -732,6 +733,8 @@ returned for revision.
 | :-- |
 | The peer discussion is not simply a social exercise - it is a structured design review mechanism. Multi-agent systems designed in isolation tend to inherit the designer's blind spots: the failure modes they find most salient (usually the ones they have personally encountered) and the coordination architectures they find most familiar. A peer reviewer with a different domain background or a different implementation experience will identify structural assumptions the designer has normalized. Treat your peer's critique as diagnostic data, not as a judgment of the quality of your initial draft.|
 
+***
+
 ### Part B: MAS Architecture Specification - Final Submission
 
 Following peer feedback, complete and submit the full Multi-Agent System Architecture Specification as the primary
@@ -798,30 +801,6 @@ memory. If any answer is uncertain, return to the indicated unit for review.
 
 
 
-----
-| Discussion Prompt |
-| :-- |
-| Post your MAS Architecture Specification Outline from Unit 4, Task 3. In your initial post, address two points: (1) the coordination architecture pattern you selected and the single most compelling argument for that pattern relative to at least one alternative - specifically addressing how your choice manages the coordination overhead vs. task quality trade-off for your workflow; and (2) the coordination failure mode you are most concerned about in your design and the structural mitigation you have specified. In your reply to at least one classmate, provide a substantive critique: either identify a coordination failure mode their mitigation strategy may not fully address, or propose an alternative architecture pattern that might better serve their stated workflow requirements. Generic encouragement does not constitute an acceptable response. |
-
-
-**Summative Capstone: MAS Architecture Specification (Final Submission)**
-
-Following peer feedback, complete and submit the full Multi-Agent System Architecture
-Specification as the primary summative artifact of Module 4 (minimum 700 words). The
-specification must address all five required components: (a) coordination architecture pattern with
-justification; (b) agent role set with input-output interfaces; (c) orchestration framework selection
-with implementation rationale; (d) at least two anticipated coordination failure modes and their
-structural mitigations; and (e) evaluation protocol including metrics and baseline comparison
-design. Incorporate at least two specific insights from peer review, identified explicitly in a brief
-reflection paragraph appended to the document.
-
-| GRADING RUBRIC - MAS Architecture Specification (20% of module grade) |
-| :-- |
-| * Coordination architecture pattern and justification (25%): evidence-based selection rationale addressing decomposability, interdependency structure, and coordination overhead |
-| * Agent role set and interface design (25%): complete input-output interface specifications with explicit handoff conditions for each role transition |
-| * Framework selection and implementation rationale (15%): justified framework choice with reference to Unit 4 comparative findings |
-| * Failure mode analysis and structural mitigations (20%): at least two failure modes identified with architectural (not prompt-level) mitigation strategies |
-| * Evaluation protocol design and peer feedback integration (15%): explicit metrics, baseline comparison design, and incorporated peer review insights |
 
 </details>
 
