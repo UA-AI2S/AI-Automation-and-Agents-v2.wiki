@@ -736,37 +736,114 @@ individual self-study: because each student is designing a system for a differen
 legal, financial, creative, scientific, or operational — peer reviewers bring genuine domain-alternative perspectives
 that can identify infrastructure risks, governance blind spots, or evaluation omissions that the author's domain
 familiarity may obscure. The diversity of domains in a graduate cohort is thus not incidental but pedagogically
-essential — it is the mechanism through which the capstone benefits from the course's collective expertise (Perkins
-& Salomon, 1992).
+essential — it is the mechanism through which the capstone benefits from the course's collective expertise.
 
 <details>
   <summary>Click to expand</summary>
 
-| Discussion Prompt |
+***
+
+### Part A: Asynchronous Peer Discussion Forum
+
+Post Sections 1, 2, and 5 of your Comprehensive AI Agent System Proposal outline from Unit 4, Task 3 to the
+Module 5 Discussion Forum. Your initial post must address two specific analytical questions:
+* Based on the EU AI Act tier you have assigned to your proposed system, what is the single most burdensome
+compliance obligation your design team will face — and what specific technical or governance measure have you
+specified in your proposal to address it? Be specific about the Article number and the measure, not just the
+category of obligation.
+* Which of the six evaluation dimensions is most critical for your proposed application, and why? Specifically, what
+harm pathway does that dimension detect or prevent that the other five do not — given the particular use case, user
+population, and deployment context of your system?
+
+In your substantive reply to at least one classmate's post, provide a critique in one of two forms: (a) identify a
+governance obligation their analysis may have underweighted given their EU AI Act tier classification — citing the
+specific Article they may have overlooked and explaining the compliance risk; or (b) argue that a different evaluation
+dimension is more critical for their use case than the one they have prioritized — with an explicit harm pathway
+argument for your alternative.
+
+| COMMON MISTAKE — READ BEFORE SUBMITTING |
 | :-- |
-| Post the Sections 1, 2, and 5 draft of your Comprehensive AI Agent System Proposal from Unit 4, Task 3. In your initial post, address two specific questions: (1) Based on the EU AI Act tier you have assigned to your proposed system, what is the single most burdensome compliance obligation your design team will face, and what specific technical or governance measure have you specified to address it? (2) Which of the six evaluation dimensions is most critical for your proposed application, and why — specifically, what harm pathway does that dimension detect or prevent that the other five do not? In your reply to at least one classmate, provide substantive critique of one of these two points: either identify a governance obligation their analysis may have underweighted given their EU AI Act tier classification, or argue that a different evaluation dimension is more critical for their use case than the one they have prioritized — with explicit reasoning. |
+| Generic encouragement ('Great proposal! I agree with your EU AI Act classification') does not constitute a substantive critique and will be returned for revision. The peer review is a structured design critique, not a social exchange. The two acceptable critique forms both require you to have read the classmate's proposal section carefully enough to identify a gap in their governance or evaluation analysis. Allocate at least 10 minutes to reading the classmate's post before writing your reply.|
 
-**Summative Capstone: Comprehensive AI Agent System Proposal (Final Submission)**
+### Part B: Comprehensive AI Agent System Proposal — Final Submission
 
-Following peer feedback, complete and submit the full Comprehensive AI Agent System Proposal
-as the primary summative artifact of Module 5 and the course capstone (minimum 1,000 words).
-The proposal must address all six required sections: (a) System Overview with value proposition;
-(b) Agent Architecture pattern with reasoning loop and tool set; (c) Memory Architecture and RAG
-pipeline design with context management strategy; (d) Multi-Agent Coordination structure and
-orchestration framework, if applicable; (e) Production Infrastructure Design — containerization,
-API gateway, autoscaling, and deployment pattern; and (f) Responsible AI Governance Plan —
-EU AI Act tier classification, NIST RMF risk register summary (minimum five risks), and
-documentation artifacts (model card and system card specifications). Incorporate at least two
-specific insights from peer review, identified explicitly in a Peer Review Response section
-appended to the document.
+Following peer feedback, complete and submit the full Comprehensive AI Agent System Proposal — the primary
+summative artifact of Module 5 and the course capstone. Minimum 1,000 words. Address all six required sections
+in the order below.
 
-| GRADING RUBRIC — Comprehensive AI Agent System Proposal (30% of module grade) |
+**Section 1: System Overview and Value Proposition**
+
+Describe the proposed AI agent application: the target domain, primary user population and their professional
+context, and the value proposition. Explain what problem the system solves that cannot be adequately solved
+without AI agent capabilities and why agent-based automation is the appropriate architectural choice rather than a
+simpler non-agent solution. Minimum 150 words.
+
+**Section 2: Agent Architecture — Reasoning Loop and Tool Set**
+
+Specify the reasoning loop pattern (ReAct, CoT, Chain-of-Thought with tool use, custom hybrid). Describe the tool
+set: which tools does each agent require, what data sources do they access, and what APIs do they call? Justify
+the single-agent vs. multi-agent decision with explicit reference to the Module 4 performance benchmark evidence
+— if multi-agent, specify the coordination architecture pattern and orchestration framework.
+
+**Section 3: Memory Architecture and RAG Pipeline Design**
+
+Specify the memory architecture: which LangChain memory types are appropriate (ConversationBufferMemory,
+ConversationSummaryMemory, ConversationEntityMemory, VectorStoreRetrieverMemory) and why for this
+application's conversational load profile? If the system requires retrieval-augmented generation, describe the six-
+stage RAG pipeline design: document ingestion, splitting strategy (chunk_size and chunk_overlap), embedding
+model, vector store, retrieval method (similarity search, MMR, or metadata-filtered), and evaluation metric targets
+(faithfulness, context precision, context recall). Reference Module 3 lab findings if relevant.
+
+**Section 4: Production Infrastructure Design**
+
+Specify the production infrastructure stack: (a) containerization strategy — Docker image design and Kubernetes
+deployment configuration; (b) API gateway configuration — rate limiting, authentication, and request routing logic;
+(c) autoscaling design — what metric triggers scaling, and what is the minimum/maximum replica range; (d)
+deployment pattern — blue-green, canary, or rolling, with justification citing the system's latency variability and
+stochastic output profile (Beyer et al., 2016). Define one SLI and one SLO for this system's primary performance
+dimension.
+
+**Section 5: Evaluation Framework — Six Dimensions and CI/CD Integration**
+
+Specify the evaluation framework across all six dimensions: for each dimension, define at minimum one measurable
+metric, one target threshold or SLO, and the evaluation method (automated pipeline, human review, or hybrid).
+Describe the CI/CD evaluation pipeline design: what test suite structure (task accuracy, format compliance, safety
+constraints), what regression gate score, and how the pipeline integrates into the deployment workflow (e.g., all
+tests must pass before a pull request can be merged to the production branch). Define the deployment
+recommendation criteria: what pattern of evaluation results would warrant Deploy vs. Deploy with Conditions vs.
+Do Not Deploy for this system?
+
+**Section 6: Responsible AI Governance Plan**
+
+Specify the complete governance plan: (a) EU AI Act tier classification with two-sentence statutory justification; (b)
+NIST RMF risk register summary — the five highest-priority risks with likelihood, impact, priority score, and
+mitigation type; (c) documentation artifacts — specify the model card (Mitchell et al., 2019) structure for this system,
+identifying the six minimum fields the card must address given the applicable EU AI Act tier; (d) ongoing governance
+obligations — monitoring schedule, audit cadence, and the human escalation protocol for edge cases and adverse
+events.
+
+Peer Review Response: Append a brief section (not counted in the 1,000-word minimum) identifying at least two
+specific insights from peer review and the resulting changes to your proposal. Format: 'My peer [first name] identified
+[specific concern] about [section/component], which led me to [specific change to the proposal].' Generic
+acknowledgment does not satisfy this requirement.
+
+**Grading Rubric — Comprehensive AI Agent System Proposal (30% of module grade)**
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/GradingRubric-AIAgentSystem.png" width=700>
+
+**Course Completion — Integrative Self-Assessment**
+
+Before submitting your final proposal, verify that your document addresses each of the five course modules by
+completing the integrative checklist below. A complete proposal touches all five competency domains — not as
+separate sections but as an integrated system design.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/CourseCompletion-SelfAssessment.png" width=700>
+
+| SUMMATIVE SUBMISSION |
 | :-- |
-| * System overview and architectural integration (20%): clear application domain, justified architectural choices connecting all five module competencies, evidence- based design rationale |
-| *  Memory and multi-agent architecture (20%): RAG pipeline and context management design; multi-agent coordination structure with role specifications and orchestration justification (if applicable) |
-| *  Production infrastructure design (20%): containerization strategy, API gateway configuration, deployment pattern selection with justification citing production engineering principles |
-|  *  Evaluation framework (20%): metrics specified across all six evaluation dimensions; CI/CD integration plan; deployment recommendation criteria |
-|  *  Responsible AI governance plan and peer feedback integration (20%): EU AI Act tier classification with justification; NIST RMF risk register summary; documentation artifacts specified; peer review insights incorporated explicitly |
+| * Forum post: Sections 1, 2, and 5 of Proposal Outline + two-point initial analysis (compliance obligation + critical evaluation dimension). Post directly in LMS Discussion Forum. |
+| * Forum reply: substantive critique of one classmate — governance gap or evaluation dimension argument. Minimum 100 words, with Article citation or explicit harm pathway argument.|
+| * Comprehensive AI Agent System Proposal (minimum 1,000 words, six sections + Peer Review Response). Filename: Module5_Unit6_ComprehensiveProposal_[YourName].pdf. Summative — 30% of module grade — Course Capstone. |
 
 </details>
 
@@ -774,4 +851,4 @@ appended to the document.
 ***
 
 Created: 05/15/2026 (C. Lizárraga) <br>
-Updated: 05/15/2026 (C. Lizárraga)
+Updated: 05/21/2026 (C. Lizárraga)
