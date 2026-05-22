@@ -89,7 +89,7 @@ diagnostic systems in 'limited risk' when Articles 6–7 and Annex III explicitl
 III use case list is your primary classification reference.
 
 
-**Reading 4: NIST. (2023). [Artificial Intelligence Risk Management Framework (AI RMF 1.0)](https://doi.org/10.6028/NIST.AI.100-1). National
+**Reading 4: NIST. (2023). [Artificial Intelligence Risk Management Framework (AI RMF 1.0)](https://doi.org/10.6028/NIST.AI.100-1)**. National
 Institute of Standards and Technology.
 
 *Scope: Read Core Framework sections: Govern, Map, Measure, and Manage functions and sub-categories.*<br>
@@ -161,8 +161,7 @@ systems — these requirements directly constrain the governance plan section of
 
 | SELF-CHECK BEFORE PROCEEDING |
 | :-- |
-| After completing all readings and videos, respond to the three prompts below in a personal notes document before proceeding to Unit 2. These self-check prompts connect the new production and governance content to the systems you have already designed across Modules 1–4 (Zimmerman,
-2002). A common error is to treat Unit 1 readings as background theory and skip the self-check — students who do this consistently struggle with the Unit 3 LangSmith lab because they have not translated the Beyer et al. (2016) SLI/SLO framework into concrete observability targets for their own agent systems.|
+| After completing all readings and videos, respond to the three prompts below in a personal notes document before proceeding to Unit 2. These self-check prompts connect the new production and governance content to the systems you have already designed across Modules 1–4. A common error is to treat Unit 1 readings as background theory and skip the self-check — students who do this consistently struggle with the Unit 3 LangSmith lab because they have not translated the Beyer et al. (2016) SLI/SLO framework into concrete observability targets for their own agent systems.|
 
 **Metacognitive Self-Check Prompts (Ungraded)**
 
@@ -197,9 +196,7 @@ dimension makes automated measurement unreliable or insufficient? How does the H
 
 | HINT |
 | :-- |
-|  Prompt 3 is the most analytically demanding. The instinct is to identify 'fairness and bias' as the hardest to measure — and this is a reasonable answer, but an incomplete one. The more precise answer identifies what specific measurement challenge the dimension poses: fairness requires a reference distribution of 'fair outcomes' that does not exist as an objective ground truth; different fairness metrics
-(demographic parity, equalized odds, individual fairness) are mathematically incompatible; and production AI agents generate free-form outputs that do not decompose into demographic-group comparisons as cleanly as classifier outputs. A strong answer to Prompt 3 names the measurement
-challenge precisely, not just the dimension.|
+|  Prompt 3 is the most analytically demanding. The instinct is to identify 'fairness and bias' as the hardest to measure — and this is a reasonable answer, but an incomplete one. The more precise answer identifies what specific measurement challenge the dimension poses: fairness requires a reference distribution of 'fair outcomes' that does not exist as an objective ground truth; different fairness metrics (demographic parity, equalized odds, individual fairness) are mathematically incompatible; and production AI agents generate free-form outputs that do not decompose into demographic-group comparisons as cleanly as classifier outputs. A strong answer to Prompt 3 names the measurement challenge precisely, not just the dimension.|
 
 </details>
 
