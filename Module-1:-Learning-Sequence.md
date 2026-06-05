@@ -46,7 +46,7 @@ the actual papers and documentation. Graduate-level literacy means engaging with
 
 ### Step 1 Diagnostic Self-Survey [~10 minutes (before readings)]
 
-Complete the 12-question [**Diagnostic Knowledge Survey**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Diagnostic_Knowledge_Survey.pdf) [[SOURCE HTML](https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents/refs/heads/main/materials/module1/diagnostic_survey.html)] in the LMS before opening any readings.
+Complete the 12-question [**Diagnostic Knowledge Survey**](https://ua-ai2s.github.io/website-home/aiautomation/html/diagnostic_survey.html) in the LMS before opening any readings.
 This is ungraded and takes approximately 10 minutes. The survey covers: prior experience with
 automation tools, your current working definition of 'AI agent,' comfort level with Python, and one open-
 ended prompt - 'Name one repetitive task at work or school that you wish you could hand off.' Do not
@@ -185,7 +185,7 @@ passing threshold. Learners who score below 70% on attempt 1 receive targeted re
 
 ### Step 2a Illustrated AI Glossary Completion [~15 minutes (required before quiz)]
 
-Download the 25-term [Illustrated AI Glossary template](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Illustrated_AI_Glossary.docx) from the LMS. Each term has three cells you
+Download the 25-term [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Illustrated_AI_Glossary.docx) from the LMS. Each term has three cells you
 must complete: (1) the formal definition drawn directly from your Unit 1 readings or the LangChain
 documentation; (2) the definition restated in your own words, as if explaining it to a colleague who has
 not taken the course; and (3) one concrete example from your own work or studies. Submit the
@@ -257,8 +257,8 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 | :-- |
 | If you score below 70% on your first attempt, do not immediately re-take the quiz. Read the explanatory feedback carefully for every question you missed. Each feedback entry cites the specific reading section that addresses the misconception. Return to that reading for 10 minutes, then retake. Random re-taking without targeted re-reading produces negligible score improvement. Students who enter Unit 3 with unresolved misconceptions about the agent loop or paradigm taxonomy produce lab logs with fundamental errors that are expensive to correct.|
 
-**Module 1 QUIZ:** [Read PDF](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Module_1_Quiz.pdf) [[HTML SOURCE](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/module1_quiz.html)]
-
+[**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz.html)
+ 
 </details>
 
 ***
