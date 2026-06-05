@@ -185,7 +185,7 @@ passing threshold. Learners who score below 70% on attempt 1 receive targeted re
 
 ### Step 2a Illustrated AI Glossary Completion [~15 minutes (required before quiz)]
 
-Download the 25-term Illustrated AI Glossary template from the LMS. Each term has three cells you
+Download the 25-term [Illustrated AI Glossary template](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Illustrated_AI_Glossary.docx) from the LMS. Each term has three cells you
 must complete: (1) the formal definition drawn directly from your Unit 1 readings or the LangChain
 documentation; (2) the definition restated in your own words, as if explaining it to a colleague who has
 not taken the course; and (3) one concrete example from your own work or studies. Submit the
@@ -216,8 +216,7 @@ what the quiz's scenario-classification questions test.
 ### Step 2b Module 1 Concept Mastery Quiz [~15 minutes]
 
 The Module 1 Concept Mastery Quiz is open-book - you may refer to your Unit 1 notes and completed
-glossary - but operates under a 30-minute recommended window. Retrieval under mild time pressure
-is the mechanism that builds durable conceptual encoding (Roediger & Karpicke, 2006). You have two
+glossary - but operates under a 30-minute recommended window. You have two
 attempts; the best score is retained. The 70% passing threshold (11/15 correct) is the minimum
 demonstrated competency for proceeding to Unit 3's implementation labs with a functional conceptual
 foundation.
@@ -258,6 +257,7 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 | :-- |
 | If you score below 70% on your first attempt, do not immediately re-take the quiz. Read the explanatory feedback carefully for every question you missed. Each feedback entry cites the specific reading section that addresses the misconception. Return to that reading for 10 minutes, then retake. Random re-taking without targeted re-reading produces negligible score improvement. Students who enter Unit 3 with unresolved misconceptions about the agent loop or paradigm taxonomy produce lab logs with fundamental errors that are expensive to correct.|
 
+**Module 1 QUIZ:** [Read PDF](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Module_1_Quiz.pdf) [[HTML SOURCE](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/module1_quiz.html)]
 
 </details>
 
