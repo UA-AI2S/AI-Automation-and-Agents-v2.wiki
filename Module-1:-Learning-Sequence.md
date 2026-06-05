@@ -46,7 +46,7 @@ the actual papers and documentation. Graduate-level literacy means engaging with
 
 ### Step 1 Diagnostic Self-Survey [~10 minutes (before readings)]
 
-Complete the 12-question [Diagnostic Knowledge Survey](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Diagnostic_Knowledge_Survey.pdf) [[SOURCE HTML](https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents/refs/heads/main/materials/module1/diagnostic_survey.html)] in the LMS before opening any readings.
+Complete the 12-question [**Diagnostic Knowledge Survey**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Diagnostic_Knowledge_Survey.pdf) [[SOURCE HTML](https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents/refs/heads/main/materials/module1/diagnostic_survey.html)] in the LMS before opening any readings.
 This is ungraded and takes approximately 10 minutes. The survey covers: prior experience with
 automation tools, your current working definition of 'AI agent,' comfort level with Python, and one open-
 ended prompt - 'Name one repetitive task at work or school that you wish you could hand off.' Do not
