@@ -64,6 +64,8 @@ important deliverable in the course: the Workflow Audit Project in Unit 4. Write
 quality of your Unit 4 submission depends entirely on choosing genuine workflows from your practice,
 not generic examples. The survey is your first opportunity to start identifying those workflows.
 
+:bookmark: [**Diagnostic Knowledge Survey**](https://ua-ai2s.github.io/website-home/aiautomation/html/diagnostic_survey.html)
+
 ### Step 2 Assigned Readings - Focused Scope [~35 minutes]
 
 Read the designated sections only. For each reading, use the targeted extraction strategy: before
@@ -213,6 +215,8 @@ what the quiz's scenario-classification questions test.
 | :-- |
 | When writing the 'own words' column, imagine explaining the term to a senior manager who uses AI tools but has not studied their architecture. If your explanation requires another technical term from the list, your explanation is too technical - revise it until a non-specialist could understand it. This constraint is not a simplification exercise; it is the professional communication skill that distinguishes a practitioner from a specialist. The glossary entries you write here are the basis for your Unit 6 discussion post and your Module 5 responsible AI audit report. |
 
+:bookmark: [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Illustrated_AI_Glossary.docx)
+
 ### Step 2b Module 1 Concept Mastery Quiz [~15 minutes]
 
 The Module 1 Concept Mastery Quiz is open-book - you may refer to your Unit 1 notes and completed
@@ -257,7 +261,7 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 | :-- |
 | If you score below 70% on your first attempt, do not immediately re-take the quiz. Read the explanatory feedback carefully for every question you missed. Each feedback entry cites the specific reading section that addresses the misconception. Return to that reading for 10 minutes, then retake. Random re-taking without targeted re-reading produces negligible score improvement. Students who enter Unit 3 with unresolved misconceptions about the agent loop or paradigm taxonomy produce lab logs with fundamental errors that are expensive to correct.|
 
-[**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz.html)
+:bookmark: [**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz.html)
  
 </details>
 
