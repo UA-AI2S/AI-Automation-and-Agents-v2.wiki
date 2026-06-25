@@ -227,7 +227,7 @@ foundation.
 
 **Quiz Format**
 
-- Format: 15 questions - 6 multiple-choice definition questions, 4 scenario-classification questions, 3 sequencing questions, 2 short-answer comparisons (20 words maximum)
+- Format: 15 questions - 6 multiple-choice definition questions, 5 scenario-classification questions, 4 sequencing questions.
 - Topics: AI agent definition and boundaries (LO 1.1), agent loop sequencing (LO 1.1), automation paradigm tool-matching (LO 1.2), trade-off classification by paradigm (LO 1.2), agent-vs-non-agent scenario classification
 - Passing threshold: 70%; two attempts permitted with best score recorded; learners who score below 70% on attempt 1 receive targeted remediation links (specific reading sections and glossary entries) before attempt 2
 - Immediate feedback: detailed explanations provided after each attempt, citing specific readings
@@ -252,16 +252,18 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 | A system monitors a shared inbox, classifies each incoming message as a support ticket or a sales inquiry, routes it to the correct team, and logs the outcome in a spreadsheet. Is this an AI agent? Classify and justify in 1–2 sentences.|
 | *Answer: Most likely a pipeline or chain, not an agent. The system performs a deterministic sequence of steps (classify → route → log) without tool use, environmental feedback, or the capacity to deviate from the sequence based on external observations. It lacks autonomy and reactivity in Wooldridge & Jennings' (1995) sense. It would become an agent if it could, for example, query an external database to resolve ambiguous classifications and modify its routing logic based on outcomes.* |
 
+<!--
 | Q4 [Short Answer - 20 words max]: |
 | :-- |
 | In one sentence, explain why 'data governance' is a critical criterion when selecting between no-code and code-first automation paradigms.|
 | *Answer: Model answer: No-code platforms route data through vendor servers, while code-first solutions can keep data local - critical when data is confidential or regulated. Key reading: Automation Landscape Overview; Syllabus v2.0.*|
+-->
 
 | COMMON MISTAKE - READ BEFORE SUBMITTING |
 | :-- |
 | If you score below 70% on your first attempt, do not immediately re-take the quiz. Read the explanatory feedback carefully for every question you missed. Each feedback entry cites the specific reading section that addresses the misconception. Return to that reading for 10 minutes, then retake. Random re-taking without targeted re-reading produces negligible score improvement. Students who enter Unit 3 with unresolved misconceptions about the agent loop or paradigm taxonomy produce lab logs with fundamental errors that are expensive to correct.|
 
-:bookmark: [**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz.html)
+:bookmark: [**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz_v2.html)
  
 </details>
 
