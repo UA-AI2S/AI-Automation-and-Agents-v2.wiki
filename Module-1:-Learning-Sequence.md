@@ -302,15 +302,17 @@ for each step. This Lab Log becomes the first artifact in your Module 1 Portfoli
 Watch the 'Lab A - Step 1' instructor video before proceeding. Then:
 
 1. Download and install the Claude Desktop application from [claude.com/download](https://claude.com/download).
-2. Sign in using your institutional or personal account. If your institution provides API credits, enter the API key in Settings → API Key.
-3. Locate the three primary interface tabs: Chat, Cowork, and Code. If you see only Chat and Code,
+2. Sign in using your Claude account. If you have API credits, enter the API key in Settings → API Key.
+3. Locate the three primary interface tabs: `Chat`, `Cowork`, and `Code`. If you see only Chat and Code,
 verify your account has Cowork access enabled.
 4. Take a screenshot of the main interface with all three tabs visible in the navigation. Label this
 screenshot 'A1 - Interface Overview' in your Lab Log.
 
-*Free-Tier Alternative: If Claude Desktop is not available to you, substitute n8n Community Edition cloud
+*Free-Tier Alternatives:* 
+* NVIDIA is providing free API access to a collection of models ([build.nvidia.com/models](https://build.nvidia.com/models))
+* If Claude Desktop is not available to you, substitute n8n Community Edition cloud
 trial ([app.n8n.cloud](app.n8n.cloud)). The instructor walkthrough video provides equivalent steps for the n8n workflow
-editor interface.*
+editor interface.
 
 #### Step A2 Grant Folder Access via the Connectors Panel [~15 minutes]
 
