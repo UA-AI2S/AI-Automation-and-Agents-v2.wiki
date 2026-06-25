@@ -4,36 +4,38 @@
 
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki)
 ------------------------------------------------------------------------------
-[**Module 1: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1)
-* [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Conceptual-Landscape)
-* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Learning-Sequence)
-* [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Supporting-Curated-Resources)
+[**Module 1: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Overview) 
+* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Foundational-Concepts)
+* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Activities)
+* [**Additional Suggested Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Additional-Suggested-Resources)
 
-**Aditional materials:**
+**Summary and Key Takeaways:**
 * [**Intelligent Agents** (book summary)](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary))
+
+**References:**
 
 ------------------------------------------------------------------------------
 [**Module 2: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview)
-* [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Conceptual-Landscape)
-* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Learning-Sequence)
-* [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Supporting-Curated-Resources)
+* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Foundational-Concepts)
+* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Activities)
+* [**Additional Suggested Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Additional-Suggested--Resources)
 
 ______________________________________________________________________________
 
 [**Module 3: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Overview)
-* [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Conceptual-Landscape)
-* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Learning-Sequence)
-* [**Supporting Curated Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Supporting-Curated-Resources)
+* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Foundational-Concepts)
+* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Activities)
+* [**Additional Suggested Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Additional-Suggested-Resources)
 ______________________________________________________________________________
 
 [**Module 4: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview)
-* [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Conceptual-Landscape)
-* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Learning-System)
+* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Foundational-Concepts)
+* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Activities)
 _______________________________________________________________________________
 
 [**Module 5: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
-* [**Conceptual Landscape**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Conceptual-Landscape)
-* [**Learning Sequence**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Learning-Sequence)
+* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Foundational-Concepts)
+* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Activities)
 
 ________________________________________________________________________________
 
