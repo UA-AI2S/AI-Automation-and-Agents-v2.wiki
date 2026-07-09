@@ -263,7 +263,7 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 | :-- |
 | If you score below 70% on your first attempt, do not immediately re-take the quiz. Read the explanatory feedback carefully for every question you missed. Each feedback entry cites the specific reading section that addresses the misconception. Return to that reading for 10 minutes, then retake. Random re-taking without targeted re-reading produces negligible score improvement. Students who enter Unit 3 with unresolved misconceptions about the agent loop or paradigm taxonomy produce lab logs with fundamental errors that are expensive to correct.|
 
-:bookmark: [**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz_v2.html)
+:bookmark: [**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz_v2.html) 👁️‍🗨️ **Note: Updated** (07/01/2026)
  
 </details>
 
