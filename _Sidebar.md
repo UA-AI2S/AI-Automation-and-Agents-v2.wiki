@@ -4,7 +4,9 @@
 
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki)
 ------------------------------------------------------------------------------
-* [**1.1 Module: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Overview) 
+**MODULE 1**
+
+* [**1.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Overview) 
 * [**1.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Foundational-Concepts)
 * [**1.3. Module Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Activities)
 * [**1.4. Additional Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Additional-Suggested-Resources)
@@ -15,27 +17,35 @@
 **References:**
 
 ------------------------------------------------------------------------------
-[**Module 2: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview)
-* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Foundational-Concepts)
-* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Activities)
-* [**Additional Suggested Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Additional-Suggested--Resources)
+**MODULE 2**
+
+* [**2.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview)
+* [**2.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Foundational-Concepts)
+* [**2.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Activities)
+* [**2.4 Additional Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Additional-Suggested--Resources)
 
 ______________________________________________________________________________
 
-[**Module 3: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Overview)
-* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Foundational-Concepts)
-* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Activities)
-* [**Additional Suggested Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Additional-Suggested-Resources)
+**MODULE 3**
+
+* [**3.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Overview)
+* [**3.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Foundational-Concepts)
+* [**3.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Activities)
+* [**3.4 Additional Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Additional-Suggested-Resources)
 ______________________________________________________________________________
 
-[**Module 4: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview)
-* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Foundational-Concepts)
-* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Activities)
+**MODULE 4**
+
+* [**4.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview)
+* [**4.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Foundational-Concepts)
+* [**4.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Activities)
 _______________________________________________________________________________
 
-[**Module 5: Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
-* [**Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Foundational-Concepts)
-* [**Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Activities)
+**MODULE 5**
+
+* [**5.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview)
+* [**5.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Foundational-Concepts)
+* [**5.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Activities)
 
 ________________________________________________________________________________
 
