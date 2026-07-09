@@ -4,7 +4,7 @@
 
 ***
 
-## Executive Summary
+## Foundational Concepts for Module
 
 Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
 for everything that follows in the course. Its title — From Prompts to Pipelines: Thinking Like
@@ -35,23 +35,22 @@ potential using a structured framework, and produced your first reflective self-
 a metacognitive baseline you will revisit in Module 5 to observe your growth.
 ***
 
-## The Conceptual Landscape
-
 The sources assigned in Module 1 establish five interconnected conceptual
 frameworks that serve as the analytical vocabulary for the entire course. Each framework
 addresses a distinct dimension of the AI automation landscape: what agents are, how the tool
 ecosystem is structured, what AI literacy requires of professionals, how to think computationally
 about workflows, and what responsible deployment requires from the first day of practice.
 
-### Theme 1: Redefining Intelligence — What AI Agents Actually Are
+### a.Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
+#### i. Chapter 1 Lesson 
 Public discourse around AI often confuses four structurally distinct entities: chatbots,
 search engines, rule-based automation scripts, and AI agents. This is not a minor
 terminological imprecision — it leads to fundamental errors in system design, risk assessment,
 and organizational decision-making. Module 1 begins by resolving this confusion with analytical
 precision.
 
-**The Four-Stage Agent Loop**
+**THE FOUR-STAGE AGENT LOOP**
 
 Wooldridge and Jennings (1995) — the foundational theoretical paper on intelligent agents —
 define an agent as a computer system capable of autonomous action in an environment in
@@ -62,7 +61,7 @@ contemporary practice through a four-stage agent loop:
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
 
 
-**Four Properties That Define a True Agent (Wooldridge & Jennings, 1995)**
+**FOUR PROPERTIES THAT DEFINE A TRUE AGENT (Wooldridge & Jennings, 1995)**
 
 * **Autonomy:** The agent operates without continuous human direction. It makes decisions based
 on its own internal state and goals, not external prompts at each step.
@@ -83,16 +82,19 @@ communication protocols — essential for multi-agent systems introduced in Modu
 > expectations, inappropriate risk assessments, and flawed evaluation frameworks. Precision
 > here is not pedantry; it is professional practice.
 
-**References**
+#### ii. Learning Resources
 
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
 * Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
+* **Reading 1 - LangChain Conceptual Guide: What are Agents? 👁️‍🗨️ (PENDING reading guide)** 
+* **Video 1: "What are Agents?" - IBM Technology** 👁️‍🗨️ (PENDING watching guide)**
 
-
+#### iii. Chapter 1 Quiz
 ***
 
-### Theme 2: The Automation Ecosystem — Three Paradigms, One Spectrum
+### b.Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
+#### i. Chapter 2 Lesson
 Automation tools exist on a spectrum defined by two axes: required user technical skill and system
 flexibility. Understanding where each tool class sits on this spectrum — and why — is a core
 professional competency. Choosing the wrong paradigm for an organizational workflow wastes
@@ -101,24 +103,32 @@ cannot maintain.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Automation_Tools.png" width=800>
 
-Two critical observations emerge from the comparison. First, the paradigms are not hierarchically
+**Two Critical Observations Emerge From The Comparison.** 
+
+First, the paradigms are not hierarchically
 ranked — no-code is not inferior to code-first; each is appropriate in different contexts. A seasoned
 AI engineer who builds a no-code workflow for a repetitive administrative process is exercising
-professional judgment, not laziness. Second, data governance is the most commonly
+professional judgment, not laziness. 
+
+Second, data governance is the most commonly
 underweighted factor in paradigm selection. Organizations that move sensitive data
 through no-code vendor servers without explicit data processing agreements may be in regulatory
 violation, regardless of how elegant the workflow is.
 
 
-**References**
+#### ii. Learning Resources 
 
 * Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
 * Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
+* **Reading 4 - Automation Landscape Overview 👁️‍🗨️ (PENDING reading guide)**
 
+#### iii. Chapter 2 Quiz
 
 ***
 
-### Theme 3: AI Literacy as a New Professional Imperative
+### c.Chapter 3: AI Literacy as a New Professional Imperative
+
+#### i Chapter 3 Lesson
 
 Ng, Leung, Chu, and Qiao (2021) conducted an exploratory review of the AI literacy literature and
 synthesized a four-pillar competency model that directly informs the design of this course.
@@ -130,15 +140,19 @@ not merely to use AI tools, but to understand, evaluate, and create with them.
 
 Long and Magerko (2020) add an important nuance: AI literacy is not merely technical proficiency with AI tools. It includes the capacity to recognize AI in deployed systems, understand the ethical and social implications of AI decisions, and communicate AI concepts accurately to non-specialist audiences. This breadth is why the course’s five general skills include both technical implementation and communication and evidence-based reasoning — professional AI literacy is a multi-domain competency, not a single technical credential.
 
-**References**
+#### ii. Learning Resources
 
 * Long, D., & Magerko, B. (2020, April). [What is AI literacy? Competencies and design considerations](https://dl.acm.org/doi/pdf/10.1145/3313831.3376727). In Proceedings of the 2020 CHI conference on human factors in computing systems (pp. 1-16).
 * Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
+* **Reading 3 - Ng et al. (2021): AI Literacy Framework 👁️‍🗨️ (PENDING reading guide)**
 
+#### 111. Chapter 3 Quiz
 
 ***
 
-### Theme 4: Workflow Thinking as a Professional Competency
+### d. Chapter 4: Workflow Thinking as a Professional Competency
+
+#### i. Chapter 4 Lesson
 
 Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. In Module 1, this concept is operationalized through the Workflow Decomposition and Mapping skill (Skill 1.2), which requires students to systematically break down any multi-step professional process into its atomic components.
 
@@ -149,7 +163,7 @@ Workflow Mapping Template structures your documentation around all six:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Workflow_Automation_Components.png" width=800>
 
-**The Two-Dimensional Automation Assessment Framework**
+**THE TWO-DIMENSIONAL AUTOMATION ASSESSMENT FRAMEWORK**
 
 Skill 1.3 introduces an automation opportunity assessment framework that evaluates any workflow across two independent dimensions to produce a justified automation-potential score.
 
@@ -168,7 +182,7 @@ If an automated step produces an incorrect output, how severe are the consequenc
 - A score of 1 means errors are immediately visible, easily corrected, and costless (low severity = high automation potential).
 - A score of 5 means errors are irreversible, legally significant, or harmful to people (high severity = lower automation potential regardless of rule-based specification).
 
-**Interpreting the output**
+**INTERPRETING THE OUTPUT**
 
 The framework produces a two-dimensional profile, not a single score. A workflow can be highly rule-based and highly high-stakes. This combination does not rule out automation, but it mandates human-oversight checkpoints, extensive testing, and explicit approval gates before the agent takes any irreversible action.
 
@@ -176,17 +190,25 @@ The framework produces a two-dimensional profile, not a single score. A workflow
 
 The vocabulary of this assessment — rule-based, high-stakes, reversibility, blast radius — will be used throughout the course.
 
-**References**
+#### ii. Learning Resources
 
 * Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59
 * Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
+* **Reading 2 - Wooldridge & Jennings (1995): Intelligent Agents 👁️‍🗨️ (PENDING reading guide)**
+
+
+#### iii. Chapter 4 Quiz
 
 ***
 
-### Theme 5: Responsible AI — From Principle to Practice, Starting Now
+### e.Chapter 5: Responsible AI — From Principle to Practice, Starting Now
+
+#### i. Chapter 5 Lesson
 
 Module 1 introduces responsible deployment not as a separate ethics unit, but as an integral part of the automation assessment framework. The high-stakes dimension of the two-dimensional assessment is itself a risk management instrument. The NIST AI Risk Management Framework (2023) and the AI4People ethical principles (Floridi et al., 2018) provide the formal governance vocabulary the course will use throughout.
+
+**NIST AI RISK MANAGEMENT FRAMEWORK (2023)**
 
 The NIST AI RMF 1.0 identifies four core functions — Govern, Map, Measure, Manage — that organizations should enact across the AI system lifecycle. Module 1 introduces the Map function: identifying the context in which an AI system will operate, the risks it poses, and the stakeholders it affects. The Workflow Audit Project you complete in Module 1 is a foundational Map exercise: you identify three workflows, characterize their risk profiles, and document the consequences of automation errors.
 
@@ -212,9 +234,14 @@ permission scoping, and audit logging for production AI systems.
 
 
 
-**References**
+#### ii. Learning Resources
+
 * AI, N. (2023). [Artificial intelligence risk management framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf?isid=enterprisehub_us&ikw=enterprisehub_us_lead%2Fhow-to-responsibly-use-ai-powered-hr-tools_textlink_https%3A%2F%2Fnvlpubs.nist.gov%2Fnistpubs%2Fai%2FNIST.AI.100-1.pdf). URL: https://nvlpubs. nist. gov/nistpubs/ai/nist. ai, 100-1.
 * Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., Chazerand, P., Dignum, V., ... & Vayena, E. (2018). [AI4People—An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations](https://link.springer.com/content/pdf/10.1007/s11023-018-9482-5.pdf). Minds and machines, 28(4), 689-707.
+
+
+#### iii. Chapter 5 Quiz
+
 ***
 
 Created: 04/20/2026 (C. Lizarraga) <br>
@@ -231,7 +258,7 @@ OLD VERSION
 # Module 1 Learning Path: From Prompts to Pipelines
 
 ## 1. Executive Summary
-Module 1 orchestrates the critical transition from "passive AI" interaction to the disciplined practice of agentic engineering. We are pivoting the engineer’s focus from discrete prompt management to the architectural governance of autonomous logic. This shift replaces the static, human-directed AI workflow with autonomous problem-solving software capable of independent planning and environmental interaction.The curriculum demands a high degree of epistemic discipline, moving beyond the treatment of Large Language Models (LLMs) as opaque "black boxes" toward their conceptualization as tractable computational structures. Key themes include the shift toward multi-agent orchestration, the localization of models for enhanced data governance, and the convergence of deterministic automation with probabilistic reasoning. By mastering these foundations, learners establish the prerequisites for engineering reliable, observable, and autonomous enterprise systems.
+Module 1 orchestrates the critical transition from "passive AI" interaction to the disciplined practice of agentic engineering. We are pivoting the engineer’s focus from discrete prompt management to the architectural governance of autonomous logic. This shift replaces the static, human-directed AI workflow with autonomous problem-solving software capable of independent planning and environmental interaction.The curriculum demands a high degree of epistemic discipline, moving beyond the treatment of Large Language Models (LLMs) as opaque "black boxes" toward their conceptualization as tractable computational structures. Key chapters include the shift toward multi-agent orchestration, the localization of models for enhanced data governance, and the convergence of deterministic automation with probabilistic reasoning. By mastering these foundations, learners establish the prerequisites for engineering reliable, observable, and autonomous enterprise systems.
 
 ## 2. Module 1 Specific Skills: Targeted Competencies
 The following table outlines the observable competencies developed in this module. These represent the foundational sub-skills necessary for the design and analysis of complex agent architectures.
