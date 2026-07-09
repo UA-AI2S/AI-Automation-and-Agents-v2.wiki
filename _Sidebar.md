@@ -14,7 +14,7 @@
 **Summary and Key Takeaways:**
 * [**Intelligent Agents** (book summary)](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary))
 
-**References:**
+
 
 ------------------------------------------------------------------------------
 **MODULE 2**
