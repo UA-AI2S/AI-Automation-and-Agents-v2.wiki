@@ -69,7 +69,7 @@ accurate mental representations of three constructs that every subsequent module
 for granted: the agent loop, the automation paradigm taxonomy, and the difference
 between an AI agent and a chatbot, script, or pipeline.
 
-Complete the 12-question Diagnostic Knowledge Survey in the LMS before opening any
+Complete the 12-question [Diagnostic Knowledge Survey](https://ua-ai2s.github.io/website-home/aiautomation/html/diagnostic_survey.html) in the LMS before opening any
 readings. This is ungraded and takes approximately 10 minutes. The survey covers: prior
 experience with automation tools, your current working definition of 'AI agent,' comfort
 level with Python, and one open- ended prompt - 'Name one repetitive task at work or
