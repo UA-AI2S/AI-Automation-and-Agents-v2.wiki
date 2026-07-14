@@ -41,7 +41,7 @@ addresses a distinct dimension of the AI automation landscape: what agents are, 
 ecosystem is structured, what AI literacy requires of professionals, how to think computationally
 about workflows, and what responsible deployment requires from the first day of practice.
 
-### a.Chapter 1: Redefining Intelligence — What AI Agents Actually Are
+### a. Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
 #### i. Chapter 1 Lesson 
 Public discourse around AI often confuses four structurally distinct entities: chatbots,
@@ -92,7 +92,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 #### iii. Chapter 1 Quiz
 ***
 
-### b.Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
+### b. Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
 #### i. Chapter 2 Lesson
 Automation tools exist on a spectrum defined by two axes: required user technical skill and system
@@ -126,7 +126,7 @@ violation, regardless of how elegant the workflow is.
 
 ***
 
-### c.Chapter 3: AI Literacy as a New Professional Imperative
+### c. Chapter 3: AI Literacy as a New Professional Imperative
 
 #### i Chapter 3 Lesson
 
