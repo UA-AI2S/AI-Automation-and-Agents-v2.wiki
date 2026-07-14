@@ -1,6 +1,6 @@
 ## No-Code Automation: Agent Reasoning Architectures and Tool Integration
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Architects-Guide-to-Agents.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architects-Guide-to-Agents.png" width=900>
 
 ***
 
@@ -64,7 +64,7 @@ critical finding is that this capacity is emergent: it is absent in smaller mode
 above a scale threshold, suggesting that chain-of-thought reasoning reflects a qualitative
 capability transition rather than a continuous improvement curve.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Chain-of-Thought.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Chain-of-Thought.png" width=800>
 
 **Paradigm 2: ReAct - Synergizing Reasoning and Acting (Yao et al., 2022)**
 
@@ -74,7 +74,7 @@ during reasoning. ReAct interleaves reasoning steps (Thought) with actions (Act)
 of action outputs (Observe), creating a three-phase cycle that grounds reasoning in real-world
 information retrieved during the task.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ReAct-Phase.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ReAct-Phase.png" width=800>
 
 The ReAct loop is the default reasoning architecture for production agents today. LangChain's
 `AgentExecutor` is an implementation of ReAct. The LangGraph framework extends it to support
@@ -121,7 +121,7 @@ LATS represents the frontier of what is possible when cost and latency constrain
 The following table enables side-by-side evaluation across the five dimensions that determine
 architectural selection in professional practice:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four-Paradigm-Comparative-Framework.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-Paradigm-Comparative-Framework.png" width=800>
 
 
 **References**
@@ -145,7 +145,7 @@ reasoning failures and require different diagnostic approaches.
 
 LangChain's `AgentExecutor` is the production-grade implementation of the ReAct loop for multi-tool agents. It manages the interface between the LLM's reasoning and the external tool ecosystem through five structural components:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AgentExecutor-Architecture.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AgentExecutor-Architecture.png" width=800>
 
 **Tool Description Design - The Specification Discipline**
 
@@ -200,7 +200,7 @@ competency.
 Systematic trace analysis reveals that agent failures cluster into five distinguishable failure
 classes, each with a different root cause and a different fix:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Reasoning-Trace-Failures.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Reasoning-Trace-Failures.png" width=800>
 
 The Module 2 Case Study (Unit 5) presents three pre-annotated reasoning traces, each
 containing one or more failure class instances. Your task is to identify the failure class by name,
@@ -226,7 +226,7 @@ descriptions), what patterns of reasoning the agent should follow (few-shot CoT 
 what format the agent's outputs must conform to (output format constraints). Each dimension is
 independently configurable and independently contributes to agent reliability.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Agent-Prompt-Architecture.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Agent-Prompt-Architecture.png" width=800>
 
 >[!NOTE]
 > **BEHAVIORAL CONTROL IS NOT A PATCH - IT IS AN ARCHITECTURE** <br>
@@ -256,7 +256,7 @@ The Architectural Specification Brief produced in Module 2 must document your re
 all six dimensions - not just the technical choice, but the evidence-based justification for that
 choice given the specific problem context.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Six-Dimensions-Trade-Off_Assessment.png" width=800>
 
 The European Parliament's AI Act (2024) is directly relevant to architectural choice for high-risk
 AI systems. Article 13 of the Act requires that high-risk AI systems provide output that is

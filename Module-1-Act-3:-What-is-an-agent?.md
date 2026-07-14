@@ -1,6 +1,6 @@
 ## What Is an AI Agent?
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Decoding_AI_Agents.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Decoding_AI_Agents.png" width=900>
 
 
 ****

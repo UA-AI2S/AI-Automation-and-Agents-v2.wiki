@@ -1,7 +1,7 @@
 
 ## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=900>
 
 ***
 
@@ -75,7 +75,7 @@ wrong. RAG augments the generative process with a retrieval component that dynam
 fetches relevant documents at inference time, grounding the model's generation in retrieved
 evidence rather than in potentially stale training data.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Two-Classes-of-LLM-Memory.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Two-Classes-of-LLM-Memory.png" width=800>
 
 Bommasani et al. (2021), in the Stanford CRFM foundation models report, provide the broader
 theoretical context: the capabilities and limitations of foundation models are deeply shaped by the
@@ -111,9 +111,9 @@ functional stages. Understanding these stages and the design decisions made at e
 prerequisite for understanding the differences between paradigms and for diagnosing failures in
 any RAG system.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/SIx-Functional-Stages-RAG.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/SIx-Functional-Stages-RAG.png" width=800>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Three-RAG-Paradigms2.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Paradigms2.png" width=800>
 
 
 **References**
@@ -133,7 +133,7 @@ that violate basic expectations of conversational coherence. LangChain provides 
 memory types that address this problem with different engineering trade-offs. Selecting the right
 memory type for a given use case requires understanding these trade-offs precisely.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four-LangChain-Memory-Types.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-LangChain-Memory-Types.png" width=800>
 
 **LangGraph State Schema as an Alternative Memory Architecture**
 
@@ -181,7 +181,7 @@ Chunking is the most consequential single decision in RAG pipeline design (Gao e
 The chunk size and overlap parameters, and the splitting logic used, determine the granularity of
 information available to the retriever. Four primary chunking strategies exist:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Chunking-Strategy-Selection.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Chunking-Strategy-Selection.png" width=800>
 
 **Retrieval Method Selection and Context Compression**
 
@@ -231,14 +231,14 @@ computed from the retrieved context, the generated answer, and optionally a grou
 reference answer — enabling rapid, reproducible, and actionable evaluation that can be
 integrated into a CI/CD pipeline for continuous quality monitoring.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four-RAGAS-Metrics.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-RAGAS-Metrics.png" width=800>
 
 **The Three Principal RAG Failure Modes**
 
 RAGAS metrics map systematically to three classes of RAG system failure, each with a distinct
 diagnostic signature and a distinct remediation strategy:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
 
 The RAGAS Evaluation Report (LO 3.8, 25% of module grade) requires you to apply this
 diagnostic framework to a deliberately degraded RAG system — one exhibiting at minimum two

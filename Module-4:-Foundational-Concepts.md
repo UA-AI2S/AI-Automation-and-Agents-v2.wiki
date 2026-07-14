@@ -1,6 +1,6 @@
 ## Building AI Agents: Multi-Agent Systems and Orchestration
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI-Multi-Agent-Decision-Guide.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI-Multi-Agent-Decision-Guide.png" width=900>
 
 ***
 
@@ -74,7 +74,7 @@ is routinely distributed across individuals, artifacts, and environmental struct
 agent holds or processes all relevant information. LLM-based multi-agent systems operationalize
 this insight computationally.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Multiagent-Architecture.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multiagent-Architecture.png" width=700>
 
 > [!NOTE]
 > **THE OVER-ENGINEERING WARNING** <br>
@@ -90,7 +90,7 @@ this insight computationally.
 
 **References**
 
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
 * Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299). Autonomous Robots, 8(3), 345-383.
 * Hutchins, E. (1995). [Cognition in the Wild](https://www.ida.liu.se/~nilda08/CST-papers/Hutchins.pdf). MIT press.
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680.
@@ -106,9 +106,9 @@ produces coordination failures that cannot be remediated by prompt engineering; 
 architectural redesign. The ability to match a task's structural properties to the appropriate
 coordination pattern is the core competency of Skill 4.1.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Architecture-Pattern12.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architecture-Pattern12.png" width=700>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Architecture-Pattern34.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architecture-Pattern34.png" width=700>
 
 
 **References**
@@ -128,7 +128,7 @@ implications for the maintainability, debuggability, and scalability of the resu
 Module 4 framework comparison exercise gives you direct experience with at least two
 frameworks so that your professional recommendations are empirically grounded.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Three-Orchestration-Frameworks.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-Orchestration-Frameworks.png" width=700>
 
 Guo et al. (2024) provide a critical analysis of these frameworks, noting that their high-level
 abstractions can obscure important coordination dynamics and make debugging difficult when
@@ -156,7 +156,7 @@ fixed by revising agent prompts; they require architectural intervention. Develo
 identify the architectural cause from an execution log and prescribe the specific structural fix is
 the core competency of Skill 4.4.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Multi-Agent-Failure-Modes.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Failure-Modes.png" width=700>
 
 > [!NOTE]
 > **FAILURE DIAGNOSIS REQUIRES EXECUTION LOGS** <br>
@@ -172,7 +172,7 @@ the core competency of Skill 4.4.
 
 **References**
 
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152. (Sections on coordination and cooperation)
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152. (Sections on coordination and cooperation)
 * Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299). Autonomous Robots, 8(3), 345-383. (Section 3 on coordination mechanisms)
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling. (failure
 analysis sections)
@@ -188,7 +188,7 @@ cost? The answer cannot be deduced from architectural theory alone; it must be m
 comparative benchmarking exercise (LO 4.8) operationalizes this principle through four
 dimensions:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Evidence-Based-Benchmarking.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Evidence-Based-Benchmarking.png" width=700>
 
 The Comparative Evaluation Report (LO 4.8, 30% of module grade) requires a specific, evidence-
 based recommendation — not a 'both approaches have merits' conclusion. The recommendation

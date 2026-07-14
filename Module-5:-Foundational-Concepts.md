@@ -1,6 +1,6 @@
 ## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/From-Prototype-to-Production.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/From-Prototype-to-Production.png" width=900>
 
 
 ***
@@ -44,9 +44,9 @@ evaluated only on accuracy cannot demonstrate safety. The Comprehensive AI Agent
 Proposal — the Module 5 and course capstone — requires students to demonstrate this
 integration across all five modules' learning.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5-KeyContent-and-Skills.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5-KeyContent-and-Skills.png" width=700>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5-LearningOutcomes.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5-LearningOutcomes.png" width=700>
 
 
 **References**
@@ -116,7 +116,7 @@ operational tasks. Students who understand the Sculley framework and SRE princip
 beginning Unit 3's containerization lab will design observability into their infrastructure rather than
 retrofitting it after deployment.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Sculley-Debt-Taxonomy.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Sculley-Debt-Taxonomy.png" width=700>
 
 
 ***
@@ -154,7 +154,7 @@ during peak loads and scaling in during low-demand periods to minimize infrastru
 Students must be able to design all four layers in their capstone proposal and explain the
 engineering rationale for each layer's configuration choices.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Production-Infrastructure-for-AI.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Production-Infrastructure-for-AI.png" width=700>
 
 ***
 
@@ -190,7 +190,7 @@ integration ensures that evaluation is not a one-time activity performed before 
 but a continuous process: every code commit, prompt change, or model version update triggers
 the full evaluation suite, and deployments that fail evaluation gates are automatically blocked.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Multi-DImensional-Evaluation-for-AIAgents.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-DImensional-Evaluation-for-AIAgents.png" width=700>
 
 ***
 
@@ -228,7 +228,7 @@ retrieval latency), and design an alert configuration that detects the four prim
 conditions: latency degradation above SLO threshold, error rate spike, token cost anomaly, and
 retrieval quality degradation.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Capstone-Observability-Implementation.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Capstone-Observability-Implementation.png" width=700>
 
 ***
 
@@ -259,7 +259,7 @@ credit, education, law enforcement, health)? (3) What is the degree of human ove
 agent's outputs before they affect individuals? (4) What is the potential harm magnitude if the
 agent produces a materially wrong output?
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AIAgents-Risk-Tiers.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAgents-Risk-Tiers.png" width=700>
 
 The NIST AI Risk Management Framework (NIST AI RMF, 2023) provides a structured
 methodology for identifying, assessing, and managing AI-specific risks in organizational contexts.
@@ -273,7 +273,7 @@ implements risk treatments — mitigations, transfer mechanisms, and acceptance 
 based on the evidence produced by the MEASURE function and reviews their effectiveness on
 an ongoing basis.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/NIST-AI-RMF.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/NIST-AI-RMF.png" width=700>
 
 Governance documentation translates risk assessment into accountable, auditable artifacts.
 Mitchell et al. (2019) establish the model card as the standard format for communicating a model's
@@ -302,7 +302,7 @@ Updated: 05/15/2026. (C. Lizárraga)
 <html><head></head><body>
 <h1>Governance Compliance Handbook: Risk Management for Autonomous Agentic Systems</h1>
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ResponsibleAGenticAI.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ResponsibleAGenticAI.png" width=900>
 
 <hr>
 

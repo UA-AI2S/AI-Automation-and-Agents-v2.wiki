@@ -1,6 +1,6 @@
 ## AI with Memory & Integrations: MCP, LangChain Tools & Agent Memory
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Path-to-AI-Memory.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
 
 ***
 
@@ -11,7 +11,7 @@ but forget everything and know only what was encoded in their training data. Ret
 (RAG) and conversational memory architectures resolve this gap - and this module equips you to design, build,
 evaluate, and specify production-ready versions of both.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module3_Units_Plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module3_Units_Plan.png" width=700>
 
 (*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Summative assessments: RAGAS
 Interpretation Worksheet (Unit 5, 25%), RAG Failure Diagnosis Report (Unit 5, 20%), Memory Architecture
@@ -661,7 +661,7 @@ For each of the four RAGAS metrics, write one sentence interpreting the provided
 language - what does this specific score mean for the end-user experience of this RAG system? The
 sentence must be written for a non-technical stakeholder who has not read the RAGAS paper. Avoid restarting the metric definition - interpret score.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RAGAS-Metric.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RAGAS-Metric.png" width=700>
 
 #### Step A2 Weakest Metric Diagnosis and Remediation [~20 minutes]
 
@@ -823,11 +823,11 @@ complete specification of minimum 600 words.
 
 **Required Sections (all four must be present with substantive content)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Unit6-RequiredSections.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Unit6-RequiredSections.png" width=700>
 
 **Memory Architecture Specification Brief - Grading Rubric (30% of module grade)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Unit6-MemoryArchitecture.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Unit6-MemoryArchitecture.png" width=700>
 
 | SUMMATIVE SUBMISSION |
 | :-- |

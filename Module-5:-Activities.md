@@ -1,6 +1,6 @@
 ## Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
 
 ***
 
@@ -12,7 +12,7 @@ quality dimensions, and govern it in compliance with the emerging regulatory env
 deliverable — the Comprehensive AI Agent System Proposal — synthesizes all five modules into a single
 professional artifact that mirrors the document an AI systems architect would present to a technical review board.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module5_Units_Plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5_Units_Plan.png" width=700>
 
 (*) Unit 3 is formative (ungraded) but required to unlock Unit 4. Summative assessments: 6-Dimension Evaluation
 Report (Unit 5 Part A, 25%), EU AI Act Governance Compliance Analysis (Unit 5 Part B, 20%), Comprehensive AI
@@ -380,7 +380,7 @@ average — and propose a specific, actionable remediation grounded in the trace
 Design a 10-item behavioral regression test suite for the same agent instrumented in Lab A. The suite
 must cover three behavioral dimensions in the specified proportions:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RegressionTestSuite.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RegressionTestSuite.png" width=700>
 
 For each test item, complete the Test Case Template: test_id (T1–T10), category, test_input,
 acceptance_criteria (specific and evaluable — not 'good quality'), and expected_pass (True/False for
@@ -482,7 +482,7 @@ provide a two-to-three sentence narrative description and identify the affected 
 
 For each identified risk, complete all four quantification fields:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RiskQuantification.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RiskQuantification.png" width=700>
 
 **Phase 3 — Mitigation Specification (~25 minutes)**
 
@@ -826,7 +826,7 @@ acknowledgment does not satisfy this requirement.
 
 **Grading Rubric — Comprehensive AI Agent System Proposal (30% of module grade)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/GradingRubric-AIAgentSystem.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/GradingRubric-AIAgentSystem.png" width=700>
 
 **Course Completion — Integrative Self-Assessment**
 
@@ -834,7 +834,7 @@ Before submitting your final proposal, verify that your document addresses each 
 completing the integrative checklist below. A complete proposal touches all five competency domains — not as
 separate sections but as an integrated system design.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/CourseCompletion-SelfAssessment.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/CourseCompletion-SelfAssessment.png" width=700>
 
 | SUMMATIVE SUBMISSION |
 | :-- |

@@ -1,6 +1,6 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Automation-Designers-LP.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation-Designers-LP.png" width=900>
 
 ****
 
@@ -11,7 +11,7 @@ real-world workflow documentation you produce here. Follow the units in sequence
 Workflow Audit before completing the Unit 3 labs - the labs build the tool intuition that makes the audit analytically
 meaningful.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1_Units_Plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Units_Plan.png" width=700>
 
 (*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Unit 5 is formative but peer-reviewed in Unit 6.
 
@@ -82,7 +82,7 @@ architecture. (3) The role of tool calling: how an agent selects, invokes, and r
 a tool.
 
 **Reading 2 - Wooldridge & Jennings (1995): Intelligent Agents [~8 min]**
-- Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The Knowledge Engineering Review, 10(2), 115–152. 
+- Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The Knowledge Engineering Review, 10(2), 115–152. 
    * Read: Section 2 only - agent properties: autonomy, social ability, reactivity, pro-activeness.
 Approximately 8 pages.
    * Extract: The four properties of 'weak agency' and how each maps to an observable behavior in an
@@ -100,7 +100,7 @@ Evaluate; Module 5 capstone → Create.)
 
 **Reading 4 - Automation Landscape Overview [~5 min]**
 
-- [Syllabus v2.0 Automation Landscape Overview](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf). Covers the no-code,
+- [Syllabus v2.0 Automation Landscape Overview](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf). Covers the no-code,
 low-code, and code-first automation paradigms with tool examples and the six comparison criteria
 used in Unit 5's Paradigm Comparison Diagram.
    * Extract: The name, primary target user, setup requirement, and one representative tool for each
@@ -187,7 +187,7 @@ passing threshold. Learners who score below 70% on attempt 1 receive targeted re
 
 ### Step 2a Illustrated AI Glossary Completion [~15 minutes (required before quiz)]
 
-Download the 25-term [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Illustrated_AI_Glossary.docx) from the LMS. Each term has three cells you
+Download the 25-term [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module1/Illustrated_AI_Glossary.docx) from the LMS. Each term has three cells you
 must complete: (1) the formal definition drawn directly from your Unit 1 readings or the LangChain
 documentation; (2) the definition restated in your own words, as if explaining it to a colleague who has
 not taken the course; and (3) one concrete example from your own work or studies. Submit the
@@ -215,7 +215,7 @@ what the quiz's scenario-classification questions test.
 | :-- |
 | When writing the 'own words' column, imagine explaining the term to a senior manager who uses AI tools but has not studied their architecture. If your explanation requires another technical term from the list, your explanation is too technical - revise it until a non-specialist could understand it. This constraint is not a simplification exercise; it is the professional communication skill that distinguishes a practitioner from a specialist. The glossary entries you write here are the basis for your Unit 6 discussion post and your Module 5 responsible AI audit report. |
 
-:bookmark: [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/materials/module1/Illustrated_AI_Glossary.docx)
+:bookmark: [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module1/Illustrated_AI_Glossary.docx)
 
 ### Step 2b Module 1 Concept Mastery Quiz [~15 minutes]
 
@@ -475,7 +475,7 @@ mapping errors before they appear in your graded submission.
 
 **Workflow Mapping Template - Required Fields (per workflow)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/WorkflowMapping-Template.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowMapping-Template.png" width=700>
 
 ### Step 1 Task 1 - Three Workflow Maps [~60 minutes - LO 1.5]
 
@@ -506,7 +506,7 @@ For each of your three mapped workflows, complete the two-dimensional automation
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
 analysis introduced in the Automation Landscape Overview reading.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/2D-Automation-AssessmentMatrix.png" width=700>
 
 For each workflow, write a minimum 100-word justification explaining your rule-based and
 consequence severity scores. The justification must use at minimum four of the following course-
@@ -545,7 +545,7 @@ after Unit 5 Part A.
 
 **Workflow Audit Project - Grading Rubric**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
 
 | GRADED DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
@@ -591,7 +591,7 @@ Landscape Overview.
 
 **Diagram Structure - Anchor Examples and Completion Guidance**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/DiagramStructure-Guidance.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/DiagramStructure-Guidance.png" width=700>
 
 After submitting your completed diagram, the LMS releases the instructor-prepared model diagram.
 Review it and annotate any cells where your analysis differs from the model. Annotation format: 'My
@@ -744,7 +744,7 @@ your rating. Generic evidence ('I completed all activities') does not meet the s
 questions without re-reading the paper' or 'My Task 2 justifications for Workflow 2 used only three
 course terms rather than the required four - I noticed this during submission') meets the standard.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module1-SpecificCompetencies.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1-SpecificCompetencies.png" width=700>
 
 | INSTRUCTOR NOTE |
 | :-- |
@@ -759,7 +759,7 @@ course terms rather than the required four - I noticed this during submission') 
 
 
 
-| FORWARD LINK: [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview) Preparation |
+| FORWARD LINK: [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) Preparation |
 | :-- |
 | Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Claude Cowork or n8n applied to that workflow. Before beginning Module 2, read the Module 2 Instructor Introduction and ensure your Workflow Audit document is complete and legible - it becomes the anchor artifact for all subsequent module projects. |
 
@@ -790,7 +790,7 @@ A 12–15 minute instructor-recorded video structured around the first four of G
 
 A curated reading package of approximately 20 pages with three sections: the LangChain Conceptual Guide on agents, an annotated excerpt from Wooldridge & Jennings (1995) on agent rationality and autonomy, and a 12-term pre-fill glossary sheet students complete while reading. Three embedded comprehension prompts, one per section, require brief written responses before advancing. The prompts ask students to state a surprising finding, draw the agent loop from memory, and list two things an agent cannot do.
 
-[**1.3 Reading material: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-3:-What-is-an-agent%3F)
+[**1.3 Reading material: What is an agent?**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-3:-What-is-an-agent%3F)
 
 **References**
 
@@ -821,7 +821,7 @@ A curated 25–30 minute video from freeCodeCamp (9M+ subscribers). Students wat
 
 A curated 15–20 minute video (Fireship or equivalent) that maps the automation ecosystem from no-code tools to custom Python agent frameworks. Students add five entries to their note-taking template from Activity 4. Immediately after the video, a single LMS-embedded question asks students to place five named tools on the no-code to code-first spectrum, a 3–5 minute micro-assessment with instant, automated feedback.
 
-[**1.5 Reading material: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
+[**1.5 Reading material: AI Automation and Multi-Agent Frameworks: A Strategic Comparison**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-5:-AI-Automation-and-Multi%E2%80%90Agent-Frameworks)
 
 ---
 
@@ -829,7 +829,7 @@ A curated 15–20 minute video (Fireship or equivalent) that maps the automation
 
 Students complete a 25-term glossary template. Each entry requires three cells: a formal definition drawn from the readings, a restatement in the student’s own words, and one concrete example. Terms include: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, multi-agent system, LLM, context window, vector database, embedding, memory, RLHF, prompt injection, n8n, LangChain, LangGraph, CrewAI, Ollama, Cowork, Claude Code, workflow, and artifact. A model glossary is released immediately after submission for self-comparison. Implements spaced retrieval and elaborative interrogation strategies.
 
-[**1.6 AI Glossary of Terms**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-6:-AI-Agents-Glossary)
+[**1.6 AI Glossary of Terms**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-6:-AI-Agents-Glossary)
 
 ---
 
@@ -837,7 +837,7 @@ Students complete a 25-term glossary template. Each entry requires three cells: 
 
 Students complete a partially filled comparison diagram structured as a three-column table (No-Code, Low-Code, Code-First), with rows covering primary tools, target user profile, setup effort, flexibility, cost, data governance, and best-fit use case. Eight of 36 cells are pre-filled as anchors; students complete the remaining 28 using course readings and videos. After submission, the instructor-prepared model diagram with brief annotations on each trade-off is released. This activity is a direct prerequisite for the Module 4 Framework Selection Analysis.
 
-[**1.7 Automation Paradigms Comparison Diagram**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-7:-Automation-Paradigms-Comparison-Diagram)
+[**1.7 Automation Paradigms Comparison Diagram**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-7:-Automation-Paradigms-Comparison-Diagram)
 
 ---
 
@@ -845,7 +845,7 @@ Students complete a partially filled comparison diagram structured as a three-co
 
 A 15-question auto-graded quiz with two attempts permitted, with the best score recorded. Question types include: six multiple-choice definitions, four sequencing questions requiring correct ordering of the agent loop stages and the automation paradigm spectrum, three scenario-classification questions, and two 20-word short-answer comparisons. Students who score below 70% on the first attempt receive targeted remediation links to specific reading sections and glossary entries before the second attempt.
 
-[**1.8 Module 1 Concept Quiz**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-8:-Module-1-Concept-Quiz) -- Questions TBA
+[**1.8 Module 1 Concept Quiz**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-8:-Module-1-Concept-Quiz) -- Questions TBA
 
 ---
 
@@ -853,7 +853,7 @@ A 15-question auto-graded quiz with two attempts permitted, with the best score 
 
 A step-by-step guided lab with a provided checklist. Students download and install the Claude Desktop app, locate the Chat, Cowork, and Code tabs, submit a test task via the Chat tab, grant folder access to a provided sample folder in the Cowork tab, and submit a pre-written test instruction to Cowork. A screenshot of each completed step is pasted into a Lab Log document, which is the graded deliverable. Students on the free track follow an annotated equivalent using the n8n cloud trial interface. An instructor-recorded walkthrough video accompanies each step.
 
-[**1.9 Guided Lab A: Claude Desktop Orientation**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-9:-Guided-Lab-A:-Claude-Desktop-Orientation)
+[**1.9 Guided Lab A: Claude Desktop Orientation**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-9:-Guided-Lab-A:-Claude-Desktop-Orientation)
 
 **Optional videos:**
 
@@ -866,7 +866,7 @@ A step-by-step guided lab with a provided checklist. Students download and insta
 
 Students install Ollama on their local machine and pull the llama3.2 model (3B parameters, free, no API key required). They then run three interactions from the command line, a direct factual question, a multi-step reasoning question, and a question where the model should acknowledge uncertainty, and complete a Model Behavior Observation form for each: what was submitted, what was returned, whether the response was accurate, and what an agent with tool access would do differently. Builds baseline intuition for LLM capabilities before learners encounter agent frameworks in Modules 3 and 4.
 
-[**1.10 Guided Lab B: Ollama Local Model Setup**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-10:-Guided-Lab-B:-Ollama-Local-Model-Setup)
+[**1.10 Guided Lab B: Ollama Local Model Setup**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-10:-Guided-Lab-B:-Ollama-Local-Model-Setup)
 
 **Optional Videos:**
 - [What is Ollama? Running Local LLMs Made Simple](https://www.youtube.com/watch?v=5RIOQuHOihY). IBM Technology.
@@ -878,7 +878,7 @@ Students install Ollama on their local machine and pull the llama3.2 model (3B p
 
 Students receive a pre-written scenario describing an administrative invoice-review process and map it using the Workflow Mapping Template: trigger, steps with input/output formats, tools, conditional branches, and output. The instructor model map is revealed section by section after each step, allowing immediate self-correction. Students then annotate their completed map with automation potential scores for each step. This activity is a fully scaffolded rehearsal for the Workflow Audit Project in Activity 12 and is deliberately positioned immediately before it.
 
-[**1.11 Guided Workflow Mapping Exercise**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1-Act-11:-Guided-Workflow-Mapping-Exercise)
+[**1.11 Guided Workflow Mapping Exercise**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1-Act-11:-Guided-Workflow-Mapping-Exercise)
 
 ---
 

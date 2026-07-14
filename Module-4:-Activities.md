@@ -1,6 +1,6 @@
 ## Building AI Agents: Multi-Agent Systems and Orchestration
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
 
 *** 
 
@@ -12,7 +12,7 @@ exceed the capacity of any individual agent. You will build your first functiona
 LangGraph, compare them against AutoGen and CrewAI, diagnose coordination failures, and design an original
 MAS architecture specification grounded in a professional workflow of genuine personal relevance.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module4_Units_Plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4_Units_Plan.png" width=700>
 
 (*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Summative assessments: Coordination
 Failure Diagnosis Report (Unit 5 Part A, 30%), Comparative Evaluation Report (Unit 5 Part B, 25%), MAS
@@ -527,7 +527,7 @@ same benchmark task with the same underlying LLM.
 
 **Benchmark Results Table - Complete All Fields**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/BenchmarksResults-Table.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BenchmarksResults-Table.png" width=700>
 
 (*) Coordination Overhead Ratio = (Multi-Agent Tokens − Single-Agent Tokens) / Single-Agent Tokens,
 expressed as a percentage. This metric quantifies the token cost of coordination - the overhead
@@ -637,7 +637,7 @@ structural element being changed and the specific causal pathway from that chang
 Minimum 350 words. Organize your report using the four sections below. Reviewers will assess each section
 independently.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/DiagnosticsProcedure-Table.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/DiagnosticsProcedure-Table.png" width=700>
 
 
 | COMMON MISTAKE - READ BEFORE SUBMITTING |
@@ -783,14 +783,14 @@ requirement.
 
 **Grading Rubric - MAS Architecture Specification (20% of module grade)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/GradingRubric-MAS-Architecture.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/GradingRubric-MAS-Architecture.png" width=700>
 
 **Module 4 Completion - Self-Assessment Checklist**
 
 Before submitting your final MAS Architecture Specification, verify that you can answer each question below from
 memory. If any answer is uncertain, return to the indicated unit for review.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module4-Self-Assessment-Checklist.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4-Self-Assessment-Checklist.png" width=700>
 
 | SUMMATIVE SUBMISSION |
 | :-- |

@@ -1,7 +1,7 @@
 ## No-Code Automation: Agent Reasoning Architectures and Tool Integration
 **Time:** 8 hours
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/BuildingAIAutomationPipelines.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900>
 
 ***
 

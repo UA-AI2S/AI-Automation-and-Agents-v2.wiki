@@ -1,6 +1,6 @@
 ## Welcome to the AI Automation and Agents Course.
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/AI_Automation_Agents.png" width=900>
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Automation_Agents.png" width=900>
 
 ***
 
@@ -71,11 +71,11 @@ deployment policy aligned to the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-
 
 | # | Module | Key Topics - Focus Area | Hours |
 | :--: | :-- | :-- | :--: |
-| 1 | [**From Prompts to Pipelines:**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1) Thinking Like an Automation Designer |  Foundational agent theory; Four core properties of weak agency (autonomy, reactivity, pro-activeness, social ability); Belief-Desire-Intention (BDI) cognitive architecture; Rationality and the intentional stance; Introduction to LangChain and the ReAct loop | 8 hours |
-| 2 | [**No-Code Automation:**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-2:-Overview) Agent Reasoning Architectures and Tool Integration | Reasoning paradigms: Chain-of-Thought, ReAct, Tree of Thoughts, LATS; Tool integration and LangChain AgentExecutor; Prompt engineering for agent behavioral control; Stateful workflows with LangGraph; Architectural trade-off assessment | 8 hours| 
-| 3 | [**AI with Memory & Integrations:**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-3:-Overview) Memory Architectures and Retrieval-Augmented Generation| Parametric vs. non-parametric memory; RAG pipeline design (ingestion, embedding, retrieval, generation); Conversational memory types and management; Context window optimization and chunking strategies; RAG quality evaluation with RAGAS | 8 hours |
-| 4 | [**Building AI Agents:**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-4:-Overview) Multi-Agent Systems and Orchestration |  Multi-agent coordination architectures (hierarchical, peer, pipeline, market-based); Agent role specialization and interface design; Orchestration frameworks: LangGraph, AutoGen, CrewAI; Coordination failure analysis and remediation; Multi-agent vs. single-agent performance benchmarking |  8 hours |
-| 5 | [**Responsible Agentic AI:**](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-5:-Overview) Production Deployment, Evaluation, and Responsible AI |  Production infrastructure for AI agent systems; Systematic evaluation frameworks and CI/CD pipelines; Observability and monitoring with LangSmith and OpenTelemetry; Responsible AI risk assessment (EU AI Act, NIST AI RMF); Governance documentation: system cards, risk registers, incident response plans | 8 hours |
+| 1 | [**From Prompts to Pipelines:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1) Thinking Like an Automation Designer |  Foundational agent theory; Four core properties of weak agency (autonomy, reactivity, pro-activeness, social ability); Belief-Desire-Intention (BDI) cognitive architecture; Rationality and the intentional stance; Introduction to LangChain and the ReAct loop | 8 hours |
+| 2 | [**No-Code Automation:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) Agent Reasoning Architectures and Tool Integration | Reasoning paradigms: Chain-of-Thought, ReAct, Tree of Thoughts, LATS; Tool integration and LangChain AgentExecutor; Prompt engineering for agent behavioral control; Stateful workflows with LangGraph; Architectural trade-off assessment | 8 hours| 
+| 3 | [**AI with Memory & Integrations:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Overview) Memory Architectures and Retrieval-Augmented Generation| Parametric vs. non-parametric memory; RAG pipeline design (ingestion, embedding, retrieval, generation); Conversational memory types and management; Context window optimization and chunking strategies; RAG quality evaluation with RAGAS | 8 hours |
+| 4 | [**Building AI Agents:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Overview) Multi-Agent Systems and Orchestration |  Multi-agent coordination architectures (hierarchical, peer, pipeline, market-based); Agent role specialization and interface design; Orchestration frameworks: LangGraph, AutoGen, CrewAI; Coordination failure analysis and remediation; Multi-agent vs. single-agent performance benchmarking |  8 hours |
+| 5 | [**Responsible Agentic AI:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Overview) Production Deployment, Evaluation, and Responsible AI |  Production infrastructure for AI agent systems; Systematic evaluation frameworks and CI/CD pipelines; Observability and monitoring with LangSmith and OpenTelemetry; Responsible AI risk assessment (EU AI Act, NIST AI RMF); Governance documentation: system cards, risk registers, incident response plans | 8 hours |
 
 ***
 

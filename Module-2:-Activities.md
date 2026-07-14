@@ -1,6 +1,6 @@
 ## No-Code Automation: Agent Reasoning Architectures and Tool Integration
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Journey-to-AI-Agency.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Journey-to-AI-Agency.png" width=900>
 
 ***
 
@@ -10,7 +10,7 @@
 | :-- |
 | This Activity Guide is your primary navigational document for Module 2. It describes — in precise, step-by-step terms — everything you are expected to read, build, analyze, and submit across the module's six units. Each unit specifies the Bloom's cognitive level at which you are working, the learning objectives being assessed, the estimated completion time, and exactly what you need to produce and submit. Follow the units in sequence: each unit builds on the artifacts and conceptual vocabulary established in the previous one. Do not skip ahead to Unit 4's implementation task before completing the Unit 2 quiz — the quiz verifies that your conceptual foundation is solid enough to support the lab work. |
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Module2_Units_plan.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module2_Units_plan.png" width=700>
 
 
 | GRADE WEIGHT SUMMARY |
@@ -81,7 +81,7 @@ Reference](https://reference.langchain.com/python/langchain-classic/agents/agent
    * Read the entire AgentExecutor Conceptual Guide section. Pay particular attention to: the role of the tool registry, how tool descriptions are used for tool selection, and how the output parser converts LLM text to structured tool calls.
 
 **Reading 6 — Agent Architecture Taxonomy [~5 min]**
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The
 Knowledge Engineering Review, 10(2). 
     * Read: Section 2 (Agent architectures) only. Focus on the four properties of weak agency (autonomy, social ability, reactivity, pro-activeness) and how they manifest in LLM-based agents.
 
@@ -663,7 +663,7 @@ reasoning step of the provided trace on the four-dimension rubric below. For eac
 a score from 1–4 and write a one-sentence justification that references a specific element of
 the trace text — not a general principle.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/RubricAnotation-4Dim.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RubricAnotation-4Dim.png" width=700>
 
 In addition to per-step scoring, you must identify at minimum three distinct deficiencies. A deficiency is a specific deviation from the expected behavior for that dimension. Each deficiency must be:
 * Labelled with the trace step number (e.g., 'Step 4 -- Tool Appropriateness')
@@ -836,11 +836,11 @@ trade-off analysis (LO 8, 9).
 
 **Brief Specifications**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/ArchitecturalSpecificationBrief.png" width=700>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ArchitecturalSpecificationBrief.png" width=700>
 
 **Grading Rubric -- Architectural Specification Brief**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/GradingRubric-ArchitecturalSpecificationBrief.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/GradingRubric-ArchitecturalSpecificationBrief.png" width=800>
 
 | HINT |
 | :-- |

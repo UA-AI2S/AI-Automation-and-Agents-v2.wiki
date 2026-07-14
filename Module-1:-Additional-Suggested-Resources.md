@@ -71,7 +71,7 @@ The three major automation paradigms progress from highly accessible visual buil
 
 **Difference between n8n (no-code) and LangChain (low-code)**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Visual_vs_Programmatic.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Visual_vs_Programmatic.png" width=800>
 
 ## Transitioning from no-code prototype to low-code framework
 

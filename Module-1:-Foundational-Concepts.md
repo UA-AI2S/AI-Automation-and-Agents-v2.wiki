@@ -1,6 +1,6 @@
 ## From Prompts to Pipelines: Thinking Like an Automation Designer.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/The_New_Frontier.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/The_New_Frontier.png" width=900>
 
 ***
 
@@ -58,7 +58,7 @@ order to meet its design objectives. The critical word is 'autonomous': an agent
 continuous human direction. The LangChain Conceptual Guide operationalizes this definition in
 contemporary practice through a four-stage agent loop:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four_Stage_Agent_Loop.png" width=800>
 
 
 **FOUR PROPERTIES THAT DEFINE A TRUE AGENT (Wooldridge & Jennings, 1995)**
@@ -72,7 +72,7 @@ taking initiative to achieve design objectives.
 * **Social ability:** The agent can interact with other agents (and humans) using defined
 communication protocols — essential for multi-agent systems introduced in Module 4.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Critical_Distinctions.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Critical_Distinctions.png" width=800>
 
 >[!NOTE]
 > **WHY THIS MATTERS** <br>
@@ -85,7 +85,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 #### ii. Learning Resources
 
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
-* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
+* Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
 * **Reading 1 - LangChain Conceptual Guide: What are Agents? 👁️‍🗨️ (PENDING reading guide)** 
 * **Video 1: "What are Agents?" - IBM Technology** 👁️‍🗨️ (PENDING watching guide)**
 
@@ -101,7 +101,7 @@ professional competency. Choosing the wrong paradigm for an organizational workf
 engineering resources, introduces data governance risks, or creates a system the team that built it
 cannot maintain.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Automation_Tools.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation_Tools.png" width=800>
 
 **Two Critical Observations Emerge From The Comparison.** 
 
@@ -136,7 +136,7 @@ Long and Magerko (2020) complement this with twenty-one specific AI literacy com
 organized into five families. Together, these frameworks articulate what it means to be literate in AI —
 not merely to use AI tools, but to understand, evaluate, and create with them.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Four_PIllars_AI_Literacy.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four_PIllars_AI_Literacy.png" width=800>
 
 Long and Magerko (2020) add an important nuance: AI literacy is not merely technical proficiency with AI tools. It includes the capacity to recognize AI in deployed systems, understand the ethical and social implications of AI decisions, and communicate AI concepts accurately to non-specialist audiences. This breadth is why the course’s five general skills include both technical implementation and communication and evidence-based reasoning — professional AI literacy is a multi-domain competency, not a single technical credential.
 
@@ -161,7 +161,7 @@ Jeannette Wing's (2006) foundational essay on computational thinking argues that
 Every workflow capable of automation can be completely specified by six components. The
 Workflow Mapping Template structures your documentation around all six:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Workflow_Automation_Components.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Workflow_Automation_Components.png" width=800>
 
 **THE TWO-DIMENSIONAL AUTOMATION ASSESSMENT FRAMEWORK**
 
