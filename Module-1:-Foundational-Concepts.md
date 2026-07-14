@@ -2,7 +2,7 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/The_New_Frontier.png" width=900>
 
-## Foundational Concepts for Module
+## Foundational Concepts for Module (~7 min)
 
 Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
 for everything that follows in the course. Its title — From Prompts to Pipelines: Thinking Like
@@ -41,7 +41,7 @@ about workflows, and what responsible deployment requires from the first day of 
 
 ### a. Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
-#### i. Chapter 1 Lesson 
+#### i. Chapter 1 Lesson (~14 min)
 Public discourse around AI often confuses four structurally distinct entities: chatbots,
 search engines, rule-based automation scripts, and AI agents. This is not a minor
 terminological imprecision — it leads to fundamental errors in system design, risk assessment,
