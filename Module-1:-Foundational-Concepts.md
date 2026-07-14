@@ -92,7 +92,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 
 ### b. Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
-#### i. Chapter 2 Lesson
+#### i. Chapter 2 Lesson (~10 min)
 Automation tools exist on a spectrum defined by two axes: required user technical skill and system
 flexibility. Understanding where each tool class sits on this spectrum — and why — is a core
 professional competency. Choosing the wrong paradigm for an organizational workflow wastes
