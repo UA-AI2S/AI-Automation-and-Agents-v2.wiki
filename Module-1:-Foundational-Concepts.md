@@ -195,8 +195,8 @@ The vocabulary of this assessment — rule-based, high-stakes, reversibility, bl
 
 #### ii. Learning Resources
 
-* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59
-* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
+* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59 👁️‍🗨️ (Remove this source - not related to course)
+* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design] 👁️‍🗨️ (Remove this source - not related to course)(https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
 * **Reading 2 - Wooldridge & Jennings (1995): Intelligent Agents 👁️‍🗨️ (PENDING reading guide)**
 
