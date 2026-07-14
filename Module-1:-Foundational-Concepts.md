@@ -157,7 +157,7 @@ Long and Magerko (2020) add an important nuance: AI literacy is not merely techn
 
 #### i. Chapter 4 Lesson
 
-Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. The following Workflow Decomposition Framework explains how one can systematically break down any multi-step professional process into its atomic components. 👁️‍🗨️ (Removed reference to "Skill 1.2")
+Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. The following Workflow Decomposition Framework and 2D Automation Assessment explains how one can systematically break down any multi-step professional process into its atomic components and assess it's potential for automation. 👁️‍🗨️ (Removed reference to "Skill 1.2")
 
 **The Workflow Decomposition Framework**
 
@@ -165,9 +165,9 @@ Every workflow capable of automation can be completely specified by six componen
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Workflow_Automation_Components.png" width=800>
 
-**THE TWO-DIMENSIONAL AUTOMATION ASSESSMENT FRAMEWORK**
+**The Two-Dimensional Automation Assessment Framework**
 
-Skill 1.3 introduces an automation opportunity assessment framework that evaluates any workflow across two independent dimensions to produce a justified automation-potential score.
+The following automation assessment framework evaluates any workflow across two independent dimensions to produce a justified automation-potential score. 👁️‍🗨️ (Removed reference to "Skill 1.3")
 
 **Dimension 1 — Rule-Based Specification (1–5 scale)**
 
