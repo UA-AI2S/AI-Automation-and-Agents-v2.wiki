@@ -161,8 +161,7 @@ Jeannette Wing's (2006) foundational essay on computational thinking argues that
 
 **The Workflow Decomposition Framework**
 
-Every workflow capable of automation can be completely specified by six components. The
-Workflow Mapping Template structures your documentation around all six:
+Every workflow capable of automation can be completely specified by six components. 👁️‍🗨️ (Removed sentence The Workflow Mapping Template...)
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Workflow_Automation_Components.png" width=800>
 
