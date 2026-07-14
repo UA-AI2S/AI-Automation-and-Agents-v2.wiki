@@ -101,6 +101,31 @@ cannot maintain.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation_Tools.png" width=800>
 
+### Three Automation Paradigms:
+No-code Paradigm
+- Primary Tools: Claude Cowork, n8n visual builder, Zapier
+- Target User: Non-technical professionals, business analysts
+- Setup Effort: Low (visual interface, drag-and-drop)
+- Flexibility: Limited (constrained by platform capabilities)
+- Cost: Task-based pricing (expensive at scale)
+- Data Governance: Data passes through vendor servers
+
+Low-code Paradigm
+- Primary Tools: LangChain, CrewAI, LangGraph
+- Target User: Technical professionals with coding experience
+- Setup Effort: Moderate (pre-built components + custom code)
+- Flexibility: High (orchestrate multi-agent workflows)
+- Cost: More cost-effective at scale
+- Data Governance: Can self-host, better control
+
+Code-first Paradigm
+- Primary Tools: Custom Python agents, Claude Code
+- Target User: Software developers, AI engineers
+- Setup Effort: High (requires programming expertise)
+- Flexibility: Ultimate (complete architectural control)
+- Cost: Most cost-efficient at scale
+- Data Governance: Full control (private infrastructure possible)
+
 **Two Critical Observations Emerge From The Comparison.** 
 
 First, the paradigms are not hierarchically
