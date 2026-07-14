@@ -157,7 +157,7 @@ Long and Magerko (2020) add an important nuance: AI literacy is not merely techn
 
 #### i. Chapter 4 Lesson
 
-Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. The following Workflow Decomposition Framework and 2D Automation Assessment explains how one can systematically break down any multi-step professional process into its atomic components and assess it's potential for automation. 👁️‍🗨️ (Removed reference to "Skill 1.2")
+Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. The following **Workflow Decomposition Framework** and **Two-Dimensional Automation Assessment** explains how one can systematically break down any multi-step professional process into its atomic components and assess it's potential for automation. 👁️‍🗨️ (Removed reference to "Skill 1.2", rephrased sentence)
 
 **The Workflow Decomposition Framework**
 
