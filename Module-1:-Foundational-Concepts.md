@@ -2,8 +2,6 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/The_New_Frontier.png" width=900>
 
-***
-
 ## Foundational Concepts for Module
 
 Module 1 of AI Automation and Agents establishes the conceptual and practical foundation
