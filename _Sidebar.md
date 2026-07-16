@@ -1,4 +1,4 @@
-**AI Automation and Agents**
+**AI Automation and Agents (v2)**
 
 **Table of Contents**
 
