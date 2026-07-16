@@ -4,137 +4,18 @@
 
 ****
 
-This Activity Guide is your primary navigational document for Module 1. It describes - in step-by-step terms -
-everything you are expected to read, build, analyze, and submit across the module's six units. Module 1 is the
-foundational gateway of the course: every subsequent module presupposes the mental models, vocabulary, and
-real-world workflow documentation you produce here. Follow the units in sequence. Do not skip ahead to Unit 4's
-Workflow Audit before completing the Unit 3 labs - the labs build the tool intuition that makes the audit analytically
-meaningful.
+This Activity Guide contains the hands-on activities for Module 1. 
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module1_Units_Plan.png" width=700>
++ Self-check prompts
++ Module 1 Quiz
++ Lab exercise
 
-(*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Unit 5 is formative but peer-reviewed in Unit 6.
 
-| Grade Weight Summary |
-| :-- |
-| Workflow Audit Project (Unit 4). Primary module grade - see Unit 4 rubric |
-| Discussion Forum Post + Peer Reply (Unit 6). Completion grade (graded for participation, not content quality) |
-| Lab Submissions (Units 3, 5, 6).  Formative only - required for portfolio, not graded numerically  |
-| Concept Quiz (Unit 2). Formative only - two attempts; best score retained |
+### a. Self-Check Prompts (ungraded) (~10 min)
 
-| INSTRUCTOR NOTE |
-| :-- |
-| Module 1 is the only module where the primary graded deliverable - the Workflow Audit Project - is returned to you in every subsequent module for extension and refinement. The quality and specificity of the three workflow maps you produce in Unit 4 directly determines the quality of your applied work in Modules 2 through 5. Treat the Workflow Audit as a long-term professional asset, not a single-module assignment.|
-
-***
-
-## Unit 1: Reading + Video Content
-
-**Duration:** 1.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
-
-**Unit 1: Conceptual Foundations - Agents, Automation, and the Tool Stack**
-
-Unit 1 provides the conceptual foundation for the entire course. Before you write a single prompt, run a single tool,
-or map a single workflow, you need accurate mental representations of three constructs that every subsequent
-module takes for granted: the agent loop, the automation paradigm taxonomy, and the difference between an AI
-agent and a chatbot, script, or pipeline. The readings and videos in this unit were selected because they are the
-closest available primary and secondary sources for these concepts - not summaries, not blog posts. Work with
-the actual papers and documentation. Graduate-level literacy means engaging with the source.
-
-<details>
-  <summary>Click to expand</summary>
-
-### Step 1 Diagnostic Self-Survey [~10 minutes (before readings)]
-
-Complete the 12-question [**Diagnostic Knowledge Survey**](https://ua-ai2s.github.io/website-home/aiautomation/html/diagnostic_survey.html) in the LMS before opening any readings.
-This is ungraded and takes approximately 10 minutes. The survey covers: prior experience with
-automation tools, your current working definition of 'AI agent,' comfort level with Python, and one open-
-ended prompt - 'Name one repetitive task at work or school that you wish you could hand off.' Do not
-look up answers before completing it. The survey's purpose is to capture your current mental models
-before instruction begins, which is the baseline the course uses to measure growth.
-
-Your responses are visible to the instructor before Module 2 begins. Immediately after submission, you
-receive anonymized cohort summary feedback comparing your prior experience profile to the rest of
-the class. This comparison is genuinely informative: learners consistently misjudge their relative
-experience level before seeing peer data. Read the feedback carefully - it calibrates your
-expectations for how much technical detail will be assumed versus explicitly taught.
-
-The open-ended prompt ('Name one repetitive task you wish you could hand off') seeds the most
-important deliverable in the course: the Workflow Audit Project in Unit 4. Write something real. The
-quality of your Unit 4 submission depends entirely on choosing genuine workflows from your practice,
-not generic examples. The survey is your first opportunity to start identifying those workflows.
-
-:bookmark: [**Diagnostic Knowledge Survey**](https://ua-ai2s.github.io/website-home/aiautomation/html/diagnostic_survey.html)
-
-### Step 2 Assigned Readings - Focused Scope [~35 minutes]
-
-Read the designated sections only. For each reading, use the targeted extraction strategy: before
-opening the document, write down the three questions you need it to answer. Read to answer those
-questions, not to cover every paragraph. Graduate-level reading is selective, not comprehensive.
-
-**Reading 1 - LangChain Conceptual Guide: What Are Agents? [~20 min]**
-- LangChain Conceptual Guide - ["What Are Agents?"](http://python.langchain.com/docs/concepts/agents). Covers the agent loop, tool use, and the difference between chains and agents. 
-   * Read the full Conceptual Guide section. This is not an academic paper - it is the authoritative
-implementation reference for the agent framework used throughout the course.
-   * Extract: (1) The precise definition of the agent loop - perceive, plan, act, observe - as
-LangChain operationalizes it. (2) What distinguishes a 'chain' from an 'agent' in LangChain's
-architecture. (3) The role of tool calling: how an agent selects, invokes, and receives output from
-a tool.
-
-**Reading 2 - Wooldridge & Jennings (1995): Intelligent Agents [~8 min]**
-- Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The Knowledge Engineering Review, 10(2), 115–152. 
-   * Read: Section 2 only - agent properties: autonomy, social ability, reactivity, pro-activeness.
-Approximately 8 pages.
-   * Extract: The four properties of 'weak agency' and how each maps to an observable behavior in an
-LLM-based agent. Note: Wooldridge & Jennings (1995) pre-dates LLMs. The point is not to
-memorize their taxonomy but to use it as analytical vocabulary for distinguishing agents from non-
-agent systems.
-
-**Reading 3 - Ng et al. (2021): AI Literacy Framework [~6 min]**
-- Ng, D. T. K., et al. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041. 
-   * Read: Abstract + Section 3 - the four-pillar AI literacy model (Know, Use, Evaluate, Create).
-Approximately 6 pages.
-   * Extract: What does each pillar mean as a measurable behavioral competency? How does this
-course's six-unit structure map to the four pillars? (Unit 1 → Know; Units 3–4 → Use; Unit 5 →
-Evaluate; Module 5 capstone → Create.)
-
-**Reading 4 - Automation Landscape Overview [~5 min]**
-
-- [Syllabus v2.0 Automation Landscape Overview](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/docs/AI_Automation_Agents_Syllabus_v2.pdf). Covers the no-code,
-low-code, and code-first automation paradigms with tool examples and the six comparison criteria
-used in Unit 5's Paradigm Comparison Diagram.
-   * Extract: The name, primary target user, setup requirement, and one representative tool for each
-of the three paradigms. These four data points per paradigm are the minimum vocabulary for the
-Unit 2 quiz.
-
-| HINT |
-| :-- |
-| The most common Unit 1 error is reading for coverage rather than extraction. You do not need to understand every sentence of Wooldridge & Jennings (1995) - it is a 1995 multi-agent systems survey paper, and much of it predates modern LLMs entirely. Your task is to extract the four properties of weak agency (autonomy, social ability, reactivity, pro-activeness) and verify that you can apply each property to a concrete LLM-agent behavior. If you can do that after reading Section 2, you are done with Reading 2. Close the paper and move on. |
-
-### Step 3 Curated Video Content [~35 minutes]
-
-Watch both videos in sequence. Download the structured note-taking template from the LMS before
-pressing play on Video 1. The template has designated fields for each concept - fill it in while
-watching, not from memory afterward. Pause when the presenter introduces a new tool or framework
-and write its name, its paradigm category (no-code, low-code, or code-first), and one distinguishing
-feature before resuming.
-
-- **Video 1: "[What are AI Agents?](https://www.youtube.com/watch?v=F8NKVhkZZWI)"** - IBM Technology (~12 min). 
-   * Watch focus: Covers agentic architecture concepts, components, logic and abilities that agentic systems have.
-   * Note-taking target: Add at least five entries to your note-taking template from this video. Each
-entry must include the concept name, a brief definition in your own words, and one example.
-
-- **Video 2: "[AI Agent Fundamentals](https://www.youtube.com/watch?v=GScUjc-A4yE)"** - codebasics  (~20 min). 
-   * Watch focus: Provides examples from which the video explains the framework of Agentic AI. Covers key concepts such as ReAct, multi-agent and multi-modal systems, introduces framework building systems such as Zapier, n8n and LangChain giving examples throughout the video.
-   * Note-taking target: Add five more entries from this video. After watching, verify that your note-
-taking template includes at least one tool name in each of the three paradigm categories.
-
-### Step 4 Metacognitive Self-Check Prompts [~10 minutes (ungraded)]
-
-Before moving to Unit 2, write brief answers to the three prompts below in a personal notes document
+Before moving ahead, write brief answers to the three prompts below in a personal notes document
 or on paper. These are not submitted and will not be graded. Their purpose is to force active retrieval
-from memory - if you cannot answer a prompt without re-reading, that is critical diagnostic information.
-Return to the relevant reading before taking the Unit 2 quiz.
+from memory. Complete this activity before taking the Module 1 Quiz.
 
 **Prompt 1 - Agent vs. Non-Agent Boundary**
 
@@ -154,76 +35,14 @@ Place the following tools in order from least to most technical user requirement
 Claude Cowork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
 placed each tool in its position.
 
-| SELF-CHECK BEFORE PROCEEDING |
-| :-- |
-| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If Prompt 2 (agent loop from memory) reveals gaps, re-read the LangChain Conceptual Guide - the agent loop is the most heavily tested concept in the Unit 2 quiz (LO 1, 5 of 15 questions). If Prompt 3 (paradigm placement) reveals uncertainty, re-read the Automation Landscape Overview reading and your notes from Video 2. |
 
+Verify that you can answer all three self-check prompts without re-reading before taking the Module 1 Concept Quiz. If Prompt 2 (agent loop from memory) reveals gaps, re-read the LangChain Conceptual Guide - the agent loop is the most heavily tested concept in the Unit 2 quiz (LO 1, 5 of 15 questions). If Prompt 3 (paradigm placement) reveals uncertainty, re-read the Automation Landscape Overview reading and your notes from Video 2.  👁️‍🗨️ (Check these sources 7-15-26 - myung)
 
-**Curated Resources**
+### b. Module 1 Quiz [~30 minutes]
 
-- [LangChain: Introduction to Agents](http://python.langchain.com/docs/concepts/agents). Authorative reference for agent architecture; used in subsequent modules
-- [Ollama](http://ollama.com/). Free local model experimentation; introduced in Unit 3 Lab B
-- [n8n Official Documentation](http://docs.n8n.io). Free, self-hostable workflow automation platform introduced in Unit 3
-- [freeCodeCamp YouTube Channel](http://youtube.com/c/freeCodeCamp). Accessible, rigorous introductions to AI concepts used throughout the course
+ 👁️‍🗨️ (Removed glossary activity, the self-check prompts are sufficient 7-15-26 - myung)
 
-</details>
-
-***
-
-## Unit 2:  Concept Quiz / Retrieval Check
-
-**Duration:** 0.5 hours  |   **Learning Objectives:** LO 1.1, LO 1.2
-
-**Unit 2: Illustrated Glossary and Concept Mastery Quiz**
-
-Unit 2 has two sequential components: a glossary completion activity that encodes 25 technical terms at three depth
-levels, followed by the Module 1 Concept Mastery Quiz. Complete them in order - the glossary activity is not
-optional pre-work, it is the study mechanism that makes the quiz score meaningful. Both activities are open-book:
-you may refer to your Unit 1 notes and readings. The quiz has two attempts with the best score retained and a 70%
-passing threshold. Learners who score below 70% on attempt 1 receive targeted remediation links before attempt 2.
-
-<details>
-  <summary>Click to expand</summary>
-
-### Step 2a Illustrated AI Glossary Completion [~15 minutes (required before quiz)]
-
-Download the 25-term [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module1/Illustrated_AI_Glossary.docx) from the LMS. Each term has three cells you
-must complete: (1) the formal definition drawn directly from your Unit 1 readings or the LangChain
-documentation; (2) the definition restated in your own words, as if explaining it to a colleague who has
-not taken the course; and (3) one concrete example from your own work or studies. Submit the
-completed glossary before beginning the quiz - you receive the instructor's model glossary after
-submission.
-
-**Glossary Terms (25 Terms Across the AI Automation Vocabulary)**
-
-The 25 terms are organized by conceptual cluster. Completing them in cluster order rather than
-alphabetical order helps build associative networks between related concepts - which is precisely
-what the quiz's scenario-classification questions test.
-
-| Core Architecture | Memory and Data | Platforms and Tools | Safety and Governance |
-|---|---|---|---|
-| agent | context window | n8n | sandbox |
-| pipeline | vector database | LangChain | prompt injection |
-| trigger | embedding | LangGraph | RHLF |
-| tool call | memory | CrewAI | workflow |
-| orchestration | RAG | Ollama | |
-| multi-agent system | MCP | Claude Cowork | |
-| LLM | artifact | Claude Code | |
-
-
-| HINT |
-| :-- |
-| When writing the 'own words' column, imagine explaining the term to a senior manager who uses AI tools but has not studied their architecture. If your explanation requires another technical term from the list, your explanation is too technical - revise it until a non-specialist could understand it. This constraint is not a simplification exercise; it is the professional communication skill that distinguishes a practitioner from a specialist. The glossary entries you write here are the basis for your Unit 6 discussion post and your Module 5 responsible AI audit report. |
-
-:bookmark: [**Illustrated AI Glossary template**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module1/Illustrated_AI_Glossary.docx)
-
-### Step 2b Module 1 Concept Mastery Quiz [~15 minutes]
-
-The Module 1 Concept Mastery Quiz is open-book - you may refer to your Unit 1 notes and completed
-glossary - but operates under a 30-minute recommended window. You have two
-attempts; the best score is retained. The 70% passing threshold (11/15 correct) is the minimum
-demonstrated competency for proceeding to Unit 3's implementation labs with a functional conceptual
-foundation.
+The Module 1 Concept Quiz is open-book - you may refer to your Unit 1 notes and responses to the self-check prompts. You have two attempts; the best score is retained.
 
 **Quiz Format**
 
@@ -265,20 +84,18 @@ practice mechanism; looking up the answer before attempting it defeats the purpo
 
 :bookmark: [**Module 1 QUIZ**](https://ua-ai2s.github.io/website-home/aiautomation/html/module1_quiz_v2.html) 👁️‍🗨️ **Note: Updated** (07/01/2026)
  
-</details>
 
 ***
 
-## Unit 3: Guided Lab Exercise 
+## c. Guided Lab Exercise (~2 hrs)
 
-**Duration:** 2.0 hours | **Learning Objectives:** LO 1.3 (primary), LO 1.4 (primary)
+**Duration:** 2.0 hours
 
-**Unit 3: Guided Lab - Claude Desktop Orientation and Ollama Observation**
-
-Unit 3 provides your first hands-on experience of the course. Two labs are sequenced to build intuition
-progressively: Lab A introduces an interface designed for non-technical users (Claude Desktop / Claude Cowork),
-establishing the concept of delegating a structured task to an AI system and documenting its behavior. Lab B
-introduces a local LLM (Ollama) and requires systematic observation of its behavior across three interaction types,
+The guided lab exercise provides your first hands-on experience of the course. Two labs are sequenced to build intuition
+progressively:
++ Lab A introduces an interface designed for non-technical users (Claude Desktop / Claude Cowork and free alternative [Openwork](https://openworklabs.com/)),
+establishing the concept of delegating a structured task to an AI system and documenting its behavior.
++ Lab B introduces a local LLM (Ollama) and requires systematic observation of its behavior across three interaction types,
 developing the 'Know AI' literacy competency - understanding LLM capabilities and limitations - that you will
 need before engaging with agent frameworks in Module 2.
 
@@ -287,11 +104,8 @@ the LMS. Watch each video segment before attempting that step independently. Thi
 watching after the fact produces significantly lower learning outcomes than watching before attempting (Sweller,
 1994). The videos are 5–8 minutes each. Watch, pause, attempt.
 
-<details>
-  <summary>Click to expand</summary>
 
-
-### LAB A - Claude Desktop Orientation [~60 minutes - LO 1.3]
+### LAB A - Claude Desktop Orientation (~60 minutes - LO 1.3) 👁️‍🗨️ **Note: Need to rework activity to support Openwork (free) OR Claude Cowork (paid)** (07/15/2026 - myung)
 
 Lab A develops tool proficiency with Claude Desktop and the Claude Cowork interface. You will complete four steps,
 each corresponding to a video segment in the LMS. The deliverable is a Lab Log with screenshots and observations
@@ -308,11 +122,6 @@ verify your account has Cowork access enabled.
 4. Take a screenshot of the main interface with all three tabs visible in the navigation. Label this
 screenshot 'A1 - Interface Overview' in your Lab Log.
 
-*Free-Tier Alternatives:* 
-* NVIDIA is providing free API access to a collection of models ([build.nvidia.com/models](https://build.nvidia.com/models))
-* If Claude Desktop is not available to you, substitute n8n Community Edition cloud
-trial ([app.n8n.cloud](app.n8n.cloud)). The instructor walkthrough video provides equivalent steps for the n8n workflow
-editor interface.
 
 #### Step A2 Grant Folder Access via the Connectors Panel [~15 minutes]
 
@@ -432,8 +241,6 @@ agent + tool architecture that this course teaches. Connect directly to the agen
 | **Lab Log (Lab A)**: Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: `Module1_Unit3_LabLog_[YourName].pdf`. Submit to the LMS to unlock Unit 4.|
 | **Model Behavior Observation Form (Lab B)**: Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: `Module1_Unit3_ObservationForm_[YourName].pdf`. Submit together with the Lab Log.|
 
-
-</details>
 
 ***
 
