@@ -31,7 +31,6 @@ By the end of this module, you will have completed your first hands-on AI agent 
 mapped three real workflows from your professional practice, assessed their automation
 potential using a structured framework, and produced your first reflective self-assessment —
 a metacognitive baseline you will revisit in Module 5 to observe your growth.
-***
 
 The sources assigned in Module 1 establish five interconnected conceptual
 frameworks that serve as the analytical vocabulary for the entire course. Each framework
