@@ -5,7 +5,7 @@
 
 ## a. Introduction (~3 min)
 
-Every powerful automation begins not with a tool, but with a question: what is actually happening in this workflow,
+Every powerful automation begins with a question: what is actually happening in this workflow,
 and where is the human effort most replaceable? Module 1 is intentionally tool-light. Before you touch Claude
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
 coherent. This module builds that model.
