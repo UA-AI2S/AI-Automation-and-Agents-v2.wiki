@@ -10,7 +10,7 @@ and where is the human effort most replaceable? Module 1 is intentionally tool-l
 Cowork, n8n, or any agent framework, you need a mental model that will make every subsequent module
 coherent. This module builds that model.
 
-We begin by defining what an AI agent is — precisely, not loosely — and distinguishing it from a chatbot, a script,
+We begin by defining what an AI agent is and distinguishing it from a chatbot, a script,
 or a search engine. We trace the agent loop (perceive → plan → act → observe) that underlies every automated
 system you will build in this course, from a simple Cowork file-organization task to a multi-agent LangGraph
 workflow. We then survey the full automation landscape — from no-code tools like n8n to orchestration
