@@ -6,7 +6,7 @@ This Activity Guide contains the hands-on activities for Module 1.
 + Self-check prompts (~10 min)
 + Lab A: Set up Ollama and run LLM models on your own computer (~45 min)
 + Lab B: Set up Openwork as your local agent interface (~45 min)
-+ Workflow Audit Project (~2 hrs)
++ Workflow Audit Project (~2.5 hrs)
 + Discussion Post + Reply (~30 min)
 
 ### a. Self-Check Prompts (ungraded) (~10 min)
@@ -50,7 +50,7 @@ In these two labs you will set up a private AI agent system that runs entirely o
 
 Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
-#### 1.  Install Ollama and Pull the Llama3.2 Model [~15 minutes]
+#### 1.  Install Ollama and Pull the Llama3.2 Model [~20 minutes]
 
 1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)
 2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`
@@ -135,40 +135,33 @@ Reflect on three things:
 
 ***
 
-## Unit 4: Hands-On Project - Workflow Audit
+## d. Hands-On Project - Workflow Audit
 
 **Duration:** ~2.5 hours
 
 The Workflow Audit Project is the primary deliverable of Module 1. The three workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
 
-| NOTE |
-| :-- |
-| The three workflows you document must come from your own professional or academic practice. 'I receive emails and respond to them' is not a workflow — it is a category. 'Every Monday morning, I check three supplier portals, extract last week's order status updates, copy them into a shared Google Sheet, and email the summary to the operations lead — a process that takes 35 minutes and has no judgment-dependent steps after I identify which orders are overdue' is a workflow. The level of specificity required is: someone who has never done your job could follow your workflow map as a procedure and produce the same output without asking a single clarifying question. |
+### Step 1 - Identify potential workflows to automate [~30 minutes]
 
-### Step P0 Practice - Guided Workflow Mapping Exercise [~30 minutes]
+Identify two repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in 1 or two sentences.
 
-Before mapping your own workflows, work through the sample scenario below using the Workflow Mapping Template. Then annotate your completed map with automation potential scores using the two-dimensional framework from Task 2.
+Guidance on choosing workflows:
 
-|Sample Scenario|
++ Choose workflows you currently do at least once per week - the higher the frequency, the higher the automation ROI potential, and the more data you will have for the time estimate.
++ Choose workflows that cross at least two tools or systems - a process that stays entirely within one application is unlikely to benefit from agent automation.
++ Choose at least one workflow from each of two different domains: one professional workflow (work or research) and one administrative or coordination workflow.
+
+|Example|
 |:---|
-| An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note. |
+| "I review incoming vendor invoices received by email, extracts key fields (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note."
 
 **Workflow Mapping Template - Required Fields (per workflow)**
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowMapping-Template.png" width=700>
 
-### Step 1 Task 1 - Three Workflow Maps [~60 minutes - LO 1.5]
+### Step 2 - Two Workflow Maps [~60 minutes]
 
-Using the Workflow Mapping Template, document three repetitive, multi-step processes from your own
-professional or academic practice. Apply all five required fields to each workflow. Guidance on
-choosing workflows:
-
-* Choose workflows you currently do at least once per week - the higher the frequency, the higher the
-automation ROI potential, and the more data you will have for the time estimate.
-* Choose workflows that cross at least two tools or systems - a process that stays entirely within one
-application is unlikely to benefit from agent automation.
-* Choose at least one workflow from each of two different domains: one professional workflow (work or
-research) and one administrative or coordination workflow.
+Fill out the Workflow Mapping Template for each of the two workflows you identified in Step 1. Apply all five required fields to each workflow. 
 
 The minimum level of specificity is: another person who has never done your job could follow your
 workflow map as a procedure and produce the same output without asking you a single clarifying
@@ -180,7 +173,7 @@ labeled [current date]' is correctly specified.
 | :-- |
 | The most common Task 1 failure is confusing a category of activity with a workflow. 'I respond to customer emails' is a category. 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias - a process taking approximately 20 minutes with no ambiguous cases more than once per week' is a workflow. If your workflow map would require fewer than four steps to complete, you have described a task, not a workflow. Choose a larger process. |
 
-### Step 2 Task 2 - Two-Dimensional Automation Assessment Matrix [~60 minutes - LO 1.6]
+### Step 3 - Two-Dimensional Automation Assessment Matrix [~40 minutes]
 
 For each of your three mapped workflows, complete the two-dimensional automation potential
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
@@ -196,28 +189,19 @@ potential because some steps require judgment' - do not meet the standard. Speci
 'Step 3 (cross-referencing the duplicate payment spreadsheet) is fully rule-based because the duplicate
 detection criterion is binary: invoice number appears more than once in column A, yes or no. The
 consequence severity is 4 because an undetected duplicate payment is a financial error with external
-vendor impact that requires manual reversal and notification - reversibility exists but is costly.' - meet
-the standard.
+vendor impact that requires manual reversal and notification - reversibility exists but is costly.' - meet the standard.
 
-After completing scores for all three workflows: (1) rank them by automation potential score from
-highest to lowest; and (2) identify your lowest-ranked workflow by name and write one sentence
-explaining why it is a poor automation candidate - what specific property of the workflow produces
-the low score?
+After completing scores for both workflows: Identify the lower-scoring workflow and write one sentence explaining why it is a poor automation candidate - what specific property of the workflow produces the low score?
 
-### Step 3 Task 3 - Paradigm Selection Reflection [~30 minutes]
+### Step 4 - Paradigm Selection Reflection [~20 minutes]
 
 Write a 200-word reflection on your top-ranked workflow from Task 2 - the workflow with the highest
 automation potential score. Address the following question:
 
 |Question|
 |:---|
-|For this workflow, which automation paradigm - no-code, low-code, or code-first - is most likely appropriate, and why? Reference at least two specific trade-off criteria from the Automation Paradigms Comparison Diagram (Unit 5) and name one specific tool as your recommended implementation platform. |
+|For this workflow, which automation paradigm - no-code, low-code, or code-first - is most likely appropriate, and why? Reference at least two specific trade-off criteria from the Automation Paradigms Comparison Diagram (Chapter 2) and name one specific tool as your recommended implementation platform. |
 
-The two trade-off criteria you reference must be drawn from the six dimensions in the Unit 5 Paradigm
-Comparison Diagram (primary tools, target user profile, setup effort, flexibility, cost, data governance).
-You may complete Unit 5 before finalizing this reflection if you choose - the Unit 5 diagram is the
-evidence base for this task. If you complete Task 3 before Unit 5, leave a placeholder and return to it
-after Unit 5 Part A.
 
 | HINT |
 | :-- |
