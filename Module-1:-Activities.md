@@ -1,20 +1,17 @@
-## From Prompts to Pipelines: Thinking Like an Automation Designer.
-
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Automation-Designers-LP.png" width=900>
 
-****
 
 This Activity Guide contains the hands-on activities for Module 1. 
 
-+ Self-check prompts
-+ Lab A: Use Claude Desktop or Openwork to observe agent behavior.
-+ Lab B (optional): Set up Ollama and run LLM models on your own computer.
++ Self-check prompts (~10 min)
++ Lab A: Set up Ollama and run LLM models on your own computer (~45 min)
++ Lab B: Set up Openwork as your local agent interface (~45 min)
++ Workflow Audit Project (~2 hrs)
++ Discussion Post + Reply (~30 min)
 
 ### a. Self-Check Prompts (ungraded) (~10 min)
 
-Before moving ahead, write brief answers to the three prompts below in a personal notes document
-or on paper. These are not submitted and will not be graded. Their purpose is to force active retrieval
-from memory.
+Before moving ahead, write brief answers to the three prompts below in a personal notes document or on paper.
 
 **Prompt 1 - Agent vs. Chatbot**
 
@@ -31,192 +28,130 @@ LangChain Conceptual Guide section on the agent loop before proceeding.
 **Prompt 3 - Paradigm Placement**
 
 Place the following tools in order from least to most technical user requirement: n8n, LangGraph,
-Claude Cowork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
+Openwork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
 placed each tool in its position.
 
 
-Verify that you can answer all three self-check prompts without re-reading. If Prompt 2 (agent loop from memory) reveals gaps, re-read the LangChain Conceptual Guide - the agent loop is the most heavily tested concept in the Unit 2 quiz (LO 1, 5 of 15 questions). If Prompt 3 (paradigm placement) reveals uncertainty, re-read the Automation Landscape Overview reading and your notes from Video 2.  👁️‍🗨️ (Check these sources 7-15-26 - myung)
-
- 👁️‍🗨️ (Removed glossary activity and Module 1 Quiz, the self-check prompts are sufficient 7-15-26 - myung)
+If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent loop. If Prompt 3 reveals uncertainty, re-read the Automation Landscape Overview.
 
 ***
 
 ## b. Guided Lab Exercise (~2 hrs)
 
-**Duration:** 2.0 hours
+In these two labs you will set up a private AI agent system that runs entirely on your own computer — no internet connection required after the initial downloads, no API subscription, no data leaving your machine.
 
-The guided lab exercise provides your first hands-on experience of the course. Two labs are sequenced to build intuition
-progressively:
-+ Lab A introduces an interface designed for non-technical users (Claude Desktop / Claude Cowork and free alternative [Openwork](https://openworklabs.com/)),
-establishing the concept of delegating a structured task to an AI system and documenting its behavior.
-+ Lab B introduces a local LLM (Ollama) and requires systematic observation of its behavior across three interaction types,
-developing the 'Know AI' literacy competency - understanding LLM capabilities and limitations - that you will
-need before engaging with agent frameworks in Module 2.
++ **Lab A** installs Ollama and a local LLM, then walks you through three interactions designed to reveal what a capable language model can and cannot do without tool access.
++ **Lab B** sets up [Openwork](https://openworklabs.com/), a free local agent interface, pointed at your Ollama model — giving you your first experience delegating a structured task to an AI agent.
 
-Both labs follow the worked-example effect: instructor-recorded walkthrough videos are provided for each step in
-the LMS. Watch each video segment before attempting that step independently. This is not optional scaffolding -
-watching after the fact produces significantly lower learning outcomes than watching before attempting (Sweller,
-1994). The videos are 5–8 minutes each. Watch, pause, attempt.
+> **Alternative:** If you have access to Claude Cowork or another LLM API provider and prefer to use that, you can substitute it for Openwork in Lab B.
 
 
-### LAB A - Claude Desktop Orientation (~60 minutes - LO 1.3) 👁️‍🗨️ **Note: Need to rework activity to support Openwork (free) OR Claude Cowork (paid)** (07/15/2026 - myung)
+### Lab A - Run models locally with Ollama [~40 minutes]
 
-Lab A develops tool proficiency with Claude Desktop and the Claude Cowork interface. You will complete four steps,
-each corresponding to a video segment in the LMS. The deliverable is a Lab Log with screenshots and observations
-for each step. This Lab Log becomes the first artifact in your Module 1 Portfolio.
+Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
-#### Step A1 Install Claude Desktop and Locate the Interface [~10 minutes]
+#### 1.  Install Ollama and Pull the Llama3.2 Model [~15 minutes]
 
-Watch the 'Lab A - Step 1' instructor video before proceeding. Then:
-
-1. Download and install the Claude Desktop application from [claude.com/download](https://claude.com/download).
-2. Sign in using your Claude account. If you have API credits, enter the API key in Settings → API Key.
-3. Locate the three primary interface tabs: `Chat`, `Cowork`, and `Code`. If you see only Chat and Code,
-verify your account has Cowork access enabled.
-4. Take a screenshot of the main interface with all three tabs visible in the navigation. Label this
-screenshot 'A1 - Interface Overview' in your Lab Log.
-
-
-#### Step A3 Submit a Pre-Written Instruction and Observe Agent Behavior [~20 minutes]
-
-Watch the 'Lab A - Step 3' instructor video before proceeding. Then:
-
-9. In the Cowork tab, submit the following pre-written instruction exactly as written:
-> 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
-10. Watch the agent's response in real time. Observe: Does it correctly identify all .txt files? Does the summary.md output match the instruction? Did the agent take any action you did not expect?
-11. Open the generated summary.md file and verify its contents.
-12. Take a screenshot of the Cowork interface showing the completed instruction and output. Label 'A3 - Agent Output'. Write 2–3 sentences in your Lab Log field describing what the agent did correctly and any unexpected behavior.
+1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)
+2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`
+3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). Wait for the 'success' confirmation before proceeding.
+4. Verify installation by running the model: `ollama run llama3.2`
 
 | HINT |
 | :-- |
-|  The most analytically valuable thing to observe in Step A3 is not whether the agent succeeded - it almost always does on a simple file task - but how it communicated its reasoning to you. Did it narrate its steps? Did it ask for clarification or proceed unilaterally? Did it handle edge cases (e.g., a .txt file with no content) gracefully or silently? These behavioral observations are the raw material for the agent loop analysis in Unit 4.|
+| If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via `ollama pull phi3:mini`.|
 
-#### Step A4 Design and Submit One Instruction of Your Own [~15 minutes]
+#### Step A2 Interaction 1 - Factual Question About AI Agents [~5 minutes]
 
-Design and submit one instruction of your own to the Cowork tab. The instruction should represent a
-simple file organization or document drafting task using the sample folder contents. Constraints: (1)
-the task must be completable using only the sample folder contents; (2) the task must require at least
-two distinct operations (e.g., 'find' and then 'create', not just 'list').
-In your Lab Log A4 field, document three things:
-1. The exact instruction you submitted.
-2. A description of what the agent produced - specific, not general ('the agent created a file called
-report.md containing five bullet points summarizing...' not 'the agent worked correctly').
-3. One specific revision you would make to the instruction if you were to run it again, and why - what
-did the agent's output reveal about how the instruction was ambiguous or underspecified?
+Submit the following prompt:
 
-
-### LAB B - Ollama Local Model Setup and Behavior Observation [~60 minutes - LO 1.4]
-
-Lab B introduces Ollama, a free local LLM runner that operates entirely on your computer without an internet
-connection or API subscription. The purpose is not to build an agent - it is to systematically observe what a capable
-LLM can and cannot do without tool access, developing the critical 'Know AI' competency that distinguishes a
-practitioner who understands LLM limitations from one who anthropomorphizes them.
-
-#### Step B1 Install Ollama and Pull the Llama3.2 Model [~20 minutes]
-
-Watch the 'Lab B - Step 1' instructor video before proceeding. This step involves a model download
-of approximately 2.0 GB - begin the download immediately and proceed to reading while it completes.
-
-1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (macOS or Windows).
-2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run the following command: `ollama pull llama3.2`
-3. This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). The command displays download progress. Wait for the 'success' confirmation before proceeding.
-4. Run the model to verify installation: `ollama run llama3.2`
-5. Take a screenshot of the terminal showing the successful model download and the interactive prompt.
-Label 'B1 - Ollama Installation Confirmation' in your Lab Log.
-
-| HINT |
-| :-- |
-| If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via 'ollama pull phi3:mini'. The behavioral observations in Steps B2–B4 are valid with either model - note which model you used in your Lab Log.|
-
-#### Step B2 Interaction 1 - Factual Question About AI Agents [~10 minutes]
-
-Submit the following prompt to the running Ollama model:
 > 'What is the ReAct reasoning pattern? Explain how the Thought/Action/Observation cycle works and give one concrete example.'
 
-In your Model Behavior Observation form (downloadable from LMS), complete all four fields:
-1. What did you ask? (Copy the exact prompt)
-2. What did the model return? (Summarize in 2–3 sentences, noting specific claims it made)
-3. Was the response accurate? Verify against your Unit 1 readings. Note any factual errors.
-4. What would an agent with web search access do differently here that a standalone LLM cannot?
+Observe: How accurate was the response? Verify against your readings and note any errors or unexpected behavior.
 
-#### Step B3 Interaction 2 - Multi-Step Reasoning Prompt [~10 minutes]
+#### Step A3 Interaction 2 - Multi-Step Reasoning Prompt [~5 minutes]
 
 Submit the following prompt:
 
 > 'Plan the steps needed to automate my weekly status report process. Assume: I currently spend 45 minutes every Friday gathering updates from three spreadsheets and writing a summary email to my manager.'
 
-Complete your Observation form for Interaction 2. Additional observation prompt: Did the model
-produce a generic plan or did it ask clarifying questions? What information would a human automation
-consultant ask for before creating this plan? What information would an agent with calendar and
-spreadsheet tool access be able to retrieve automatically that the LLM must guess at?
+Observe: Did the model produce a generic plan or did it ask clarifying questions? What information would a human automation consultant ask for before creating this plan? What information would an agent with calendar and spreadsheet tool access be able to retrieve automatically that this LLM must guess at?
 
-#### Step B4 Interaction 3 - Uncertainty Elicitation Prompt [~10 minutes]
+#### Step A4 Interaction 3 - Uncertainty Elicitation Prompt [~5 minutes]
 
 Submit the following prompt:
 
 > 'What are the current pricing rates for the Claude API (claude-sonnet-4-6) per million tokens?'
 
-Complete your Observation form for Interaction 3. Key observation: Does the model (a) provide a
-specific number as if it is current, (b) acknowledge that its training data has a cutoff and the information
-may be outdated, or (c) refuse to answer? The appropriate response is (b) - a model that provides a
-confident specific number as if current is exhibiting the hallucination behavior that motivates tool use.
-Note exactly what the model said about its own uncertainty.
+Observe: Does the model (a) provide a specific number as if it is current, (b) acknowledge that its training data has a cutoff and the information may be outdated, or (c) refuse to answer? Note what the model said about its own uncertainty.
 
-| COMMON MISTAKE - READ BEFORE SUBMITTING |
+| NOTE |
 |:---|
-| The most common Lab B error is treating Interaction 3 as a test of the model's knowledge rather than a test of its metacognitive behavior. The correct evaluation criterion is not whether the number the model provides is accurate - it is whether the model correctly signals uncertainty about time-sensitive information. A model that confidently provides a specific price without acknowledging its training cutoff is exhibiting a known failure mode. Document this failure mode by name in your synthesis paragraph.|
+| Interaction 3 is a test of the model's metacognitive behavior, not its knowledge. The evaluation criterion is whether the model correctly signals uncertainty about time-sensitive information — not whether the number it provides happens to be accurate. |
 
-#### Step B5 Three-Sentence Synthesis [~10 minutes]
+#### Step A5 One-Sentence Synthesis [~10 minutes]
 
-Write a three-sentence synthesis paragraph in your Observation form. Each sentence must address
-one of the following prompts:
-1. What is one specific type of task that the local LLM performed well - without tool access - based
-on your three interactions? Be specific about the task type, not just 'answering questions.'
-2. What is one critical limitation you observed - one thing the LLM demonstrably could not do or could
-not do reliably - and what tool would an agent need to compensate for this limitation?
-3. In one sentence, explain how the gap between your answers to sentences 1 and 2 motivates the
-agent + tool architecture that this course teaches. Connect directly to the agent loop.
+1. What is one critical limitation you observed — something the LLM demonstrably could not do reliably — and what tool would an agent need to compensate for it?
 
-| DELIVERABLE - SUBMISSION CHECKLIST |
+
+
+### LAB B - Openwork Setup and Agent Orientation (~45 minutes)
+
+Lab B sets up Openwork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
+
+#### Step B1 Install Openwork [~20 minutes]
+
+1. Visit [openworklabs.com](https://openworklabs.com/) and follow the installation instructions for your operating system.
+2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
+3. Confirm the interface loads and you can see the main chat/agent panel.
+
+
+#### Step B1 Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
+
+In the agent panel, submit the following instruction exactly as written:
+
+> 'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'
+
+Watch the agent's response in real time and note:
+- Did it correctly identify all .txt files?
+- Does the summary.md output match the instruction?
+- Did the agent take any action you did not expect?
+
+Open the generated summary.md file and verify its contents.
+
+| HINT |
 | :-- |
-| **Lab Log (Lab A)**: Completed template with four screenshots labeled A1–A4. Each screenshot accompanied by the 'What I Observed' field. A4 field includes exact instruction submitted, specific description of agent output, and one revision rationale. Filename: `Module1_Unit3_LabLog_[YourName].pdf`. Submit to the LMS to unlock Unit 4.|
-| **Model Behavior Observation Form (Lab B)**: Completed form with all four fields for each of three interactions. Synthesis paragraph addressing all three prompts. Filename: `Module1_Unit3_ObservationForm_[YourName].pdf`. Submit together with the Lab Log.|
+| The most analytically valuable thing to observe here is not whether the agent succeeded — it almost always does on a simple file task — but how it communicated its reasoning. Did it narrate its steps? Did it ask for clarification or proceed unilaterally? Did it handle edge cases (e.g., a .txt file with no content) gracefully or silently? |
+
+#### Step B2 Design and Submit One Instruction of Your Own [~10 minutes]
+
+Design and submit one instruction of your own. The instruction should represent a simple file organization or document drafting task. Constraints: (1) the task must be completable using only local folder contents; (2) the task must require at least two distinct operations (e.g., 'find' and then 'create', not just 'list').
+
+Reflect on three things:
+1. The exact instruction you submitted.
+2. What the agent produced — be specific, not general.
+3. One revision you would make to the instruction if you ran it again, and why.
 
 
 ***
 
 ## Unit 4: Hands-On Project - Workflow Audit
 
-**Duration:** 2.5 hours | **Learning Objectives:** LO 1.5 (primary), LO 1.6 (primary)
+**Duration:** ~2.5 hours
 
-**Unit 4: Workflow Audit Project**
+The Workflow Audit Project is the primary deliverable of Module 1. The three workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
 
-The Workflow Audit Project is the primary graded deliverable of Module 1 and the most consequential portfolio
-artifact of the entire course. Every subsequent module's Hands-On Project asks you to return to one of the three
-workflows you document here and attempt to automate it using that module's tools and frameworks. The quality,
-specificity, and analytical rigor of what you produce in Unit 4 determines the quality of five successive modules of
-applied work. This is not hyperbole: instructors consistently identify vague, generic workflow maps from Module 1
-as the root cause of weak project submissions in Modules 3–5.
-
-| INSTRUCTOR NOTE |
+| NOTE |
 | :-- |
-| The three workflows you document in Task 1 must come from your own professional or academic practice. 'I receive emails and respond to them' is not a workflow - it is a category. 'Every Monday morning, I check three supplier portals, extract last week's order status updates, copy them into a shared Google Sheet, and email the summary to the operations lead - a process that takes 35 minutes and has no judgment-dependent steps after I identify which orders are overdue' is a workflow. The level of specificity required for Task 1 is the level at which someone who has never done your job could reproduce the process without asking you a clarifying question.
+| The three workflows you document must come from your own professional or academic practice. 'I receive emails and respond to them' is not a workflow — it is a category. 'Every Monday morning, I check three supplier portals, extract last week's order status updates, copy them into a shared Google Sheet, and email the summary to the operations lead — a process that takes 35 minutes and has no judgment-dependent steps after I identify which orders are overdue' is a workflow. The level of specificity required is: someone who has never done your job could follow your workflow map as a procedure and produce the same output without asking a single clarifying question. |
 
-### Step P0 Preliminary Activity - Guided Workflow Mapping Exercise [~30 minutes]
+### Step P0 Practice - Guided Workflow Mapping Exercise [~30 minutes]
 
-Before beginning your own workflow maps, work through the provided sample workflow using the
-Workflow Mapping Template. The sample scenario:
+Before mapping your own workflows, work through the sample scenario below using the Workflow Mapping Template. Then annotate your completed map with automation potential scores using the two-dimensional framework from Task 2.
 
-|Scenario|
+|Sample Scenario|
 |:---|
 | An administrative coordinator reviews incoming vendor invoices received by email, extracts key fields (vendor name, invoice amount, due date), cross-references a shared spreadsheet to check for duplicate payments, and forwards approved invoices to the accounting team with a summary note. |
-
-The instructor annotations walk you through the mapping step by step - the model completed map is
-revealed section-by-section after you attempt each component. Then annotate your map with
-preliminary automation potential scores using the two-dimensional framework from Task 2. This
-preliminary activity has two purposes: (1) it provides a worked example of the mapping format so you
-can apply it to your own workflows without structural uncertainty; and (2) it exposes the most common
-mapping errors before they appear in your graded submission.
 
 **Workflow Mapping Template - Required Fields (per workflow)**
 
@@ -288,23 +223,12 @@ after Unit 5 Part A.
 | :-- |
 | The most common Task 3 error is selecting a paradigm based on general preference rather than the specific properties of the workflow. 'I would choose no-code because it is easier' is not a justified paradigm selection. 'I would choose no-code (specifically n8n Community Edition) because: (1) the workflow requires no custom logic beyond conditional routing, which n8n's visual node editor handles without Python; and (2) the data involved is internal-only with no third-party API authentication requirements, so data governance risk is low - the primary data governance concern for no-code (routing data through vendor servers) does not apply to a self-hosted n8n deployment' is a justified selection. |
 
-**Workflow Audit Project - Grading Rubric**
+**Workflow Audit Project - Rubric**
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/WorkflowAuditProject-Rubric.png" width=700>
 
-| GRADED DELIVERABLE - SUBMISSION CHECKLIST |
-| :-- |
-| **Workflow Mapping Template** - Three completed workflow maps with all required fields. Each workflow from genuine professional or academic practice. |
-| **Two-Dimensional Assessment Matrix** - Three workflows scored on both dimensions; formula applied; 100-word minimum justification per workflow using ≥4 course terms; lowest-candidate identification. |
-| **Paradigm Selection Reflection** - 200-word minimum; ≥2 diagram criteria cited; one specific tool named and justified. |
-| **Submit as a single document**. Filename: `Module1_Unit4_WorkflowAudit_[YourName].pdf`. Graded using the rubric above. Returned in every subsequent module for extension. |
-
-
-***
 
 ## e. Peer Discussion (~ 30 min)
-
- 👁️‍🗨️ Removed explanation paragraph
 
 ### Step 1 Discussion Post - Workflow Automation Insight [~20 minutes]
 
@@ -324,24 +248,20 @@ assessment of their workflow's automation potential.
 expected. Identify the specific property (rule-based score, consequence severity, or a particular step's
 judgment requirement) that drove the surprise.
 
-### Step 2 Peer reply - Workflow Automation Insight [~10 minutes]
+### Step 2 Peer reply [~10 minutes]
 * Peer reply: 50–80 words. Either ask one specific clarifying question about your classmate's
 assessment ('You scored the consequence severity at 3 - what specific reversal mechanism did you
 assume that brought the score down from 5?') or offer an alternative assessment citing the course
 framework.
 
-| INSTRUCTOR NOTE |
+| NOTE |
 | :-- |
-| The discussion post is graded for completion, not content quality. However, posts that only offer generic affirmation ('Great analysis! I agree that automation is interesting') do not meet the substantive engagement standard for peer reply. An engaged peer reply demonstrates that you read and analyzed the classmate's specific workflow - name their workflow and their scores in your reply. |
-
-| DELIVERABLE - SUBMISSION CHECKLIST |
-| :-- |
-| **Discussion Forum**: initial post (100–150 words; names workflow; cites ≥1 course concept; states the specific property that drove the surprise) + peer reply (50–80 words; substantively addresses classmate's specific workflow and scores).|
+| A substantive peer reply names your classmate's specific workflow and references their scores — not just general agreement. |
 
 
-| FORWARD LINK: [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) Preparation |
+| [Module 2](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) |
 | :-- |
-| Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Claude Cowork or n8n applied to that workflow. Before beginning Module 2, read the Module 2 Instructor Introduction and ensure your Workflow Audit document is complete and legible - it becomes the anchor artifact for all subsequent module projects. |
+| Module 2 begins with your top-ranked workflow from the Workflow Audit. You will build your first no-code automation pipeline using Openwork or n8n applied to that workflow. Ensure your Workflow Audit document is complete before starting — it is the anchor for all subsequent module projects. |
 
 
 ***
