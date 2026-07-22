@@ -50,7 +50,7 @@ In these two labs you will set up a free, private AI agent system that runs enti
 
 Lab A installs Ollama — a free local LLM runner that operates entirely on your computer. The goal is to observe what a capable language model can and cannot do without tool access, which motivates why agent architectures add tools on top of LLMs.
 
-#### Step 1.  Install Ollama and Pull the Llama3.2 Model [~20 minutes]
+#### A1.  Install Ollama and Pull the Llama3.2 Model [~20 minutes]
 
 1. Visit [ollama.com](https://ollama.com/) and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)
 2. Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: `ollama pull llama3.2`
@@ -61,7 +61,7 @@ Lab A installs Ollama — a free local LLM runner that operates entirely on your
 | :-- |
 | If the download fails due to disk space, the model requires approximately 2.5 GB of free space. Alternative: use Ollama's smaller phi3:mini model (1.2 GB) via `ollama pull phi3:mini`.|
 
-#### Step 2. Factual Question About AI Agents [~5 minutes]
+#### A2. Factual Question About AI Agents [~5 minutes]
 
 Submit the following prompt:
 
@@ -69,7 +69,7 @@ Submit the following prompt:
 
 Observe: How accurate was the response? Verify against your readings and note any errors or unexpected behavior.
 
-#### Step 3. Multi-Step Reasoning Prompt [~5 minutes]
+#### A3. Multi-Step Reasoning Prompt [~5 minutes]
 
 Submit the following prompt:
 
@@ -77,7 +77,7 @@ Submit the following prompt:
 
 Observe: Did the model produce a generic plan or did it ask clarifying questions? What information would a human automation consultant ask for before creating this plan? What information would an agent with calendar and spreadsheet tool access be able to retrieve automatically that this LLM must guess at?
 
-#### Step 4. Uncertainty Elicitation Prompt [~5 minutes]
+#### A4. Uncertainty Elicitation Prompt [~5 minutes]
 
 Submit the following prompt:
 
@@ -99,14 +99,14 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 Lab B sets up Openwork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
 
-#### Step 1. Install Openwork [~20 minutes]
+#### B1. Install Openwork [~20 minutes]
 
 1. Visit [openworklabs.com](https://openworklabs.com/) and follow the installation instructions for your operating system.
 2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 
-#### Step 2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
+#### B2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]
 
 In the agent panel, submit the following instruction exactly as written:
 
@@ -123,7 +123,7 @@ Open the generated summary.md file and verify its contents.
 | :-- |
 | The most analytically valuable thing to observe here is not whether the agent succeeded — it almost always does on a simple file task — but how it communicated its reasoning. Did it narrate its steps? Did it ask for clarification or proceed unilaterally? Did it handle edge cases (e.g., a .txt file with no content) gracefully or silently? |
 
-#### Step 3. Design and Submit One Instruction of Your Own [~10 minutes]
+#### B3. Design and Submit One Instruction of Your Own [~10 minutes]
 
 Design and submit one instruction of your own. The instruction should represent a simple file organization or document drafting task. Constraints: (1) the task must be completable using only local folder contents; (2) the task must require at least two distinct operations (e.g., 'find' and then 'create', not just 'list').
 
