@@ -42,15 +42,15 @@ tools production deployment considerations.
 
 ## c. Learning Objectives (~1 min)
  
-• Differentiate major LLM agent reasoning paradigms.
-• Explain the ReAct reasoning and action cycle.
-• Describe the components and information flow of a tool-calling agent architecture.
-• Implement a multi-tool ReAct agent using LangChain.
-• Design prompts for effective agent behavior.
-• Construct a stateful agent workflow using LangGraph.
-• Evaluate agent reasoning traces using a structured rubric.
-• Compare reasoning architectures using performance metrics.
-• Design a domain-specific AI agent architecture.
++ Differentiate major LLM agent reasoning paradigms.
++ Explain the ReAct reasoning and action cycle.
++ Describe the components and information flow of a tool-calling agent architecture.
++ Implement a multi-tool ReAct agent using LangChain.
++ Design prompts for effective agent behavior.
++ Construct a stateful agent workflow using LangGraph.
++ Evaluate agent reasoning traces using a structured rubric.
++ Compare reasoning architectures using performance metrics.
++ Design a domain-specific AI agent architecture.
 
 ## d. Module 2 Checklist (~2 min)
 
