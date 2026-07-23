@@ -38,7 +38,7 @@ addresses a distinct dimension of the AI automation landscape: what agents are, 
 ecosystem is structured, what AI literacy requires of professionals, how to think computationally
 about workflows, and what responsible deployment requires from the first day of practice.
 
-### a. Chapter 1: Redefining Intelligence — What AI Agents Actually Are
+### Chapter 1: Redefining Intelligence — What AI Agents Actually Are
 
 #### i. Chapter 1 Lesson (~14 min)
 Public discourse around AI often confuses four structurally distinct entities: chatbots,
@@ -89,7 +89,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 #### iii. Chapter 1 Quiz
 ***
 
-### b. Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
+### Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum
 
 #### i. Chapter 2 Lesson (~10 min)
 Automation tools exist on a spectrum defined by two axes: required user technical skill and system
@@ -128,7 +128,7 @@ violation, regardless of how elegant the workflow is.
 
 ***
 
-### c. Chapter 3: AI Literacy as a New Professional Imperative
+### Chapter 3: AI Literacy as a New Professional Imperative
 
 #### i Chapter 3 Lesson
 
@@ -148,11 +148,11 @@ Long and Magerko (2020) add an important nuance: AI literacy is not merely techn
 * Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., & Qiao, M. S. (2021). [Conceptualizing AI literacy: An exploratory review](https://www.sciencedirect.com/science/article/pii/S2666920X21000357). Computers and Education: Artificial Intelligence, 2, 100041.
 * **Reading 3 - Ng et al. (2021): AI Literacy Framework 👁️‍🗨️ (PENDING reading guide)**
 
-#### 111. Chapter 3 Quiz
+#### iii. Chapter 3 Quiz
 
 ***
 
-### d. Chapter 4: Workflow Thinking as a Professional Competency
+### Chapter 4: Workflow Thinking as a Professional Competency
 
 #### i. Chapter 4 Lesson
 
@@ -203,7 +203,7 @@ The vocabulary of this assessment — rule-based, high-stakes, reversibility, bl
 
 ***
 
-### e.Chapter 5: Responsible AI — From Principle to Practice, Starting Now
+### Chapter 5: Responsible AI — From Principle to Practice, Starting Now
 
 #### i. Chapter 5 Lesson
 
