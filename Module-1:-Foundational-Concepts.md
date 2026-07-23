@@ -159,17 +159,17 @@ Long and Magerko (2020) add an important nuance: AI literacy is not merely techn
 
 #### i. Chapter 4 Lesson
 
-Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. The following **Workflow Decomposition Framework** and **Two-Dimensional Automation Assessment** explains how one can systematically break down any multi-step professional process into its atomic components and assess it's potential for automation. 👁️‍🗨️ (Removed reference to "Skill 1.2", rephrased sentence)
+Jeannette Wing's (2006) foundational essay on computational thinking argues that the ability to decompose problems, recognize patterns, and abstract processes into clear specifications is a fundamental intellectual skill, analogous to reading and arithmetic, rather than one specific to computer scientists. The following **Workflow Decomposition Framework** and **Two-Dimensional Automation Assessment** explains how one can systematically break down any multi-step professional process into its atomic components and assess it's potential for automation. (**👁️‍🗨️ Removed reference to "Skill 1.2", rephrased sentence**)
 
 **The Workflow Decomposition Framework**
 
-Every workflow capable of automation can be completely specified by six components: Trigger, Sequential Steps, Tools and Resources, Conditional Branches, Error Handling, and Output.  👁️‍🗨️ (Introduced components, removed sentence The Workflow Mapping Template...)
+Every workflow capable of automation can be completely specified by six components: Trigger, Sequential Steps, Tools and Resources, Conditional Branches, Error Handling, and Output.  (**👁️‍🗨️ Introduced components, removed sentence The Workflow Mapping Template...**)
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Workflow_Automation_Components.png" width=800>
 
 **The Two-Dimensional Automation Assessment Framework**
 
-The following automation assessment framework evaluates any workflow across two independent dimensions to produce a justified automation-potential score. 👁️‍🗨️ (Removed reference to "Skill 1.3")
+The following automation assessment framework evaluates any workflow across two independent dimensions to produce a justified automation-potential score. (** 👁️‍🗨️ Removed reference to "Skill 1.3"**)
 
 **Dimension 1 — Rule-Based Specification (1–5 scale)**
 
@@ -196,8 +196,8 @@ The vocabulary of this assessment — rule-based, high-stakes, reversibility, bl
 
 #### ii. Learning Resources
 
-* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59 (**👁️‍🗨️ Remove this source - not related to course**)
-* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd (**👁️‍🗨️ Remove this source - not related to course**)
+* Merrill, M. D. (2002). [First principles of instruction](https://link.springer.com/content/pdf/10.1007/bf02505024.pdf). Educational technology research and development, 50(3), 43-59 (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)
+* Wiggins, G. P., & McTighe, J. (2005). [Understanding by design](https://pdfs.semanticscholar.org/03e8/20730a873e7f44dbb1f64e4f047b9b321460.pdf). Ascd (**👁️‍🗨️ 👁️‍🗨️ 👁️‍🗨️ Remove this source - not related to course**)
 * Wing, J. M. (2006). [Computational thinking](https://dl.acm.org/doi/pdf/10.1145/1118178.1118215). Communications of the ACM, 49(3), 33-35
 
 [**👁️‍🗨️  Reading Guide Chapter 4 - Workflow thinking**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1.2-Addendum#reading-guide-2--chapter-4-workflow-thinking-as-a-professional-competency) - Wooldridge & Jennings (1995): Intelligent Agents
