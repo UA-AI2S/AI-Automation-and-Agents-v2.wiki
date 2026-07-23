@@ -1,53 +1,22 @@
-## No-Code Automation: Agent Reasoning Architectures and Tool Integration
-
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architects-Guide-to-Agents.png" width=900>
 
-***
+# 2. Foundational Concepts
 
-## Executive Summary
+Now that we know what agents are, we move on to the next question: how do modern LLM-based agents
+actually reason and act? 
 
-Advances from the 'what is an agent' question settled in Module 1 to the more technically demanding question: how do modern LLM-based agents
-actually reason and act? The answer - far from obvious - requires understanding four distinct architectural paradigms for agent cognition, a principled discipline for integrating
-external tools into agent pipelines, and the analytical skills to read, critique, and improve the
-reasoning traces that agents produce. The central skill being developed here is architectural
-judgment: not just building agents that work, but choosing the right cognitive architecture for
-a given problem type, tool environment, and production context.
-Three critical takeaways define the module's contribution to your professional
-development:
-- Reasoning architectures are design choices, not fixed properties of LLMs. Chain-of-
-Thought, ReAct, Tree of Thoughts, and LATS are four distinct strategies for organizing
-how an agent reasons and acts. Each has quantified trade-offs in computational cost,
-accuracy, latency, and interpretability. Professional practitioners do not use the most
-powerful architecture by default - they match architecture to problem topology, risk
-profile, and production constraint.
-    - Tool integration is a design discipline with its own failure modes. Providing an agent with tools does not guarantee that it uses them correctly. Tool descriptions are specifications that must be authored with the same rigor as API contracts. Poorly specified tools produce hallucinated tool calls, incorrect argument structures, and silent failures that are extremely difficult to debug in production. Module 2 gives you the vocabulary and the practice to design tools that agents can use reliably.
-- Reasoning trace interpretation is the diagnostic skill that separates effective AI
-practitioners from effective AI users. In production systems, when an agent fails - and
-they do fail - the reasoning trace is the primary diagnostic artifact. The ability to read a
-thought-action-observation cycle, identify where reasoning went wrong, and prescribe a
-AI Automation and Agents - Module 2: Agent Reasoning Architectures and Tool Integration - Student Briefing
-specific architectural or prompt fix is a high-value professional competency that most
-courses on AI skip entirely. Module 2 teaches it explicitly.
-
-By the end of this module, you will have implemented a multi-tool ReAct agent in LangChain,
-traced its reasoning cycle step-by-step, designed tool descriptions that produce reliable
-behavior, engineered prompts that control agent behavioral boundaries, and produced an
-Architectural Specification Brief that documents justified design choices for a realistic problem - the foundational artifact that Modules 3–5 will extend.
-
-***
-
-## The Conceptual Landscape
-
-The Module 2 source readings collectively introduce five interconnected frameworks that
+The Module 2 readings introduce five interconnected frameworks that
 form the technical and analytical vocabulary of contemporary LLM-based agent design.
-These frameworks address how agents reason (Chain-of-Thought, ReAct, Tree of Thoughts,
-LATS), how they act through tools (AgentExecutor architecture), how their reasoning can be
-interpreted and critiqued (trace analysis), how their behavior can be shaped through language
-(prompt engineering), and how competing architectural choices are evaluated for production
-deployment (trade-off assessment). Each framework is introduced below at the level of analytical
-depth required for this module’s assessments.
+These frameworks address:
++ How agents reason (Chain-of-Thought, ReAct, Tree of Thoughts, LATS)
++ How they act through tools (AgentExecutor architecture)
++ How their reasoning can be interpreted and critiqued (trace analysis)
++ How their behavior can be shaped through language (prompt engineering)
++ How competing architectural choices are evaluated for production deployment (trade-off assessment)
 
-### Theme 1: The Four Reasoning Paradigms - From Chain-of-Thought to LATS
+## a. Chapter 1: The Four Agent Reasoning Paradigms
+
+### i. Chapter 1 Lesson (~13 min)
 
 The four reasoning paradigms in Module 2 represent a developmental arc in the field: each
 addresses specific limitations exposed by its predecessor. Understanding this arc - not merely
@@ -76,10 +45,7 @@ information retrieved during the task.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ReAct-Phase.png" width=800>
 
-The ReAct loop is the default reasoning architecture for production agents today. LangChain's
-`AgentExecutor` is an implementation of ReAct. The LangGraph framework extends it to support
-stateful multi-agent systems. The ability to read and diagnose a ReAct trace - identifying which
-Thought step was faulty, which Act was incorrectly specified, or which Observe was
+The ReAct loop is the default reasoning architecture for production agents today. The ability to read and diagnose a ReAct trace - identifying which Thought step was faulty, which Act was incorrectly specified, or which Observe was
 misinterpreted - is the core diagnostic skill of Module 2.
 
 **Paradigm 3: Tree of Thoughts (Yao et al., 2023)**
@@ -92,7 +58,7 @@ reasoning paths, evaluates them using a heuristic or the model itself, and selec
 promising path to explore - with backtracking.
 
 >[!NOTE]
-> **WHEN TREE OF THOUGHTS IS JUSTIFIED**<br>
+> **When Tree of Thoughts is Justified**<br>
 > ToT incurs substantially higher computational cost than CoT or ReAct - it requires generating
 > and evaluating multiple reasoning branches per step, which multiplies inference costs. ToT is
 > justified when: (1) the problem has a large state space with many possible solution paths; (2)
@@ -124,15 +90,18 @@ architectural selection in professional practice:
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-Paradigm-Comparative-Framework.png" width=800>
 
 
-**References**
+### ii. Learning Resources
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
 * Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629). arXiv preprint arXiv:2210.03629.
 * Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T., Cao, Y., & Narasimhan, K. (2023). [Tree of thoughts: Deliberate problem solving with large language models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). Advances in neural information processing systems, 36, 11809-11822.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406
 
-***
+### iii. Chapter 1 Quiz
 
-### Theme 2: Tool Integration Architecture - `AgentExecutor` and the LangChain Toolkit
+
+## b. Chapter 2: Tool Integration Architecture
+
+### i. Chapter 2 Lesson (~8 min)
 
 Tool use is what separates an AI agent from an LLM. An LLM without tools operates on the
 knowledge encoded in its parameters during training - frozen at its training cutoff, unable to
@@ -178,15 +147,18 @@ states as data.
 > Module 2's Guided Labs.
 
 
-**References**
+### ii. Learning Resources
 
 * LangChain Documentation - [`AgentExecutor` Conceptual Guide](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor). 
 * LangChain Documentation - [Tool Creation Reference](https://docs.langchain.com/oss/python/langchain/tools).
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 
-***
+### iii. Chapter 2 Quiz
 
-### Theme 3: Reasoning Trace Interpretation and Critique
+
+## c. Chapter 3: Reasoning Trace Interpretation and Critique
+
+### i. Chapter 3 Lesson (~5 min)
 
 A reasoning trace is the complete log of an agent's internal reasoning steps, tool calls, and tool
 observations during the execution of a task. In production systems, the reasoning trace is the
@@ -208,16 +180,18 @@ quote the specific trace segment that demonstrates it, and prescribe the structu
 a debugging exercise - it is an architectural analysis exercise that develops the pattern-matching
 vocabulary required for production agent development.
 
-**References**
+### ii. Learning Materials
 
 * Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629). arXiv preprint arXiv:2210.03629.
 * LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) verbose output.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406.
 
+### iii. Chapter 3 Quiz
 
-****
 
-### Theme 4: Prompt Engineering for Agent Behavioral Control
+## d. Chapter 4: Prompt Engineering for Agent Behavioral Control
+
+### i. Chapter 4 Lesson (~9 min)
 
 For agents, prompt engineering is not the craft of writing better chatbot prompts. It is a design
 discipline for specifying agent behavior across four dimensions: what the agent knows about its
@@ -240,15 +214,19 @@ independently configurable and independently contributes to agent reliability.
 > mechanism used to enforce each.
 
 
-**References**
+### ii. Learning Materials
 
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
 * LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) system prompt design.
 
-***
+### iii. Chapter 4 Quiz
 
-### Theme 5: Architectural Trade-off Assessment for Production Deployment
+
+
+## Chapter 5: Architectural Trade-off Assessment for Production Deployment
+
+### i. Chapter 5 Lesson (~7 min)
 
 Selecting a reasoning architecture is not a purely technical decision. It is a multi-objective
 optimization problem with six dimensions that professional practitioners must evaluate explicitly.
@@ -265,6 +243,10 @@ outputs. For agent systems deployed in high-risk domains - healthcare decision s
 document processing, financial analysis - this interpretability requirement has direct implications
 for architecture selection. A LATS agent operating in a high-risk domain may face regulatory
 scrutiny that a ReAct agent would not, precisely because the branching trace is harder to audit.
+
+### ii. Learning Resources
+
+### iii. Chapter 5 Quiz
 
 
 ****
