@@ -84,7 +84,7 @@ communication protocols — essential for multi-agent systems introduced in Modu
 * [LangChain - What are Agents?](https://docs.langchain.com/oss/python/langchain/agents)
 * Wooldridge, M., & Jennings, N. R. (1995). [Intelligent agents: Theory and practice](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1:-Intelligent-Agents-(book-summary)). The knowledge engineering review, 10(2), 115-152.
 * **Reading 1 - LangChain Conceptual Guide: What are Agents? 👁️‍🗨️ (PENDING reading guide)** 
-* **[Video 1: "What are Agents?"](https://www.youtube.com/watch?v=F8NKVhkZZWI) - IBM Technology** 👁️‍🗨️ (PENDING watching guide)**
+* **[Video 1: "What are Agents?"](https://www.youtube.com/watch?v=F8NKVhkZZWI) - IBM Technology 👁️‍🗨️ (PENDING watching guide)**
 
 #### iii. Chapter 1 Quiz
 ***
