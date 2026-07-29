@@ -96,6 +96,27 @@ architectural selection in professional practice:
 * Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T., Cao, Y., & Narasimhan, K. (2023). [Tree of thoughts: Deliberate problem solving with large language models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). Advances in neural information processing systems, 36, 11809-11822.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406
 
+**Reading 1 — Chain of Thought Prompting [~ 10 min]**
+* Wei, J. et al. (2022). [Chain-of-thought prompting elicits reasoning in large language
+models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). NeurIPS 2022. 
+  * Read: Abstract + Section 3 (Chain-of-Thought Prompting). You may skim Section 4 (Experimental Setup) but are not required to read it in full.
+  * Extract: What is a reasoning trace in the CoT sense? What does CoT add to
+standard few-shot prompting? What task class shows the largest CoT benefit, and
+why?
+
+**Reading 2 — ReAct: Reason + Act [~ 12 min]**
+* Yao, S. et al. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629).
+ICLR 2023. 
+   * Read: Sections 1 and 2 (Introduction + ReAct: Synergizing Reasoning and Acting). 
+   * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? When does the loop terminate?
+
+**Reading 3 — Tree of Thoughts [~10 min]**
+* Yao, S. et al. (2023). [Tree of thoughts: Deliberate problem solving with large language
+models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). NeurIPS 2023. 
+   * Read: Sections 1 and 2 (Introduction + Tree of Thoughts Framework).
+   * Extract: What problem does ToT solve that CoT and ReAct cannot? What does 'deliberate problem solving' mean in this context? What is the cost of this capability?
+
+
 ### iii. Chapter 1 Quiz
 
 
@@ -155,6 +176,19 @@ states as data.
 * LangChain Documentation - [Tool Creation Reference](https://docs.langchain.com/oss/python/langchain/tools).
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 
+**Reading 5 — LangChain AgentExecutor [~10 min]**
+* LangChain Documentation: [`AgentExecutor` Conceptual Guide and Tool Creation
+Reference](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).
+   * Read the entire AgentExecutor Conceptual Guide section. Pay particular attention to: the role of the tool registry, how tool descriptions are used for tool selection, and how the output parser converts LLM text to structured tool calls.
+
+***Video 1: "[LangChain Agents in 2025](https://www.youtube.com/watch?v=Gi7nqB37WEY)"** - James Briggs, Aurelio AI (~20 min)
+   * Watch focus: introduction to tools, tool integration, and AgentExecutor loop. Pause when code appears — do not simply listen, read the code.
+   * Note specifically: how tool descriptions are formatted in Python, and how the AgentExecutor decides which tool to call next.
+
+***Video 2 — "[Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)"** - Sam Witteveen (~20 min)
+   * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
+   * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
+
 ### iii. Chapter 2 Quiz
 
 
@@ -176,17 +210,12 @@ classes, each with a different root cause and a different fix:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Reasoning-Trace-Failures.png" width=800>
 
-The Module 2 Case Study (Unit 5) presents three pre-annotated reasoning traces, each
-containing one or more failure class instances. Your task is to identify the failure class by name,
-quote the specific trace segment that demonstrates it, and prescribe the structural fix. This is not
-a debugging exercise - it is an architectural analysis exercise that develops the pattern-matching
-vocabulary required for production agent development.
-
 ### ii. Learning Materials
 
 * Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629). arXiv preprint arXiv:2210.03629.
 * LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) verbose output.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406.
+
 
 ### iii. Chapter 3 Quiz
 
@@ -222,8 +251,14 @@ independently configurable and independently contributes to agent reliability.
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
 * LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) system prompt design.
 
-### iii. Chapter 4 Quiz
+**Reading 7 — Prompt Engineering Survey [~10 min]**
 
+* Liu, P. et al. (2023). [Pre-train, prompt, and predict: A systematic survey of prompting
+methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/3560815). ACM Computing Surveys, 55(9), 1–35.
+   * Read: Section 3 (A Formal Description of Prompting) and Section 4 (Prompt Engineering). Focus on the four-component prompt architecture (instruction, context, input indicator, output indicator) and how each component influences model behavior.
+   * Extract: How does Liu et al.'s four-component taxonomy map to the system prompt, tool description, few-shot examples, and output parser components of the AgentExecutor? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
+
+### iii. Chapter 4 Quiz
 
 
 ## Chapter 5: Architectural Trade-off Assessment for Production Deployment
