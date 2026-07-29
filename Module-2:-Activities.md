@@ -1,6 +1,6 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Journey-to-AI-Agency.png" width=900>
 
-### a. Metacognitive Self-Check Prompts [~15 min (ungraded)]
+## a. Metacognitive Self-Check Prompts [~15 min (ungraded)]
 
 Before moving to Unit 2, write brief answers to the three prompts below in a personal notes
 document or on paper. These are not submitted and will not be graded. Their purpose is to
@@ -8,144 +8,21 @@ force active retrieval from memory — the single most effective study strategy 
 retention. If you cannot answer a prompt without re-reading, that is important diagnostic
 information: return to the relevant reading before proceeding to the quiz.
 
-1. In your own words — without copying text from the readings — explain the key structural difference between Chain-of-Thought and ReAct. What specific capability does ReAct add, and what is the computational cost of that addition?
+1. In your own words, explain the key structural difference between Chain-of-Thought and ReAct. What specific capability does ReAct add, and what is the computational cost of that addition?
 2. Sketch a diagram showing the information flow through a tool-calling agent during a single reasoning episode. Your diagram must include: (a) the LLM backbone, (b) the tool registry, (c) the action executor, (d) the memory module, and (e) the direction and content of information passing between each pair of components.
-3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning — do not just restate the ToT paper's claims.
+3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning.
 
 ***
 
 | SELF-CHECK BEFORE PROCEEDING |
 | :-- |
-| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain AgentExecutor documentation and re-watch Video 1 before taking the quiz — LO 3 (component identification and information flow) accounts for 3 of the 15 quiz questions. |
+| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain AgentExecutor documentation and re-watch Video 1.
 
 | WHAT TO SUBMIT |
 | :-- |
 | No submission required for Unit 1. The three self-check responses are for your personal use only. However: retain your diagram from Self-Check Prompt 2 — you will use it as a reference artifact in Unit 3's lab. |
 
-
-</details>
-
-***
-
-## Unit 2: Concept Quiz / Retrieval Check
-
-**Duration:** 0.5 hours | **Learning Objectives:** LO 1, LO 2, LO 3
-
-**Unit 2: Concept Mastery Quiz — Reasoning Paradigms and Agent Components**
-
-The Unit 2 Concept Mastery Quiz is a formative knowledge check, not a high-stakes examination.
-It is open-book — you may refer to your Unit 1 notes and readings — but is timed at 30 minutes
-to discourage passive look-up in lieu of genuine understanding. The quiz does not count toward your module grade, but it serves a
-critical gatekeeping function: if your score falls below 80% on any conceptual section, you will
-receive an explicit advisory to re-read the relevant material before beginning Unit 3's
-implementation lab. Students who enter Unit 3 with unresolved conceptual gaps produce
-implementation artifacts on incorrect foundations — a significantly more expensive error to correct
-in a self-paced environment.
-
-<details>
-  <summary>Click to expand</summary>
-
-**Quiz Specifications**
-
-- Format: 15 questions — 10 multiple choice, 5 short answer (1–2 sentences each)
-- Topics: reasoning paradigm distinctions (LO 1), ReAct loop mechanics (LO 2), agent
-component identification (LO 3), and compare/contrast tasks across all three objectives
-- Passing threshold: 80% (12/15 correct); unlimited retakes with randomized question
-order
-- Feedback: detailed explanations provided immediately after each attempt, citing specific
-readings
-- Accessibility: available 24/7 on the LMS; compatible with assistive technologies
-
-**Representative Sample Questions  — Study Guide**
-
-The 15 questions you will encounter on the quiz are drawn from the question bank below. Studying
-these examples is the most efficient preparation strategy. For each sample, practice answering
-from memory before reading the explanatory note.
-
-| Q1 [Multiple Choice — LO 1] |
-| :-- |
-| **Which reasoning paradigm interleaves thought generation with tool invocation within a single inference pass, alternating between internal reasoning and external action?** <br>
-(A) Chain-of-Thought (CoT) <br>
-(B) ReAct (Reason + Act) <br> 
-(C) Tree of Thoughts (ToT) <br>
-(D) Zero-shot chain-of-thought prompting <br> |
-| **Correct answer: (B) ReAct.** <br>
-*Chain-of-Thought produces a reasoning trace but does not invoke external tools. Zero-shot CoT adds 'Let's think step by step' to standard prompting. ToT branches across multiple reasoning paths. ReAct is the only paradigm that interleaves thought generation with external tool actions within a single inference episode. (Yao et al., 2022, Section 2)* |
-
-| Q2 [Multiple Choice — LO 1] |
-| :-- |
-| **Which problem topology most strongly favors Tree of Thoughts over ReAct for task completion?** <br>
-(A) Single-step factual lookup  <br>
-(B) Linear document summarization <br>
-(C) Multi-hypothesis strategic planning that requires backtracking over discarded solution paths  <br>
-(D) Direct code generation from a specification  <br> |
-| **Correct answer: (C) Multi-hypothesis strategic planning with backtracking.**  <br>
-*ToT's branching search tree allows the system to explore multiple solution candidates simultaneously and backtrack when a path proves unproductive. Tasks with a single linear solution path (A, B, D) gain no benefit from branching and incur ToT's higher token cost for no return. (Yao et al., 2023, Section 2)* |
-
-| Q3 [Multiple Choice — LO 2] |
-| :-- |
-| **In a LangChain AgentExecutor pipeline, which component is responsible for parsing the LLM's text output and routing the result to the correct external tool?** <br>
-(A) Memory module <br>
-(B) System prompt <br>
-(C) Tool registry / Action executor <br>
-(D) Output format constraint <br>
-| **Correct answer: (C) Tool registry / Action executor.**  <br>
-| *The LLM produces a text string indicating which tool to invoke and with what arguments. The action executor parses this string and routes the call to the tool identified in the tool registry. The system prompt informs tool selection, but it does not route calls. The memory module stores conversation state, not tool routing logic. (LangChain AgentExecutor Documentation)* |
-
-| Q4 [Multiple Choice — LO 1]
-| :-- |
-| **Language Agent Tree Search (LATS) extends Tree of Thoughts by adding which classical AI search algorithm to manage the exploration of reasoning paths?** <br>
-(A) A* search <br>
-(B) Breadth-first search <br>
-(C) Monte Carlo Tree Search (MCTS) <br>
-(D) Depth-first search <br>
-| **Correct answer: (C) Monte Carlo Tree Search.**  <br>
-| *LATS applies MCTS to navigate the branching reasoning tree, using rollout-based value estimation to decide which branches to expand. A* and breadth/depth-first search are not used in LATS. (Zhou et al., 2023, Abstract + Section 2)* |
-
-| Q5 [Multiple Choice — LO 2] |
-| :-- |
-| **A ReAct agent has been running for 12 steps and is caught in a loop: Thought 9 is identical to Thought 6, and the same tool is being invoked repeatedly with the same arguments. According to the ReAct framework, what is the most likely architectural cause of this behavior?** <br>
-(A) The LLM backbone has insufficient capacity to solve the task <br>
-(B) The termination condition or maximum iteration limit is not configured, and the agent has no mechanism to detect repeated states <br>
-(C) The tool description is missing the tool's failure conditions <br>
-(D) The few-shot demonstration contains a circular reasoning example <br>
-| **Correct answer: (B) Missing termination mechanism for repeated-state detection.** |
-| *ReAct agents do not inherently detect repeated states; they rely on a configured max_iterations limit or an explicit stopping condition in the agent's system prompt. Without this, the agent re-enters the same thought-action cycle indefinitely. Option C is a secondary contributing cause but is not the most likely primary cause. (Yao et al., 2022; LangChain AgentExecutor docs)* | 
-
-| Q6 [Short Answer — LO 2] |
-| :-- |
-| **In 1–2 sentences, describe the termination condition for a ReAct reasoning loop and explain one behavioral consequence when the loop fails to terminate appropriately**. | 
-| **Model answer (full credit):** <br>
-| *'A ReAct loop terminates when the agent produces a Final Answer action — indicating it believes it has sufficient information to respond — or when a configured max_iterations limit is reached. If neither condition is met, the agent loops indefinitely, consuming tokens on repeated tool calls without producing a response, which causes runaway API cost and task failure.' Partial credit for identifying only one of the two termination mechanisms.* |
-
-| Q7 [Short Answer — LO 3] |
-| :-- |
-| **List two functional components of a tool-calling agent architecture and describe the type of information each component passes to the next in sequence during a single reasoning episode.** |
-| **Model answer (full credit):** <br>
-| *'The LLM backbone receives the task prompt and conversation history and produces a reasoning trace that includes a tool-call specification (tool name + arguments). The action executor receives this specification, routes the call to the appropriate tool in the tool registry, and passes the tool's structured output back to the LLM backbone as an Observation in the next step.' Any two correctly identified components with accurate information-flow descriptions receive full credit.* |
-
-| Q8 [Short Answer — LO 1] |
-| :-- |
-| **In 1–2 sentences, explain why Chain-of-Thought prompting alone is insufficient for a task that requires real-time web search. Which paradigm was specifically designed to address this limitation, and what does it add?** |
-| **Model answer (full credit):** <br>
-| *'CoT produces a sequence of reasoning steps entirely from the LLM's parametric knowledge — it cannot retrieve external information because it has no mechanism for tool invocation. ReAct extends CoT by interleaving reasoning steps with Action calls to external tools (e.g., a web search API), with the tool's output fed back as an Observation before the next reasoning step.' Full credit requires identifying both the limitation and the structural addition.* | 
-
-***
-
-| HINT |
-| :-- |
-| If you score below 80% on your first attempt, do not immediately re-take the quiz. Instead: read the explanatory feedback carefully for every question you missed, identify which reading the explanation cites, return to that reading for 10–15 minutes, and then retake. Random re-taking without targeted re-reading produces minimal score improvement and no conceptual retention. |
-
-| WHAT TO SUBMIT |
-| :-- |
-| The quiz is auto-graded. No submission action is required beyond completing the quiz in the LMS. A passing score (≥ 80%) automatically unlocks Unit 3. Your score and attempt history are visible to your instructor but are not included in your module grade calculation. |
-
-
-</details>
-
-***
-
-## Unit 3: Guided Lab Exercise 
+## b. Guided Lab Exercise 
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 4 (primary), LO 5 (introductory)
 
