@@ -151,7 +151,7 @@ states as data.
 
 ### ii. Learning Resources
 
-* LangChain Documentation - [`AgentExecutor` Conceptual Guide](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor). 
+* LangChain Documentation - [`AgentExecutor` Conceptual Guide](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).  👁️‍🗨️ [ Replace `AgentExecutor` (legacy) ]
 * LangChain Documentation - [Tool Creation Reference](https://docs.langchain.com/oss/python/langchain/tools).
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 
