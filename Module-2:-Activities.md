@@ -41,9 +41,6 @@ observe, and your hypothesis for why the behavior occurred. This log is not a tr
 code — it is a record of your thinking. It is the primary evidence that you engaged with the lab
 analytically rather than mechanically.
 
-<details>
-  <summary>Click to expand</summary>
-
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
 | All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). The Colab starter notebook for Unit 3 is pinned in the LMS course materials under 'Module 2 Lab Resources'. Click 'Open in Colab' and make a personal copy to your Google Drive before beginning Step 1. |
@@ -157,9 +154,6 @@ demonstrations are ignored by the agent.
 | **Unit 3 Colab Notebook**: submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Unit3_Lab_[YourName].ipynb`.|
 | Both artifacts become permanent entries in your Module Portfolio. The portfolio is submitted at the end of the module and counts as 30% of your module grade. The grading criterion for the Agent Instruction Log is analytical specificity: entries that describe what happened ('the agent called DuckDuckGo') without explaining why ('because the tool description specified web search for factual retrieval') receive partial credit.|
 
-
-</details>
-
 ***
 
 ## Unit 4: Hands-On Project 
@@ -175,9 +169,6 @@ artifacts will be determined by the quality of your design decisions, not the vo
 Begin with Task 1. Do not skip to Task 3 to work on the design brief before completing Tasks 1
 and 2 — the brief's content depends on empirical insights you will only discover through Tasks 1
 and 2.
-
-<details>
-  <summary>Click to expand</summary>
 
 ### Task 1 — Complete Prompt Engineering Suite (~60 min | LO 5)
 
@@ -371,8 +362,6 @@ inference cost is a primary constraint.'
 | **Architectural Specification Brief Outline**: the completed four-section outline using the LMS template. Submitted directly in the LMS assignment portal (separate from the Portfolio zip). This draft is submitted to the peer review pool for Unit 6. |
 | **Agent Instruction Log update**: Unit 4 sections (Task 1a–1c, Task 2 design decisions, Task 2c reflection) must be complete before submitting. These are part of the Portfolio. |
 
-</details>
-
 
 ***
 
@@ -390,10 +379,6 @@ require you to apply structured rubrics to provided materials, which means the q
 analysis is judged against the rubric dimensions — not against your opinion of the agent's
 usefulness.
 
-
-
-<details>
-  <summary>Click to expand</summary>
 
 ### Part A — Annotated Trace Exercise (30 min | LO 7)
 
@@ -521,9 +506,6 @@ not a generic statement that 'benchmarks are limited'.
 | **Annotated Trace Worksheet**: completed worksheet using the provided LMS template. All trace steps scored on all four dimensions with one-sentence justifications. Three or more deficiencies identified and classified. Three or more remediation proposals. Submitted as formative — not graded numerically, but peer-reviewed in Unit 6. Filename: `Module2_Unit5_TraceWorksheet_[YourName].pdf`. |
 | **Benchmark Reflection Report**: minimum 300 words, structured with the three section headers specified above. Submitted as a separate document in the LMS assignment portal. This submission receives a numerical grade (20% of module grade). Filename: `Module2_Unit5_BenchmarkReport_[YourName].pdf`. |
 
-
-</details>
-
 ***
 
 ## Unit 6: Peer Discussion and Capstone
@@ -538,9 +520,6 @@ architectural trade-offs — it is not a forum for social validation or generic 
 Architectural Specification Brief Final Submission is the module's primary summative artifact and
 should reflect both your independent design thinking from Unit 4 and the specific insights you
 gained from peer exchange in this unit.
-
-<details>
-  <summary>Click to expand</summary>
 
 ### COMPONENT A — Peer Discussion [30 minutes - L2–L4]
 
@@ -615,8 +594,6 @@ trade-off analysis (LO 8, 9).
 | **Architectural Specification Brief** — Final Submission: PDF, ≥500 words, via LMS assignment portal. This is your primary summative artifact (50% of module grade).Filename: `Module2_Brief_Final_[YourName].pdf`. |
 | **Module Portfolio** — Final Submission: a single ZIP archive containing: `Module2_Unit3_Lab_[YourName].ipynb`, `Module_Portfolio_Unit3_[YourName].md` (Agent Instruction Log), `Module2_Unit4_PromptSuite_[YourName].md`, `Module2_Unit4_LangGraph_[YourName].ipynb`, and the Unit 4 Agent Instruction Logsections. Submit via the LMS Portfolio portal. Portfolio counts as 30% of module grade. |
 
-
-</details>
 
 ***
 
