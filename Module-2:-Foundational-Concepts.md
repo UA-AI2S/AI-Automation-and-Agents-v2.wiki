@@ -110,7 +110,9 @@ live information, execute code, write to databases, send communications, and int
 However, tool integration introduces a new class of failure modes that are distinct from LLM
 reasoning failures and require different diagnostic approaches.
 
-**The `AgentExecutor` Architecture (LangChain)**
+**The `AgentExecutor` Architecture (LangChain)**  
+
+👁️‍🗨️ [ AgentExecutor is from legacy version of langchain, this needs to be updated with equivalent in current LangChain ]
 
 LangChain's `AgentExecutor` is the production-grade implementation of the ReAct loop for multi-tool agents. It manages the interface between the LLM's reasoning and the external tool ecosystem through five structural components:
 
