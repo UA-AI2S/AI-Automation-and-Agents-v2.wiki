@@ -12,15 +12,9 @@ information: return to the relevant reading before proceeding to the quiz.
 2. Sketch a diagram showing the information flow through a tool-calling agent during a single reasoning episode. Your diagram must include: (a) the LLM backbone, (b) the tool registry, (c) the action executor, (d) the memory module, and (e) the direction and content of information passing between each pair of components.
 3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning.
 
-***
-
 | SELF-CHECK BEFORE PROCEEDING |
 | :-- |
 | Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain AgentExecutor documentation and re-watch Video 1.
-
-| WHAT TO SUBMIT |
-| :-- |
-| No submission required for Unit 1. The three self-check responses are for your personal use only. However: retain your diagram from Self-Check Prompt 2 — you will use it as a reference artifact in Unit 3's lab. |
 
 ## b. Guided Lab Exercise 
 
@@ -30,20 +24,19 @@ information: return to the relevant reading before proceeding to the quiz.
 
 This unit is the module's first implementation experience. You will build a working multi-tool
 LangChain ReAct agent, starting from a pre-annotated Google Colab starter notebook and
-progressively extending it across four structured steps. This is a scaffolded lab — all configuration
+progressively extending it across four structured steps.
+
+This is a scaffolded lab — all configuration
 code is pre-written, and you extend it at defined points. Do not modify the pre-written code outside
 the designated extension zones: the scaffolding is designed to isolate the learning objective of
 each step, and modifying it will obscure which design decision produced which behavioral
 outcome.
-Throughout the lab, you will maintain an Agent Instruction Log — a structured markdown
-document where you record every design decision you make, every unexpected behavior you
-observe, and your hypothesis for why the behavior occurred. This log is not a transcript of the
-code — it is a record of your thinking. It is the primary evidence that you engaged with the lab
-analytically rather than mechanically.
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). The Colab starter notebook for Unit 3 is pinned in the LMS course materials under 'Module 2 Lab Resources'. Click 'Open in Colab' and make a personal copy to your Google Drive before beginning Step 1. |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). 
+
+👁️‍🗨️ ⚠️ [ Missing colab notebook ]
 
 ***
 
