@@ -1,6 +1,6 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Journey-to-AI-Agency.png" width=900>
 
-## a. Metacognitive Self-Check Prompts [~15 min (ungraded)]
+## a. Self-Check Prompts [~15 min]
 
 Before moving to Unit 2, write brief answers to the three prompts below in a personal notes
 document or on paper. These are not submitted and will not be graded. Their purpose is to
