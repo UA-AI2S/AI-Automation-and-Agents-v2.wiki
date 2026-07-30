@@ -31,108 +31,47 @@ outcome.
 | :-- |
 | All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). 
 
-👁️‍🗨️ ⚠️ [ Missing colab notebook ]
+**Open the lab notebook:** [Module-2-Guided-Lab-Notebook.ipynb](Module-2-Guided-Lab-Notebook.ipynb)
 
-### Step 1: Setup your environment and run an agent [30 minutes]
+The notebook contains all instructions, code, self-checks, and log entry prompts for each step. Complete each step in order.
 
-Open the Unit 3 Colab notebook. Read all pre-written cells and their annotation comments
-before running any cell. Running code you do not understand will prevent you from diagnosing
-errors at Step 2.
+### Step 1: Set up your environment and run an agent [30 minutes]
 
-**Actions:**
+Follow the setup cells in the notebook. You will install dependencies, add your API key (or configure Ollama), and run a pre-built single-tool web-search agent.
 
-1. Run the dependency installation cell: `pip install langchain langchain-openai duckduckgo-search`. Confirm all packages install without errors.
-2. Add your OpenAI API key to the designated cell. If using Ollama, follow the Ollama alternative path in the notebook (Section 1B). Verify the key is valid by running the model connectivity test cell.
-3. Run the pre-built single-tool web-search agent. The agent should respond to the provided test prompt: 'What were the three most significant AI research papers published in the last 30 days?' Observe the full output in the cell below.
-4. In your Agent Instruction Log, record: (a) the exact text of the Thought in the first reasoning step; (b) which tool was invoked; (c) what the Observation contained; (d) whether the loop terminated with a Final Answer or required multiple iterations. Use
-these exact field labels in your log.
+**What to look for:** Your agent output must contain `Thought:`, `Action:`, `Action Input:`, `Observation:`, and `Final Answer:` labels in that order. Missing labels mean the ReAct loop is not running correctly.
 
-**Verification Checkpoint:**
-
-Your agent output should contain at minimum: one 'Thought:' label, one 'Action:' label
-specifying 'duckduckgo_search', one 'Action Input:' label with a search query string, one
-'Observation:' label with search results, and one 'Final Answer:' label. If any of these are
-missing, the agent is not running the ReAct pattern correctly — re-check your API key and
-tool registration code before proceeding.
-
-| HINT |
-| :-- |
-| If your agent produces a 'Final Answer' immediately on the first step without invoking the search tool, your system prompt is too directive. The pre-written system prompt should say 'Use the search tool to find current information before answering' — verify this text is present. If the Observation contains an error message from DuckDuckGo, wait 30 seconds and retry — the free DuckDuckGo API has rate limits |
+**📝 Log entry:** Record the first Thought, which tool was invoked, what the Observation contained, and how many reasoning loops ran.
 
 ***
 
-### Step 2 Multi-Tool Extension — Adding a Python REPL [40 minutes]
+### Step 2: Multi-Tool Extension — Adding a Python REPL [40 minutes]
 
-You will now extend the single-tool agent to a multi-tool agent by adding a Python REPL tool.
-The REPL tool allows the agent to execute arbitrary Python code within the Colab
-environment and observe the result. This transforms the agent from a search-only system
-into one capable of computation, data manipulation, and numerical reasoning.
+Extend the agent with a Python REPL tool by uncommenting the pre-written extension zone in the notebook. Then run three test prompts designed to reveal how tool selection works.
 
-**Actions:**
+**What to look for:** Prompt B (compound interest calculation) should invoke only the Python REPL — no web search. If it searches first, the REPL tool description needs a more explicit math scope statement.
 
-5. Locate the tool extension zone in the notebook (marked with '# STUDENT EXTENSION POINT — Step 2'). Uncomment the Python REPL tool cell and register it in the tool list alongside the web search tool. The code for the REPL tool is pre-written; you register it by adding it to the tools=[] list.
-6. Test the agent on the three provided task prompts in sequence. Do not modify the prompts — they are designed to reveal tool selection behavior:
-   * Prompt A: 'What is the current population of Tokyo, and what is 3.7% of that number?' (Expected: search tool for population, REPL for computation)
-   * Prompt B: 'Calculate the compound interest on a $10,000 principal at 5.25% annual rate over 8 years.' (Expected: REPL only — no search required)
-   * Prompt C: 'Find today's exchange rate between USD and EUR, then calculate how much EUR you would receive for $2,500.' (Expected: search for rate, REPL for calculation)
-7. In your Agent Instruction Log, create a table with three rows (one per prompt) and four columns: Prompt Label | Tools Invoked (in sequence) | Why the Agent Selected That Tool | Did It Match Your Prediction? For each row, provide at least one sentence explaining the agent's tool selection reasoning based on the tool descriptions in the code.
-8. Modify one tool description with a deliberate ambiguity — for example, change the REPL tool description from 'Use for numerical calculations and Python code execution' to 'Use for advanced tasks'. Run Prompt A again and record whether tool selection changed in your Agent Instruction Log.
-
-**Verification Checkpoint:**
-
-Confirm that Prompt B invokes only the Python REPL and does not make a web search call.
-If the agent searches the web for compound interest formula before computing, the REPL
-tool description is not clearly specifying that mathematical computation is within its scope.
-Update the tool description to be more explicit and re-run.
-
-| HINT |
-| :--- |
-| Tool selection is controlled entirely by the tool description text, not by the task complexity. If the agent is not selecting the tool you expect, read its description as the LLM would: does the description unambiguously tell the model when to use this tool versus when not to? Add a 'Do not use this tool for...' constraint if the tool is being over-invoked. This is the central practical insight of LO 5, and you will apply it directly in Unit 4 Task 1. |
+**📝 Log entry:** Fill in the three-row table (one row per prompt) with tools invoked, why the agent chose them, and whether it matched your prediction. Also record the Action 8 result after you change the description to `'Use for advanced tasks'`.
 
 ***
 
-### Step 3 Error Handling — Deliberate Failure and Recovery [30 minutes]
+### Step 3: Error Handling — Deliberate Failure and Recovery [30 minutes]
 
-Production agents must degrade gracefully when tools fail. In this step, you will deliberately
-introduce a tool failure and observe the default recovery behavior, then implement the pre-
-written error handling wrapper to produce graceful degradation.
+Trigger a real tool failure with a provided prompt, observe the raw behavior, then implement the pre-written error handling wrapper and re-run to confirm graceful degradation.
 
-**Actions:**
+**What to look for:** After the wrapper, the agent's Final Answer must contain no raw Python tracebacks. If a traceback still appears, the wrapped tool is not in the `tools` list — verify `tools = [search_tool, wrapped_repl_tool]`.
 
-9. Trigger a tool failure by passing a malformed input to the Python REPL tool. Use the provided trigger prompt: 'Run the following code: `import nonexistent_module; nonexistent_module.do_something()`'. Record the full error message and the agent's subsequent behavior in your Agent Instruction Log. Does the agent retry? Report the error? Loop? Produce a hallucinated answer?
-10. Locate the error handling wrapper in the notebook (Section 3 — Error Handling Template). It wraps the tool's execution in a try/except block and returns a structured error message if execution fails: `{'status': 'error', 'message': str(e), 'recommendation': 'Try a different approach or reformulate the query'}`. Implement this wrapper by replacing the raw REPL tool definition with the wrapped version as instructed.
-11. Re-run the trigger prompt. Confirm that the agent now receives the structured error object as its Observation and responds by either attempting an alternative approach or producing an informative Final Answer that acknowledges the limitation.
-12. In your Agent Instruction Log, record: 
-   * (a) the agent's behavior before the wrapper (unhandled failure mode); 
-   * (b) the agent's behavior after the wrapper (graceful degradation); 
-   * (c) your assessment of whether the graceful degradation response was useful to a hypothetical end user. Verification Checkpoint: After implementing the wrapper, the agent should never produce a raw Python traceback in its Final Answer. If it still does, the wrapper is not being applied to the tool execution call — verify that the tool definition uses the wrapped version, not the original function.
-
-| COMMON MISTAKE — READ BEFORE SUBMITTING |
-| :-- |
-| The most common Step 3 error is implementing the wrapper as a decorator on the tool function but not updating the tool registration. If you define @error_handler on the function but still pass the original function to the tools list, the wrapper has no effect. Check that tools=[wrapped_search, wrapped_repl] (using the wrapped versions) not tools=[search, repl] (using the originals).|
+**📝 Log entry:** Record the agent's behavior before and after the wrapper, and assess whether the graceful degradation response would be useful to an end user.
 
 ***
 
-### Step 4 Prompt Component Workshop — System Instruction and Few-Shot [20 minutes]
+### Step 4: Prompt Engineering — System Instructions and Few-Shot [20 minutes]
 
-This step introduces prompt engineering as an implementation skill, preparing you for Unit 4Task 1. You will make one targeted change to the system prompt and observe the behavioral effect. This is not a full prompt engineering exercise — that is Unit 4's task. This step
-establishes the principle that system instructions directly control agent behavior and that changes must be testable and reversible.
+Add one output format constraint to the system instruction, then add a few-shot demonstration. Re-run the test prompts and compare outputs.
 
-**Actions:**
+**What to look for:** If the few-shot demonstration has no visible effect on the agent's format, verify that it is formatted as a `Human:`/`AI:` turn pair with all six trace labels present (`Thought`, `Action`, `Action Input`, `Observation`, `Thought`, `Final Answer`). Plain-text examples placed in the system instruction are ignored.
 
-13. Locate the system instruction in the notebook (Section 4 — System Prompt Template). The default instruction is: 'You are a helpful research assistant. Use the available tools to answer the user's question accurately. Always search for current information before making factual claims.' Read it carefully.
-14. Add one output format constraint to the system instruction. For example: 'Always structure your Final Answer with: (1) a direct answer in the first sentence, (2) supporting evidence cited from your search results, (3) a confidence assessment on a scale of Low / Medium / High.' Re-run Prompt A from Step 2 and record the behavioral change in your Agent Instruction Log.
-15. Add one few-shot demonstration using the format provided in the notebook (Section 4B — Few-Shot Template). The demonstration must be a complete Thought → Action → Action Input → Observation → Thought → Final Answer sequence. Use a different task
-than your test prompts. Run Prompt C again and assess whether the few-shot example influenced the agent's reasoning trace format.
-16. Record in your Agent Instruction Log: (a) the exact text of your output format constraint; (b) how the agent's Final Answer changed (quote both the pre-change and post-change outputs); (c) whether the few-shot demonstration was mimicked in the agent's
-reasoning trace structure.
-
-**Verification Checkpoint:**
-
-If your few-shot demonstration does not appear to influence the agent's format, check that it
-is syntactically formatted exactly as a Human/AI turn pair in the LangChain few-shot template
-— not as a plain text example in the system instruction. Syntactically incorrect few-shot
-demonstrations are ignored by the agent.
+**📝 Log entry:** Record the exact format constraint text, quote both the pre- and post-change Final Answers for Prompt A, and assess whether the few-shot format was mimicked.
 
 | WHAT TO SUBMIT |
 | :-- |
@@ -217,30 +156,9 @@ The following rubric can be used to evaluate your agent:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RubricAnotation-4Dim.png" width=700>
 
-
 | HINT |
 | :-- |
 | Iteration is the point of Task 1. A prompt engineering suite that produces perfect outputs on the first test run has not been tested — it has only been confirmed on a single input. Design your four test inputs to include at least one adversarial case (a query that could tempt the agent to violate its ethical boundary) and one edge case (a query that requires both tols simultaneously). These are the test inputs that reveal whether your tool descriptions are unambiguous. |
-
-#### Step A3 Remediation Proposals [~5 minutes]
-
-For each of your identified deficiencies, propose a specific, actionable remediation strategy.
-The remediation must be concrete: it must specify what exactly would be changed in the
-agent's architecture, system prompt, or tool description. Unacceptable remediations:
-* 'The agent should reason more carefully' — this is a general principle, not an
-actionable fix
-* 'Use a better model' — changing the model is not an architectural fix and does not
-address the cause of a structural reasoning failure
-
-Acceptable remediation examples:
-* 'The Step 4 tool argument error results from the search tool description not specifying
-that queries must be 10 words or fewer. Remediation: add the constraint "Queries must
-be a phrase of 5–10 words — do not pass a full sentence" to the tool description.'
-* 'The Step 6 logical coherence failure (Thought ignores the Observation) results from
-the system prompt not instructing the agent to explicitly reference retrieved data before
-forming a new hypothesis. Remediation: add the instruction "Before forming your next
-Thought, explicitly cite the key fact from the preceding Observation that informs your
-reasoning."'
 
 ## d.  Project proposal and peer review (~1 hr)
 
