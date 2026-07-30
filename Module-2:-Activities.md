@@ -40,8 +40,6 @@ Follow the setup cells in the notebook. You will install dependencies, add your 
 
 **📝 Log entry:** Record the first Thought, which tool was invoked, what the Observation contained, and how many reasoning loops ran.
 
-***
-
 ### Step 2: Multi-Tool Extension — Adding a Python REPL [40 minutes]
 
 Extend the agent with a Python REPL tool by uncommenting the pre-written extension zone in the notebook. Then run three test prompts designed to reveal how tool selection works.
@@ -50,8 +48,6 @@ Extend the agent with a Python REPL tool by uncommenting the pre-written extensi
 
 **📝 Log entry:** Fill in the three-row table (one row per prompt) with tools invoked, why the agent chose them, and whether it matched your prediction. Also record the Action 8 result after you change the description to `'Use for advanced tasks'`.
 
-***
-
 ### Step 3: Error Handling — Deliberate Failure and Recovery [30 minutes]
 
 Trigger a real tool failure with a provided prompt, observe the raw behavior, then implement the pre-written error handling wrapper and re-run to confirm graceful degradation.
@@ -59,8 +55,6 @@ Trigger a real tool failure with a provided prompt, observe the raw behavior, th
 **What to look for:** After the wrapper, the agent's Final Answer must contain no raw Python tracebacks. If a traceback still appears, the wrapped tool is not in the `tools` list — verify `tools = [search_tool, wrapped_repl_tool]`.
 
 **📝 Log entry:** Record the agent's behavior before and after the wrapper, and assess whether the graceful degradation response would be useful to an end user.
-
-***
 
 ### Step 4: Prompt Engineering — System Instructions and Few-Shot [20 minutes]
 
@@ -74,7 +68,6 @@ Add one output format constraint to the system instruction, then add a few-shot 
 | :-- |
 | **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Lab_[YourName].ipynb`.|
 
-***
 
 ## c. Hands-On Project (~2 hours)
 
@@ -87,7 +80,7 @@ Examples: a legal document review assistant, a scientific literature summarizer,
 analysis agent, a customer support routing agent. Do not choose a domain so narrow that you
 can only construct one test prompt.
 
-#### Task 2: System-Level Instruction Design [~20 minutes]
+### Task 2: System-Level Instruction Design [~20 minutes]
 
 Write a system instruction of minimum 150 words that specifies:
 
@@ -104,7 +97,7 @@ grounded in potential harm to users (e.g., 'Never recommend specific financial p
 Record the full text of your system instruction in your Agent Instruction Log under 'Unit 4 —
 Task 1 — System Instruction v1'.
 
-#### Task 3: Tool Description Engineering [~15 minutes]
+### Task 3: Tool Description Engineering [~15 minutes]
 
 Write tool descriptions for at least two tools appropriate to your chosen domain. Each description must be semantically unambiguous and must specify:
 * Purpose: one sentence stating what the tool does and in what context to use it
@@ -119,7 +112,7 @@ is critical for correct multi-tool selection)
 Record both tool descriptions in your Agent Instruction Log under 'Unit 4 — Task 1 — Tool
 Descriptions v1'.
 
-#### Task 4: Few-Shot Demonstration and Iterative Testing [~25 minutes]
+### Task 4: Few-Shot Demonstration and Iterative Testing [~25 minutes]
 
 Write one complete few-shot demonstration: a Thought → Action → Action Input →
 Observation → Thought → Final Answer sequence that illustrates the reasoning pattern you
