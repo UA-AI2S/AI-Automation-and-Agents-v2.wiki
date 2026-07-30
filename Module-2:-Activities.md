@@ -16,18 +16,13 @@ information: return to the relevant reading before proceeding to the quiz.
 | :-- |
 | Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain AgentExecutor documentation and re-watch Video 1.
 
-## b. Guided Lab Exercise 
+## b. Guided Lab Exercise (~2 hrs)
 
-**Duration:** 2.0 hours | **Learning Objectives:** LO 4 (primary), LO 5 (introductory)
-
-**Unit 3: Building Your First Multi-Tool ReAct Agent**
-
-This unit is the module's first implementation experience. You will build a working multi-tool
+In this lab, you will build a working multi-tool
 LangChain ReAct agent, starting from a pre-annotated Google Colab starter notebook and
 progressively extending it across four structured steps.
 
-This is a scaffolded lab — all configuration
-code is pre-written, and you extend it at defined points. Do not modify the pre-written code outside
+Do not modify the pre-written code outside
 the designated extension zones: the scaffolding is designed to isolate the learning objective of
 each step, and modifying it will obscure which design decision produced which behavioral
 outcome.
@@ -38,9 +33,7 @@ outcome.
 
 👁️‍🗨️ ⚠️ [ Missing colab notebook ]
 
-***
-
-### Step 1 Environment Setup and Baseline Agent Inspection [30 minutes]
+### Step 1: Setup your environment and run an agent [30 minutes]
 
 Open the Unit 3 Colab notebook. Read all pre-written cells and their annotation comments
 before running any cell. Running code you do not understand will prevent you from diagnosing
@@ -229,68 +222,6 @@ after this test, and why?
 
 ### TASK 3 — Architectural Specification Brief: Draft Initiation [~35 minutes - LO 9 initiation]
 
-Begin the module's summative capstone document using the Architectural Specification Brief
-Outline Template provided in the LMS. This draft is not the final submission — it will be refined
-after peer review in Unit 6. The purpose of this draft is to commit your initial design thinking to
-writing so that peer reviewers have substantive content to engage with. A brief outline that says
-'I will analyze this later' has no value for peer review and will receive no peer feedback.
-
-#### Step 3a Brief Outline Completion [~35 minutes]
-
-Complete the four-section outline template in the LMS. Each section requires specific,
-justified content:
-
-**Section 1 — Target Domain Agent Application**
-
-* State the specific application (not just the domain). Not: 'a legal assistant'. Yes: 'an
-agent that reviews employment contracts for non-compete clause enforceability under
-California law'.
-* Identify the intended user and use context: who will interact with this agent, in what
-professional setting, and with what prior AI literacy level?
-
-**Section 2 — Reasoning Architecture Selection with Preliminary Justification**
-
-* Specify one of the four Module 2 paradigms (CoT, ReAct, ToT, LATS). Do not say 'I
-haven't decided' — commit to a choice with a preliminary justification, even if you
-expect to revise it after peer feedback.
-* Provide a two-sentence justification that references at least one assigned reading.
-Example: 'I selected ReAct because the task requires retrieval of real-time contract
-precedents from legal databases, which requires tool invocation at each reasoning
-step. As Yao et al. (2022) demonstrate, ReAct outperforms CoT on tasks requiring
-external information lookup because...'
-
-**Section 3 — Proposed Tool Set**
-
-* List at minimum two tools with one-sentence descriptions each. Include: the tool name,
-what external system it connects to, and the type of input it accepts.
-* Identify one tool whose description you anticipate needing to iterate on — based on
-your Task 1 experience — and explain why.
-
-**Section 4 — Primary Architectural Trade-Off**
-
-* Identify the single most significant trade-off you are accepting with your design choices.
-A trade-off involves two competing properties — not just a limitation. Example: 'By
-selecting ReAct over ToT, I prioritize lower token cost and faster inference time,
-accepting a lower ceiling on reasoning depth for multi-hypothesis tasks. This is
-appropriate given the intended deployment in a high-volume commercial context where
-inference cost is a primary constraint.'
-
-| HINT |
-| :-- |
-| The most common Task 3 error is describing what the agent will do rather than why the architecture is appropriate for it. 'The agent will retrieve legal documents and analyze them for compliance issues' describes a capability. 'ReAct is more appropriate than CoT for this agent because compliance analysis requires iterative retrieval — each retrieved document may reveal a new clause requiring a subsequent targeted search — which CoT cannot support because it has no mechanism for tool invocation' describes an architectural justification. The rubric rewards the latter. |
-
-| WHAT TO SUBMIT |
-| :-- |
-| **Prompt Template Document**: a markdown or PDF file containing your final system instruction (all versions with change notes), tool descriptions (all versions with change notes), and the few-shot demonstration. Filename: `Module2_Unit4_PromptSuite_[YourName].md`. Submit as part of Module Portfolio. |
-| **LangGraph Workflow Notebook**: the `.ipynb` file with all completed cells executed and output visible. Include two screenshots showing divergent execution paths through the conditional edge. Filename: `Module2_Unit4_LangGraph_[YourName].ipynb`. Submit as part of Module Portfolio. |
-| **Architectural Specification Brief Outline**: the completed four-section outline using the LMS template. Submitted directly in the LMS assignment portal (separate from the Portfolio zip). This draft is submitted to the peer review pool for Unit 6. |
-| **Agent Instruction Log update**: Unit 4 sections (Task 1a–1c, Task 2 design decisions, Task 2c reflection) must be complete before submitting. These are part of the Portfolio. |
-
-
-***
-
-
-
 #### Rubric Annotation — Four Dimensions [~20 minutes]
 
 Using the Annotated Trace Worksheet template on your notebook
@@ -333,24 +264,57 @@ reasoning."'
 
 ## d.  Project proposal and peer review (~1 hr)
 
-
 ### Part 1: Discussion Post with Project Proposal
 
-**Discussion Prompt**
+Your discussion post will be a Project Proposal Outline for your capstone project.  It should contain the following sections.
 
-| Post an initial response of 150–200 words addressing the following question: **'Based on your Unit 4 implementation experience and the Unit 5 benchmark data, under what conditions — defined in terms of specific task characteristics, not general preferences — would you select ReAct over Tree of Thoughts? Identify one condition where you would make the opposite choice, and explain the architectural reasoning for each decision.'**<br> |
-| Your initial post must: (1) state your position in the first sentence; (2) reference at least one specific result from the Unit 5 benchmark data to support your claim; (3) identify the specific task characteristic (not the domain) that drives your recommendation; (4) acknowledge onecase where your recommendation would reverse, and explain why. |
+**Section 1 — Target Domain Agent Application**
 
-**Response Requirements**
+* State the specific application (not just the domain). Not: 'a legal assistant'. Yes: 'an
+agent that reviews employment contracts for non-compete clause enforceability under
+California law'.
+* Identify the intended user and use context: who will interact with this agent, in what
+professional setting, and with what prior AI literacy level?
+
+**Section 2 — Reasoning Architecture Selection with Preliminary Justification**
+
+* Specify one of the four Module 2 paradigms (CoT, ReAct, ToT, LATS). Do not say 'I
+haven't decided' — commit to a choice with a preliminary justification, even if you
+expect to revise it after peer feedback.
+* Provide a two-sentence justification that references at least one assigned reading.
+Example: 'I selected ReAct because the task requires retrieval of real-time contract
+precedents from legal databases, which requires tool invocation at each reasoning
+step. As Yao et al. (2022) demonstrate, ReAct outperforms CoT on tasks requiring
+external information lookup because...'
+
+**Section 3 — Proposed Tool Set**
+
+* List at minimum two tools with one-sentence descriptions each. Include: the tool name,
+what external system it connects to, and the type of input it accepts.
+* Identify one tool whose description you anticipate needing to iterate on — based on
+your Task 1 experience — and explain why.
+
+**Section 4 — Primary Architectural Trade-Off**
+
+* Identify the single most significant trade-off you are accepting with your design choices.
+A trade-off involves two competing properties — not just a limitation. Example: 'By
+selecting ReAct over ToT, I prioritize lower token cost and faster inference time,
+accepting a lower ceiling on reasoning depth for multi-hypothesis tasks. This is
+appropriate given the intended deployment in a high-volume commercial context where
+inference cost is a primary constraint.'
+
+| HINT |
+| :-- |
+| The most common Task 3 error is describing what the agent will do rather than why the architecture is appropriate for it. 'The agent will retrieve legal documents and analyze them for compliance issues' describes a capability. 'ReAct is more appropriate than CoT for this agent because compliance analysis requires iterative retrieval — each retrieved document may reveal a new clause requiring a subsequent targeted search — which CoT cannot support because it has no mechanism for tool invocation' describes an architectural justification. The rubric rewards the latter. |
+
+### Part 2: Give feedback to two classmates on their proposal
 
 👁️‍🗨️ (Write language about providing thoughtful feedback to two peers on their proposals)
 
-
 | WHAT TO SUBMIT |
 | :-- |
-| **Discussion Initial Post**: submitted in LMS Peer Discussion thread (Unit 6). 150–200 words. Due before the reply deadline. |
+| **Discussion Initial Post**: submitted in LMS Peer Discussion thread. 150–200 words. Due before the reply deadline. |
 | **Two Peer Replies**: each ≥100 words, substantive engagement as specified above. Due by the module deadline. |
-| **Add to Github Repo**: `Module2_Unit3_Lab_[YourName].ipynb`, `Module2_Unit4_LangGraph_[YourName].ipynb`.
 
 ***
 
