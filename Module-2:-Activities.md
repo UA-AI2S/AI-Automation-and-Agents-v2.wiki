@@ -2,7 +2,7 @@
 
 ## a. Self-Check Prompts [~15 min]
 
-Before moving to Unit 2, write brief answers to the three prompts below in a personal notes
+Write brief answers to the three prompts below in a personal notes
 document or on paper. These are not submitted and will not be graded. Their purpose is to
 force active retrieval from memory — the single most effective study strategy for long-term
 retention. If you cannot answer a prompt without re-reading, that is important diagnostic
