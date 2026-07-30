@@ -18,24 +18,21 @@ information: return to the relevant reading before proceeding to the quiz.
 
 ## b. Guided Lab Exercise (~2 hrs)
 
+| PLATFORM SETUP — READ BEFORE STARTING |
+| :-- |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). 
+
 In this lab, you will build a working multi-tool
-LangChain ReAct agent, starting from a pre-annotated Google Colab starter notebook and
-progressively extending it across four structured steps.
+LangChain ReAct agent from the provided skeleton code.
 
 Do not modify the pre-written code outside
 the designated extension zones: the scaffolding is designed to isolate the learning objective of
 each step, and modifying it will obscure which design decision produced which behavioral
 outcome.
 
-| PLATFORM SETUP — READ BEFORE STARTING |
-| :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). 
+### Step 1: Set up your environment and run an agent [30 minutes]
 
 **Open the lab notebook:** [Module-2-Guided-Lab-Notebook.ipynb](Module-2-Guided-Lab-Notebook.ipynb)
-
-The notebook contains all instructions, code, self-checks, and log entry prompts for each step. Complete each step in order.
-
-### Step 1: Set up your environment and run an agent [30 minutes]
 
 Follow the setup cells in the notebook. You will install dependencies, add your API key (or configure Ollama), and run a pre-built single-tool web-search agent.
 
