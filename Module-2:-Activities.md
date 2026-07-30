@@ -72,25 +72,13 @@ Add one output format constraint to the system instruction, then add a few-shot 
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Unit3_Lab_[YourName].ipynb`.|
+| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Lab_[YourName].ipynb`.|
 
 ***
 
-## Unit 4: Hands-On Project 
+## c. Hands-On Project (~2 hours)
 
-**Duration:** 2.5 hours | **Learning Objectives:** LO 5 (complete), LO 6, LO 9 (draft initiation)
-
-**Unit 4: Open-Design Implementation — Prompt Engineering, LangGraph, and Design Brief**
-
-Unit 4 is the module's experiential core. Unlike Unit 3 — where all design decisions were specified
-by the lab task sheet — Unit 4 requires you to make real architectural choices with observable
-consequences. You will produce three distinct artifacts across three tasks, and the quality of your
-artifacts will be determined by the quality of your design decisions, not the volume of your code.
-Begin with Task 1. Do not skip to Task 3 to work on the design brief before completing Tasks 1
-and 2 — the brief's content depends on empirical insights you will only discover through Tasks 1
-and 2.
-
-### Task 1 — Complete Prompt Engineering Suite (~60 min | LO 5)
+### Task 1: Complete Prompt Engineering Suite (~60 min | LO 5)
 
 Design and iteratively test a complete prompt engineering suite for an agent task of your own
 choosing. The domain is yours to select — choose a task you find genuinely interesting, because
@@ -99,7 +87,7 @@ Examples: a legal document review assistant, a scientific literature summarizer,
 analysis agent, a customer support routing agent. Do not choose a domain so narrow that you
 can only construct one test prompt.
 
-#### Step 1a System-Level Instruction Design [~20 minutes]
+#### Task 2: System-Level Instruction Design [~20 minutes]
 
 Write a system instruction of minimum 150 words that specifies:
 
@@ -116,7 +104,7 @@ grounded in potential harm to users (e.g., 'Never recommend specific financial p
 Record the full text of your system instruction in your Agent Instruction Log under 'Unit 4 —
 Task 1 — System Instruction v1'.
 
-#### Step 1b Tool Description Engineering [~15 minutes]
+#### Task 3: Tool Description Engineering [~15 minutes]
 
 Write tool descriptions for at least two tools appropriate to your chosen domain. Each description must be semantically unambiguous and must specify:
 * Purpose: one sentence stating what the tool does and in what context to use it
@@ -131,7 +119,7 @@ is critical for correct multi-tool selection)
 Record both tool descriptions in your Agent Instruction Log under 'Unit 4 — Task 1 — Tool
 Descriptions v1'.
 
-#### Step 1c Few-Shot Demonstration and Iterative Testing [~25 minutes]
+#### Task 4: Few-Shot Demonstration and Iterative Testing [~25 minutes]
 
 Write one complete few-shot demonstration: a Thought → Action → Action Input →
 Observation → Thought → Final Answer sequence that illustrates the reasoning pattern you
