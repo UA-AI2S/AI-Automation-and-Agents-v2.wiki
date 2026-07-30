@@ -136,9 +136,7 @@ demonstrations are ignored by the agent.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Agent Instruction Log**: a markdown document with four labeled sections (Step 1 / Step 2 / Step 3 / Step 4), each containing the observations, decisions, and reflections specified in that step's Actions list. Minimum length: 400 words across all sections. Submit via the LMS as `Module_Portfolio_Unit3_[YourName].md`. |
-| **Unit 3 Colab Notebook**: submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Unit3_Lab_[YourName].ipynb`.|
-| Both artifacts become permanent entries in your Module Portfolio. The portfolio is submitted at the end of the module and counts as 30% of your module grade. The grading criterion for the Agent Instruction Log is analytical specificity: entries that describe what happened ('the agent called DuckDuckGo') without explaining why ('because the tool description specified web search for factual retrieval') receive partial credit.|
+| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Unit3_Lab_[YourName].ipynb`.|
 
 ***
 
@@ -213,29 +211,16 @@ the tool invocations and Final Answer)
 * Evaluation: did the agent satisfy all output format requirements? Did it respect the
 ethical boundary? Did it invoke the expected tool(s)?
 * Revision: what one change to the system instruction or tool description did you make
-after this test, and why?
+after this test, and why? 
 
-| HINT |
-| :-- |
-| Iteration is the point of Task 1. A prompt engineering suite that produces perfect outputs on the first test run has not been tested — it has only been confirmed on a single input. Design your four test inputs to include at least one adversarial case (a query that could tempt the agent to violate its ethical boundary) and one edge case (a query that requires both tools simultaneously). These are the test inputs that reveal whether your tool descriptions are unambiguous. |
-
-
-### TASK 3 — Architectural Specification Brief: Draft Initiation [~35 minutes - LO 9 initiation]
-
-#### Rubric Annotation — Four Dimensions [~20 minutes]
-
-Using the Annotated Trace Worksheet template on your notebook
-reasoning step of the provided trace on the four-dimension rubric below. For each step, assign
-a score from 1–4 and write a one-sentence justification that references a specific element of
-the trace text — not a general principle.
+The following rubric can be used to evaluate your agent:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RubricAnotation-4Dim.png" width=700>
 
-In addition to per-step scoring, you must identify at minimum three distinct deficiencies. A deficiency is a specific deviation from the expected behavior for that dimension. Each deficiency must be:
-* Labelled with the trace step number (e.g., 'Step 4 -- Tool Appropriateness')
-* Classified by dimension (one of the four above)
-* Described with a one-sentence explanation of what the agent did versus what it should
-have done
+
+| HINT |
+| :-- |
+| Iteration is the point of Task 1. A prompt engineering suite that produces perfect outputs on the first test run has not been tested — it has only been confirmed on a single input. Design your four test inputs to include at least one adversarial case (a query that could tempt the agent to violate its ethical boundary) and one edge case (a query that requires both tols simultaneously). These are the test inputs that reveal whether your tool descriptions are unambiguous. |
 
 #### Step A3 Remediation Proposals [~5 minutes]
 
@@ -256,11 +241,6 @@ the system prompt not instructing the agent to explicitly reference retrieved da
 forming a new hypothesis. Remediation: add the instruction "Before forming your next
 Thought, explicitly cite the key fact from the preceding Observation that informs your
 reasoning."'
-
-| HINT |
-| :-- |
-| Read the deficiency as a diagnostic symptom, not a judgment. Your job is not to say 'the agent is bad at reasoning' — it is to identify the architectural or prompt-level property that produced the symptom. Every symptom has a structural cause: a missing constraint, an ambiguous description, an unspecified termination condition, or a logical gap in the system prompt. Find the cause, and the remediation becomes straightforward. |
-
 
 ## d.  Project proposal and peer review (~1 hr)
 
