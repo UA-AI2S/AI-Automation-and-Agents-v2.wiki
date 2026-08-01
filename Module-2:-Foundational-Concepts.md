@@ -99,7 +99,7 @@ architectural selection in professional practice:
 **Reading 1 — Chain of Thought Prompting [~ 10 min]**
 * Wei, J. et al. (2022). [Chain-of-thought prompting elicits reasoning in large language
 models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). NeurIPS 2022. 
-  * Read: Abstract + Section 3 (Chain-of-Thought Prompting). You may skim Section 4 (Experimental Setup) but are not required to read it in full.
+  * Read: Abstract + Section 2 (Chain-of-Thought Prompting) and Figure 1. You may skim Section 4 (Experimental Setup) but are not required to read it in full.
   * Extract: What is a reasoning trace in the CoT sense? What does CoT add to
 standard few-shot prompting? What task class shows the largest CoT benefit, and
 why?
