@@ -32,7 +32,7 @@ outcome.
 
 ### Step 1: Set up your environment and run an agent [30 minutes]
 
-**Open the lab notebook:** [Module-2-Guided-Lab-Notebook.ipynb](Module-2-Guided-Lab-Notebook.ipynb)
+**Open the lab notebook:** [Module-2-Guided-Lab-Notebook.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module-2-Guided-Lab-Notebook.ipynb)
 
 Follow the setup cells in the notebook. You will install dependencies, add your API key (or configure Ollama), and run a pre-built single-tool web-search agent.
 
