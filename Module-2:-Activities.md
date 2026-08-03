@@ -4,9 +4,7 @@
 
 Write brief answers to the three prompts below in a personal notes
 document or on paper. These are not submitted and will not be graded. Their purpose is to
-force active retrieval from memory — the single most effective study strategy for long-term
-retention. If you cannot answer a prompt without re-reading, that is important diagnostic
-information: return to the relevant reading before proceeding to the quiz.
+force active retrieval from memory. If you cannot answer a prompt, return to the relevant reading before proceeding.
 
 1. In your own words, explain the key structural difference between Chain-of-Thought and ReAct. What specific capability does ReAct add, and what is the computational cost of that addition?
 2. Sketch a diagram showing the information flow through a tool-calling agent during a single reasoning episode. Your diagram must include: (a) the LLM backbone, (b) the tool registry, (c) the action executor, (d) the memory module, and (e) the direction and content of information passing between each pair of components.
