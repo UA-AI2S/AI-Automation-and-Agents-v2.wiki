@@ -247,13 +247,6 @@ independently configurable and independently contributes to agent reliability.
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
 * LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) `system_prompt` parameter design.
 
-**Reading 7 — Prompt Engineering Survey [~10 min]**
-
-* Liu, P. et al. (2023). [Pre-train, prompt, and predict: A systematic survey of prompting
-methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/3560815). ACM Computing Surveys, 55(9), 1–35.
-   * Read: Section 3 (A Formal Description of Prompting) and Section 4 (Prompt Engineering). Focus on the four-component prompt architecture (instruction, context, input indicator, output indicator) and how each component influences model behavior.
-   * Extract: How does Liu et al.'s four-component taxonomy map to the `system_prompt`, tool descriptions, few-shot examples, and `response_format` parameters of `create_agent`? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
-
 ### iii. Chapter 4 Quiz
 
 

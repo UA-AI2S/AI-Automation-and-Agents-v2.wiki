@@ -158,13 +158,6 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 - C) Role definition, chain-of-thought exemplars, context window configuration, and retrieval pipeline design
 - D) Instruction fine-tuning, preference alignment, tool registry construction, and memory module design
 
-**Q2.** Liu et al.'s (2023) four-component prompt taxonomy — instruction, context, input indicator, output indicator — maps most directly onto which set of `create_agent` parameters?
-
-- A) `model`, `tools`, `middleware`, and `checkpointer`
-- B) `system_prompt`, tool descriptions, few-shot demonstrations, and `response_format`
-- C) `state_schema`, `context_schema`, `interrupt_before`, and `interrupt_after`
-- D) `name`, `debug`, `cache`, and `store`
-
 **Q3.** A developer adds the instruction "Always cite your sources" to the system prompt to address citation omissions. Three weeks later, citation behavior degrades when queries are phrased as imperatives. A second instruction is added. Over time, the agent begins exhibiting unpredictable behavior as the instructions interact. This scenario illustrates which anti-pattern described in Chapter 4?
 
 - A) Treating behavioral control as an architectural concern rather than as a patch applied after deployment
@@ -190,7 +183,6 @@ Five quizzes of five questions each, one per chapter. Questions are multiple-cho
 | Question | Answer | Rationale |
 | :-- | :-- | :-- |
 | Q1 | B | Chapter 4 explicitly enumerates system instructions, tool descriptions, few-shot CoT scaffolds, and output format constraints as the four independently configurable dimensions. |
-| Q2 | B | Liu et al.'s instruction → `system_prompt`; context → tool descriptions; input indicator → few-shot demonstrations; output indicator → `response_format`. This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop. |
 | Q3 | B | Chapter 4 explicitly warns against treating behavioral problems as prompting problems that are fixed by appending sentences — this accumulates fragile, unpredictably interacting constraints. |
 | Q4 | C | Chapter 4 states that plain-text examples placed in the system instruction are ignored. The demonstration must be formatted as a `Human:`/`AI:` turn pair with all six trace labels to influence output format. |
 | Q5 | B | Chapter 4 defines the professional approach as: define boundaries at design time, test systematically, and instrument in production — behavioral control as architecture, not as a post-hoc patch. |
