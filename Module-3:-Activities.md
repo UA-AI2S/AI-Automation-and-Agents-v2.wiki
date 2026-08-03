@@ -2,135 +2,8 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
 
-***
 
-This Activity Guide is your primary navigational document for Module 3. It describes - in step-by-step terms -
-every reading, implementation task, experiment, and submission you are expected to complete across the six units.
-Module 3 addresses the most consequential architectural gap exposed in Module 2: agents that reason powerfully
-but forget everything and know only what was encoded in their training data. Retrieval-Augmented Generation
-(RAG) and conversational memory architectures resolve this gap - and this module equips you to design, build,
-evaluate, and specify production-ready versions of both.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module3_Units_Plan.png" width=700>
-
-(*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Summative assessments: RAGAS
-Interpretation Worksheet (Unit 5, 25%), RAG Failure Diagnosis Report (Unit 5, 20%), Memory Architecture
-Specification Brief (Unit 6 final, 30%).
-
-| Grade Weight Summary |
-| :-- |
-| RAGAS Interpretation Worksheet (Unit 5, Part A), 25% of module grade -- summative |
-| RAG Failure Diagnosis Report (Unit 5, Part B), 20% of module grade -- summative |
-| Memory Architecture Specification Brief (Unit 6), 30% of module grade -- summative |
-| Module Portafolio: Experiment Log + Token Report + Brief Outline (Unit 4), Portfolio grade -- required artifact collection |
-| Concept Quiz (Unit 2), Formative only -- 80% threshold gates Uni 3 access |
-| Colab Notebook + Memory Comparison Table (Unit 3),  Formative  -- required to unlock Uni 4 |
-
-| INSTRUCTOR NOTE |
-| :-- |
-| Module 3's primary summative artifact - the Memory Architecture Specification Brief - mirrors the professional deliverable a machine learning engineer would produce when proposing a RAG-enhanced agent to an organizational stakeholder. Every unit builds toward this brief: readings provide the conceptual vocabulary, labs provide implementation evidence, experiments provide optimization data, and the RAGAS evaluation provides the quality metrics you will cite in your evaluation protocol. Follow the units in sequence; each unit produces artifacts referenced directly in the next.|
-
-***
-
-
-## Unit 1: Reading + Video Content
-
-**Duration:** 1.5 hours | **Learning Objectives:** LO 3.1, LO 3.2, LO 3.3
-
-**Unit 1: Conceptual Foundations - Parametric Memory, RAG, and Conversational Memory**
-
-Module 2 exposed a structural limitation of stateless agent architectures: agents that reason through Chain-of-
-Thought, ReAct, or LangGraph workflows still know only what was encoded in their training data at the time of
-model training, and they forget every prior interaction the moment a context window closes. Unit 1 addresses this
-limitation directly. Before building a single line of pipeline code, you must develop accurate mental representations
-of three distinct concepts: parametric vs. non-parametric memory, the six-stage RAG pipeline, and the four
-LangChain conversational memory types. Confusing any of these in Unit 3 produces systematically misconfigured
-implementations that generate plausible-looking but incorrect outputs.
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-### Step 1 Assigned Readings - Five Targeted Sources [~50 minutes]
-
-Read the designated sections only. Use the targeted extraction strategy: before opening each paper,
-write down the two questions you need it to answer, then read to answer those questions. Graduate-
-level reading is selective extraction, not comprehensive coverage.
-
-**Reading 1 - Lewis et al. (2020): The Original RAG Paper [~12 min]**
-* Lewis, P. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP
-tasks. NeurIPS 2020. 
-   * Read: Abstract + Sections 1–2 (introduction to RAG models)
-   * Extract: (1) What problem does RAG solve that a parametric-only LLM cannot? (2) What are thetwo distinct memory components in the RAG architecture (parametric memory = model weights; non-parametric memory = retrieval index)? (3) What is the formal definition of RAG as Lewis et al. describe it - a combination of what two types of component?
-
-**Reading 2 - Gao et al. (2023): RAG Survey [~15 min]**
-* Gao, Y. et al. (2023). Retrieval-augmented generation for large language models: A
-survey. arXiv:2312.10997. 
-   * Read: Sections 1–3 (Introduction, Background, and RAG Framework).
-   * Extract: (1) The six stages of the RAG pipeline as Gao et al. enumerate them. (2) The distinction between naive RAG, advanced RAG, and modular RAG - which does this module's lab implement? (3) The two main retrieval quality dimensions (context precision and context recall)
-and how each maps to a specific pipeline design decision.
-
-**Reading 3 - Bommasani et al. (2021): Foundation Models [~8 min]**
-* Bommasani, R. et al. (2021). On the opportunities and risks of foundation models.
-arXiv:2108.07258. 
-   * Read: Section 2.1 only - parametric vs. non-parametric knowledge in foundation models.
-   * Extract: The precise definition of parametric knowledge (encoded in model weights, fixed at training time) vs. non-parametric knowledge (stored externally, retrievable at inference time, updatable without retraining). Write one concrete example from a domain you work in -
-healthcare, legal, finance, education - where non-parametric memory would be essential and parametric memory alone would be insufficient.
-
-**Reading 4 - LangChain Memory Conceptual Guide [~10 min]**
-* LangChain Documentation: Memory conceptual guide - ConversationBufferMemory,
-ConversationSummaryMemory, ConversationEntityMemory,
-VectorStoreRetrieverMemory. [python.langchain.com/docs/concepts/memory]
-   * Read the full Memory section of the LangChain Conceptual Guide. Focus on: (1) how each of the
-four memory types stores and retrieves context; (2) the token cost implications of each type
-across a multi-turn conversation; (3) the scenarios in which each type is optimal.
-   * Create a personal reference table while reading: four rows (one per memory type), three columns - storage mechanism, token cost profile, optimal deployment scenario. This table is the primary
-study aid for the Unit 2 quiz's memory comparison questions.
-
-**Reading 5 - Es et al. (2023): RAGAS Framework [~5 min]**
-* Es, S. et al. (2023). RAGAS: Automated evaluation of retrieval augmented generation.
-arXiv:2309.15217. 
-   * Read: Abstract + Sections 1–2. This is a preview read - you will apply RAGAS in detail in Unit 5.
-Your goal here is to understand what the four RAGAS metrics (faithfulness, answer relevance,
-context precision, context recall) measure and why automated evaluation of RAG systems is non-
-trivial.
-   * Extract: What does each of the four RAGAS metrics measure, in one sentence each? Which
-metric captures the failure mode of an LLM generating a plausible answer that contradicts the
-retrieved source documents?
-
-| HINT |
-| :-- |
-| The single most important conceptual distinction in Module 3 is parametric vs. non-parametric memory. Every subsequent concept - RAG pipeline stages, memory types, chunking strategies, RAGAS metrics - is a specific instantiation of this one distinction. If you can answer the question 'why is non-parametric memory necessary for a RAG agent supporting a weekly-updated policy document corpus?' in two precise sentences without referring to your notes, you have the foundational understanding required to make all subsequent implementation decisions correctly. |
-
-***
-
-### Step 2 Curated Video Content [~35 minutes]
-
-Watch both videos in sequence. Before pressing play on Video 1, download the RAG Pipeline Diagram
-template from the LMS - a blank six-stage diagram you will fill in as you watch. Completing the
-diagram during the video is the primary learning mechanism; watching without filling in the template
-produces substantially lower retention.
-
-**Video 1: "[What is Retrieval-Augmented Generation (RAG)?](https://www.youtube.com/watch?v=T-D1OfcDW1M)"** - IBM Technology (~6 min)
-   * Watch focus: RAG concept and how RAG is used with LLMs.
-
-**Video 2: "[RAG Explained For Beginners](https://www.youtube.com/watch?v=_HQ2H_0Ayy0)"** - KodeKloud (~10 min)
-   * Watch focus: The full RAG pipeline - document ingestion, text splitting, embedding generation,
-vector store indexing, semantic retrieval, and augmented generation - with the visual diagrams.
-Pause at each pipeline stage and fill in that stage's cell in your template before continuing.
-   * Diagram target: After Video 2, your template must show all six pipeline stages, the data format at
-the input and output of each stage (raw text → chunks → embeddings → index → retrieved
-chunks → augmented prompt → answer), and the name of the LangChain component
-responsible for each stage (PyPDFLoader, RecursiveCharacterTextSplitter, embedding model,
-Chroma, retriever, RetrievalQA chain).
-
-**Video 3: "[Memory in LangChain](https://www.youtube.com/watch?v=70lqvTFh_Yg)"** - Eden Marco (~20 min)
-   * Watch focus: Deepdive breakdown of all memory LangChain types with examples for easier digestion. 
-   * After Video 3, add the token cost data from the video demonstrations to your personal reference table from Reading 4. You should now have a complete four-row reference table populated from both the documentation and the video examples.
-
-
-### Step 3 Metacognitive Self-Check Prompts [~10 minutes (ungraded)]
+## a. Self-Check Prompts (~30 minutes)
 
 After completing all readings and videos, write brief answers to the three prompts below in a personal
 notes document. These are not submitted. Their purpose is to surface conceptual gaps before the Unit
@@ -164,85 +37,8 @@ cost, context fidelity, or entity tracking accuracy).
 | :-- |
 | Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If Prompt 2 (pipeline trace) reveals any stage you cannot name or describe, return to the RAG Pipeline Diagram template and verify it is complete. The Unit 2 quiz tests all six pipeline stages (LO 3.2), and questions about which stage affects context recall vs. context precision require stage-level precision, not general familiarity.|
 
-</details>
 
-***
-
-## Unit 2: Concept Quiz / Retrieval Check
-
-**Duration:** 0.5 hours | **Learning Objectives:** LO 3.1, LO 3.2, LO 3.3
-
-**Unit 2: Concept Mastery Quiz - RAG, Parametric Memory, and Memory Types**
-
-The Unit 2 Concept Mastery Quiz confirms that you have internalized the parametric/non-parametric distinction, the
-six-stage RAG pipeline model, and the four LangChain memory types before attempting hands-on pipeline
-construction in Unit 3. The quiz is open-book - you may refer to your notes, your personal memory type reference
-table, and your RAG Pipeline Diagram template - but is timed at 30 minutes to encourage genuine recall rather
-than passive lookup. This timed open-book format is grounded in retrieval practice research: Karpicke & Roediger
-(2008) demonstrate that active recall under mild time constraint produces stronger long-term retention than passive
-re-reading, even when the material is available for reference. The 80% passing threshold (12/15 correct) is required
-before Unit 3 access is unlocked; unlimited retakes are permitted with randomized question order.
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-**Quiz Specifications**
-
-* Format: 15 questions - 10 multiple choice, 5 short answer (1–2 sentences each), Open-book, 30-minute recommended window.
-* Topics: parametric vs. non-parametric memory distinction (LO 3.1), RAG pipeline stage
-identification and design consequences (LO 3.2), memory type comparison across four
-criteria (LO 3.3)
-* Passing threshold: 80% (12/15 correct); unlimited retakes with randomized question
-order
-* Feedback: detailed explanations provided immediately after each attempt, citing specific
-readings and documentation
-
-**Representative Sample Questions - Study Guide**
-
-Practice answering each sample from memory before reading the model answer. If you cannot answer a question
-without looking up the source, identify which reading addresses that concept and re-read that section before
-attempting the quiz.
-
-| Q1 [MC - LO 3.2]: |
-| :-- |
-| **Which stage of the RAG pipeline is responsible for converting raw text into numerical representations that capture semantic meaning? (A) Document ingestion; (B) Text splitting; (C) Embedding generation; (D) Augmented generation** |
-| *Answer: Correct: (C) Embedding generation. The embedding model converts text chunks into high-dimensional vectors where semantic similarity corresponds to geometric proximity. Option A (ingestion) loads raw documents. Option B (splitting) breaks documents into chunks. Option D (augmented generation) produces the final answer. Key reading: Gao et al. (2023), Section 3; Video 1.* |
-
-| Q2 [MC - LO 3.2]: |
-| :-- |
-| **In a RAG pipeline, which configuration change would most directly improve context recall - the proportion of relevant documents retrieved from the total relevant set? (A) Increasing chunk overlap; (B) Increasing the number of retrieved chunks (k); (C) Switching to a smaller embedding model; (D) Reducing the chunk size** |
-| *Answer: Correct: (B) Increasing k. Context recall measures how much of the relevant information in the corpus is included in the retrieved context. Retrieving more chunks (higher k) directly increases recall by widening the retrieval net. Options A and D affect context granularity; Option C degrades embedding quality. Key reading: Gao et al. (2023); Es et al. (2023).* |
-
-|Q3 [MC - LO 3.1]: |
-| :-- |
-| **An agent is deployed to answer questions about a company's internal policy documents, updated weekly. Why is non-parametric memory essential for this use case rather than relying on the LLM's parametric knowledge? (A) The LLM cannot read PDFs; (B) Parametric knowledge is frozen at training time and cannot reflect post-training document updates; (C) The LLM has no access to the internet; (D) Non-parametric memory is always more accurate** |
-| *Answer: Correct: (B). Parametric knowledge is encoded in model weights during training and cannot be updated without retraining. Weekly policy document updates require knowledge that postdates the model's training cutoff and must therefore reside in an updatable external retrieval index. Options A and C are implementation constraints, not architectural limitations. Option D is categorically false. Key reading: Lewis et al. (2020); Bommasani et al. (2021), Section 2.1.* |
-
-| Q4 [Short Answer - LO 3.3]: |
-| :-- |
-| **Name the LangChain memory type that is most token-efficient for very long conversation sessions and explain the trade-off it makes to achieve that efficiency.** |
-| *Answer: ConversationSummaryMemory achieves token efficiency by replacing the verbatim conversation history with a running summary generated by the LLM. The trade-off is context fidelity: entity-specific details and exact phrasing are lost when compressed into the summary, which can produce coreference errors in entity-dense conversations. Key reading: LangChain Memory Conceptual Guide; Video 3.* |
-
-
-| Q5 [Short Answer - LO 3.2 + 3.3]: |
-| :--- |
-| **A developer reports that their RAG system produces contextually accurate answers but frequently contradicts the source documents. Which RAGAS metric most directly measures this failure mode, and what pipeline component is most likely responsible?** |
-| *Answer: Faithfulness measures the degree to which generated answers are grounded in the retrieved context - a low faithfulness score indicates hallucination (the generator produces claims not supported by retrieved documents). The most likely responsible component is the generator prompt: if the system prompt does not instruct the LLM to answer only from the provided context, the LLM defaults to its parametric knowledge. Key reading: Es et al. (2023), Sections 1–2.* |
-
-***
-
-| COMMON MISTAKE - READ BEFORE SUBMITTING |
-| :-- |
-| If you score below 80% on your first attempt, read the explanatory feedback for every question you missed before re-taking. Each feedback entry cites the specific reading section addressing the misconception. The most common first-attempt errors are: (1) confusing chunk overlap with chunk size - overlap reduces the loss of context at chunk boundaries but does not affect the size of individual chunks; (2) confusing context precision with context recall - precision measures the proportion of retrieved chunks that are relevant; recall measures the proportion of relevant chunks that were retrieved. These two errors reliably produce misconfigured RAG pipelines in Unit 3.|
-
-
-</details>
-
-***
-
-## Unit 3: Guided Lab Exercise - RAG Pipeline and Memory Configuration
+## b: Guided Lab Exercise - RAG Pipeline and Memory Configuration
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 3.4 (primary), LO 3.5 (introductory)
 
@@ -260,8 +56,6 @@ it in Google Colab (colab.research.google.com → File → Upload Notebook). The
 corresponding to the four Lab A steps and three sections for Lab B. All package installation cells are pre-written -
 run them first and verify successful installation before proceeding to any implementation step.
 
-<details>
-  <summary>Click to expand</summary>
 
 ***
 
@@ -446,8 +240,6 @@ Turn 9 entity recall test.
 | **Completed Colab Notebook** (`.ipynb`): all Lab A and Lab B cells executed with output visible. Lab Notebook template fields completed for Steps A1–A4 and B1–B2. Flag the potential faithfulness issue query identified in Step A3. Filename: `Module3_Unit3_Lab_[YourName].ipynb`. |
 | **Memory Comparison Table**: all columns completed for both memory types, including token counts at Turn 4 and Turn 8, context fidelity scores with justification, and deployment scenario recommendations. Filename: `Module3_Unit3_MemoryTable_[YourName]`.pdf. Submit both files together to unlock Unit 4.|
 
-</details>
-
 ***
 
 
@@ -463,9 +255,6 @@ vary RAG configuration parameters, collect structured performance data, and draw
 developing the scientific reasoning habits that distinguish a practitioner who can configure a RAG system from one
 who understands why specific configurations produce specific quality outcomes. All three tasks contribute to the
 Module Portfolio and initiate the capstone brief that is completed after Unit 6 peer review.
-
-<details>
-  <summary>Click to expand</summary>
 
 ***
 
@@ -626,35 +415,6 @@ session, at the cost of [specific fidelity degradation observed in Unit 3 Turn 9
 | **Memory Architecture Brief Outline**: one page; four sections completed with application-specific content; memory type justification references Unit 3 Memory Comparison Table data. Filename: `Module3_Unit4_BriefOutline_[YourName].pdf`. |
 
 
-
-</details>
-
-***
-
-## Unit 5: Case Study / Comparative Analysis 
-
-**Duration:** 1.0 hour | **Learning Objectives:** LO 3.7, LO 3.8
-
-**Unit 5: RAGAS Evaluation and RAG Failure Mode Diagnosis**
-
-Unit 5 shifts the cognitive demand from building and optimizing to evaluating and diagnosing. Two structured tasks
-develop the evaluative capacity that distinguishes expert AI practitioners: Part A applies the RAGAS framework to
-interpret a pre-run evaluation report, connecting metric scores to specific pipeline components and proposing
-concrete remediations; Part B requires you to diagnose a deliberately misconfigured RAG system, identify injected
-failure modes from observed outputs, and specify targeted remediations. Both deliverables are graded summatively:
-Part A carries 25% of the module grade, Part B carries 20%.
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-### PART A - RAGAS Metric Interpretation [~30 minutes - LO 3.7 - 25% of module grade]
-
-Download the pre-run RAGAS evaluation report from the LMS ('Module3_Unit5_RAGASReport.pdf'). The report
-contains RAGAS evaluation results for a provided RAG system test set: 20 query-response pairs with retrieved
-source documents. The report includes scores for all four RAGAS metrics.
-
 #### Step A1 Four-Metric Plain-Language Interpretation [~10 minutes]
 
 For each of the four RAGAS metrics, write one sentence interpreting the provided score in plain
@@ -663,102 +423,6 @@ sentence must be written for a non-technical stakeholder who has not read the RA
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RAGAS-Metric.png" width=700>
 
-#### Step A2 Weakest Metric Diagnosis and Remediation [~20 minutes]
-
-Identify the two metrics showing the lowest scores in the provided report. For each of the two weakest
-metrics:
-1. Identify the pipeline component most likely responsible. Your diagnosis must specify which of the
-three primary components is implicated: retriever configuration (k value, retriever type, embedding
-model), text splitting strategy (chunk_size, chunk_overlap, splitter type), or generator prompt (system
-instruction, context injection format, answer grounding instruction).
-2. Provide a mechanistic explanation grounded in how that specific component affects the metric. The
-explanation must specify the causal pathway - not 'context precision is low because retrieval is poor'
-but 'context precision is low because k=6 retrieves six chunks when the answer requires only one or
-two - the additional chunks introduce semantically adjacent but question-irrelevant content that
-inflates the retrieved context while reducing precision.'
-3. Propose one concrete, implementable remediation - a specific configuration change, not a general
-principle. Examples of acceptable remediations: increase k from 3 to 6; switch from fixed-size splitting
-to recursive character splitting with sentence-aware separators; add the instruction 'Answer only from
-the provided context; if the context does not contain sufficient information, state this explicitly' to the
-system prompt; add a re-ranking step using CrossEncoderReranker after initial retrieval.
-
-| HINT |
-| :-- |
-| The RAGAS metric pair that most clearly reveals a mechanistic relationship is context precision + context recall: they have an inherent retrieval trade-off. Increasing k improves context recall (more relevant chunks are retrieved) but often degrades context precision (more irrelevant chunks are also retrieved). If both precision and recall are low, the problem is not k - it is the embedding model or the chunk granularity. Identifying whether the precision-recall relationship follows the expected trade-off pattern is the diagnostic signal that distinguishes an embedding/chunking problem from a k-setting problem. |
-
-| SUMMATIVE SUBMISSION |
-| :-- |
-| **RAGAS Interpretation Worksheet**: completed using the provided LMS template. Four plain-language metric interpretations (one sentence each). Two lowest-metric diagnoses with: pipeline component identified, mechanistic explanation, and one concrete remediation per metric. Filename: `Module3_Unit5_RAGASWorksheet_[YourName].pdf`. 25% of module grade. |
-
-***
-
-### PART B - Degraded RAG System Diagnosis [~30 minutes - LO 3.8 - 20% of module grade]
-
-Download the deliberately misconfigured RAG system Colab notebook from the LMS
-(`Module3_Unit5_DegradedSystem.ipynb`). The notebook implements a RAG pipeline with two injected failure
-modes drawn from the following set: hallucination (generator ignores retrieved context), retrieval failure (vector store
-returns semantically unrelated chunks), context overflow (retrieved context exceeds the effective context window),
-and semantic drift (entity coreference breaks across conversation turns). You must identify which two failure modes
-are present from the observed outputs alone.
-
-#### Step B1 Run the Diagnostic Query Set and Observe Outputs [~10 minutes]
-
-Open the degraded system notebook in Google Colab. Run all cells in order - do not modify any
-configuration. The system will execute the 10 provided diagnostic queries. For each query, examine
-both the generated answer and the retrieved source documents displayed in the output.
-While running, maintain a running observation log in a separate document. For each query, note: (1)
-whether the generated answer is consistent with the retrieved source documents; (2) whether the
-retrieved documents appear semantically relevant to the query; (3) whether the answer is coherent in
-isolation (regardless of source document grounding); (4) whether any entity names from earlier in the
-conversation are referenced correctly.
-
-#### Step B2 Identify the Two Injected Failure Modes with Evidence [~10 minutes]
-
-From the observed output patterns, identify the two injected failure modes. For each failure mode you
-identify:
-1. Name the failure mode from the provided set (hallucination, retrieval failure, context overflow,
-semantic drift).
-2. Cite at least two specific output examples as evidence. Quote the relevant portion of the generated
-answer or retrieved document, identify the query number, and explain what specific observable
-characteristic of that output is diagnostic of the failure mode - not just 'the answer was wrong' but
-'Query 6: the generated answer states that [specific claim] but the retrieved source document at
-chunk 2 explicitly states the opposite, indicating the generator did not ground its response in the
-provided context.'
-3. Explain the mechanistic cause: which specific configuration parameter in the degraded notebook
-produces this failure mode? (You may inspect the notebook configuration cells to identify what was
-deliberately misconfigured.)
-
-|  COMMON MISTAKE - READ BEFORE SUBMITTING |
-| :-- |
-| The most common Part B error is identifying failure modes from the answer quality alone rather than from the output pattern. Hallucination and retrieval failure can produce identical-looking bad answers - the answer is wrong. The diagnostic distinction is: in hallucination, the retrieved source documents contain the correct answer but the generator ignores them. In retrieval failure, the retrieved documents do not contain the relevant information, so the generator cannot ground its answer even if it wanted to. You must examine the source documents alongside the generated answer for every query to make this distinction correctly. |
-
-#### Step B3 Severity Ranking and Remediation Strategy [~10 minutes]
-
-Rank the two identified failure modes by severity - the degree to which each failure mode impairs
-end-user task completion in the deployment context specified in the diagnostic scenario header in the
-notebook.
-1. State your severity ranking (which failure mode is more severe) and justify it with reference to the
-deployment context. The justification must reference a specific property of the deployment context -
-not 'hallucination is always more severe' but 'in a medical information retrieval context, hallucination is
-more severe than retrieval failure because hallucinated clinical claims could lead to patient safety
-decisions not supported by evidence, whereas retrieval failure produces an 'I cannot find information
-on this topic' response that a clinician can recognize as incomplete and escalate.'
-2. For each failure mode, specify a remediation strategy: a concrete configuration change to the RAG
-pipeline and the expected mechanism by which it would reduce the failure frequency. Your
-remediation must be specific enough to implement in code.
-
-RAG Failure Diagnosis Report: minimum 400 words, structured with three labeled sections: (1) Failure
-Mode Identification with Evidence; (2) Severity Ranking with Deployment-Context Justification; (3)
-Remediation Strategies. Submit as a PDF.
-
-| SUMMATIVE SUBMISSION |
-| :-- |
-| **RAG Failure Diagnosis Report**: minimum 400 words; three labeled sections; two failure modes identified with ≥2 specific output citations each; mechanistic cause for each; severity ranking justified against deployment context; two concrete remediations. Filename: `Module3_Unit5_DiagnosisReport_[YourName].pdf`. 20% of module grade.|
-
-
-</details>
-
-***
 
 
 ## Unit 6: Peer Discussion and Capstone Submission
@@ -774,9 +438,6 @@ RAG architecture decisions are highly context-dependent, and cross-domain feedba
 different application domains will surface assumptions in your design that internal review cannot. Incorporate at
 least two specific insights from peer review into your final brief.
 
-
-<details>
-  <summary>Click to expand</summary>
 
 ***
 
@@ -834,8 +495,6 @@ complete specification of minimum 600 words.
 | **Discussion Forum**: initial post addressing both required points (memory type selection with quantitative trade-off data; most difficult configuration decision with experiment reference) + substantive peer reply (assumption challenge or failure mode identification).|
 | **Memory Architecture Specification Brief**: minimum 600 words; all five sections (a)–(e) present with substantive content; peer feedback integration paragraph quoting ≥2 specific insights; application-specific throughout. Filename: `Module3_Unit6_MemoryBrief_[YourName].pdf`. 30% of module grade. |
 
-
-</details>
 
 ***
 

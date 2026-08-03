@@ -51,7 +51,7 @@ environments.
 > pipeline is not yet equipped for production AI work in any knowledge-intensive domain.
 
 
-## ii. Learning Resources
+### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
 * Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). [On the opportunities and risks of foundation models](https://arxiv.org/pdf/2108.07258). arXiv preprint arXiv:2108.07258.
 
@@ -65,10 +65,12 @@ healthcare, legal, finance, education - where non-parametric memory would be ess
 **Video 1: "[What is Retrieval-Augmented Generation (RAG)?](https://www.youtube.com/watch?v=T-D1OfcDW1M)"** - IBM Technology (~6 min)
    * Watch focus: RAG concept and how RAG is used with LLMs.
 
-## iii. Chapter 1 Quiz
+###  iii. Chapter 1 Quiz
 
 
-## Theme 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences
+## b. Chapter 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences
+
+### i. Chapter 2 Lesson (~8 min)
 
 Gao et al. (2023), in the most comprehensive survey of the RAG literature to date, identify three
 evolutionary RAG paradigms — Naive RAG, Advanced RAG, and Modular RAG — that represent
@@ -82,14 +84,35 @@ any RAG system.
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Paradigms2.png" width=800>
 
 
-**References**
+### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
 * LangChain Documentation — [Document Loaders](https://docs.langchain.com/oss/python/integrations/document_loaders), [Text Splitters](https://docs.langchain.com/oss/python/integrations/splitters), [Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores), [RetrievalQA](https://docs.langchain.com/oss/python/integrations/retrievers)
 
+
+**Reading 1 - Lewis et al. (2020): The Original RAG Paper [~12 min]**
+* Lewis, P. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP
+tasks. NeurIPS 2020. 
+   * Read: Abstract + Sections 1–2 (introduction to RAG models)
+   * Extract: (1) What problem does RAG solve that a parametric-only LLM cannot? (2) What are thetwo distinct memory components in the RAG architecture (parametric memory = model weights; non-parametric memory = retrieval index)? (3) What is the formal definition of RAG as Lewis et al. describe it - a combination of what two types of component?
+
+**Video 2: "[RAG Explained For Beginners](https://www.youtube.com/watch?v=_HQ2H_0Ayy0)"** - KodeKloud (~10 min)
+   * Watch focus: The full RAG pipeline - document ingestion, text splitting, embedding generation,
+vector store indexing, semantic retrieval, and augmented generation - with the visual diagrams.
+Pause at each pipeline stage and fill in that stage's cell in your template before continuing.
+   * Diagram target: After Video 2, your template must show all six pipeline stages, the data format at
+the input and output of each stage (raw text → chunks → embeddings → index → retrieved
+chunks → augmented prompt → answer), and the name of the LangChain component
+responsible for each stage (PyPDFLoader, RecursiveCharacterTextSplitter, embedding model,
+Chroma, retriever, RetrievalQA chain).
+
+### iii. Chapter 2 Quiz
+
 ***
 
-## Theme 3: Conversational Memory Management — Four Types, Four Trade-off Profiles
+## c. Chapter 3: Conversational Memory Management — Four Types, Four Trade-off Profiles
+
+### i. Chapter 3 Lesson
 
 An agent without memory cannot maintain context across conversation turns. Every exchange
 begins from scratch — the agent has no record of what was discussed, decided, or discovered in
@@ -123,15 +146,34 @@ requirements such as the EU AI Act's Article 13.
 > demonstrate both implementations and measure the quantitative difference in token
 > consumption at 4 and 8 conversation turns.
 
-**References**
+
+### ii. Learning Resources
 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
 * LangChain Documentation — [`ConversationChain`](https://reference.langchain.com/python/langchain-classic/chains/conversation/base/ConversationChain), [Memory Types](https://docs.langchain.com/oss/python/concepts/memory), [LangGraph
 State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
 
+**Reading 4 - LangChain Memory Conceptual Guide [~10 min]**
+* LangChain Documentation: Memory conceptual guide - ConversationBufferMemory,
+ConversationSummaryMemory, ConversationEntityMemory,
+VectorStoreRetrieverMemory. [python.langchain.com/docs/concepts/memory]
+   * Read the full Memory section of the LangChain Conceptual Guide. Focus on: (1) how each of the
+four memory types stores and retrieves context; (2) the token cost implications of each type
+across a multi-turn conversation; (3) the scenarios in which each type is optimal.
+   * Create a personal reference table while reading: four rows (one per memory type), three columns - storage mechanism, token cost profile, optimal deployment scenario. This table is the primary
+study aid for the Unit 2 quiz's memory comparison questions.
+
+**Video 3: "[Memory in LangChain](https://www.youtube.com/watch?v=70lqvTFh_Yg)"** - Eden Marco (~20 min)
+   * Watch focus: Deepdive breakdown of all memory LangChain types with examples for easier digestion. 
+   * After Video 3, add the token cost data from the video demonstrations to your personal reference table from Reading 4. You should now have a complete four-row reference table populated from both the documentation and the video examples.
+
+### iii. Chapter 3 Quiz
+
 ***
 
-## Theme 4: Retrieval Optimization and Context Window Management
+## d Chapter 4: Retrieval Optimization and Context Window Management
+
+### i. Chapter 4 Lesson
 
 The context window of an LLM backbone is a finite resource. Every token consumed by retrieved
 context is a token unavailable for the user's query, prior conversation history, system instructions,
@@ -179,15 +221,26 @@ long documents where only a portion of the chunk content is relevant to the spec
 | The Session 3 Optimization Experiment Lab is structured as controlled scientific inquiry: vary one parameter at a time (chunk size: 256 vs. 512 tokens; retrieval method: similarity vs. MMR), hold all others constant, and measure the impact on RAGAS metrics. This structure is not
 pedagogically arbitrary — it is the correct professional practice for RAG optimization. In production, practitioners who vary multiple parameters simultaneously cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. |
 
-**References:**
+### ii. Learning Resources
 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32. Sections 5 (Advanced RAG patterns)
 * LangChain Expression Language [LCEL Documentation](https://www.langchain.com/blog/langchain-expression-language)
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
 
+**Reading 2 - Gao et al. (2023): RAG Survey [~15 min]**
+* Gao, Y. et al. (2023). Retrieval-augmented generation for large language models: A
+survey. arXiv:2312.10997. 
+   * Read: Sections 1–3 (Introduction, Background, and RAG Framework).
+   * Extract: (1) The six stages of the RAG pipeline as Gao et al. enumerate them. (2) The distinction between naive RAG, advanced RAG, and modular RAG - which does this module's lab implement? (3) The two main retrieval quality dimensions (context precision and context recall)
+and how each maps to a specific pipeline design decision.
+
+### iii. Chapter 4 Quiz
+
 ***
 
-## Theme 5: RAGAS Evaluation — From Subjective Impression to Structured, Reproducible Diagnosis
+## e. Chapter 5: RAGAS Evaluation — From Subjective Impression to Structured, Reproducible Diagnosis
+
+### i. Chapter 5 Lesson
 
 Es et al. (2023) introduced RAGAS (RAG Assessment) to address a persistent problem in RAG
 development: evaluation was subjective, inconsistent, and expensive. Practitioners relied on
@@ -215,88 +268,26 @@ change in the pipeline, predicting the expected RAGAS metric improvement, and id
 leading indicator that would confirm the remediation's success in a follow-up evaluation.
 
 
-**References:**
+### ii. Learning Resources
+
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
+
+**Reading 5 - Es et al. (2023): RAGAS Framework [~5 min]**
+* Es, S. et al. (2023). RAGAS: Automated evaluation of retrieval augmented generation.
+arXiv:2309.15217. 
+   * Read: Abstract + Sections 1–2. This is a preview read - you will apply RAGAS in detail in Unit 5.
+Your goal here is to understand what the four RAGAS metrics (faithfulness, answer relevance,
+context precision, context recall) measure and why automated evaluation of RAG systems is non-
+trivial.
+   * Extract: What does each of the four RAGAS metrics measure, in one sentence each? Which
+metric captures the failure mode of an LLM generating a plausible answer that contradicts the
+retrieved source documents?
+
+### iii. Chapter 5 Quiz
 
 
 ***
 
 Created: 05/10/2026 (C. Lizárraga) <br>
 Updated: 05/14/2026 (C. Lizárraga)
-
-
-<!--
-OLD
-## 1. Executive Summary
-Module 3 represents a fundamental paradigm shift from "passive" Large Language Models (LLMs)—which excel at discrete, stateless tasks—to "stateful" agents capable of autonomous problem-solving. While traditional AI requires constant human direction, the architectures detailed in this briefing utilize sophisticated memory systems and external tool integrations to execute complex, multi-step goals.The objective of this module is to move beyond basic prompting to the engineering of personalized, persistent, and context-aware AI experiences. By synthesizing Retrieval-Augmented Generation (RAG) with the Model Context Protocol (MCP), developers will transform standalone models into agents that can reason, plan, and act within heterogeneous enterprise environments.
-
-## 2. Module 3 Specific Skills Development
-| Skill | Description | 
-| :-- | :-- |
-| 3.1 Vector Embedding and Semantic Retrieval | Implement text embedding pipelines and configure vector stores for high-dimensional semantic retrieval. |
-| 3.2 RAG Pipeline Design and Configuration | "Architect end-to-end RAG workflows while justifying choices in chunking, embedding, and retrieval patterns." |
-| 3.3 Conversational Memory Management | Integrate specific memory modules into LangChain and LangGraph to balance context fidelity with latency. |
-| 3.4 Context Window Optimization and Token Budget Management | "Manage finite context windows through advanced chunking, filtering, and compression to maintain coherence." |
-| 3.5 RAG System Quality Evaluation | Design and execute evaluation protocols using RAGAS and human rubrics to remediate production failure modes.|
-
-## 3. Foundations of Agentic Memory and Context Engineering
-
-Context Engineering  is the technical discipline of dynamically assembling and managing information within an LLM’s context window to enable agents to  remember, learn, and personalize  interactions. This process is the bridge between a static model and a stateful agent.Architects must distinguish between two information sources:
-* **Parametric Memory:**  The internal, frozen weights of the model acquired during pre-training.
-* **Non-Parametric Memory:**  The external, dynamic information provided at inference time via retrieval systems or session history.To create persistent AI experiences, developers must manage the "context window" with precision. Because every token consumed has a financial and performance cost, context engineering ensures that the most relevant state is maintained without exceeding the model's finite processing limits.
-
-## 4. Retrieval-Augmented Generation (RAG) Architecture
-
-RAG architecture provides an agent with the equivalent of an open-book exam, allowing it to supplement prior knowledge with specific, real-time data. A production-ready RAG workflow involves:
-* **Ingestion and Document Loading:**  Connecting to disparate data sources.
-* **Text Splitting/Chunking:**  Applying strategies such as fixed-size, recursive, semantic, or  sentence-window  splitting to preserve context.
-* **Embedding Generation:**  Utilizing models like OpenAI Ada-002 to transform text into high-dimensional vectors.
-* **Vector Store Management:**  Indexing and storing embeddings in systems like FAISS, Chroma, or Pinecone.
-* **Retrieval and Generation:**  Querying the store and passing the results to the LLM.Architects must choose between  Similarity search  (finding the closest matches) and  **Maximum Marginal Relevance (MMR)**. MMR is critical for production systems because it re-ranks results to balance relevance with diversity, effectively preventing the "echo chamber" effect where an agent receives redundant information that wastes the token budget.
-
-## 5. Conversational Memory Management and Optimization
-
-In agentic workflows, memory is not just a log; it is a managed state. Students must demonstrate competency in integrating these modules with  **LangChain’s ConversationChain**  and  **LangGraph’s state schema**.
-
-**Memory Archetypes**
-* **ConversationBufferMemory:**  Maintains the raw, literal history of the exchange.
-* **ConversationSummaryMemory:**  Condenses history into a distilled narrative, preserving long-term context at a lower token cost.
-* **ConversationEntityMemory:**  Tracks specific facts and entities mentioned in a session, essentially building a dynamic knowledge graph of the conversation.
-* **VectorStoreRetrieverMemory:**  Allows the agent to query the entire history of past interactions using semantic search.
-
-**Optimization Strategies**
-
-To maintain performance in high-stakes environments, practitioners must implement:
-* **Token Budget Management:**  Precise tracking of prompt overhead.
-* **Context Compression:**  Using tools like  **LLMLingua**  to strip redundant tokens without losing semantic intent.
-* **Metadata Filtering and Re-ranking:**  Improving retrieval precision by filtering for document attributes (e.g., date, source) before the LLM processes the data.
-
-## 6. Agent Tools and Interoperability: The Model Context Protocol (MCP)
-
-Tools are external programs—calculators, search engines, or API connectors—that extend an agent's capability to act. The  **Model Context Protocol (MCP)**  is a breakthrough for interoperability, providing a standardized framework to connect agents to high-value external systems across  **heterogeneous environments**. MCP eliminates the need for custom "glue code" for every integration. Best practices for tool design require providing the agent with precise, unambiguous descriptions. This allows the model to reason about its own capabilities and execute tasks in a self-directed fashion.
-
-## 7. Quality Evaluation and Security Considerations
-
-Evaluating a RAG system requires an analytical rigor that goes beyond "vibe checks." Architects must weigh automated metrics against human judgment to determine production readiness.
-
-**The RAGAS Framework and Human Evaluation**
-
-Evaluations must utilize the four core RAGAS metrics:
-* **Faithfulness:**  Ensuring the answer is derived strictly from the retrieved context (to prevent hallucinations).
-* **Answer Relevance:**  Measuring how directly the response addresses the prompt.
-* **Context Precision:**  Assessing the quality of the top-ranked retrieved results.
-* **Context Recall:**  Checking if the system retrieved all necessary info for a complete answer.Crucially, automated RAGAS scores must be paired with  **human evaluation rubrics**. In high-stakes compliance contexts, practitioners should prioritize  **Faithfulness**  over Relevance to ensure the agent does not stray from the ground truth.
-
-**Production Security and Failure Modes**
-
-Connecting agents to enterprise systems via MCP creates a significant  **blast radius**  if not secured. Architects must proactively identify and remediate production-blocking risks, including:
-* **Hallucination:**  Generating false data that appears plausible.
-* **Retrieval Failure:**  Missing the critical document required for the task.
-* **Context Irrelevance:**  Overwhelming the context window with noise, leading to degraded reasoning.
-
-## 8. Conclusion: Path Toward Autonomous Problem-Solving
-
-The synthesis of memory, RAG, and MCP interoperability marks the transition from building interactive "chatbots" to architecting true "agents." By mastering these patterns, learners move into the realm of autonomous problem-solving. Professional success in this module is defined by the ability to move beyond implementation to objective, evidence-based architectural selection—choosing the right memory and retrieval patterns based on the specific constraints of the production environment.
-
--->
