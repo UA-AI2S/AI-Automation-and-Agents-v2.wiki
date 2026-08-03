@@ -1,43 +1,30 @@
-## No-Code Automation: Agent Reasoning Architectures and Tool Integration
+## Agent Reasoning Architectures and Tool Integration
 **Time:** 8 hours
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900>
 
 ## a. Introduction (~2 min)
-  
-Module 2 is where theory becomes practice. You will build your first real automated pipelines using two
-complementary no-code platforms: Claude Cowork, which is built into the Claude Desktop app and excels at
-language-centric tasks like document generation and research synthesis; and n8n, a free, open-source workflow
-automation platform with a visual canvas that lets you connect hundreds of applications without writing a line of
-code.
 
-A key design choice in this module is the deliberate pairing of a proprietary tool (Cowork) with an open-source
-alternative (n8n). This is intentional: professional competence means being able to select and operate tools based
-on organizational requirements, cost constraints, and data governance policies — not allegiance to any single
-vendor. You will complete exercises in both tools and, in the case study activity, critically compare them on
-dimensions that matter in real institutional deployments.
+Module 2 answers the question Module 1 raises: once you know what an agent *is*, how does it actually *reason and act*? You will move from conceptual overview to technical vocabulary, hands-on implementation, and production-readiness assessment.
 
-By the end of Module 2 you will have built at least one end-to-end automated pipeline and produced your first
-Agent Instruction Log — a professional habit of documenting what instructions worked, what needed revision, and
-where the agent made errors. This log will become a portfolio artifact.
+The module centers on four reasoning paradigms that represent the field's progression from simple chain-of-thought prompting to deliberate tree-search with real-world grounding. You will read the original papers for each paradigm, build a working multi-tool ReAct agent in Python using LangChain, and develop the diagnostic skill of reading and critiquing reasoning traces — the primary artifact when a production agent fails.
+
+A parallel thread runs through the module: prompt engineering for agents is not the same craft as prompt engineering for chatbots. You will learn to treat system instructions, tool descriptions, and few-shot demonstrations as architectural components — each independently configurable, each independently testable. Your Agent Instruction Log documents the iterative design decisions you make during lab work and becomes a portfolio artifact.
+
+The module closes with architectural trade-off assessment: given a real deployment context, which reasoning paradigm is appropriate, and what evidence justifies that choice? Your Architectural Specification Brief requires you to answer that question with precision, citing the dimensions — cost, latency, interpretability, regulatory exposure — that determine the right architecture for a given problem.
 
 
 ## b. Topics Covered (~1 min)
 
-* Getting started with Claude Cowork: granting folder access, giving tasks, reviewing and iterating on outputs
-* What Cowork can do: research synthesis, file organization, document generation, formatted spreadsheets
-and presentations
-* Giving effective Cowork instructions: specificity, scope, checkpoints, and iterative refinement
-* Connecting Claude to external services: Google Drive, Gmail, Slack, Google Calendar via the Connectors
-menu
-* Introduction to n8n: the visual canvas, nodes, triggers, and the community edition (free, self-hosted)
-* Core automation logic: triggers, conditions, transformations, and actions — concepts applicable to any
-platform
-* Building a 3-node n8n workflow: trigger → data transformation → output to a destination
-* When Cowork is not the right tool: recognizing tasks that require structured logic, local execution, or data
-privacy
-* Data governance primer: what information leaves your organization when you use cloud-based automation
-tools production deployment considerations.
+* The four agent reasoning paradigms: Chain-of-Thought, ReAct, Tree of Thoughts, and LATS — the developmental arc from linear to branching, from reactive to deliberate reasoning
+* The ReAct Thought → Action → Observation loop: structure, mechanics, and termination conditions
+* Tool integration architecture: the AgentExecutor component model — LLM backbone, tool registry, action executor, output parser, and memory module
+* Tool description design: the five-question specification discipline for unambiguous tool selection in heterogeneous tool sets
+* Reasoning trace interpretation: the five failure classes (reasoning deviation, incorrect tool call, observation misinterpretation, premature termination, hallucinated observation) and their differential diagnosis
+* Prompt engineering for agent behavioral control: system instructions, tool descriptions, few-shot CoT scaffolds, and output format constraints as independent architectural components
+* Iterative prompt testing methodology: adversarial cases, edge cases, and the Agent Instruction Log as a professional documentation practice
+* Architectural trade-off assessment across six production dimensions: task complexity, cost, latency, interpretability, regulatory exposure, and tooling maturity
+* EU AI Act Article 13 interpretability requirements and their implications for reasoning architecture selection in high-risk domains
 
 
 ## c. Learning Objectives (~1 min)
