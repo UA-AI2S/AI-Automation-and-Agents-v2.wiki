@@ -16,7 +16,7 @@ These frameworks address:
 
 ## a. Chapter 1: The Four Agent Reasoning Paradigms
 
-### i. Chapter 1 Lesson (~13 min)
+### i. Chapter 1 Lesson (~18 min)
 
 The four reasoning paradigms in Module 2 represent a developmental arc in the field: each
 addresses specific limitations exposed by its predecessor. Understanding this arc - not merely
@@ -116,7 +116,7 @@ ICLR 2023.
 
 ## b. Chapter 2: Tool Integration Architecture
 
-### i. Chapter 2 Lesson (~8 min)
+### i. Chapter 2 Lesson (~14 min)
 
 Tool use is what separates an AI agent from an LLM. An LLM without tools operates on the
 knowledge encoded in its parameters during training - frozen at its training cutoff, unable to
