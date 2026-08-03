@@ -3,10 +3,6 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=900>
 
-***
-
-## Executive Summary
-
 Module 3 addresses the most consequential limitation of the reasoning agents you built in Module 2: they do not remember. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff. This module eliminates that constraint by teaching you to design, implement, optimize, and evaluate memory architectures and Retrieval-Augmented Generation (RAG) pipelines that give agents persistent, updatable, grounded knowledge.
 
 
@@ -67,6 +63,7 @@ healthcare, legal, finance, education - where non-parametric memory would be ess
 
 ###  iii. Chapter 1 Quiz
 
+***
 
 ## b. Chapter 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences
 
