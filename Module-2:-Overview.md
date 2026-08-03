@@ -36,5 +36,5 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 | **4** | Prompt Engineering for Agents | 1.0 hr | LO 3 | Chapter 4 Quiz |
 | **5** | Architectural Trade-off Assessment | 1.0 hr | LO 5 | Chapter 5 Quiz |
 | **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Agent Instruction Log |
-| **Project** | Hands-On Project | 2.0 hrs | LO 3, 4 | Prompt Engineering Suite + Agent Instruction Log |
+| **Project** | Hands-On Project | 2.0 hrs | LO 3, 4 | Add your own tool |
 | **Discussion** | Project Proposal and Peer Review | 1.0 hr | LO 5 | Discussion Post + 2 Peer Feedback |
