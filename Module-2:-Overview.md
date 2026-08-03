@@ -28,14 +28,13 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 
 ## d. Module 2 Checklist (~2 min)
 
-<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module2_Units_plan.png" width=700>
-
-## e. Grade Weight Summary (~2 min)
-
-| GRADE WEIGHT SUMMARY |
-| :-- |
-| Concept Quiz (Unit 2): formative only — does not count toward module grade; unlimited retakes |
-| Agent Instruction Log (Units 3–4): included in Module Portfolio — portfolio counts as 30% of module grade |
-| Benchmark Reflection Report (Unit 5, Part B): 20% of module grade |
-| Annotated Trace Worksheet (Unit 5, Part A): formative — peer-reviewed in Unit 6; does not receive a numerical grade |
-| Architectural Specification Brief (Unit 6 final submission): 50% of module grade; minimum 500 words |
+| Chapter | Type | Time | Primary LOs | Deliverable |
+| :--: | :-- | :-- | :-- | :-- |
+| **1** | Reasoning Paradigms + Quiz | 0.75 hrs | LO 1 | Chapter 1 Quiz |
+| **2** | Tool Integration + Quiz | 0.75 hrs | LO 2 | Chapter 2 Quiz |
+| **3** | Trace Interpretation + Quiz | 0.5 hrs | LO 4 | Chapter 3 Quiz |
+| **4** | Prompt Engineering + Quiz | 1.0 hr | LO 3 | Chapter 4 Quiz |
+| **5** | Architectural Trade-offs + Quiz | 1.0 hr | LO 5 | Chapter 5 Quiz |
+| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Lab Notebook + Agent Instruction Log |
+| **Project** | Hands-On Project | 2.0 hrs | LO 3, 4 | Prompt Engineering Suite + Agent Instruction Log |
+| **Capstone** | Proposal + Peer Review | 1.0 hr | LO 5 | Discussion Post + 2 Peer Responses  |
