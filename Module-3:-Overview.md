@@ -28,17 +28,12 @@ tool communication
 * MCP architecture: hosts, clients, servers, and the tool call lifecycle
 * Desktop Extensions in the Claude app: browsing, installing, and configuring MCP servers
 * Web connectors vs. desktop extensions: what's the difference and when to use each
-* LangChain Tools and Toolkits: the parallel open-source standard for agent-tool integration used in
-production systems
-* Building a multi-step integration: connecting calendar + email + a document store
-* Agent memory architecture: three types
-* Short-term memory: the context window — what fits, what doesn't, and why it matters
-* Long-term memory: vector databases — embeddings, similarity search, and ChromaDB as a free open-
-source vector store
-* Episodic memory: tool call logs — how agents record and replay prior actions
-* Data flow awareness: understanding what information leaves your machine and where it goes
-* Permission scoping: the principle of minimal authority in practice
-* Troubleshooting integrations: when tools don't respond, return errors, or produce unexpected results
+* **Parametric vs. non-parametric memory** — the foundational distinction between what a model knows from training and what it retrieves at runtime
+* **Six-stage RAG pipeline** — document ingestion, text splitting, embedding, vector indexing, retrieval, and augmented generation as a structured engineering discipline
+* **LangChain conversational memory types** — four memory architectures with distinct cost-fidelity trade-offs
+* **Retrieval optimization** — chunking strategies, MMR vs. similarity search, metadata filtering, and context compression
+* **RAGAS evaluation** — four quantitative metrics for diagnosing and prioritizing RAG failure modes
+
 
 
 ## c. Learning Objectives (~2 min)

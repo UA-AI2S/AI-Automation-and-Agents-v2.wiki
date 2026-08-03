@@ -7,64 +7,20 @@
 
 ## Executive Summary
 
-Module 3 of AI Automation and Agents addresses the most consequential limitation of the
-reasoning agents you built in Module 2: they do not remember. Every conversation begins
-from scratch. Every query is answered exclusively from knowledge frozen at the model's
-training cutoff. For any real-world deployment — a professional assistant operating on
-organizational documents, a customer support agent drawing on a proprietary knowledge
-base, a research tool processing recent literature — this is a disqualifying constraint. Module
-3 eliminates it by teaching you to design, implement, optimize, and evaluate memory
-architectures and Retrieval-Augmented Generation pipelines that give agents persistent,
-updatable, grounded knowledge.
+Module 3 addresses the most consequential limitation of the reasoning agents you built in Module 2: they do not remember. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff. This module eliminates that constraint by teaching you to design, implement, optimize, and evaluate memory architectures and Retrieval-Augmented Generation (RAG) pipelines that give agents persistent, updatable, grounded knowledge.
 
-**Three critical takeaways define the module's contribution to your professional
-development:**
-* The parametric/non-parametric distinction is the foundational concept of the entire
-module. Parametric memory is what the model knows from training — fixed, frozen, and
-potentially outdated. Non-parametric memory is what the agent retrieves at inference
-time from external knowledge stores — dynamic, updatable, and domain-specific. Every
-technical decision in this module — which embedding model, which vector store, which
-chunking strategy, which memory type — is an engineering decision about how to make
-non-parametric memory reliable, fast, and accurate enough for professional use.
-* RAG pipeline design is a six-stage engineering discipline, not a single API call.
-Document ingestion, text splitting, embedding generation, vector store indexing,
-similarity retrieval, and augmented generation are six structurally distinct stages, each
-with independent design decisions that propagate downstream consequences. A
-chunking strategy chosen at Stage 2 determines the granularity of information available
-to Stage 5 retrieval. A retrieval method chosen at Stage 5 determines whether Stage 6
-generation has sufficient context to answer without hallucinating. Understanding each
-stage's decision space is the prerequisite for diagnosing and fixing RAG failures.
-* RAGAS transforms RAG evaluation from subjective impression to structured,
-reproducible diagnosis. The four RAGAS metrics — faithfulness, answer relevance,
-context precision, and context recall — give you a quantitative vocabulary for identifying
-exactly which pipeline component is failing and why. This vocabulary is not academic: it
-is what you will use to communicate RAG system quality to non-technical stakeholders,
-to prioritize remediation effort, and to demonstrate improvement after a change. The
-RAGAS Evaluation Report and Remediation Design Brief produced in this module are
-the highest-weighted assessments in Module 3 for precisely this reason.
-
-By the end of this module, you will have implemented a complete end-to-end RAG pipeline,
-configured four types of conversational memory and measured their token consumption,
-optimized retrieval quality through systematic parameter variation, evaluated a real system
-using RAGAS metrics, diagnosed and prioritized failure modes, and produced a Memory
-Architecture Specification Brief for a realistic professional use case — the architectural
-foundation that Module 4's multi-agent systems will build upon.
-
-***
-
-## Conceptual Landscape
 
 The Module 3 source readings collectively establish five interconnected frameworks that address
 a single overarching question: how do AI agents access, retain, and reason over knowledge that
 was not encoded in their training parameters? The answers span foundational theory (parametric
 vs. non-parametric memory), architectural engineering (the six-stage RAG pipeline), systems
 design (conversational memory management), optimization methodology (retrieval and context
-window engineering), and empirical quality assurance (RAGAS evaluation). Each framework is
-presented below with the analytical depth required for the assessments in this module.
+window engineering), and empirical quality assurance (RAGAS evaluation). 
 
-***
 
-## Theme 1: The Parametric/Non-Parametric Distinction — The Foundational Architecture of Agent Knowledge
+## a. Chapter 1: Parametric vs. Non-Parametric Memory
+
+### i. Chapter 1 Lesson (~8 min)
 
 Lewis et al. (2020) introduced Retrieval-Augmented Generation as a solution to a precise
 problem: large language models encode vast factual knowledge in their parameters during
@@ -95,12 +51,22 @@ environments.
 > pipeline is not yet equipped for production AI work in any knowledge-intensive domain.
 
 
-**References**
-
+## ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
 * Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). [On the opportunities and risks of foundation models](https://arxiv.org/pdf/2108.07258). arXiv preprint arXiv:2108.07258.
 
-***
+**Reading 3 - Bommasani et al. (2021): Foundation Models [~8 min]**
+* Bommasani, R. et al. (2021). On the opportunities and risks of foundation models.
+arXiv:2108.07258. 
+   * Read: Section 2.1 only - parametric vs. non-parametric knowledge in foundation models.
+   * Extract: The precise definition of parametric knowledge (encoded in model weights, fixed at training time) vs. non-parametric knowledge (stored externally, retrievable at inference time, updatable without retraining). Write one concrete example from a domain you work in -
+healthcare, legal, finance, education - where non-parametric memory would be essential and parametric memory alone would be insufficient.
+
+**Video 1: "[What is Retrieval-Augmented Generation (RAG)?](https://www.youtube.com/watch?v=T-D1OfcDW1M)"** - IBM Technology (~6 min)
+   * Watch focus: RAG concept and how RAG is used with LLMs.
+
+## iii. Chapter 1 Quiz
+
 
 ## Theme 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences
 
