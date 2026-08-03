@@ -8,7 +8,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 2. Sketch a diagram showing the information flow through a tool-calling agent during a single reasoning episode. Your diagram must include: (a) the LLM backbone, (b) the tool registry, (c) the action executor, (d) the memory module, and (e) the direction and content of information passing between each pair of components.
 3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning.
 
-## b. Lab Exercise (~2 hrs)
+## b. Lab Exercise (~90 minutes)
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
@@ -54,7 +54,11 @@ In this final lab extension, you will add a tool of your own choosing to the age
    - one where the agent must choose between the new tool and an existing tool
 4. Compare the agent's behavior before and after adding the tool, and note which description wording made the tool selection more reliable.
 
-This extension is designed to help you transfer the lab from the sample workflow to a more realistic use case in your own area of study or work.
+This project is designed to help you transfer the lab from the sample workflow to a more realistic use case in your own area of study or work.
+
+| WHAT TO SUBMIT |
+| :-- |
+| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Project_[YourName].ipynb`.|
 
 ## d. Project proposal and peer review (~1 hr)
 
