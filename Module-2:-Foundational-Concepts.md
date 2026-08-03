@@ -9,7 +9,7 @@ The Module 2 readings introduce five interconnected frameworks that
 form the technical and analytical vocabulary of contemporary LLM-based agent design.
 These frameworks address:
 + How agents reason (Chain-of-Thought, ReAct, Tree of Thoughts, LATS)
-+ How they act through tools (AgentExecutor architecture)
++ How they act through tools (`create_agent` architecture)
 + How their reasoning can be interpreted and critiqued (trace analysis)
 + How their behavior can be shaped through language (prompt engineering)
 + How competing architectural choices are evaluated for production deployment (trade-off assessment)
@@ -131,11 +131,17 @@ live information, execute code, write to databases, send communications, and int
 However, tool integration introduces a new class of failure modes that are distinct from LLM
 reasoning failures and require different diagnostic approaches.
 
-**The `AgentExecutor` Architecture (LangChain)**  
+**The `create_agent` Factory (LangChain)**
 
-👁️‍🗨️ [ AgentExecutor is from legacy version of langchain, this needs to be updated with equivalent in current LangChain ]
+LangChain's `create_agent` is the current production API for constructing multi-tool ReAct agents. It replaces the legacy `AgentExecutor` class with a cleaner factory function that integrates directly with LangGraph's stateful execution graph. `create_agent` accepts five primary parameters and returns a compiled, runnable agent:
 
-LangChain's `AgentExecutor` is the production-grade implementation of the ReAct loop for multi-tool agents. It manages the interface between the LLM's reasoning and the external tool ecosystem through five structural components:
+* **`model`** — a chat model instance (e.g., `ChatOpenAI`, `ChatAnthropic`) or a model identifier string. This is the LLM backbone that drives all reasoning steps.
+* **`tools`** — a sequence of `BaseTool` objects, callables, or tool-specification dicts. The agent's tool registry is constructed from this sequence; tool descriptions embedded in each `BaseTool` are used for selection at inference time.
+* **`system_prompt`** — an optional string or `SystemMessage` that injects persistent behavioral instructions before any user turn. This is the primary mechanism for role definition, output format constraints, and ethical boundaries.
+* **`middleware`** — an optional sequence of `AgentMiddleware` objects for observability, tracing, and logging. Middleware intercepts each reasoning step without modifying agent logic, enabling production monitoring without altering behavior.
+* **`response_format`** — an optional structured output specification (Pydantic model, type, or schema dict) that constrains the agent's final response to a defined schema. When set, the agent's output parser enforces this format rather than returning raw text.
+
+The agent returned by `create_agent` runs a LangGraph-backed ReAct loop internally: on each invocation, it iterates through Thought → tool call → Observation cycles until a terminal condition is reached, then produces a Final Answer in the specified response format. Unlike `AgentExecutor`, state management, loop control, and tool dispatch are handled by the underlying LangGraph execution graph — making the agent inherently compatible with checkpointing, streaming, and multi-agent orchestration.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AgentExecutor-Architecture.png" width=800>
 
@@ -172,14 +178,14 @@ states as data.
 
 ### ii. Learning Resources
 
-* LangChain Documentation - [`AgentExecutor` Conceptual Guide](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).  👁️‍🗨️ [ Replace `AgentExecutor` (legacy) ]
+* LangChain Documentation - [`create_agent` API Reference](https://reference.langchain.com/python/langchain/agents/factory/create_agent).
 * LangChain Documentation - [Tool Creation Reference](https://docs.langchain.com/oss/python/langchain/tools).
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 
-**Reading 5 — LangChain AgentExecutor [~10 min]**
-* LangChain Documentation: [`AgentExecutor` Conceptual Guide and Tool Creation
-Reference](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).
-   * Read the entire AgentExecutor Conceptual Guide section. Pay particular attention to: the role of the tool registry, how tool descriptions are used for tool selection, and how the output parser converts LLM text to structured tool calls.
+**Reading 5 — LangChain `create_agent` [~10 min]**
+* LangChain Documentation: [`create_agent` API Reference and Tool Creation
+Reference](https://reference.langchain.com/python/langchain/agents/factory/create_agent).
+   * Read the entire `create_agent` API Reference section. Pay particular attention to: the role of the `tools` parameter in constructing the tool registry, how tool descriptions embedded in `BaseTool` objects are used for selection at inference time, and how `response_format` constrains the agent's output.
 
 * **Video 2 — "[Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)"** - Sam Witteveen (~22 min)
    * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
@@ -209,7 +215,7 @@ classes, each with a different root cause and a different fix:
 ### ii. Learning Materials
 
 * Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). [ReAct: Synergizing reasoning and acting in language models](https://arxiv.org/pdf/2210.03629). arXiv preprint arXiv:2210.03629.
-* LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) verbose output.
+* LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) verbose trace output.
 * Zhou, A., Yan, K., Shlapentokh-Rothman, M., Wang, H., & Wang, Y. X. (2023). [Language agent tree search unifies reasoning acting and planning in language models](https://arxiv.org/pdf/2310.04406). arXiv preprint arXiv:2310.04406.
 
 
@@ -245,14 +251,14 @@ independently configurable and independently contributes to agent reliability.
 
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 * Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., ... & Zhou, D. (2022). [Chain-of-thought prompting elicits reasoning in large language models](https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf). Advances in neural information processing systems, 35, 24824-24837.
-* LangChain [`AgentExecutor`](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor) system prompt design.
+* LangChain [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) `system_prompt` parameter design.
 
 **Reading 7 — Prompt Engineering Survey [~10 min]**
 
 * Liu, P. et al. (2023). [Pre-train, prompt, and predict: A systematic survey of prompting
 methods in natural language processing](https://dl.acm.org/doi/pdf/10.1145/3560815). ACM Computing Surveys, 55(9), 1–35.
    * Read: Section 3 (A Formal Description of Prompting) and Section 4 (Prompt Engineering). Focus on the four-component prompt architecture (instruction, context, input indicator, output indicator) and how each component influences model behavior.
-   * Extract: How does Liu et al.'s four-component taxonomy map to the system prompt, tool description, few-shot examples, and output parser components of the AgentExecutor? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
+   * Extract: How does Liu et al.'s four-component taxonomy map to the `system_prompt`, tool descriptions, few-shot examples, and `response_format` parameters of `create_agent`? This cross-mapping is directly assessed in Unit 3's Prompt Component Workshop.
 
 ### iii. Chapter 4 Quiz
 
@@ -285,7 +291,7 @@ scrutiny that a ReAct agent would not, precisely because the branching trace is 
 ****
 
 Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 05/13/2026 (C. Lizárraga)
+Updated: 08/03/2026 (C. Lizárraga)
 
 
 
