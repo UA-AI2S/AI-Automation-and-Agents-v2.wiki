@@ -14,7 +14,7 @@ information: return to the relevant reading before proceeding to the quiz.
 
 | SELF-CHECK BEFORE PROCEEDING |
 | :-- |
-| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain AgentExecutor documentation and re-watch Video 1.
+| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If you cannot answer Prompt 2 (the information flow diagram) from memory, re-read the LangChain `create_agent` documentation and re-watch Video 1.
 
 ## b. Guided Lab Exercise (~2 hrs)
 
@@ -195,4 +195,6 @@ inference cost is a primary constraint.'
 ***
 
 Created: 05/13/2026 (C. Lizárraga) <br>
-Updated: 05/20/2026 (M. Cosi)
+Updated: 08/03/2026 (M. Yung)
+
+
