@@ -5,10 +5,7 @@
 
 ## a. Self-Check Prompts (~30 minutes)
 
-After completing all readings and videos, write brief answers to the three prompts below in a personal
-notes document. These are not submitted. Their purpose is to surface conceptual gaps before the Unit
-2 quiz - if you cannot answer a prompt without re-reading, that gap will produce a systematic
-implementation error in Unit 3.
+Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
 **Prompt 1 - Parametric vs. Non-Parametric Memory**
 
