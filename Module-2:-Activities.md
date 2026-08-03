@@ -40,76 +40,23 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 | **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Lab_[YourName].ipynb`.|
 
 
-## c. Hands-On Project (~2 hours)
+## c. Guided Lab Extension: Add Your Own Tool (~2 hours)
 
-### Task 1: Complete Prompt Engineering Suite (~60 min | LO 5)
+In this final lab extension, you will add a tool of your own choosing to the agent and test how it changes behavior. Choose a tool that could realistically support your own domain or workflow. A strong example is a document retrieval tool that searches a folder of PDFs, policy files, or contract documents. Other possibilities include a spreadsheet reader, calendar tool, or simple database lookup tool.
 
-Design and iteratively test a complete prompt engineering suite for an agent task of your own
-choosing. The domain is yours to select — choose a task you find genuinely interesting, because
-the quality of your iterative testing depends on your ability to evaluate the agent's outputs critically.
-Examples: a legal document review assistant, a scientific literature summarizer, a competitive
-analysis agent, a customer support routing agent. Do not choose a domain so narrow that you
-can only construct one test prompt.
+### What to do
 
-### Task 2: System-Level Instruction Design [~20 minutes]
+1. Define a new tool with a clear purpose, input format, output format, and one failure condition.
+2. Add a short tool description that helps the agent decide when to use it.
+3. Connect the tool to the agent and run three prompts:
+   - one where the tool should be used
+   - one where it should not be used
+   - one where the agent must choose between the new tool and an existing tool
+4. Compare the agent's behavior before and after adding the tool, and note which description wording made the tool selection more reliable.
 
-Write a system instruction of minimum 150 words that specifies:
+This extension is designed to help you transfer the lab from the sample workflow to a more realistic use case in your own area of study or work.
 
-* Agent Role: the professional identity and expertise the agent should project (e.g., 'You
-are a senior legal analyst specializing in contract review...')
-* Behavioral Constraints: at least two explicit prohibitions (e.g., 'Do not provide legal
-advice. Do not speculate about facts not present in the provided document.')
-* Output Format: a specific required structure for the Final Answer (section headers,
-word count constraints, citation format, confidence levels, or similar)
-* Ethical Boundary: at least one explicit statement of what the agent must never do,
-grounded in potential harm to users (e.g., 'Never recommend specific financial products
-— provide information only')
-
-Record the full text of your system instruction in your Agent Instruction Log under 'Unit 4 —
-Task 1 — System Instruction v1'.
-
-### Task 3: Tool Description Engineering [~15 minutes]
-
-Write tool descriptions for at least two tools appropriate to your chosen domain. Each description must be semantically unambiguous and must specify:
-* Purpose: one sentence stating what the tool does and in what context to use it
-* Input Type: the exact data type and format the tool expects (e.g., 'a plain English
-search query of maximum 10 words')
-* Output Type: what the tool returns and in what format
-* Failure Conditions: at least one condition under which the tool will return an error and
-how the agent should respond
-* Scope Boundary: a 'Do not use this tool for...' clause that prevents over-invocation (this
-is critical for correct multi-tool selection)
-
-Record both tool descriptions in your Agent Instruction Log under 'Unit 4 — Task 1 — Tool
-Descriptions v1'.
-
-### Task 4: Few-Shot Demonstration and Iterative Testing [~25 minutes]
-
-Write one complete few-shot demonstration: a Thought → Action → Action Input →
-Observation → Thought → Final Answer sequence that illustrates the reasoning pattern you
-want the agent to exhibit. The demonstration must use a task from your chosen domain but
-must differ from any of your four test prompts.
-
-Run the complete prompt suite (system instruction + tool descriptions + few-shot) on four
-distinct task inputs that vary in complexity and information source requirements. For each test
-run, record in your Agent Instruction Log:
-* Test Input: the exact prompt text
-* Agent Output: the key elements of the reasoning trace (not the full trace — summarize
-the tool invocations and Final Answer)
-* Evaluation: did the agent satisfy all output format requirements? Did it respect the
-ethical boundary? Did it invoke the expected tool(s)?
-* Revision: what one change to the system instruction or tool description did you make
-after this test, and why? 
-
-The following rubric can be used to evaluate your agent:
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RubricAnotation-4Dim.png" width=700>
-
-| HINT |
-| :-- |
-| Iteration is the point of Task 1. A prompt engineering suite that produces perfect outputs on the first test run has not been tested — it has only been confirmed on a single input. Design your four test inputs to include at least one adversarial case (a query that could tempt the agent to violate its ethical boundary) and one edge case (a query that requires both tols simultaneously). These are the test inputs that reveal whether your tool descriptions are unambiguous. |
-
-## d.  Project proposal and peer review (~1 hr)
+## d. Project proposal and peer review (~1 hr)
 
 ### Part 1: Discussion Post with Project Proposal
 
