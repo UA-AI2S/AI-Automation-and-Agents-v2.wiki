@@ -43,16 +43,16 @@ source vector store
 
 ## c. Learning Objectives (~2 min)
 
-• Differentiate parametric and non-parametric memory in LLM systems.
-• Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
-• Compare LangChain conversational memory types across key implementation
++ Differentiate parametric and non-parametric memory in LLM systems.
++ Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
++ Compare LangChain conversational memory types across key implementation
 criteria.
-• Implement an end-to-end RAG pipeline using LangChain.
-• Configure a conversational agent with persistent memory.
-• Optimize a RAG pipeline using chunking and retrieval strategies.
-• Interpret RAG evaluation metrics to diagnose system performance.
-• Evaluate RAG system failures and recommend remediation strategies.
-• Design a memory architecture for a domain-specific conversational agent.
++ Implement an end-to-end RAG pipeline using LangChain.
++ Configure a conversational agent with persistent memory.
++ Optimize a RAG pipeline using chunking and retrieval strategies.
++ Interpret RAG evaluation metrics to diagnose system performance.
++ Evaluate RAG system failures and recommend remediation strategies.
++ Design a memory architecture for a domain-specific conversational agent.
 
 
 ## d. Module Checklist (~1 min)
