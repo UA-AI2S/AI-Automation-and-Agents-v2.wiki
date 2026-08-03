@@ -58,7 +58,7 @@ This project is designed to help you transfer the lab from the sample workflow t
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Project_[YourName].ipynb`.|
+| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2__[YourName].ipynb`.|
 
 ## d. Project proposal and peer review (~1 hr)
 
