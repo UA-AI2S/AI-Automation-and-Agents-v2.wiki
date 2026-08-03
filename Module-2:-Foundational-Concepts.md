@@ -110,12 +110,6 @@ ICLR 2023.
    * Read: Sections 1 and 2 (Introduction + ReAct: Synergizing Reasoning and Acting). 
    * Extract: How does ReAct differ structurally from CoT? What is the Thought/Action/Observation cycle? When does the loop terminate?
 
-**Reading 3 — Tree of Thoughts [~10 min]**
-* Yao, S. et al. (2023). [Tree of thoughts: Deliberate problem solving with large language
-models](https://proceedings.neurips.cc/paper_files/paper/2023/file/271db9922b8d1f4dd7aaef84ed5ac703-Paper-Conference.pdf). NeurIPS 2023. 
-   * Read: Sections 1 and 2 (Introduction + Tree of Thoughts Framework).
-   * Extract: What problem does ToT solve that CoT and ReAct cannot? What does 'deliberate problem solving' mean in this context? What is the cost of this capability?
-
 
 ### iii. Chapter 1 Quiz
 
