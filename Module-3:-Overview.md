@@ -4,9 +4,7 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Agent_Memory_Integration.png" width=900>
 
-****
-
-## Introduction
+## a. Introduction (~2 min)
 
 Module 3 addresses one of the most important architectural questions in AI agent design: how does an agent
 connect to the world, and how does it remember what it has done? The answer to the first question is tool use,
@@ -23,9 +21,8 @@ integration you build — filesystem, email, calendar, vector database — requi
 every decision should be documented. This habit is both professionally valuable and a direct preparation for the
 Module 5 responsible deployment capstone.
 
-***
 
-## Topics Covered
+## b. Topics Covered (~2 min)
 * What is the Model Context Protocol (MCP)? A plain-language explanation of the open standard for agent-
 tool communication
 * MCP architecture: hosts, clients, servers, and the tool call lifecycle
@@ -43,46 +40,34 @@ source vector store
 * Permission scoping: the principle of minimal authority in practice
 * Troubleshooting integrations: when tools don't respond, return errors, or produce unexpected results
 
-***
 
-## Learning Objectives
+## c. Learning Objectives (~2 min)
 
-| Tier I — Units 1–2  (~2 Hours) |
+• Differentiate parametric and non-parametric memory in LLM systems.
+• Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
+• Compare LangChain conversational memory types across key implementation
+criteria.
+• Implement an end-to-end RAG pipeline using LangChain.
+• Configure a conversational agent with persistent memory.
+• Optimize a RAG pipeline using chunking and retrieval strategies.
+• Interpret RAG evaluation metrics to diagnose system performance.
+• Evaluate RAG system failures and recommend remediation strategies.
+• Design a memory architecture for a domain-specific conversational agent.
+
+
+## d. Module Checklist (~1 min)
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4_Units_Plan.png" width=700>
+
+## e. Grade Weight Summary (~2 min)
+
+| Grade Weight Summary |
 | :-- |
-| **LO 3.1:** Define and distinguish the two primary classes of LLM memory — parametric memory (knowledge encoded in model weights during training) and non-parametric memory (knowledge retrieved dynamically from external stores at inference time) — and explain why non-parametric memory is essential for agents operating on private, recent, or domain-specific information. |
-| **LO 3.2:** Explain the end-to-end Retrieval-Augmented Generation pipeline by tracing the flow of information through its six functional stages — document ingestion, text splitting, embedding generation, vector store indexing, similarity retrieval, and augmented generation — identifying the design decision made at each stage and its downstream consequences for retrieval quality and answer fidelity. |
-| **LO 3.3:**  Identify and compare the four principal LangChain conversational memory types — ConversationBufferMemory, ConversationSummaryMemory, ConversationEntityMemory, and VectorStoreRetrieverMemory — along four criteria: token cost per turn, fidelity of context retention, suitability to session length, and implementation complexity. |
-| **Tier II — Units 3–4  (~4.5 Hours)** |
-| **LO 3.4:**  Implement a functional end-to-end RAG pipeline using LangChain, integrating a document loader, a RecursiveCharacterTextSplitter, an OpenAI or open-source embedding model, a Chroma or FAISS vector store, and a RetrievalQA chain — demonstrating correct document ingestion and accurate context-grounded answer generation on a provided test document corpus. |
-| **LO 3.5:** Configure a multi-turn conversational agent with memory persistence using at least two different LangChain memory types, demonstrating accurate context retention across a minimum of eight consecutive conversation turns and comparing the token consumption profile of each memory configuration. |
-| **LO 3.6:** Optimize a provided baseline RAG pipeline by systematically varying at least two chunking strategies (e.g., fixed-size vs. semantic) and two retrieval methods (similarity search vs. MMR), recording the impact of each variation on retrieval precision and answer quality using a structured experiment log. |
-| **Tier III — Unit 5 (~1 Hour)** |
-| **LO 3.7:** Interpret the four RAGAS evaluation metrics — faithfulness, answer relevance, context precision, and context recall — for a provided RAG system test run, identifying which specific pipeline component (retriever, splitter, generator) is most likely responsible for each observed metric deficiency, supported by explicit reasoning grounded in the mechanics of each pipeline stage. |
-| **LO 3.8:** Evaluate a deliberately degraded RAG system exhibiting at minimum two failure modes — hallucination, retrieval failure, context overflow, or semantic drift — by running a structured diagnostic protocol, producing a written evaluation report that ranks the severity of each failure and justifies a prioritized remediation plan with reference to specific pipeline configuration changes. |
-| **Tier IV — Units 4 and 6  (~0.5 Hour)** |
-| **LO 3.9:** Design a Memory Architecture Specification Brief (minimum 600 words) for a domain-specific conversational agent of the student's choosing, specifying: (a) the choice of memory type(s) and justification relative to session length and entity complexity; (b) the RAG pipeline configuration including embedding model, vector store, chunking strategy, and retrieval method; (c) the token budget management strategy; and (d) the evaluation protocol to be used post-deployment, with explicit reference to RAGAS or equivalent metrics. |
-
-***
-
-## HANDS-ON PROJECT
-
-| Research Assistant Workflow with Live Integrations |
-| :-- |
-| Build a Cowork-powered research and reporting pipeline that connects to at least two external services.|
-| Example: connect Gmail and Google Drive, then instruct Claude to (1) scan a specified email label for research requests, (2) search a Drive folder for relevant existing documents, (3) synthesize a response incorporating both sources, and (4) save a formatted report back to Drive with a bibliography. |
-| n8n alternative: build an equivalent workflow using n8n nodes for Gmail, Google Drive, and a text-output step — achieving the same integration without a paid Claude subscription. |
-| Document every permission you grant and why, creating a Permission Log entry for each service. Note the data residency of each service (where your data goes). This log is a graded deliverable that feeds directly into the Module 5 capstone audit. |
-
-***
-
-## Curated Resources
-
-* [MCP Official Documentation](https://modelcontextprotocol.io/docs/getting-started/intro)
-* [LangChain Tools](https://docs.langchain.com/oss/python/langchain/tools)
-* [ChromaDB Documentation](https://docs.trychroma.com/docs/overview/introduction)
-* [Perfect Workflow Orchestration](https://docs.prefect.io/v3/get-started)
-* [Hugging Face: Embedding Models](https://huggingface.co/models?pipeline_tag=feature-extraction)
-
+| Coordination Failure Diagnosis Report (Unit 5 , Part A), 30% of module grade - summative |
+| Comparative Evaluation Report (Unit 5, Part B), 25% of module grade - summative |
+| Module Portfolio: Framework Comparison + Benchmark Table + MAS Outline (Unit 4), Portfolio grade - required artifact collection |
+| Concept Quiz (Unit 2), formative only - 80% threshold gates Unit 3 access |
+| Guided Lab Submission: Colab Notebook + Role Specification (Unit 3), formative - required to unlock Unit 4 |
 
 
 ***

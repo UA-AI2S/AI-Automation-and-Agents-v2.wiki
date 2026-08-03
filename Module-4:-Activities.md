@@ -4,35 +4,6 @@
 
 *** 
 
-This Activity Guide is your primary navigational document for Module 4. It describes - in step-by-step terms -
-every reading, implementation task, benchmark, and submission you are expected to complete across the six units.
-Module 4 addresses the next architectural frontier beyond single-agent reasoning: multi-agent systems (MAS) in
-which multiple specialized agents coordinate, delegate, and critique each other's work to tackle problems that
-exceed the capacity of any individual agent. You will build your first functional multi-agent systems using
-LangGraph, compare them against AutoGen and CrewAI, diagnose coordination failures, and design an original
-MAS architecture specification grounded in a professional workflow of genuine personal relevance.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4_Units_Plan.png" width=700>
-
-(*) Unit 3 is formative (ungraded for points) but required to unlock Unit 4. Summative assessments: Coordination
-Failure Diagnosis Report (Unit 5 Part A, 30%), Comparative Evaluation Report (Unit 5 Part B, 25%), MAS
-Architecture Specification (Unit 6 final, 20%).
-
-| Grade Weight Summary |
-| :-- |
-| Coordination Failure Diagnosis Report (Unit 5 , Part A), 30% of module grade - summative |
-| Comparative Evaluation Report (Unit 5, Part B), 25% of module grade - summative |
-| Module Portfolio: Framework Comparison + Benchmark Table + MAS Outline (Unit 4), Portfolio grade - required artifact collection |
-| Concept Quiz (Unit 2), formative only - 80% threshold gates Unit 3 access |
-| Guided Lab Submission: Colab Notebook + Role Specification (Unit 3), formative - required to unlock Unit 4 |
-
-| INSTRUCTOR NOTE |
-| :-- |
-| Module 4's primary summative artifact - the MAS Architecture Specification - mirrors the professional deliverable an AI systems architect would produce when proposing a multi-agent system to an organizational stakeholder. Every unit builds toward this specification: readings provide the architectural taxonomy, labs provide implementation fluency, the benchmark provides empirical performance data, the failure diagnosis develops your understanding of coordination risks, and peer review pressure-tests your design against alternative perspectives. Follow the units in sequence - each unit produces artifacts referenced directly in the next. |
-
-
-
-
 ## Unit 1: Reading + Video Content
 
 **Duration:** 1.5 hours | **Learning Objectives:** LO 4.1, LO 4.2, LO 4.3
