@@ -8,7 +8,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 2. Sketch a diagram showing the information flow through a tool-calling agent during a single reasoning episode. Your diagram must include: (a) the LLM backbone, (b) the tool registry, (c) the action executor, (d) the memory module, and (e) the direction and content of information passing between each pair of components.
 3. Identify two concrete task characteristics that would cause you to select Tree of Thoughts over ReAct. Explain your reasoning.
 
-## b. Lab Exercise (~90 minutes)
+## b. Lab Exercise (~2 hrs)
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
