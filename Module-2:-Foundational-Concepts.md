@@ -181,7 +181,7 @@ states as data.
 Reference](https://reference.langchain.com/python/langchain-classic/agents/agent/AgentExecutor).
    * Read the entire AgentExecutor Conceptual Guide section. Pay particular attention to: the role of the tool registry, how tool descriptions are used for tool selection, and how the output parser converts LLM text to structured tool calls.
 
-***Video 2 — "[Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)"** - Sam Witteveen (~22 min)
+* **Video 2 — "[Understanding ReACT with LangChain](https://www.youtube.com/watch?v=Eug2clsLtFs)"** - Sam Witteveen (~22 min)
    * Watch focus: the conceptual distinction between CoT and ReAct and the observation integration step.
    * As you watch, map what you see in the video to the structural definitions from Reading 2. If the video uses a different term for the same concept, note both.
 
