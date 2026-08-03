@@ -22,39 +22,18 @@ the designated extension zones: the scaffolding is designed to isolate the learn
 each step, and modifying it will obscure which design decision produced which behavioral
 outcome.
 
-### Step 1: Set up your environment and run an agent [30 minutes]
-
 **Open the lab notebook:** [Module-2-Guided-Lab-Notebook.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module-2-Guided-Lab-Notebook.ipynb)
 
-Follow the setup cells in the notebook. You will install dependencies, add your API key (or configure Ollama), and run a pre-built single-tool web-search agent.
+### Notebook Flow Summary
 
-**What to look for:** Your agent output must contain `Thought:`, `Action:`, `Action Input:`, `Observation:`, and `Final Answer:` labels in that order. Missing labels mean the ReAct loop is not running correctly.
+The notebook walks you through a complete ReAct agent build sequence in four phases:
 
-**📝 Log entry:** Record the first Thought, which tool was invoked, what the Observation contained, and how many reasoning loops ran.
+1. Environment setup and first run of a baseline single-tool agent.
+2. Multi-tool extension by adding a Python REPL and testing tool selection behavior.
+3. Error-handling implementation to improve failure recovery and robustness.
+4. Prompt engineering refinements using system instructions and few-shot demonstrations.
 
-### Step 2: Multi-Tool Extension — Adding a Python REPL [40 minutes]
-
-Extend the agent with a Python REPL tool by uncommenting the pre-written extension zone in the notebook. Then run three test prompts designed to reveal how tool selection works.
-
-**What to look for:** Prompt B (compound interest calculation) should invoke only the Python REPL — no web search. If it searches first, the REPL tool description needs a more explicit math scope statement.
-
-**📝 Log entry:** Fill in the three-row table (one row per prompt) with tools invoked, why the agent chose them, and whether it matched your prediction. Also record the Action 8 result after you change the description to `'Use for advanced tasks'`.
-
-### Step 3: Error Handling — Deliberate Failure and Recovery [30 minutes]
-
-Trigger a real tool failure with a provided prompt, observe the raw behavior, then implement the pre-written error handling wrapper and re-run to confirm graceful degradation.
-
-**What to look for:** After the wrapper, the agent's Final Answer must contain no raw Python tracebacks. If a traceback still appears, the wrapped tool is not in the `tools` list — verify `tools = [search_tool, wrapped_repl_tool]`.
-
-**📝 Log entry:** Record the agent's behavior before and after the wrapper, and assess whether the graceful degradation response would be useful to an end user.
-
-### Step 4: Prompt Engineering — System Instructions and Few-Shot [20 minutes]
-
-Add one output format constraint to the system instruction, then add a few-shot demonstration. Re-run the test prompts and compare outputs.
-
-**What to look for:** If the few-shot demonstration has no visible effect on the agent's format, verify that it is formatted as a `Human:`/`AI:` turn pair with all six trace labels present (`Thought`, `Action`, `Action Input`, `Observation`, `Thought`, `Final Answer`). Plain-text examples placed in the system instruction are ignored.
-
-**📝 Log entry:** Record the exact format constraint text, quote both the pre- and post-change Final Answers for Prompt A, and assess whether the few-shot format was mimicked.
+All detailed instructions, checks, and logging prompts are embedded directly in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
