@@ -281,7 +281,7 @@ scrutiny that a ReAct agent would not, precisely because the branching trace is 
 ****
 
 Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 08/03/2026 (C. Lizárraga)
+Updated: 08/03/2026 (M. Yung)
 
 
 
