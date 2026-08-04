@@ -2,75 +2,63 @@
 **Time:** 8 hours
 
 
-## Introduction
+## a. Introduction
 
-This is the most technically demanding module in the course, and it is structured to be accessible to learners
-without a programming background. You will work with open-source agent frameworks — LangChain, LangGraph,
-and CrewAI — through guided Jupyter Notebook labs on Google Colab, a free, browser-based Python environment
-requiring no local installation.
+This module focuses on the design, implementation, and evaluation of multi-agent systems — architectures where
+specialized AI agents collaborate on tasks no single agent could handle alone. You will implement multi-agent
+workflows using LangGraph and either AutoGen or CrewAI through guided Jupyter Notebook labs on Google Colab,
+a free, browser-based Python environment requiring no local installation.
 
-LangChain is the foundational framework for building agents that call tools and use LLMs programmatically.
-LangGraph extends LangChain with stateful, graph-based multi-agent workflows — the architecture behind most
-production-grade agentic systems. CrewAI offers a higher-level abstraction for defining role-based multi-agent
-teams (a Researcher agent, a Writer agent, a Critic agent) that collaborate on shared goals.
+The module's central question is not just how to build multi-agent systems, but whether to — and when. A key
+theme throughout is that coordination overhead is real: additional latency, token costs, and engineering complexity
+mean a well-designed single agent often outperforms a poorly designed multi-agent system. You will benchmark
+both approaches on the same task and formulate an evidence-based recommendation grounded in your results.
 
-The module's capstone activity is a framework selection analysis: given the three workflows you audited in
-Module 1, which tool would you choose for each, and why? This is a genuine Level 4 analytical task — there is no
-single correct answer, and you will be evaluated on the quality of your reasoning, not its conclusion.
-
+The capstone is a Multi-Agent System Architecture Specification for a complex professional workflow of your
+choosing, peer-reviewed before final submission.
 
 ***
 
-## Topics Covered
+## b. Topics Covered
 
-**Open-Source Agent Frameworks**
-* LangChain Agents and Tools: the ReAct pattern, tool definitions, and agent executors in Python
-* Running LangChain agents with Ollama (free, local) as the LLM backend — no API costs
-* Introduction to LangGraph: nodes, edges, state, and the StateGraph API
-* Building a stateful multi-step agent graph with LangGraph: a research-and-summarize workflow
-* Introduction to CrewAI: agents, tasks, roles, goals, and the Crew orchestration model
-* CrewAI lab: defining a Researcher agent and a Writer agent working on a shared task
-* Comparing frameworks: when to use LangChain, LangGraph, CrewAI, or n8n for a given workflow
-* Multi-agent design principles: specialization, delegation, inter-agent communication, and error recovery
+* Multi-agent coordination architectures: hierarchical supervisor-worker, peer collaboration, role-based sequential pipeline, and market-mechanism allocation
+* LangGraph implementation: state schema design, conditional routing logic, and structured execution logging
+* Three-role agent pipeline design: Researcher, Analyst, and Critic with defined input-output interfaces
+* Alternative framework implementation and comparison: AutoGen or CrewAI vs. LangGraph
+* Coordination failure diagnosis: identifying task duplication, deadlock, contradictory output, and communication bottlenecks from execution logs
 
 ***
 
-## Learning Objectives
+## c. Learning Objectives
 
-| Tier I — Units 1–2  (~2 Hours) |
+* **Classify** the four coordination architectures and their failure modes
+* **Implement** a LangGraph hierarchical agent system with routing and logging
+* **Build** a three-role pipeline with defined input-output interfaces
+* **Compare** LangGraph against AutoGen or CrewAI on implementation and observability
+* **Diagnose** coordination failures and prescribe structural interventions
+
+## d. Module 4 Checklist
+
+| Chapter | Type | Time | Primary LOs | Deliverable |
+| :--: | :-- | :-- | :-- | :-- |
+| **1** | Why Multi-Agent Systems Exist | 0.5 hrs | LO 1 | Chapter 1 Quiz |
+| **2** | The Four Coordination Architecture Patterns | 0.5 hrs | LO 1 | Chapter 2 Quiz |
+| **3** | Orchestration Frameworks: LangGraph, AutoGen, and CrewAI | 0.75 hrs | LO 2, 4 | Chapter 3 Quiz |
+| **4** | Coordination Failure Taxonomy | 0.5 hrs | LO 5 | Chapter 4 Quiz |
+| **5** | Evidence-Based Benchmarking | 0.5 hrs | LO 4, 5 | Chapter 5 Quiz |
+| **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Role Specification + Execution Log |
+| **Project** | Hands-On Project | 2.5 hrs | LO 3, 4 | Framework Comparison Report + Benchmark Table |
+| **Discussion** | Peer Review & MAS Architecture Specification | 0.5 hrs | LO 5 | Discussion Post + Peer Reply + MAS Spec |
+
+
+
+## e. Grade Weight Summary
+
+| Grade Weight Summary |
 | :-- |
-| **LO 4.1:**  Define and classify the four primary multi-agent coordination architectures — hierarchical supervisor-worker, peer collaboration network, role-based sequential pipeline, and market-mechanism allocation — specifying the coordination assumptions, communication topology, characteristic failure modes, and representative use-case category for each pattern. |
-| **LO 4.2:** Explain the state-sharing and message-passing mechanisms that enable inter-agent coordination in LangGraph's multi-agent implementation, tracing the lifecycle of a single task from supervisor delegation through specialist execution to result aggregation and final response generation. |
-| **LO 4.3:** Identify and articulate the specific conditions under which multi-agent architectures provide demonstrable performance advantages over single-agent approaches — including tasks that exceed context window limits, require parallel execution, or benefit from adversarial critic agents — and the conditions under which they introduce counterproductive coordination overhead. |
-| **Tier II — Units 3–4 (~4.5 Hours)** |
-| **LO 4.4:** Implement a functional two-agent hierarchical system using LangGraph, with a supervisor agent that decomposes an input task and delegates sub-tasks to a specialist agent, demonstrating correct state schema definition, conditional routing logic, and result aggregation — and producing a logging output that traces the complete coordination sequence. |
-| **LO 4.5:** Design and implement a minimum three-role agent pipeline — comprising researcher, analyst, and critic roles — for a defined complex task, specifying the input-output interface for each role, the information passed between roles, and the termination condition, and demonstrating the pipeline's execution on a provided task prompt. |
-| **LO 4.6:**  Construct and execute a multi-agent workflow using AutoGen or CrewAI, demonstrating agent instantiation, role assignment, task handoff configuration, and termination logic — and producing a written comparison (minimum 200 words) of the implementation experience relative to the LangGraph approach used in **LO 4.4**. |
-|  **Tier III —  Unit 5  (~1 Hour)** |
-| **LO 4.7:** Analyze a provided multi-agent system execution log exhibiting at minimum two characteristic coordination failures using a structured four-dimension diagnostic rubric (task duplication, deadlock, contradiction, bottleneck), identifying the proximate architectural cause of each failure and proposing a specific structural intervention — not a prompt change — to remediate it. |
-| **LO 4.8:** Compare the performance of a three-role multi-agent pipeline against a single advanced ReAct agent on a shared complex reasoning task, measuring and reporting task accuracy, total token consumption, wall-clock latency, and perceived output quality, and formulating a justified, evidence-based recommendation on whether multi-agent architecture is warranted for the specific task class tested. |
-| **Tier IV — Units 4 and 6  (~0.5 Hour)** |
-| **LO 4.9:**  Design a documented Multi-Agent System Architecture Specification (minimum 700 words) for a complex professional workflow of the student's choosing, specifying: (a) the coordination architecture pattern and its justification; (b) the agent role set with defined input-output interfaces; (c) the chosen orchestration framework and implementation rationale; (d) a minimum of two anticipated coordination failure modes and the structural mitigations designed to prevent them; and (e) the evaluation protocol — including metrics and baseline comparison — to determine whether the multi-agent approach outperforms a single-agent alternative. |
+| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
+| Discussion Post + Peer Reply (Unit 6): required for certificate — completion only, but please give meaningful responses to your fellow learners |
 
-
-***
-
-## HANDS-ON PROJECT
-
-| Data Processing & Multi-Agent Pipeline |
-| :-- |
-| Using the provided Google Colab notebooks, build a CrewAI Crew with at least two specialized agents (e.g., Researcher + Writer) that collaborate on a task from your workflow audit. Use Ollama as the LLM backend (free). Document the agent roles, goals, and the final output produced. All learners complete the Framework Selection Analysis as a standalone graded deliverable. |
-
-***
-
-## Curated Resources
-
-* [LangGraph Agent Orchestration](https://docs.langchain.com/oss/python/langgraph/overview)
-* [CrewAI Multi-Agent Orchestration Documentation](https://docs.crewai.com/)
-* [LangChain Documentation](https://docs.langchain.com/oss/python/langchain/overview)
-* [Ollama: Running Local LLMs](https://ollama.com/)
-* [Open AI Agents SDK](https://developers.openai.com/api/docs/guides/agents)
-* [Google Colab](https://colab.research.google.com/)
 
 ***
 
