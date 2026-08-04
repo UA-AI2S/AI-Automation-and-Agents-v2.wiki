@@ -1,5 +1,3 @@
-## Building AI Agents: Multi-Agent Systems and Orchestration
-
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
 
 
@@ -30,107 +28,16 @@ unsuitable for multi-agent decomposition?
 
 | HINT |
 | :-- |
-| Prompt 3 is the most analytically demanding. The instinct to always apply more powerful technology is a consistent novice error in AI engineering. Cemri et al. (2026) document cases where multi-agent pipelines produced worse output than single agents on well-defined single-domain tasks, primarily because coordination overhead. The most common specific failures include: *Step Repetition (15.7%)*. Agents get stuck unnecessarily reiterating previously completed steps; *Unaware of Termination Conditions (12.4%)*. Agents fail to recognize when a task is finished and keep trying to interact; *Disobeying Task Specifications (11.8%)*. Agents fail to adhere to the given constraints or project requirements). Your answer to Prompt 3 should engage with this coordination overhead trade-off explicitly, not just with abstract task types.|
-
-***
-
-## Unit 2: Concept Quiz / Retrieval Check
-
-**Duration:** 0.5 hours  | **Learning Objectives:** LO 4.1, LO 4.2, LO 4.3
-
-**Unit 2: Concept Mastery Quiz - Multi-Agent Architectures and Coordination Logic**
-
-The Unit 2 Concept Mastery Quiz consolidates the architectural vocabulary and coordination logic from Unit 1 before
-you attempt LangGraph implementation in Unit 3. In the multi-agent context, this consolidation step is especially
-critical: students who proceed to implementation without a functional mental model of state-sharing mechanics and
-conditional routing logic typically produce systems that execute without errors yet exhibit systematic logical
-coordination failures - the same failure modes you will diagnose in Unit 5. Retrieval practice at this juncture reduces
-the cognitive load of Unit 3 by ensuring that the conceptual scaffolding is firmly in place before syntactic complexity
-is added (Roediger & Butler, 2011). The quiz is open-book - you may consult your notes - but the 30-minute time
-window is designed to reward genuine internalization over passive lookup.
-
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-**Quiz Specifications**
-
-* Format: 15 questions - 10 multiple choice, 5 short answer (1–2 sentences each), Open-book, 30 min-recommended window.
-* Topics: coordination architecture classification and characteristic failure modes (LO 4.1),
-LangGraph state-sharing and task lifecycle tracing (LO 4.2), when multi-agent adds
-value vs. introduces overhead (LO 4.3)
-* Passing threshold: 80% (12/15 correct); unlimited retakes with randomized question
-order
-* Feedback: detailed explanations with references to specific documentation and readings
-after each attempt
-
-**Representative Sample Questions - Study Guide**
-
-Practice answering each sample question from memory before reading the model answer. If you cannot answer a
-question without consulting your notes, identify which reading addresses that concept and review that section before
-attempting the quiz.
-
-| Q1 [MC - LO 4.1]: |
-| :-- |
-| **A multi-agent system is experiencing a scenario where Agent A is waiting for output from Agent B, but Agent B is waiting for input from Agent A that can only be produced after B's output is received. This is an example of which coordination failure mode? (A) Task duplication;(B) Communication bottleneck; (C) Coordination deadlock; (D) Contradictory output** |
-| *Answer: Correct: (C) Coordination deadlock. The defining characteristic of deadlock is mutual dependency - two agents each waiting on the other with no external mechanism to break the cycle. Task duplication (A) occurs when multiple agents independently complete the same sub-task. Communication bottleneck (B) is a throughput constraint, not a circular wait. Contradictory output (D) involves agents producing conflicting results. Key reading: Stone & Veloso (2000), Section 2; Cemri et al. (2026), Sections 1, 4.* |
-
-| Q2 [MC - LO 4.2]: |
-| :-- |
-| **In a LangGraph supervisor-worker system, which component is responsible for determining which specialist agent receives the next sub-task delegation? (A) The state schema; (B) The supervisor agent's routing logic; (C) The specialist agent's tool registry; (D) The message queue** |
-| *Answer: Correct: (B) The supervisor agent's routing logic, implemented as a conditional edge function. The state schema (A) defines the data structure shared between agents - it stores results but does not make routing decisions. The specialist's tool registry (C) determines what actions that agent can take, not which agent is selected. LangGraph does not use a message queue (D); inter-agent communication occurs through shared state. Key reading: LangGraph Documentation; Wu et al. (2023).* |
-
-| Q3 [MC - LO 4.3]: |
-| :-- |
-| **Which coordination architecture is best suited for a complex task where subtasks must be completed in strict sequential order, each consuming the output of the previous? (A) Peer collaboration network; (B) Market-mechanism allocation; (C) Role-based sequential pipeline; (D) Hierarchical supervisor-worker** |
-| *Answer: Correct: (C) Role-based sequential pipeline. Sequential pipelines are explicitly designed for ordered task chains with defined input-output interfaces between roles - the output of each stage is the input of the next. Peer collaboration (A) supports parallel, non-ordered coordination. Market-mechanism (B) allocates tasks dynamically, not sequentially. Hierarchical supervisor-worker (D) supports decomposition and aggregation but does not enforce strict ordering between specialist agents. Key reading: Stone & Veloso (2000), Section 3; Hong et al. (2023).*|
-
-| Q4 [Short Answer - LO 4.1]: |
-| :-- |
-| **Identify two task characteristics that would make a multi-agent pipeline clearly preferable to a single ReAct agent, and explain the mechanism by which multi-agent architecture addresses each characteristic.**|
-| *Answer: Strong answers identify two of: (1) Task exceeds a single context window - multi-agent architecture decomposes the task across agents, each processing a manageable sub-context, so no single agent is constrained by token limits; (2) Parallel subtask execution - independent subtasks can be assigned to concurrent agents, reducing wall-clock latency proportionally to the degree of parallelism; (3) Adversarial quality control - a dedicated critic agent introduces a second evaluation pass that single-agent self-critique cannot replicate because the generator and evaluator share the same parameter space and systematic biases. A complete answer names the mechanism (not just the benefit). Key reading: Wu et al. (2023); Cemri et al. (2026).* |
-
-| Q5 [Short Answer - LO 4.3]: |
-| :-- |
-| **Explain why adding more agents to a system does not necessarily improve performance, and identify one specific condition under which increasing agent count would actively degrade output quality.**|
-| *Answer: Performance is not monotonic in agent count because each additional agent introduces coordination overhead: additional inter-agent token cost (messages must be formatted, transmitted, and parsed), additional routing latency, and additional surface area for coordination failures. A specific condition where increasing agent count degrades quality: when the task is a single-domain question with a well-defined correct answer, a peer collaboration network with three agents produces an aggregation step where agents must reconcile potentially conflicting outputs - and if any agent's parametric knowledge is incorrect, the reconciliation process may propagate the error or produce contradictory output rather than catching it. Key reading: Cemri et al. (2026), Section 4; Wu et al. (2023).*|
-
-
-| COMMON MISTAKE - READ BEFORE SUBMITTING |
-| :-- |
-| The two most common first-attempt errors on this quiz are: (1) Confusing coordination deadlock with communication bottleneck - a bottleneck is a throughput constraint (one agent processing too many requests); a deadlock is a circular wait with no mechanism to proceed. Both produce system freezes but have completely different architectural causes and mitigations. (2) Conflating the state schema with routing logic - the state schema is a data structure (it stores and passes information); routing logic is a conditional function (it decides which node runs next). Mixing these two concepts produces Category II coordination errors in Unit 3 implementation.|
-
-</details>
+| Prompt 3 is the most analytically demanding. The instinct to always apply more powerful technology is a consistent novice error in AI engineering. Cemri et al. (2026) document cases where multi-agent pipelines produced worse output than single agents on well-defined single-domain tasks, primarily because coordination overhead. The most common specific failures include: *Step Repetition (15.7%)*. Agents get stuck unnecessarily reiterating previously completed steps; *Unaware of Termination Conditions (12.4%)*. Agents fail to recognize when a task is finished and keep trying to interact; *Disobeying Task Specifications (11.8%)*. Agents fail to adhere to the given constraints or project requirements). Your answer to Prompt 3 should engage with this coordination overhead trade-off explicitly, not just with abstract task types.
 
 
 ***
 
-## Unit 3: Guided Lab Exercise 
+## b. Guided Lab Exercise 
 
 **Duration:** 2.0 hours | **Learning Objectives:** LO 4.4 (primary), LO 4.5 (introductory)
 
-**Unit 3: Guided Lab - LangGraph Multi-Agent System Construction**
-
-Unit 3 translates the multi-agent architectural taxonomy from Unit 1 into functional executable code. Two labs are
-sequenced to build implementation competency progressively: Lab A constructs a complete two-agent hierarchical
-system from environment setup through logging - with fully annotated starter code; Lab B then withdraws that scaffolding and requires you to
-independently design and implement a three-role pipeline with defined input-output interfaces for each role.
-Structured logging is instrumented from the outset - making coordination dynamics visible - and this logging data
-is the diagnostic evidence you will analyze in Unit 5's coordination failure diagnosis task.
-Platform setup: Download the Module 4 Lab Starter Notebook from the LMS ('Module4_Lab_Starter.ipynb'). Open
-it in Google Colab (colab.research.google.com → File → Upload Notebook). The notebook has three sections for
-Lab A and three sections for Lab B. Run all package installation cells first and confirm successful installation before
-any implementation step.
-
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-### LAB A - Two-Agent Hierarchical System [ ~60 minutes · LO 4.4 ]
+### Lab A - Two-Agent Hierarchical System [ ~60 minutes · LO 4.4 ]
 
 #### Step A1 Environment Setup and State Schema Definition [ ~15 minutes ]
 
@@ -298,36 +205,9 @@ complexity?
 | * Lab Notebook debrief responses: all three debrief questions answered in the Colab notebook's designated debrief cell. Minimum two sentences per question. |
 | * lab_a_execution.log file showing structured logging from both Lab A task prompt runs. Attach as a .log or .txt file alongside the notebook. |
 
-
-</details>
-
-
 ***
 
-## Unit 4: Hands-On Project 
-
-**Duration:** 2.5 hours | **Learning Objectives:** LO 4.5 (extended), LO 4.6, LO 4.9 (draft initiation)
-
-**Unit 4: Hands-On Project - Framework Comparison and Architecture Design**
-
-The Hands-On Project advances you from the scaffolded LangGraph environment of Unit 3 to independent multi-
-framework exploration and system design. Task 1 requires you to implement the same three-role pipeline in an
-alternative framework (AutoGen or CrewAI), producing a structured empirical comparison of your two
-implementation experiences. Task 2 establishes the performance benchmark you will analyze in Unit 5 - the
-empirical foundation of your Comparative Evaluation Report. Task 3 initiates the Module 4 capstone, ensuring that
-your MAS Architecture Specification integrates all module learning rather than being produced in a single final
-session without implementation grounding.
-
-All three tasks contribute permanent artifacts to the Module Portfolio. The portfolio is required for submission before
-Unit 5 access is unlocked - not as a bureaucratic threshold, but because Unit 5's diagnostic and evaluative tasks
-require this portfolio's benchmark data and implementation experience as their empirical input.
-
-
-
-<details>
-  <summary>Click to expand</summary>
-
-***
+## c. Hands-On Project: Framework Comparison and Architecture Design
 
 ### Task 1 Alternative Framework Implementation and Comparison [ ~70 minutes · LO 4.6 ]
 
@@ -459,124 +339,10 @@ schema design, or termination condition - not a prompt change).
 | * Completed Benchmark Results Table with all four metrics recorded for both runs and the coordination overhead ratio calculated. Filename: Module4_Unit4_BenchmarkTable_[YourName].pdf. |
 | * MAS Architecture Specification Outline - one page maximum, four sections completed. Filename: Module4_Unit4_MASOutline_[YourName].pdf.|
 
-</details>
-
 
 ***
 
-## Unit 5: Case Study / Comparative Analysis 
-
-**Duration:** 1.0 hour | **Learning Objectives:** LO 4.7, LO 4.8
-
-**Unit 5: Coordination Failure Diagnosis and Comparative Performance Evaluation**
-
-Unit 5 develops two distinct but complementary evaluative capacities that together define expert judgment in multi-agent system engineering. Part A trains diagnostic reasoning on an ill-structured problem - a real execution log exhibiting coordination failures that require systematic investigation rather than pattern-matching to known templates. Part B develops evidence-based professional judgment from your own empirical data - requiring you to formulate qualified, context-sensitive recommendations based on the benchmark you conducted in
-Unit 4. Together, these two tasks instantiate the dual-process evaluation capacity characteristic of expert AI
-practitioners: the ability to diagnose what is wrong with a deployed system, and to determine whether a multi-agent
-design choice adds demonstrable value over simpler alternatives.
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-### PART A - Coordination Failure Diagnosis [ ~30 minutes · LO 4.7 · 30% of module grade ]
-
-You will receive a provided multi-agent system execution log ('Module4_Unit5_ExecutionLog.txt', available in the
-LMS) containing 20 coordination events across 4 agents. The log has two deliberately injected coordination failures
-drawn from the four characteristic failure modes documented by Joublin et al. (2024) and Stone & Veloso (2000):
-task duplication, coordination deadlock, contradictory output, and communication bottleneck.
-
-**Diagnostic Procedure - Follow This Sequence**
-
-**Step D1: Symptom Tabulation**
-
-Apply the four-dimension diagnostic rubric to all 20 coordination events in the execution log. For each event, note
-whether it exhibits observable symptoms of any failure dimension. Create a symptom frequency table: for each
-failure mode dimension, record the count of events exhibiting symptoms of that mode. This quantitative pattern is
-the empirical basis for your diagnosis - you are looking for two dimensions with significantly elevated symptom
-counts.
-
-**Step D2: Failure Mode Identification**
-
-Identify the two injected failure modes from the symptom pattern. For each identified failure mode, cite at least two
-specific log events (identified by event number and timestamp) as supporting evidence for your diagnosis. A
-diagnosis unsupported by specific log event citations will receive partial credit at most - the log is the evidence,
-not your prior knowledge of failure modes.
-
-**Step D3: Architectural Cause Identification**
-
-For each identified failure mode, identify the proximate architectural cause - the design decision that created the
-structural condition enabling the failure. Distinguish between architectural causes (state schema design, routing
-logic, role specification, termination condition) and prompt-level causes (LLM instruction quality). The rubric awards
-full credit only for architectural causes. 'The supervisor agent's routing function did not include a condition to detect
-and break circular task assignment' is an architectural cause. 'The supervisor's prompt was unclear about delegation
-priorities' is a prompt-level cause and will receive partial credit.
-
-**Step D4: Structural Intervention Design**
-
-Propose one specific structural intervention for each failure mode - a concrete change to the state schema, routing
-logic, or agent role specification that removes the enabling condition for the failure. Explain the causal mechanism:
-why does this specific structural change prevent the failure from recurring? A valid intervention names the specific
-structural element being changed and the specific causal pathway from that change to failure prevention.
-
-**Coordination Failure Diagnosis Report - Required Structure**
-
-Minimum 350 words. Organize your report using the four sections below. Reviewers will assess each section
-independently.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/DiagnosticsProcedure-Table.png" width=700>
-
-
-| COMMON MISTAKE - READ BEFORE SUBMITTING |
-| :-- |
-|  The most frequent high-cost error in the Diagnosis Report is proposing a prompt change as a structural intervention. Adding 'Do not duplicate tasks' to the supervisor prompt does not constitute a structural mitigation - it is an instruction that can be ignored, misunderstood, or overridden by the LLM. A structural mitigation modifies the system's architecture so that the failure condition cannot arise regardless of what the LLM outputs: for example, a state field that tracks which sub-tasks have been assigned, checked by the routing function before each delegation, prevents task duplication structurally because the routing logic enforces uniqueness - not because the agent is instructed to avoid duplication. |
-
-***
-
-### PART B - Multi-Agent vs. Single-Agent Comparative Evaluation [ ~30 minutes · LO 4.8 · 25% of module grade ]
-
-Using the Benchmark Results Table you completed in Unit 4, Task 2, produce a structured performance evaluation
-and evidence-based recommendation on whether multi-agent architecture is warranted for the benchmark task
-class tested. Minimum 400 words.
-
-**Step E1: Metric Interpretation**
-
-For each of the three primary metrics (task accuracy, token count, wall-clock latency), state which architecture
-performed better and by what magnitude. Use absolute numbers and percentages, not qualitative assessments.
-Then calculate and interpret the coordination overhead ratio: (multi-agent tokens − single-agent tokens) / single-
-agent tokens. A 50% ratio means multi-agent coordination required 50% more tokens than the single-agent baseline
-to process the same task - what did those additional tokens purchase in terms of task accuracy?
-
-**Step E2: Evidence-Based Recommendation**
-
-Formulate a qualified recommendation: based on your specific benchmark results, is multi-agent architecture
-warranted for the tested task class? Qualified means your recommendation specifies the task conditions under
-which your conclusion holds (e.g., 'multi-agent architecture is warranted when the task requires simultaneous
-information retrieval from three or more independent domains') and at least one condition under which it would
-reverse (e.g., 'but not for single-domain tasks where a ReAct agent with large context window can integrate all
-relevant information in a single pass').
-
-**Step E3: Methodological Limitation**
-
-Identify one methodological limitation of your benchmark design - a property of the experiment that constrains the
-generalizability of your recommendation. Examples: single-run results (no statistical reliability), narrow task scope
-(one task type), model dependency (results may not generalize across LLM backends), or experimenter bias in
-accuracy scoring. Explain the implication of this limitation for how readers should interpret your recommendation.
-
-| SUMMATIVE SUBMISSION |
-| :-- |
-| * Coordination Failure Diagnosis Report (minimum 350 words, four-section structure). Filename: Module4_Unit5_FailureDiagnosis_[YourName].pdf. Summative - 30% of module grade. |
-| * Comparative Evaluation Report (minimum 400 words, three-section structure). Filename: Module4_Unit5_ComparativeEval_[YourName].pdf. Summative - 25% of module grade.|
-
-
-
-</details>
-
-
-***
-
-## Unit 6: Peer Discussion and Capstone Submission
+## d. Peer Discussion and Capstone Submission
 
 **Duration:** 0.5 hours | **Learning Objectives:** LO 4.9 (peer review and final submission)
 
@@ -590,10 +356,6 @@ substantively informative - each reviewer brings genuine domain knowledge and al
 perspectives that the designer cannot generate alone. The peer exchange is not procedural compliance; it is a
 structured mechanism for surfacing structural assumptions the designer has normalized and cannot therefore
 evaluate objectively.
-
-
-<details>
-  <summary>Click to expand</summary>
 
 ***
 
@@ -686,11 +448,6 @@ memory. If any answer is uncertain, return to the indicated unit for review.
 | * Forum reply: substantive critique of one classmate's outline - failure mode gap or alternative architecture argument. Minimum 100 words.|
 | * MAS Architecture Specification (minimum 700 words, five required components + peer feedback reflection paragraph). Filename: Module4_Unit6_MASSpec_[YourName].pdf. Summative - 20% of module grade. |
 
-
-
-
-
-</details>
 
 ***
 
