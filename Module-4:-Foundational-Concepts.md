@@ -50,6 +50,14 @@ this insight computationally.
 * Hutchins, E. (1995). [Cognition in the Wild](https://www.ida.liu.se/~nilda08/CST-papers/Hutchins.pdf). MIT press.
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680.
 
+**Reading 1: Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299)**. Autonomous Robots, 8(3), 345-383. 
+
+*Scope: Read Sections 1–3: agent taxonomy, coordination mechanisms, and classification criteria.* <br>
+Reading Note: This is the foundational survey for LO 4.1. Focus on the four-way coordination architecture taxonomy
+- hierarchical supervisor-worker, peer collaboration network, role-based sequential pipeline, and market-
+mechanism allocation - and the characteristic failure mode associated with each. These four patterns are the
+classification vocabulary tested in the Unit 2 quiz and applied in Unit 5's failure diagnosis task.
+
 ### iii. Chapter 1 Quiz
 
 ***
@@ -75,6 +83,15 @@ coordination pattern is the core competency of Skill 4.1.
 * Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299). Autonomous Robots, 8(3), 345-383.
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling.
 * Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang, J., ... & Schmidhuber, J. (2024, May). [MetaGPT: Meta programming for a multi-agent collaborative framework](https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf). In International Conference on Learning Representations (Vol. 2024, pp. 23247-23275).
+
+**Reading 3: Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang, J., ... & Schmidhuber, J. (2024, May). [MetaGPT: Meta programming for a multi-agent collaborative framework](https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf)**. In International Conference on Learning Representations (Vol. 2024, pp. 23247-23275). 
+
+*Scope: Read Sections 1–2: role specification and pipeline architecture.* <br>
+Reading Note: MetaGPT's role-based pipeline architecture - in which agents represent structured professional
+roles (product manager, architect, engineer) - provides a concrete instantiation of the role-based sequential
+pipeline pattern from Stone and Veloso (2000). The input-output interface specification for each role directly informs
+the Role Specification template you will complete in Unit 3 Lab B.
+
 
 ### iii. Chapter 2 Quiz
 
@@ -106,6 +123,20 @@ recommendation directly motivates the structured logging requirement in LO 4.4 a
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling.
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680.
 * [CrewAI Documentation](https://docs.crewai.com/)
+
+**Reading 4: LangGraph Documentation - [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture)** and **[Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor)**.
+* Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680. 
+
+*Scope: Full read - this is your primary implementation reference for Unit 3.* <br>
+Reading Note: Pay particular attention to the state schema definition examples, the conditional edge routing API,
+and the supervisor-worker pattern walkthrough. Construct a personal cheat sheet of the five LangGraph API calls
+you will use most frequently in Lab A: StateGraph(), add_node(), add_edge(), add_conditional_edges(), and
+compile(). This cheat sheet is your most valuable resource during the Unit 3 lab.
+
+**Video 1: "[Fully local multi-agent systems with LangGraph](https://www.youtube.com/watch?v=4oC1ZKa9-Hs)"** - LangChain (~13 min)
+
+This video showcases two different approaches for multi-agent systems, swarm and supervisor, explaining through examples how each approach functions using Ollama.
+Pause at each code demonstration and transcribe the state schema and routing function logic into your Lab Notebook template before continuing.
 
 ### iii. Chapter 3 Quiz
 
@@ -144,6 +175,10 @@ the core competency of Skill 4.4.
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling. (failure
 analysis sections)
 
+**Reading 5: Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., ... & Stoica, I. (2026). [Why do multi-agent llm systems fail?](https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf)**. Advances in Neural Information Processing Systems, 38.
+*Scope: Read Section 1 and Section 4 about the Multi-Agent System Failure Taxonomy (MAST).* <br>
+Reading Note: Pay attention to the  proposed systematic classification of failures for MAST-Data, resulting in 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.
+
 ### iii. Chapter 4 Quiz
 
 ***
@@ -173,6 +208,17 @@ the recommendation.
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling. (evaluation section)
 * Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang, J., ... & Schmidhuber, J. (2024, May). [MetaGPT: Meta programming for a multi-agent collaborative framework](https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf). In International Conference on Learning Representations (Vol. 2024, pp. 23247-23275). (MetaGPT evaluation)
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680. (critical evaluation methodology)
+
+**Reading 2: Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS)**. In First conference on language modeling. 
+
+*Scope: Read Sections 1–3: motivation, architecture, and use-case taxonomy.* <br>
+Reading Note: AutoGen's conversational multi-agent model is the framework you will implement in Unit 4 Task 1
+as an alternative to LangGraph. As you read, note how inter-agent communication is structured differently from
+LangGraph's state-sharing model - this contrast is the analytical target of the Framework Comparison Report.
+
+**Video 2: "[AutoGen Tutorial](https://www.youtube.com/watch?v=vU2S6dVf79M)"** - Matthew Berman (~20 min)
+
+This video introduces AutoGen, an open-source programming framework developed by Microsoft that lets you build AI applications using multiple, collaborating AI agents. It shows how to set up AutoGen and follow its prompts and conversations by showcasing an example Jupyter Notebook. Pay attention to the code used and note the syntax used. 
 
 ### iii. Chapter 5 Quiz
 

@@ -2,87 +2,8 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Orchestration-Map.png" width=900>
 
-*** 
 
-## Unit 1: Reading + Video Content
-
-**Duration:** 1.5 hours | **Learning Objectives:** LO 4.1, LO 4.2, LO 4.3
-
-**Unit 1: Architectural Foundations of Multi-Agent Systems**
-
-Unit 1 establishes the conceptual vocabulary and coordination taxonomy that all subsequent implementation and
-analysis units depend upon. The five assigned readings provide complementary perspectives on multi-agent system
-design: Stone and Veloso (2000) establish the foundational agent taxonomy and coordination mechanisms from a
-machine learning perspective; Wu et al. (2023) and Hong et al. (2023) document the state-of-the-art AutoGen and
-MetaGPT frameworks that you will use in Unit 4; the LangGraph documentation provides the implementation
-reference for Unit 3; and Joublin et al. (2024) provide an empirically grounded critical review of failure modes that
-you will diagnose in Unit 5. The distributed cognition framework (Hutchins, 1995) bridges from students' existing
-mental models of organizational teamwork to the formal structure of multi-agent AI - a module-specific conceptual
-entry point that reduces the novelty overhead of an architecturally dense domain.
-
-<details>
-  <summary>Click to expand</summary>
-
-***
-
-### ASSIGNED READINGS (5 Sources · approx. 90 minutes)
-
-
-
-**Reading 1: Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299)**. Autonomous Robots, 8(3), 345-383. 
-
-*Scope: Read Sections 1–3: agent taxonomy, coordination mechanisms, and classification criteria.* <br>
-Reading Note: This is the foundational survey for LO 4.1. Focus on the four-way coordination architecture taxonomy
-- hierarchical supervisor-worker, peer collaboration network, role-based sequential pipeline, and market-
-mechanism allocation - and the characteristic failure mode associated with each. These four patterns are the
-classification vocabulary tested in the Unit 2 quiz and applied in Unit 5's failure diagnosis task.
-
-**Reading 2: Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS)**. In First conference on language modeling. 
-
-*Scope: Read Sections 1–3: motivation, architecture, and use-case taxonomy.* <br>
-Reading Note: AutoGen's conversational multi-agent model is the framework you will implement in Unit 4 Task 1
-as an alternative to LangGraph. As you read, note how inter-agent communication is structured differently from
-LangGraph's state-sharing model - this contrast is the analytical target of the Framework Comparison Report.
-
-**Reading 3: Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang, J., ... & Schmidhuber, J. (2024, May). [MetaGPT: Meta programming for a multi-agent collaborative framework](https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf)**. In International Conference on Learning Representations (Vol. 2024, pp. 23247-23275). 
-
-*Scope: Read Sections 1–2: role specification and pipeline architecture.* <br>
-Reading Note: MetaGPT's role-based pipeline architecture - in which agents represent structured professional
-roles (product manager, architect, engineer) - provides a concrete instantiation of the role-based sequential
-pipeline pattern from Stone and Veloso (2000). The input-output interface specification for each role directly informs
-the Role Specification template you will complete in Unit 3 Lab B.
-
-**Reading 4: LangGraph Documentation - [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture)** and **[Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor)**.
-* Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680. 
-
-*Scope: Full read - this is your primary implementation reference for Unit 3.* <br>
-Reading Note: Pay particular attention to the state schema definition examples, the conditional edge routing API,
-and the supervisor-worker pattern walkthrough. Construct a personal cheat sheet of the five LangGraph API calls
-you will use most frequently in Lab A: StateGraph(), add_node(), add_edge(), add_conditional_edges(), and
-compile(). This cheat sheet is your most valuable resource during the Unit 3 lab.
-
-**Reading 5: Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., ... & Stoica, I. (2026). [Why do multi-agent llm systems fail?](https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf)**. Advances in Neural Information Processing Systems, 38.
-*Scope: Read Section 1 and Section 4 about the Multi-Agent System Failure Taxonomy (MAST).* <br>
-Reading Note: Pay attention to the  proposed systematic classification of failures for MAST-Data, resulting in 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.
-
-### CURATED VIDEO CONTENT (2 Videos · approx. 35 minutes)
-
-
-
-**Video 1: "[Fully local multi-agent systems with LangGraph](https://www.youtube.com/watch?v=4oC1ZKa9-Hs)"** - LangChain (~13 min)
-
-This video showcases two different approaches for multi-agent systems, swarm and supervisor, explaining through examples how each approach functions using Ollama.
-Pause at each code demonstration and transcribe the state schema and routing function logic into your Lab Notebook template before continuing.
-
-**Video 2: "[AutoGen Tutorial](https://www.youtube.com/watch?v=vU2S6dVf79M)"** - Matthew Berman (~20 min)
-
-This video introduces AutoGen, an open-source programming framework developed by Microsoft that lets you build AI applications using multiple, collaborating AI agents. It shows how to set up AutoGen and follow its prompts and conversations by showcasing an example Jupyter Notebook. Pay attention to the code used and note the syntax used. 
-
-| SELF-CHECK BEFORE PROCEEDING |
-| :-- |
-| After completing all readings and videos, write brief answers to the three prompts below in a personal notes document. These responses are not submitted - their purpose is to surface conceptual gaps before the Unit 2 quiz and to activate prior knowledge from Modules 2 and 3 that is directly re-used in the multi-agent context.|
-
-**Metacognitive Self-Check Prompts (Ungraded)**
+## a. Self-Check Prompts (~30 minutes)
 
 Respond to each prompt in your personal notes before proceeding to Unit 2. Aim for two to four sentences per
 prompt. If you find yourself unable to answer a prompt without re-reading, return to the relevant source before
@@ -110,10 +31,6 @@ unsuitable for multi-agent decomposition?
 | HINT |
 | :-- |
 | Prompt 3 is the most analytically demanding. The instinct to always apply more powerful technology is a consistent novice error in AI engineering. Cemri et al. (2026) document cases where multi-agent pipelines produced worse output than single agents on well-defined single-domain tasks, primarily because coordination overhead. The most common specific failures include: *Step Repetition (15.7%)*. Agents get stuck unnecessarily reiterating previously completed steps; *Unaware of Termination Conditions (12.4%)*. Agents fail to recognize when a task is finished and keep trying to interact; *Disobeying Task Specifications (11.8%)*. Agents fail to adhere to the given constraints or project requirements). Your answer to Prompt 3 should engage with this coordination overhead trade-off explicitly, not just with abstract task types.|
-
-
-</details>
-
 
 ***
 
