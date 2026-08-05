@@ -134,13 +134,11 @@ recommendation directly motivates the structured logging requirement in LO 4.4 a
 
 * LangGraph Documentation — [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture) and [Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor);
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling.
-* Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680.
 * [CrewAI Documentation](https://docs.crewai.com/)
 
 **Reading 4: LangGraph Documentation - [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture)** and **[Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor)**.
-* Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680. 
 
-*Scope: Full read - this is your primary implementation reference for Unit 3.* <br>
++ Scope: Full read - this is your primary implementation reference for Unit 3.* <br>
 Reading Note: Pay particular attention to the state schema definition examples, the conditional edge routing API,
 and the supervisor-worker pattern walkthrough. Construct a personal cheat sheet of the five LangGraph API calls
 you will use most frequently in Lab A: StateGraph(), add_node(), add_edge(), add_conditional_edges(), and
@@ -150,6 +148,7 @@ compile(). This cheat sheet is your most valuable resource during the Unit 3 lab
 
 This video showcases two different approaches for multi-agent systems, swarm and supervisor, explaining through examples how each approach functions using Ollama.
 Pause at each code demonstration and transcribe the state schema and routing function logic into your Lab Notebook template before continuing.
+
 
 ### iii. Chapter 3 Quiz
 
@@ -203,19 +202,9 @@ dimensions:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Evidence-Based-Benchmarking.png" width=700>
 
-The Comparative Evaluation Report (LO 4.8, 30% of module grade) requires a specific, evidence-
-based recommendation — not a 'both approaches have merits' conclusion. The recommendation
-must state whether multi-agent orchestration is or is not warranted for the specific task class
-tested, cite the empirical evidence (metric values with variance), acknowledge the conditions
-under which the recommendation might change, and identify the threshold values that would shift
-the recommendation.
-
 
 ### ii. Learning Resources
 
-**Video 2: "[AutoGen Tutorial](https://www.youtube.com/watch?v=vU2S6dVf79M)"** - Matthew Berman (~20 min)
-
-This video introduces AutoGen, an open-source programming framework developed by Microsoft that lets you build AI applications using multiple, collaborating AI agents. It shows how to set up AutoGen and follow its prompts and conversations by showcasing an example Jupyter Notebook. Pay attention to the code used and note the syntax used. 
 
 ### iii. Chapter 5 Quiz
 
