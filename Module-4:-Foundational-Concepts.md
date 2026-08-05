@@ -132,11 +132,12 @@ recommendation directly motivates the structured logging requirement in LO 4.4 a
 
 ### ii. Learning Resources
 
-* LangGraph Documentation — [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture) and [Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor);
+* LangChain [Multi-Agent Guide](https://docs.langchain.com/oss/python/langchain/multi-agent)
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling.
 * [CrewAI Documentation](https://docs.crewai.com/)
 
-**Reading 4: LangGraph [Multi-Agent Guide](https://docs.langchain.com/oss/python/langchain/multi-agent)**
+**Reading 4: LangChain [Multi-Agent Guide](https://docs.langchain.com/oss/python/langchain/multi-agent)**
+
 
 **Video 1: "[Fully local multi-agent systems with LangGraph](https://www.youtube.com/watch?v=4oC1ZKa9-Hs)"** - LangChain (~13 min)
 
