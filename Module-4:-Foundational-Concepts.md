@@ -160,18 +160,6 @@ the core competency of Skill 4.4.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Failure-Modes.png" width=700>
 
-> [!NOTE]
-> **FAILURE DIAGNOSIS REQUIRES EXECUTION LOGS** <br>
-> The coordination failure diagnosis task in Unit 5 (LO 4.7) presents a pre-generated execution
-> log exhibiting at minimum two coordination failures. The diagnostic protocol requires you to:
-> (1) read the full log before annotating any segment; (2) form a hypothesis about each failure
-> class from the log's structure, not from the agent prompts or configuration; (3) identify the
-> architectural cause — not the prompt, not the model, the architecture; (4) prescribe a specific
-> structural fix using the vocabulary of the failure taxonomy. A response that says 'the agents
-> are confused and should be given better instructions' has not performed architectural analysis  — 
-> it has performed prompt engineering, which is the wrong diagnostic category for
-> coordination failures.
-
 ### ii. Learning Resources
 
 **Reading 5: Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., ... & Stoica, I. (2026). [Why do multi-agent llm systems fail?](https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf)**. Advances in Neural Information Processing Systems, 38.
