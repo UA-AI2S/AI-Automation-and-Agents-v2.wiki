@@ -8,7 +8,7 @@
 
 **What Is a Multi-Agent System?**
 
-> - **Definition:** A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI agents — each with distinct roles, capabilities, and access to information — collaborate to accomplish tasks that no single agent could handle efficiently alone.
+> - **Definition:** A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI agents, each with distinct roles, capabilities, and access to information, collaborate to accomplish tasks that no single agent could handle efficiently alone.
 > - **Benefit:** By dividing complex work across agents with focused responsibilities, a multi-agent system can produce higher-quality, more reliable outcomes than any single generalist agent operating alone.
 
 Guo et al. (2024) define LLM-based multi-agent systems as **networks where individual language
@@ -23,17 +23,15 @@ architecture is threefold:
 **Foundational Works**
 
 The theoretical foundation for multi-agent AI systems predates the LLM era by decades.
-Wooldridge and Jennings's (1995) foundational taxonomy of multi-agent system properties —
-autonomy, reactivity, pro-activeness, and social ability — provides the framework within which
-modern LLM-based multi-agent systems are best understood. Stone and Veloso (2000) extend
-this to a comprehensive survey of coordination mechanisms, communication protocols, and
-learning in multi-agent environments. Hutchins's (1995) distributed cognition framework from
-cognitive science provides a conceptual anchor: complex cognitive work in human organizations
-is routinely distributed across individuals, artifacts, and environmental structures — no single
-agent holds or processes all relevant information. LLM-based multi-agent systems operationalize
-this insight computationally. Guo et al. (2024) bring this lineage into the LLM era with a critical
-survey that documents where these systems succeed, where they fail, and when a single
-well-designed agent is the better choice.
++ Wooldridge and Jennings (1995) identified sociability — the ability of agents to interact with
+one another — as one of the four core aspects of agency.
++ Hutchins (1995) provides the cognitive science grounding: complex work
+in human organizations is routinely distributed across individuals and artifacts, with no single
+participant holding all relevant information.
++ Stone and Veloso (2000) formalize this into a
+taxonomy of coordination mechanisms and communication protocols in multi-agent systems.
++ Guo et al. (2024) extend this work into the LLM era, documenting where these systems
+succeed, where they fail, and when a single well-designed agent is the better choice.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multiagent-Architecture.png" width=700>
 
