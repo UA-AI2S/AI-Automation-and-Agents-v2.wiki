@@ -61,9 +61,43 @@ produces coordination failures that cannot be remediated by prompt engineering; 
 architectural redesign. The ability to match a task's structural properties to the appropriate
 coordination pattern is the core competency of Skill 4.1.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architecture-Pattern12.png" width=700>
+**Pattern 1: Hierarchical Supervisor-Worker**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Architecture-Pattern34.png" width=700>
+A coordinator agent (supervisor) receives the overall task, decomposes it into sub-tasks, delegates each sub-task to a specialized worker agent, receives the worker outputs, and synthesizes a final response. The supervisor maintains the full task context; workers receive only their specific sub-task. This is LangGraph's primary multi-agent pattern and is appropriate when task decomposition is deterministic, sub-task results need aggregation, and centralized quality control is required. Failure modes: supervisor becomes a bottleneck; if the supervisor's decomposition strategy is wrong, all downstream work is misaligned.
+
+| Coordination | Communication | Key Strength | Key Weakness |
+| :-- | :-- | :-- | :-- |
+| Centralized — supervisor holds full task context | Supervisor → worker (delegation); worker → supervisor (result) | Centralized quality control; clear accountability | Supervisor bottleneck; decomposition errors propagate to all workers |
+
+---
+
+**Pattern 2: Peer Collaboration Network**
+
+Multiple agents with complementary specializations communicate horizontally, sharing partial results and observations without a dedicated coordinator. Each agent can initiate communication with any other agent, and the system's global behavior emerges from the collective interaction. This pattern is appropriate when task interdependencies are complex, non-linear, or not fully known at design time. AutoGen's conversation-based multi-agent architecture is a peer collaboration implementation. Failure modes: communication bottlenecks as agents repeatedly exchange messages; contradictory outputs from agents working on related sub-tasks without explicit coordination.
+
+| Coordination | Communication | Key Strength | Key Weakness |
+| :-- | :-- | :-- | :-- |
+| Distributed — no single agent holds global task context | Any-to-any within defined communication topology | Flexible; handles non-linear interdependencies; resilient to individual agent failure | Emergent behavior is difficult to predict and debug; coordination overhead scales with agent count |
+
+---
+
+**Pattern 3: Role-Based Sequential Pipeline**
+
+Agents are assigned distinct roles that execute in a defined sequence: Agent A produces output, Agent B consumes A's output and produces its own, Agent C consumes B's output, and so on. Each agent receives the previous agent's output as input. MetaGPT (Hong et al., 2024) implements this pattern for software engineering tasks: a product manager agent → architect agent → engineer agent → tester agent pipeline. Appropriate when the task has a natural sequential structure with distinct transformation stages. Failure modes: a failure at any stage propagates forward and may corrupt all subsequent stages; the pipeline is only as fast as its slowest stage.
+
+| Coordination | Communication | Key Strength | Key Weakness |
+| :-- | :-- | :-- | :-- |
+| Sequential — each stage depends on the prior stage's output | Unidirectional: Stage N → Stage N+1 | Simple to reason about and debug; each stage's responsibility is clearly defined | Sequential execution creates latency; a failure at any stage requires restarting from that point |
+
+---
+
+**Pattern 4: Market-Mechanism Allocation**
+
+Tasks are posted to a shared queue or marketplace; specialized worker agents bid on or claim tasks based on their capabilities and current load; a broker or market mechanism assigns tasks to the appropriate agent. This pattern is inspired by contract net protocol (classical MAS) and is appropriate for dynamic task distributions where task types are heterogeneous and worker availability fluctuates. Less common in current LLM-based systems but increasingly relevant for large-scale production deployments. Failure modes: market mechanism overhead; worker overload if allocation is unbalanced.
+
+| Coordination | Communication | Key Strength | Key Weakness |
+| :-- | :-- | :-- | :-- |
+| Market-mediated — broker allocates tasks to available workers | Worker → broker (capability advertisement); broker → worker (task assignment) | Dynamic load balancing; scales horizontally; handles heterogeneous task streams | Highest coordination overhead; broker becomes a single point of failure |
 
 
 ### ii. Learning Resources
