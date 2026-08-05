@@ -54,7 +54,7 @@ That coordination adds cost and complexity, so it should only be considered when
 
 ### i. Chapter 2 Lesson
 
-How agents coordinate — who talks to whom, who holds authority, who sees what — determines whether a multi-agent system works or fails. The four patterns below represent some common coordination patterns. Choosing the wrong one for a given task produces failures that prompt engineering cannot fix; they require architectural redesign.
+How agents coordinate — who talks to whom, who holds authority, who sees what — determines whether a multi-agent system works or fails. The four patterns below represent some common coordination patterns.
 
 **Pattern 1: Hierarchical Supervisor-Worker**
 
