@@ -18,29 +18,43 @@ The readings and labs cover five areas:
 
 ### i. Chapter 1 Lesson
 
-The theoretical foundation for multi-agent AI systems predates the LLM era by decades.
-Wooldridge and Jennings's (1995) foundational taxonomy of multi-agent system properties —
-autonomy, reactivity, pro-activeness, and social ability — provides the framework within which
-modern LLM-based multi-agent systems are best understood. Stone and Veloso (2000) extend
-this to a comprehensive survey of coordination mechanisms, communication protocols, and
-learning in multi-agent environments. Hutchins's (1995) distributed cognition framework from
-cognitive science provides a conceptual anchor: complex cognitive work in human organizations
-is routinely distributed across individuals, artifacts, and environmental structures — no single
-agent holds or processes all relevant information. LLM-based multi-agent systems operationalize
-this insight computationally.
+**What Is a Multi-Agent System — and Why Does It Exist?**
+
+A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI
+agents — each with distinct roles, capabilities, and access to information — collaborate to
+accomplish tasks that no single agent could handle efficiently alone. Guo et al. (2024) define
+LLM-based multi-agent systems as networks where individual language models "perceive inputs,
+reason about tasks, and take actions," with coordination mechanisms enabling them to work
+together on "complex, decomposable problems." The purpose of this architecture is threefold:
+
+- **Task decomposition** — break a complex problem into sub-tasks handled by specialized agents in parallel or in sequence
+- **Context management** — distribute long-horizon tasks across agents to avoid overloading a single model's context window
+- **Quality control** — enable cross-agent verification, where one agent's output becomes another's input for critique or refinement
+
+**Foundational Works**
+
+The theoretical basis for modern LLM-based MAS spans computer science, robotics, and cognitive
+science. The table below maps the four works that together explain both why multi-agent systems
+are built and why they so often go wrong.
+
+| Author(s) & Year | Field | Core Contribution | Relevance to This Module |
+| :-- | :-- | :-- | :-- |
+| **Wooldridge & Jennings (1995)** | AI / Computer Science | Agent taxonomy: four essential properties — autonomy, reactivity, pro-activeness, and social ability | Provides the vocabulary for classifying what an "agent" is and what separates multi-agent systems from simple multi-step pipelines |
+| **Hutchins (1995)** | Cognitive Science | Distributed cognition: complex cognitive work in human organizations is routinely distributed across individuals, artifacts, and environmental structures | Justifies the MAS model — no single agent should be expected to hold or process all relevant information, just as no single person does in a real organization |
+| **Stone & Veloso (2000)** | Robotics / ML | Comprehensive taxonomy of coordination mechanisms, communication protocols, and learning in multi-agent environments | Source of the four coordination architecture patterns (hierarchical, peer, pipeline, market-mechanism) tested in Chapter 2 and applied throughout the module |
+| **Guo et al. (2024)** | LLM Systems | Critical survey of LLM-based MAS: documents over-engineering patterns, coordination overhead costs, and conditions under which single-agent systems outperform multi-agent pipelines | Frames the module's central question — *when* is multi-agent architecture actually worth the overhead? — and motivates the benchmarking requirement |
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multiagent-Architecture.png" width=700>
 
 > [!NOTE]
 > **THE OVER-ENGINEERING WARNING** <br>
-> Guo et al. (2024), in a critical review of multi-agent systems for LLM-based task solving,
-> document a persistent pattern: practitioners over-engineer with multi-agent architectures for
-> tasks that a well-designed single advanced agent could handle more efficiently, more reliably,
-> and at lower cost. The coordination overhead — additional latency from inter-agent
-> communication, additional tokens from routing logic, additional engineering complexity from
-> state management — is real and non-trivial. Module 4 explicitly develops the discriminative
-> judgment to distinguish tasks that genuinely benefit from multi-agent architectures from tasks
-> where the architecture adds complexity without adding value.
+> Guo et al. (2024) document a persistent pattern: practitioners over-engineer with multi-agent
+> architectures for tasks that a well-designed single advanced agent could handle more
+> efficiently, more reliably, and at lower cost. The coordination overhead — additional latency
+> from inter-agent communication, additional tokens from routing logic, additional engineering
+> complexity from state management — is real and non-trivial. Module 4 explicitly develops the
+> discriminative judgment to distinguish tasks that genuinely benefit from multi-agent
+> architectures from tasks where the architecture adds complexity without adding value.
 
 
 ### ii. Learning Resources
