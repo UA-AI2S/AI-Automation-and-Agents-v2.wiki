@@ -136,18 +136,9 @@ recommendation directly motivates the structured logging requirement in LO 4.4 a
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling.
 * [CrewAI Documentation](https://docs.crewai.com/)
 
-**Reading 4: LangGraph Documentation - [Multi-Agent Architectures](https://www.langchain.com/blog/choosing-the-right-multi-agent-architecture)** and **[Multi-agent Supervisor](https://reference.langchain.com/python/langgraph-supervisor)**.
-
-+ Scope: Full read - this is your primary implementation reference for Unit 3.* <br>
-Reading Note: Pay particular attention to the state schema definition examples, the conditional edge routing API,
-and the supervisor-worker pattern walkthrough. Construct a personal cheat sheet of the five LangGraph API calls
-you will use most frequently in Lab A: StateGraph(), add_node(), add_edge(), add_conditional_edges(), and
-compile(). This cheat sheet is your most valuable resource during the Unit 3 lab.
+**Reading 4: LangGraph [Multi-Agent Guide](https://docs.langchain.com/oss/python/langchain/multi-agent)**
 
 **Video 1: "[Fully local multi-agent systems with LangGraph](https://www.youtube.com/watch?v=4oC1ZKa9-Hs)"** - LangChain (~13 min)
-
-This video showcases two different approaches for multi-agent systems, swarm and supervisor, explaining through examples how each approach functions using Ollama.
-Pause at each code demonstration and transcribe the state schema and routing function logic into your Lab Notebook template before continuing.
 
 
 ### iii. Chapter 3 Quiz
