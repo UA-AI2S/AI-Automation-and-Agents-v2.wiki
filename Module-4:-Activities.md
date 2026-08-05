@@ -311,7 +311,7 @@ ratio in Unit 5 Part B.
 
 ***
 
-## d. Peer Discussion and Capstone Submission
+## d. Peer Discussion
 
 ### Part A: Discussion Post (~30 minutes)
 
