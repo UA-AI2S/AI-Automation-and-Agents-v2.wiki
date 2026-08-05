@@ -214,9 +214,10 @@ specific query, before injecting into the generation context. This reduces conte
 preserving information density — a particularly valuable optimization for chunks retrieved from
 long documents where only a portion of the chunk content is relevant to the specific query.
 
-| **THE OPTIMIZATION EXPERIMENT LOGIC** <br>
-| The Session 3 Optimization Experiment Lab is structured as controlled scientific inquiry: vary one parameter at a time (chunk size: 256 vs. 512 tokens; retrieval method: similarity vs. MMR), hold all others constant, and measure the impact on RAGAS metrics. This structure is not
-pedagogically arbitrary — it is the correct professional practice for RAG optimization. In production, practitioners who vary multiple parameters simultaneously cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. |
+> [!NOTE]
+> **THE OPTIMIZATION EXPERIMENT LOGIC** <br>
+> The Session 3 Optimization Experiment Lab is structured as controlled scientific inquiry: vary one parameter at a time (chunk size: 256 vs. > 512 tokens; retrieval method: similarity vs. MMR), hold all others constant, and measure the impact on RAGAS metrics. This structure is not >  pedagogically arbitrary — it is the correct professional practice for RAG optimization. In production, practitioners who vary multiple 
+> parameters simultaneously cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation >produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. 
 
 ### ii. Learning Resources
 
