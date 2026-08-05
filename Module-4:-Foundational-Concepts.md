@@ -8,8 +8,18 @@
 
 **What Is a Multi-Agent System?**
 
-> - **Definition:** A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI agents, each with distinct roles, capabilities, and access to information, collaborate to accomplish tasks that no single agent could handle efficiently alone.
-> - **Benefit:** By dividing complex work across agents with focused responsibilities, a multi-agent system can produce higher-quality, more reliable outcomes than any single generalist agent operating alone.
+ - **Definition:** A **multi-agent system (MAS)** is a computational architecture in which multiple autonomous AI agents, each with distinct roles, capabilities, and access to information, collaborate to accomplish tasks that no single agent could handle efficiently alone.
+ - **Benefit:** By dividing complex work across agents with focused responsibilities, a multi-agent system can produce higher-quality, more reliable outcomes than any single generalist agent operating alone.
+
+
+The theoretical foundation for multi-agent AI systems predates the LLM era by decades.
++ Wooldridge and Jennings (1995) identified sociability — the ability of agents to interact with one another — as one of the four aspects of agency.
++ Hutchins (1995): complex work
+in human organizations is routinely distributed across individuals and artifacts, with no single
+participant holding all relevant information.
++ Stone and Veloso (2000) present a taxonomy of coordination mechanisms and communication protocols in multi-agent systems.
++ Guo et al. (2024) extend this work into the LLM era, documenting where these systems
+succeed, where they fail, and when a single well-designed agent is the better choice.
 
 Guo et al. (2024) define LLM-based multi-agent systems as **networks where individual language
 models "perceive inputs, reason about tasks, and take actions,"** with coordination mechanisms
@@ -20,20 +30,18 @@ architecture is threefold:
 - **Context management** — distribute long-horizon tasks across agents to avoid overloading a single model's context window
 - **Quality control** — enable cross-agent verification, where one agent's output becomes another's input for critique or refinement
 
-**Foundational Works**
 
-The theoretical foundation for multi-agent AI systems predates the LLM era by decades.
-+ Wooldridge and Jennings (1995) identified sociability — the ability of agents to interact with
-one another — as one of the four core aspects of agency.
-+ Hutchins (1995) provides the cognitive science grounding: complex work
-in human organizations is routinely distributed across individuals and artifacts, with no single
-participant holding all relevant information.
-+ Stone and Veloso (2000) formalize this into a
-taxonomy of coordination mechanisms and communication protocols in multi-agent systems.
-+ Guo et al. (2024) extend this work into the LLM era, documenting where these systems
-succeed, where they fail, and when a single well-designed agent is the better choice.
+**When to use a multi-agent system**
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multiagent-Architecture.png" width=700>
+Multi-agent architecture cost and complexity, so it should only be considered when the task has specific structural properties that a single agent cannot handle well.
+
+| Condition | Why Multi-Agent Architecture Is Justified |
+| :-- | :-- |
+| **Context window limitation** | The task involves more information than a single agent's context window can hold, requiring multiple agents to process distinct segments. |
+| **Task specialization** | The task breaks into sub-tasks that benefit from different expertise, prompting strategies, or tool sets — a generalist agent handling all roles produces lower-quality output. |
+| **Parallel execution requirement** | The task contains independent sub-tasks that can run simultaneously across multiple agents, reducing total completion time. |
+| **Cross-agent verification** | The task benefits from one agent generating output and a separate agent critiquing it — a critic reading the output catches errors the generator cannot see in its own work. |
+| **Scale beyond single-agent capability** | The task volume or complexity exceeds what a single agent can handle reliably, requiring work to be distributed across multiple agents. |
 
 
 ### ii. Learning Resources
