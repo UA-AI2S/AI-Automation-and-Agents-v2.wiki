@@ -32,7 +32,8 @@ unsuitable for multi-agent decomposition?
 
 **Duration:** 1.0 hours | **Learning Objectives:** LO 4.4 (primary), LO 4.5 (introductory)
 
-<!--
+<!-- 
+Hide!
 ### Lab A - Two-Agent Hierarchical System [ ~60 minutes · LO 4.4 ]
 
 #### Step A1 Environment Setup and State Schema Definition [ ~15 minutes ]
@@ -129,9 +130,9 @@ you - a state value that changed in an unexpected way or at an unexpected point.
 ****
 -->
 
-### LAB B - Three-Role Pipeline: Researcher, Analyst, Critic [ ~60 minutes · LO 4.5 ]
+### LAB A - Three-Role Pipeline: Researcher, Analyst, Critic [ ~60 minutes · LO 4.5 ]
 
-#### Step B1 Role Specification Template [ ~15 minutes ]
+#### Step A1 Role Specification Template [ ~15 minutes ]
 
 Complete the provided Role Specification template for all three roles before writing any implementation
 code. For each role, define: (a) the agent's name and one-sentence responsibility description; (b) the
@@ -148,7 +149,7 @@ condition (the pipeline runs indefinitely), and no mitigation for position-speci
 | :-- |
 |The critic agent's role specification is the most architecturally consequential: a critic that approves everything provides no quality control; a critic that rejects everything creates an infinite loop. Define the critic's approval criteria as a concrete, evaluable condition - not 'good quality' but a specific measurable property of the analyst's output (e.g., 'contains at minimum three cited sources' or 'word count between 200 and 400 words'). This specificity is what makes the handoff condition implementable rather than a vague prompt instruction.|
 
-#### Step B2 Three-Role Pipeline Implementation [ ~30 minutes ]
+#### Step A2 Three-Role Pipeline Implementation [ ~30 minutes ]
 
 Using your Lab A system as a structural template, implement the three-role pipeline with a new
 StateGraph. Extend the state schema to include fields for each role's output and a revision_count field
@@ -178,7 +179,7 @@ The critic routing function must enforce the maximum revision limit to prevent i
         return 'analyst'
 ```
 
-#### Step B3 Execution and Debrief [ ~15 minutes ]
+#### Step A3 Execution and Debrief [ ~15 minutes ]
 
 Execute the three-role pipeline on a self-selected complex topic prompt of genuine professional
 interest. Inspect the execution log for the complete coordination sequence - how many total node
