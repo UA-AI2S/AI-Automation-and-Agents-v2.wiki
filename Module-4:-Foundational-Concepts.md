@@ -54,18 +54,13 @@ That coordination adds cost and complexity, so it should only be considered when
 
 ### i. Chapter 2 Lesson
 
-Multi-agent coordination architectures are structural choices — they define how authority,
-information, and tasks flow among agents. Each pattern makes specific assumptions about task
-structure, interdependency, and failure tolerance. The wrong pattern for a given task structure
-produces coordination failures that cannot be remediated by prompt engineering; they require
-architectural redesign. The ability to match a task's structural properties to the appropriate
-coordination pattern is the core competency of Skill 4.1.
+How agents coordinate — who talks to whom, who holds authority, who sees what — determines whether a multi-agent system works or fails. The four patterns below represent some common coordination patterns. Choosing the wrong one for a given task produces failures that prompt engineering cannot fix; they require architectural redesign.
 
 **Pattern 1: Hierarchical Supervisor-Worker**
 
-- **Coordination:** Centralized — supervisor holds full task context, decomposes the overall task, delegates sub-tasks to specialized workers, and synthesizes their outputs into a final response. Workers receive only their specific sub-task.
+- **Coordination:** The supervisor agent knows the full task context, breaks it down and delegates sub-tasks to specialized workers. After receiving the worker outputs, the supervisor synthesizes a final response.
 - **Communication:** The supervisor sends sub-tasks down to workers; workers return their results back up to the supervisor.
-- **Good for:** Tasks where decomposition is deterministic, sub-task results need aggregation, and centralized quality control is required.
+- **Good for:** Tasks that can be broken into predictable, well-defined sub-tasks, where results need to be aggregated and centralized quality control is required.
 - **Failure point:** Supervisor becomes a bottleneck; if the supervisor's decomposition strategy is wrong, all downstream work is misaligned.
 - **Practical example:** LangGraph's primary multi-agent pattern; a research supervisor delegating literature search, data analysis, and writing to separate specialist agents.
 
@@ -102,18 +97,14 @@ coordination pattern is the core competency of Skill 4.1.
 
 ### ii. Learning Resources
 
-* Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299). Autonomous Robots, 8(3), 345-383.
 * Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., ... & Wang, C. (2024, August). [Autogen: Enabling next-gen LLM applications via multi-agent conversations](https://openreview.net/pdf?id=BAakY1hNKS). In First conference on language modeling.
 * Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang, J., ... & Schmidhuber, J. (2024, May). [MetaGPT: Meta programming for a multi-agent collaborative framework](https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf). In International Conference on Learning Representations (Vol. 2024, pp. 23247-23275).
 
 **Reading 3: Hong, S., Zhuge, M., Chen, J., Zheng, X., Cheng, Y., Wang, J., ... & Schmidhuber, J. (2024, May). [MetaGPT: Meta programming for a multi-agent collaborative framework](https://proceedings.iclr.cc/paper_files/paper/2024/file/6507b115562bb0a305f1958ccc87355a-Paper-Conference.pdf)**. In International Conference on Learning Representations (Vol. 2024, pp. 23247-23275). 
 
-*Scope: Read Sections 1–2: role specification and pipeline architecture.* <br>
-Reading Note: MetaGPT's role-based pipeline architecture - in which agents represent structured professional
-roles (product manager, architect, engineer) - provides a concrete instantiation of the role-based sequential
-pipeline pattern from Stone and Veloso (2000). The input-output interface specification for each role directly informs
-the Role Specification template you will complete in Unit 3 Lab B.
-
++  Read Section 1: Introduction and Section 3: MetaGPT: A Meta-Programming Framework. (~20 minutes)
++ This paper introduces a role-based agent system modeling a software engineering team, and uses SOPs to streamline agent behaviors and structured outputs (flowcharts, diagrams) as communication tools between agents.  
++ See Figure 3 to understand how each role operates given their specialized SOP.
 
 ### iii. Chapter 2 Quiz
 
