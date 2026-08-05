@@ -1,4 +1,4 @@
-## a. Chapter 1: Distributing Cognition with Multi-Agent Systems
+## a. Chapter 1: Intro to Multi-Agent Systems
 
 ### i. Chapter 1 Lesson (~15 minutes)
 
@@ -50,7 +50,7 @@ That coordination adds cost and complexity, so it should only be considered when
 
 ***
 
-## b. Chapter 2: The Four Coordination Architecture Patterns
+## b. Chapter 2: How do agents coordinate with one another?
 
 ### i. Chapter 2 Lesson
 
@@ -63,40 +63,41 @@ coordination pattern is the core competency of Skill 4.1.
 
 **Pattern 1: Hierarchical Supervisor-Worker**
 
-A coordinator agent (supervisor) receives the overall task, decomposes it into sub-tasks, delegates each sub-task to a specialized worker agent, receives the worker outputs, and synthesizes a final response. The supervisor maintains the full task context; workers receive only their specific sub-task. This is LangGraph's primary multi-agent pattern.
-
-| Coordination | Communication | Key Strength | Key Weakness |
-| :-- | :-- | :-- | :-- |
-| Centralized — supervisor holds full task context | Supervisor → worker (delegation); worker → supervisor (result) | Centralized quality control; clear accountability | Supervisor bottleneck; decomposition errors propagate to all workers |
+- **Coordination:** Centralized — supervisor holds full task context, decomposes the overall task, delegates sub-tasks to specialized workers, and synthesizes their outputs into a final response. Workers receive only their specific sub-task.
+- **Communication:** The supervisor sends sub-tasks down to workers; workers return their results back up to the supervisor.
+- **Good for:** Tasks where decomposition is deterministic, sub-task results need aggregation, and centralized quality control is required.
+- **Failure point:** Supervisor becomes a bottleneck; if the supervisor's decomposition strategy is wrong, all downstream work is misaligned.
+- **Practical example:** LangGraph's primary multi-agent pattern; a research supervisor delegating literature search, data analysis, and writing to separate specialist agents.
 
 ---
 
 **Pattern 2: Peer Collaboration Network**
 
-Multiple agents with complementary specializations communicate horizontally, sharing partial results and observations without a dedicated coordinator. Each agent can initiate communication with any other agent, and the system's global behavior emerges from the collective interaction. This pattern is appropriate when task interdependencies are complex, non-linear, or not fully known at design time. AutoGen's conversation-based multi-agent architecture is a peer collaboration implementation.
-| Coordination | Communication | Key Strength | Key Weakness |
-| :-- | :-- | :-- | :-- |
-| Distributed — no single agent holds global task context | Any-to-any within defined communication topology | Flexible; handles non-linear interdependencies; resilient to individual agent failure | Emergent behavior is difficult to predict and debug; coordination overhead scales with agent count |
+- **Coordination:** Distributed — no single agent holds global task context; agents communicate horizontally, sharing partial results and observations, and global behavior emerges from their collective interaction.
+- **Communication:** Any agent can initiate contact with any other agent within the defined topology; messages flow in all directions.
+- **Good for:** Tasks where interdependencies are complex, non-linear, or not fully known at design time.
+- **Failure point:** Emergent behavior is difficult to predict and debug; coordination overhead scales with agent count; contradictory outputs can arise without explicit conflict resolution.
+- **Practical example:** AutoGen's conversation-based multi-agent architecture; multiple specialist agents collaborating on an open-ended research problem.
 
 ---
 
 **Pattern 3: Role-Based Sequential Pipeline**
 
-Agents are assigned distinct roles that execute in a defined sequence: Agent A produces output, Agent B consumes A's output and produces its own, Agent C consumes B's output, and so on. Each agent receives the previous agent's output as input. MetaGPT (Hong et al., 2024) implements this pattern for software engineering tasks: a product manager agent → architect agent → engineer agent → tester agent pipeline. Appropriate when the task has a natural sequential structure with distinct transformation stages.
-
-| Coordination | Communication | Key Strength | Key Weakness |
-| :-- | :-- | :-- | :-- |
-| Sequential — each stage depends on the prior stage's output | Unidirectional: Stage N → Stage N+1 | Simple to reason about and debug; each stage's responsibility is clearly defined | Sequential execution creates latency; a failure at any stage requires restarting from that point |
+- **Coordination:** Sequential — each agent receives the previous agent's output as input and passes its own output forward; each stage depends on the prior stage completing successfully.
+- **Communication:** Each stage passes its output to the next stage only; communication flows in one direction through the pipeline.
+- **Good for:** Tasks with a natural sequential structure and distinct transformation stages where each stage's output is well-defined.
+- **Failure point:** A failure at any stage propagates forward and may corrupt all subsequent stages; the pipeline is only as fast as its slowest stage.
+- **Practical example:** MetaGPT (Hong et al., 2024) — product manager agent → architect agent → engineer agent → tester agent pipeline for software engineering tasks.
 
 ---
 
 **Pattern 4: Market-Mechanism Allocation**
 
-Tasks are posted to a shared queue or marketplace; specialized worker agents bid on or claim tasks based on their capabilities and current load; a broker or market mechanism assigns tasks to the appropriate agent. This pattern is inspired by contract net protocol (classical MAS) and is appropriate for dynamic task distributions where task types are heterogeneous and worker availability fluctuates. Less common in current LLM-based systems but increasingly relevant for large-scale production deployments.
-
-| Coordination | Communication | Key Strength | Key Weakness |
-| :-- | :-- | :-- | :-- |
-| Market-mediated — broker allocates tasks to available workers | Worker → broker (capability advertisement); broker → worker (task assignment) | Dynamic load balancing; scales horizontally; handles heterogeneous task streams | Highest coordination overhead; broker becomes a single point of failure |
+- **Coordination:** Market-mediated — tasks are posted to a shared queue; specialized worker agents bid on or claim tasks based on their capabilities and current load; a broker assigns tasks to the appropriate agent.
+- **Communication:** Workers advertise their capabilities to the broker; the broker assigns tasks back to the appropriate worker.
+- **Good for:** Dynamic task distributions where task types are heterogeneous and worker availability fluctuates; large-scale production deployments.
+- **Failure point:** Highest coordination overhead of the four patterns; broker becomes a single point of failure; worker overload if allocation is unbalanced.
+- **Practical example:** Inspired by the contract net protocol from classical MAS; less common in current LLM-based systems but increasingly relevant for high-volume production pipelines.
 
 
 ### ii. Learning Resources
