@@ -329,13 +329,6 @@ For this discussion post, identify a complex workflow from your domain that you 
 
 Reply to at least one classmate's post with substantive feedback to their proposal. Consider: does their mitigation strategy actually prevent the failure they described, or does a structural gap remain? Would a different agent division or coordination pattern serve their workflow better, and why?
 
-**Module 4 Completion - Self-Assessment Checklist**
-
-Before submitting your final MAS Architecture Specification, verify that you can answer each question below from
-memory. If any answer is uncertain, return to the indicated unit for review.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4-Self-Assessment-Checklist.png" width=700>
-
 | SUMMATIVE SUBMISSION |
 | :-- |
 | * Forum post: MAS Architecture Outline. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.|
