@@ -17,30 +17,22 @@ The theoretical foundation for multi-agent AI systems predates the LLM era by de
 + Hutchins (1995): complex work
 in human organizations is routinely distributed across individuals and artifacts, with no single
 participant holding all relevant information.
-+ Stone and Veloso (2000) present a taxonomy of coordination mechanisms and communication protocols in multi-agent systems.
++ Stone and Veloso (2000) present a taxonomy of coordination mechanisms and communication protocols in multi-agent robotic systems.
 + Guo et al. (2024) extend this work into the LLM era, documenting where these systems
-succeed, where they fail, and when a single well-designed agent is the better choice.
-
-Guo et al. (2024) define LLM-based multi-agent systems as **networks where individual language
-models "perceive inputs, reason about tasks, and take actions,"** with coordination mechanisms
-enabling them to work together on "complex, decomposable problems." The purpose of this
-architecture is threefold:
-
-- **Task decomposition** — break a complex problem into sub-tasks handled by specialized agents in parallel or in sequence
-- **Context management** — distribute long-horizon tasks across agents to avoid overloading a single model's context window
-- **Quality control** — enable cross-agent verification, where one agent's output becomes another's input for critique or refinement
-
+succeed, where they fail, and when a esingle well-dsigned agent is the better choice.
 
 **When to use a multi-agent system**
 
-Multi-agent architecture cost and complexity, so it should only be considered when the task has specific structural properties that a single agent cannot handle well.
+LLM-based multi-agent systems are networks where individual language models "perceive inputs, reason about tasks, and take actions," with coordination mechanisms enabling them to work together on "complex, decomposable problems (Guo et al).
+
+That coordination adds cost and complexity, so it should only be considered when the task has specific requirements that a single agent cannot handle well.
 
 | Condition | Why Multi-Agent Architecture Is Justified |
 | :-- | :-- |
 | **Context window limitation** | The task involves more information than a single agent's context window can hold, requiring multiple agents to process distinct segments. |
 | **Task specialization** | The task breaks into sub-tasks that benefit from different expertise, prompting strategies, or tool sets — a generalist agent handling all roles produces lower-quality output. |
 | **Parallel execution requirement** | The task contains independent sub-tasks that can run simultaneously across multiple agents, reducing total completion time. |
-| **Cross-agent verification** | The task benefits from one agent generating output and a separate agent critiquing it — a critic reading the output catches errors the generator cannot see in its own work. |
+| **Cross-agent quality control** | The task benefits from one agent generating output and a separate agent critiquing it — a critic reading the output catches errors the generator cannot see in its own work. |
 | **Scale beyond single-agent capability** | The task volume or complexity exceeds what a single agent can handle reliably, requiring work to be distributed across multiple agents. |
 
 
@@ -51,13 +43,12 @@ Multi-agent architecture cost and complexity, so it should only be considered wh
 * Hutchins, E. (1995). [Cognition in the Wild](https://www.ida.liu.se/~nilda08/CST-papers/Hutchins.pdf). MIT press.
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680.
 
-**Reading 1: Stone, P., & Veloso, M. (2000). [Multiagent systems: A survey from a machine learning perspective](https://link.springer.com/article/10.1023/A:1008942012299)**. Autonomous Robots, 8(3), 345-383. 
+**Reading 1: Guo et al. [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680)**. arXiv preprint arXiv:2402.01680.
 
-*Scope: Read Sections 1–3: agent taxonomy, coordination mechanisms, and classification criteria.* <br>
-Reading Note: This is the foundational survey for LO 4.1. Focus on the four-way coordination architecture taxonomy
-- hierarchical supervisor-worker, peer collaboration network, role-based sequential pipeline, and market-
-mechanism allocation - and the characteristic failure mode associated with each. These four patterns are the
-classification vocabulary tested in the Unit 2 quiz and applied in Unit 5's failure diagnosis task.
++ Read Section 3 and skim section 4 to see some applications of LLM-based multi-agent systems in the read world. Extract:
++ How do autonomous agents communicate with each other to coordinate their work?
++ How do multi-agent systems mirror or relate to the way humans collaborate to solve real-world problems?
+
 
 ### iii. Chapter 1 Quiz
 

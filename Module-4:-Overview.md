@@ -7,7 +7,7 @@ This module focuses on the design, implementation, and evaluation of multi-agent
 specialized AI agents collaborate on tasks similarly to how humans work in teams. You will implement multi-agent
 systems using LangGraph and either AutoGen or CrewAI through guided Jupyter Notebook on Google Colab.
 
-While multi-agent systems offer real advantages over single-agent designs (including parallelization, specialization, and built-in checks and balances), they come with trade-offs. Coordination overhead adds latency, increases token costs, and raises engineering complexity. A well-designed single agent will often outperform a poorly designed multi-agent system.
+While multi-agent systems offer several advantages over single-agent designs (including parallelization, specialization, and built-in checks and balances), they come with trade-offs. Coordination overhead adds latency, increases token costs, and raises engineering complexity. A well-designed single agent will often outperform a poorly designed multi-agent system.
 
 The hands-on project is a Multi-Agent System Architecture Specification for a complex professional workflow of your choosing that you will share with your peers.
 
