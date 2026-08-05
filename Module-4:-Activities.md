@@ -30,7 +30,7 @@ unsuitable for multi-agent decomposition?
 
 ## b. Guided Lab Exercise 
 
-**Duration:** 1.0 hours | **Learning Objectives:** LO 4.4 (primary), LO 4.5 (introductory)
+**Duration:** 2.0 hours | **Learning Objectives:** LO 4.4 (primary), LO 4.5 (introductory)
 
 
 ### Lab A - Two-Agent Hierarchical System [ ~60 minutes · LO 4.4 ]
