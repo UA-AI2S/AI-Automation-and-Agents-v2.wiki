@@ -30,8 +30,9 @@ unsuitable for multi-agent decomposition?
 
 ## b. Guided Lab Exercise 
 
-**Duration:** 2.0 hours | **Learning Objectives:** LO 4.4 (primary), LO 4.5 (introductory)
+**Duration:** 1.0 hours | **Learning Objectives:** LO 4.4 (primary), LO 4.5 (introductory)
 
+<!--
 ### Lab A - Two-Agent Hierarchical System [ ~60 minutes · LO 4.4 ]
 
 #### Step A1 Environment Setup and State Schema Definition [ ~15 minutes ]
@@ -126,6 +127,7 @@ you - a state value that changed in an unexpected way or at an unexpected point.
 | Before proceeding to Lab B, verify: (1) The Lab A Colab notebook has all cells executed with visible output. (2) lab_a_execution.log contains entries from both task prompt runs. (3) You can answer Prompt 2 from Unit 1's self-check (task lifecycle trace through LangGraph) from memory, with specific state field names. If you cannot trace the state lifecycle without consulting the code, review your Step A3 log entries before proceeding - Lab B requires this understanding to be operational, not just theoretical. |
 
 ****
+-->
 
 ### LAB B - Three-Role Pipeline: Researcher, Analyst, Critic [ ~60 minutes · LO 4.5 ]
 
