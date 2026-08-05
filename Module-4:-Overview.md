@@ -1,31 +1,25 @@
-## Building AI Agents: Multi-Agent Systems and Orchestration
+## Multi-Agent Systems
 **Time:** 8 hours
-
 
 ## a. Introduction
 
-This module focuses on the design, implementation, and evaluation of multi-agent systems — architectures where
-specialized AI agents collaborate on tasks no single agent could handle alone. You will implement multi-agent
-workflows using LangGraph and either AutoGen or CrewAI through guided Jupyter Notebook labs on Google Colab,
-a free, browser-based Python environment requiring no local installation.
+This module focuses on the design, implementation, and evaluation of multi-agent systems (MAS) — architectures where
+specialized AI agents collaborate on tasks similarly to how humans work in teams. You will implement multi-agent
+systems using LangGraph and either AutoGen or CrewAI through guided Jupyter Notebook on Google Colab.
 
-The module's central question is not just how to build multi-agent systems, but whether to — and when. A key
-theme throughout is that coordination overhead is real: additional latency, token costs, and engineering complexity
-mean a well-designed single agent often outperforms a poorly designed multi-agent system. You will benchmark
-both approaches on the same task and formulate an evidence-based recommendation grounded in your results.
+While multi-agent systems offer real advantages over single-agent designs (including parallelization, specialization, and built-in checks and balances), they come with trade-offs. Coordination overhead adds latency, increases token costs, and raises engineering complexity. A well-designed single agent will often outperform a poorly designed multi-agent system.
 
-The capstone is a Multi-Agent System Architecture Specification for a complex professional workflow of your
-choosing, peer-reviewed before final submission.
+The hands-on project is a Multi-Agent System Architecture Specification for a complex professional workflow of your choosing that you will share with your peers.
 
 ***
 
 ## b. Topics Covered
 
-* Multi-agent coordination architectures: hierarchical supervisor-worker, peer collaboration, role-based sequential pipeline, and market-mechanism allocation
-* LangGraph implementation: state schema design, conditional routing logic, and structured execution logging
-* Three-role agent pipeline design: Researcher, Analyst, and Critic with defined input-output interfaces
-* Alternative framework implementation and comparison: AutoGen or CrewAI vs. LangGraph
-* Coordination failure diagnosis: identifying task duplication, deadlock, contradictory output, and communication bottlenecks from execution logs
+* Multi-agent coordination architectures
+* LangGraph implementation of multi-agent systems
+* Design of a three-role agent pipeline
+* Framework implementation and comparison: AutoGen or CrewAI vs. LangGraph
+* Diagnosing failures in multi-agent systems
 
 ***
 
