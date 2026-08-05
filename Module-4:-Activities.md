@@ -26,11 +26,6 @@ advanced ReAct agent would be a better choice than a multi-agent pipeline. What 
 tasks - relating to decomposability, interdependency structure, or context window constraints - make them
 unsuitable for multi-agent decomposition?
 
-| HINT |
-| :-- |
-| Prompt 3 is the most analytically demanding. The instinct to always apply more powerful technology is a consistent novice error in AI engineering. Cemri et al. (2026) document cases where multi-agent pipelines produced worse output than single agents on well-defined single-domain tasks, primarily because coordination overhead. The most common specific failures include: *Step Repetition (15.7%)*. Agents get stuck unnecessarily reiterating previously completed steps; *Unaware of Termination Conditions (12.4%)*. Agents fail to recognize when a task is finished and keep trying to interact; *Disobeying Task Specifications (11.8%)*. Agents fail to adhere to the given constraints or project requirements). Your answer to Prompt 3 should engage with this coordination overhead trade-off explicitly, not just with abstract task types.
-
-
 ***
 
 ## b. Guided Lab Exercise 
@@ -306,134 +301,33 @@ ratio in Unit 5 Part B.
 | :-- |
 | If your multi-agent pipeline produces a higher task accuracy score than the single ReAct agent, the coordination overhead ratio tells you what you paid for that accuracy. If the single agent matches or exceeds the pipeline's accuracy, the coordination overhead ratio tells you what you paid for no benefit. Unit 5's evaluative task requires you to formulate a qualified recommendation based on this trade-off - 'qualified' means specifying the conditions under which your conclusion holds, not just reporting which number was bigger. |
 
-### Task 3 MAS Architecture Specification - Draft Initiation [ ~30 minutes · LO 4.9 (draft) ]
-
-Begin the summative capstone document using the structured outline template provided in the LMS
-('Module4_MAS_Outline_Template.docx'). This document will be refined through peer feedback in Unit
-6 before final submission. The goal at this stage is to commit to a specific professional workflow and
-produce a structured one-page outline - not a final document.
-
-1. Identify a complex professional workflow of genuine personal relevance - one that you understand
-deeply enough to specify its decomposability and interdependency structure. Examples: automated
-literature review pipeline, multi-stage due diligence analysis, coordinated content generation and fact-
-checking system, multi-domain customer support triage, parallel software quality assurance workflow.
-2. Specify the coordination architecture pattern you intend to implement and provide a two-sentence
-justification grounded in the workflow's decomposability (can the task be divided into independent or
-sequentially dependent sub-tasks?) and interdependency structure (are sub-task outputs consumed
-by other sub-tasks, or do they contribute independently to the final output?).
-3. Draft the agent role set: list each role with a one-sentence responsibility description, the information it
-receives as input, and the information it passes as output to the adjacent role.
-4. Identify at least two anticipated coordination failure modes specific to your workflow - not generic
-failures, but failures that arise from the structural properties of the workflow you have described. For
-each, describe the structural mitigation you plan to implement (a change to routing logic, state
-schema design, or termination condition - not a prompt change).
-
-| SELF-CHECK BEFORE PROCEEDING |
-| :-- |
-| A common error at the draft initiation stage is choosing a workflow that sounds impressive but cannot be genuinely decomposed into agent roles with distinct responsibilities. Before committing to a workflow, test it against this question: can I write a one-sentence responsibility description for each agent that does not overlap with any other agent's responsibility? If two agents share a responsibility, the workflow is not genuinely decomposed - it is a single task assigned to multiple agents, which adds coordination overhead without performance benefit. |
 
 | SUMMATIVE SUBMISSION |
 | :-- |
 | * AutoGen or CrewAI notebook (.ipynb) with all cells executed and visible output. Filename: Module4_Unit4_AltFramework_[YourName].ipynb. |
 | * Framework Comparison Report (minimum 200 words, four-dimension structure). Submit as a PDF or embedded in the notebook as a markdown cell. Filename:Module4_Unit4_FrameworkReport_[YourName].pdf. |
 | * Completed Benchmark Results Table with all four metrics recorded for both runs and the coordination overhead ratio calculated. Filename: Module4_Unit4_BenchmarkTable_[YourName].pdf. |
-| * MAS Architecture Specification Outline - one page maximum, four sections completed. Filename: Module4_Unit4_MASOutline_[YourName].pdf.|
 
 
 ***
 
 ## d. Peer Discussion and Capstone Submission
 
-**Duration:** 0.5 hours | **Learning Objectives:** LO 4.9 (peer review and final submission)
+### Part A: Discussion Post (~30 minutes)
 
-**Unit 6: Peer Design Review and MAS Architecture Specification**
+For this discussion post, identify a complex workflow from your domain that you think would translate well to a multi-agent system. Choose one that you understand deeply enough to analyze its structure. Your post should include the following:
 
-Unit 6 instantiates a social learning principle through structured peer critique of capstone
-architecture designs. Multi-agent system design is inherently context-dependent: the optimal coordination
-architecture for a legal document review pipeline differs substantially from that for a software development
-automation system. The diversity of learner domain applications in this cohort ensures that peer feedback is
-substantively informative - each reviewer brings genuine domain knowledge and alternative architectural
-perspectives that the designer cannot generate alone. The peer exchange is not procedural compliance; it is a
-structured mechanism for surfacing structural assumptions the designer has normalized and cannot therefore
-evaluate objectively.
+**Workflow description:** Briefly describe the workflow and why it is a good candidate for a multi-agent system.
 
-***
+**Coordination architecture:** Name the coordination pattern you would use and justify it in two sentences, grounded in the workflow's decomposability (can it be divided into independent or sequential sub-tasks?) and interdependency structure (do sub-tasks feed into each other, or contribute independently to the final output?).
 
-### Part A: Asynchronous Peer Discussion Forum
+**Agent roles:** List each agent role with a one-sentence responsibility, what it receives as input, and what it passes as output.
 
-Post your MAS Architecture Specification Outline from Unit 4, Task 3 to the Module 4 Discussion Forum. Your initial
-post must address two specific analytical points:
-* The coordination architecture pattern you selected and the single most compelling argument for that pattern relative
-to at least one alternative - specifically addressing how your choice manages the coordination overhead vs. task
-quality trade-off for your particular workflow. Generic pattern descriptions without trade-off analysis will not receive
-full credit.
-* The coordination failure mode you are most concerned about in your design - and the specific structural mitigation
-you have specified. 'Prompt-level instructions' do not qualify as structural mitigations (see Unit 5 Part A's diagnostic
-rubric for the distinction).
+**Failure modes:** Identify at least two coordination failure modes specific to your workflow — not generic failures, but ones that arise from its structural properties. For each, describe a structural mitigation (a change to routing logic, state schema design, or termination conditions — not a prompt change).
 
-In your reply to at least one classmate's post, provide a substantive critique in one of two forms: (a) identify a
-coordination failure mode that their structural mitigation strategy may not fully address - explaining what
-architectural condition remains that enables the failure; or (b) propose an alternative coordination architecture
-pattern that might better serve their stated workflow requirements, with a specific argument for why the alternative
-would reduce coordination overhead or improve output quality for their use case. Generic encouragement ('Great
-design! I like your use of a hierarchical pattern') does not constitute an acceptable substantive critique and will be
-returned for revision.
+### Part B: Peer Response
 
-| INSTRUCTOR NOTE |
-| :-- |
-| The peer discussion is not simply a social exercise - it is a structured design review mechanism. Multi-agent systems designed in isolation tend to inherit the designer's blind spots: the failure modes they find most salient (usually the ones they have personally encountered) and the coordination architectures they find most familiar. A peer reviewer with a different domain background or a different implementation experience will identify structural assumptions the designer has normalized. Treat your peer's critique as diagnostic data, not as a judgment of the quality of your initial draft.|
-
-***
-
-### Part B: MAS Architecture Specification - Final Submission
-
-Following peer feedback, complete and submit the full Multi-Agent System Architecture Specification as the primary
-summative artifact of Module 4. Minimum 700 words. The specification must address all five required components
-in the sequence below.
-
-**(a) Coordination Architecture Pattern and Justification**
-
-Identify the specific coordination architecture pattern from the Stone and Veloso (2000) taxonomy and provide an
-evidence-based justification grounded in your workflow's decomposability and interdependency structure. Address
-the trade-off between coordination overhead (additional token cost and routing latency) and the specific
-performance advantage the multi-agent architecture provides for this workflow. Minimum two paragraphs.
-
-**(b) Agent Role Set with Input-Output Interfaces**
- 
-List each agent role with: a one-sentence responsibility description, the precise information it receives as input (field
-names and data types), and the precise information it passes as output. Specify the handoff condition for each role
-transition. The role set must be non-overlapping - each agent has a distinct responsibility not duplicated by any
-other.
-
-**(c) Orchestration Framework Selection and Implementation Rationale**
-
-Specify whether you would implement this system using LangGraph, AutoGen, or CrewAI - and justify your choice
-with explicit reference to your Unit 4 Framework Comparison Report findings. If your workflow's coordination
-requirements match the architectural strengths of a specific framework, name those strengths and explain the
-match. Do not justify framework choice by familiarity or personal preference alone.
-
-**(d) Coordination Failure Mode Analysis and Structural Mitigations**
-Identify at minimum two coordination failure modes specific to your workflow's structure. For each, describe the
-architectural enabling condition (the design decision that makes the failure possible) and the specific structural
-mitigation you have implemented (a change to routing logic, state schema, role specification, or termination
-condition). Explain the causal mechanism by which each mitigation removes the enabling condition.
-
-**(e) Evaluation Protocol and Baseline Comparison Design**
-
-Specify the evaluation protocol you would use to determine whether your MAS implementation outperforms a single-
-agent alternative. Define: the metric set (task accuracy rubric, token budget constraint, latency threshold), the
-baseline system (what single-agent configuration would serve as the comparison point), and the decision criterion
-(what pattern of results would lead you to conclude that the multi-agent overhead is justified). This section should
-reflect the methodological structure of your Unit 4 benchmark, refined by its limitations.
-Peer Feedback Integration: Incorporate at least two specific insights from peer review. In a brief reflection paragraph
-appended to the specification (not counted in the 700-word minimum), identify each insight explicitly: 'My peer [first
-name] raised [specific concern] about my [failure mode/architecture pattern/role specification], which led me to
-[specific structural change].' Generic acknowledgment ('my peer provided helpful feedback') does not satisfy this
-requirement.
-
-**Grading Rubric - MAS Architecture Specification (20% of module grade)**
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/GradingRubric-MAS-Architecture.png" width=700>
+Reply to at least one classmate's post with substantive feedback to their proposal. Consider: does their mitigation strategy actually prevent the failure they described, or does a structural gap remain? Would a different agent division or coordination pattern serve their workflow better, and why?
 
 **Module 4 Completion - Self-Assessment Checklist**
 
@@ -444,10 +338,8 @@ memory. If any answer is uncertain, return to the indicated unit for review.
 
 | SUMMATIVE SUBMISSION |
 | :-- |
-| * Forum post: MAS Architecture Specification Outline + two-point initial analysis. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.|
-| * Forum reply: substantive critique of one classmate's outline - failure mode gap or alternative architecture argument. Minimum 100 words.|
-| * MAS Architecture Specification (minimum 700 words, five required components + peer feedback reflection paragraph). Filename: Module4_Unit6_MASSpec_[YourName].pdf. Summative - 20% of module grade. |
-
+| * Forum post: MAS Architecture Outline. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.|
+| * Forum reply: substantive critique of one classmate's outline - failure mode gap or alternative architecture argument. |
 
 ***
 

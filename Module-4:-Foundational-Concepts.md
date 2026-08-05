@@ -1,10 +1,6 @@
-## Building AI Agents: Multi-Agent Systems and Orchestration
+## a. Chapter 1: Distributing Cognition with Multi-Agent Systems
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI-Multi-Agent-Decision-Guide.png" width=900>
-
-## a. Chapter 1: Distributed Cognition — Why Multi-Agent Systems Exist
-
-### i. Chapter 1 Lesson
+### i. Chapter 1 Lesson (~15 minutes)
 
 **What Is a Multi-Agent System?**
 
@@ -43,7 +39,7 @@ That coordination adds cost and complexity, so it should only be considered when
 * Hutchins, E. (1995). [Cognition in the Wild](https://www.ida.liu.se/~nilda08/CST-papers/Hutchins.pdf). MIT press.
 * Guo, T., Chen, X., Wang, Y., Chang, R., Pei, S., Chawla, N. V., ... & Zhang, X. (2024). [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680). arXiv preprint arXiv:2402.01680.
 
-**Reading 1: Guo et al. [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680)**. arXiv preprint arXiv:2402.01680.
+**Reading 1: Guo et al. [Large language model based multi-agents: A survey of progress and challenges](https://arxiv.org/pdf/2402.01680)**. arXiv preprint arXiv:2402.01680. (~15 minutes)
 
 + Read Section 3 and skim section 4 to see some applications of LLM-based multi-agent systems in the read world. Extract:
 + How do autonomous agents communicate with each other to coordinate their work?
