@@ -38,7 +38,6 @@ tail of specialized, proprietary, or dynamic knowledge that characterizes profes
 environments.
 
 >[!NOTE]
-> THE PROFESSIONAL IMPERATIVE
 > Every organization that deploys AI agents in knowledge-intensive contexts faces the same
 > core problem: the agent's parametric knowledge does not include the organization's internal
 > documents, policies, proprietary data, or recent developments. RAG is the current production-
