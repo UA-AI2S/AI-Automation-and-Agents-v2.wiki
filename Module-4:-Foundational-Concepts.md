@@ -149,7 +149,7 @@ fixed by revising agent prompts; they require architectural intervention.
 
 Guo et al. (2024) recommend that production deployments instrument multi-agent systems with
 full execution logging — recording every agent invocation, every message passed, and every
-state transition — before relying on these abstractions for reliability-sensitive tasks.
+state transition to help diagnose causes of failure.
 
 | Failure Mode | Execution Log Signature | Architectural Cause | Structural Remediation |
 | :-- | :-- | :-- | :-- |
