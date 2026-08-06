@@ -123,12 +123,6 @@ frameworks so that your professional recommendations are empirically grounded.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-Orchestration-Frameworks.png" width=700>
 
-Guo et al. (2024) provide a critical analysis of these frameworks, noting that their high-level
-abstractions can obscure important coordination dynamics and make debugging difficult when
-systems fail. They recommend that production deployments instrument multi-agent systems with
-full execution logging — recording every agent invocation, every message passed, and every
-state transition — before relying on these abstractions for reliability-sensitive tasks.
-
 ### ii. Learning Resources
 
 * LangChain [Multi-Agent Guide](https://docs.langchain.com/oss/python/langchain/multi-agent)
@@ -153,7 +147,9 @@ Coordination failures are the characteristic failure mode of multi-agent systems
 occur in single-agent systems and require fundamentally different diagnostic approaches. The
 four failure classes below are structurally caused — they arise from mismatches between the
 coordination architecture and the task's actual dependency structure. This means they cannot be
-fixed by revising agent prompts; they require architectural intervention.
+fixed by revising agent prompts; they require architectural intervention. Guo et al. (2024) recommend that production deployments instrument multi-agent systems with
+full execution logging — recording every agent invocation, every message passed, and every
+state transition — before relying on these abstractions for reliability-sensitive tasks.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Failure-Modes.png" width=700>
 
