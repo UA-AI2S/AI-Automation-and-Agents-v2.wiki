@@ -6,18 +6,17 @@
 
 ## a. Introduction (~2 min)
 
-Module 3 addresses the most consequential limitation of the reasoning agents you built in Module 2: they do not remember. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff. This module eliminates that constraint by teaching you to design, implement, optimize, and evaluate memory architectures and Retrieval-Augmented Generation (RAG) pipelines that give agents persistent, updatable, grounded knowledge.
+Module 3 addresses the greatest limitations of the reasoning agents you built in Module 2: 1) they do not remember and 2) they do not know you or your organization. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
 
-The Module 3 source readings collectively establish five interconnected frameworks that address
-a single overarching question: how do AI agents access, retain, and reason over knowledge that
-was not encoded in their training parameters?
+For example, all Anthropic models released in June 2026 (Fable 5, Opus 4.8, Sonnet 5) have a knowledge cutoff date of January 2026. This means that the model's knowledge is outdated by serveral months or even years. Some of this can be mitigated by giving your agent access to tools such as web search, as shown in Module 2. But what about when your models needs institutional or personal knowledge that isn't publicly available?
 
+This module covers the design, implementation, and evaluation of memory architectures and Retrieval-Augmented Generation (RAG) pipelines that transform agents from isolated question-answerers into productive collaborators — ones that know your documents, remember your context, and give answers you can trace back to the source.
 
 ## b. Topics Covered (~2 min)
 * **Parametric vs. non-parametric memory** — the foundational distinction between what a model knows from training and what it retrieves at runtime
 * **Six-stage RAG pipeline** — document ingestion, text splitting, embedding, vector indexing, retrieval, and augmented generation as a structured engineering discipline
 * **LangChain conversational memory types** — four memory architectures with distinct cost-fidelity trade-offs
-* **Retrieval optimization** — chunking strategies, MMR vs. similarity search, metadata filtering, and context compression
+* **Retrieval optimization** — chunking strategies, retrieval methods, metadata filtering, and context compression
 * **RAGAS evaluation** — four quantitative metrics for diagnosing and prioritizing RAG failure modes
 
 
