@@ -151,7 +151,12 @@ Guo et al. (2024) recommend that production deployments instrument multi-agent s
 full execution logging — recording every agent invocation, every message passed, and every
 state transition — before relying on these abstractions for reliability-sensitive tasks.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Failure-Modes.png" width=700>
+| Failure Mode | Execution Log Signature | Architectural Cause | Structural Remediation |
+| :-- | :-- | :-- | :-- |
+| **Task Duplication** | Two or more agents produce outputs for the same sub-task; the supervisor or aggregator receives multiple redundant results for the same work item. | Missing or ambiguous task assignment logic in the coordinator; no mechanism to track which tasks have been claimed by which agents. | Implement explicit task assignment with state-tracked claims; add a task registry that records which agent owns each sub-task; enforce atomic claim-and-process transactions. |
+| **Coordination Deadlock** | One or more agents are in a waiting state, blocked on an input that another agent is waiting to receive before it can produce its output; the system halts with no forward progress. | Circular dependency in the task graph: Agent A waits for Agent B's output while Agent B waits for Agent A's output; or Agent A waits for a resource that no current agent will produce. | Reconstruct the task dependency graph and identify the cycle; eliminate the circular dependency by restructuring the task decomposition; add timeout-and-fallback logic for agents waiting more than T seconds. |
+| **Contradictory Outputs** | Two agents produce outputs on related topics that are factually inconsistent, logically contradictory, or mutually incompatible — and no mechanism exists to detect or resolve the contradiction before the final response is generated. | Missing output reconciliation stage; agents working on related sub-tasks have no mechanism to share or align intermediate results; no critic agent or consistency checker in the pipeline. | Add an explicit reconciliation or synthesis stage after parallel worker execution; implement a critic agent whose sole role is consistency verification; define explicit protocols for sub-task result sharing among related agents. |
+| **Communication Bottleneck** | The execution log shows an excessive number of inter-agent message exchanges per completed task unit; system latency is dominated by communication overhead rather than task computation; token costs are disproportionately high relative to output quality. | Over-communication pattern: agents are passing intermediate results too frequently rather than completing meaningful work units before communicating; or the coordinator requires too many status updates from worker agents. | Restructure task granularity — increase the size of work units delegated to workers so each worker does more computation between communications; reduce coordinator polling frequency; implement asynchronous result delivery where possible. |
 
 ### ii. Learning Resources
 
@@ -172,7 +177,12 @@ system produce demonstrably better outcomes than a single advanced agent — and
 cost? The following table provides four
 dimensions for evaluation:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Evidence-Based-Benchmarking.png" width=700>
+| Dimension | What to Measure | How to Interpret |
+| :-- | :-- | :-- |
+| **Task Accuracy** | For a shared set of benchmark tasks, evaluate each system's output against a ground-truth reference or a structured rubric. Express as a score (0–1 or 0–100) and compute the mean and standard deviation across the task set. | A statistically meaningful accuracy advantage justifies the additional cost and complexity of the multi-agent system. An accuracy difference below the noise floor of evaluation variance does not. |
+| **Total Token Consumption** | Record the total number of input and output tokens consumed by each system per task completion — including all inter-agent communication, coordinator overhead, and worker agent calls. | Token consumption directly translates to API cost. A multi-agent system that achieves 10% higher accuracy at 4× the token cost may not be cost-effective depending on the accuracy requirement and the budget constraint. |
+| **Wall-Clock Latency** | Measure the elapsed time from task submission to final output delivery, including all inter-agent coordination and LLM API latency. Report mean, P90, and P99 latency. | For user-facing applications, P90 and P99 latency matter more than mean latency. A multi-agent system with lower mean latency but higher tail latency (due to occasional coordination failures) may be worse for user experience than a single-agent system with stable latency. |
+| **Coordination Overhead** | Compute the ratio of tokens and latency attributable to coordination (inter-agent communication, supervisor reasoning, task aggregation) versus task computation (actual sub-task execution by worker agents). | High coordination overhead relative to task computation is a signal of over-engineering: the system is spending more resources on managing itself than on doing the task. A coordination overhead ratio above 40% warrants architectural simplification. |
 
 
 ### ii. Learning Resources
