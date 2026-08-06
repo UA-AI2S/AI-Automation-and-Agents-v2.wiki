@@ -2,7 +2,6 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
 
-
 ## a. Self-Check Prompts (~30 minutes)
 
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
@@ -25,12 +24,6 @@ product entities. The conversation involves a customer returning to the same ses
 separate contacts. Which LangChain memory type would you select, and what is the primary trade-off
 of that choice? Your answer must name the memory type and the specific trade-off dimension (token
 cost, context fidelity, or entity tracking accuracy).
-
-***
-| SELF-CHECK BEFORE PROCEEDING |
-| :-- |
-| Before proceeding to Unit 2, verify that you can answer all three self-check prompts without re-reading. If Prompt 2 (pipeline trace) reveals any stage you cannot name or describe, return to the RAG Pipeline Diagram template and verify it is complete. The Unit 2 quiz tests all six pipeline stages (LO 3.2), and questions about which stage affects context recall vs. context precision require stage-level precision, not general familiarity.|
-
 
 ## b: Guided Lab Exercise - RAG Pipeline and Memory Configuration
 

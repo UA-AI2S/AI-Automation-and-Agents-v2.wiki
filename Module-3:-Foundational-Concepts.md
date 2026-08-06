@@ -1,4 +1,4 @@
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=900>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
