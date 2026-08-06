@@ -4,7 +4,7 @@
 
 ### i. Chapter 1 Lesson (~8 min)
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/How-Agents-Remember.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/memory-types.png" width=800>
 
 Lewis et al. (2020) introduced Retrieval-Augmented Generation as a solution to a precise
 problem: large language models encode vast factual knowledge in their parameters during
