@@ -38,3 +38,11 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 | **Lab** | Guided Lab Exercise | 2.0 hrs | LO 2, 3 | Colab Notebook + Agent Instruction Log |
 | **Project** | Hands-On Project | 2.0 hrs | LO 3, 4 | Add your own tool |
 | **Discussion** | Project Proposal and Peer Review | 1.0 hr | LO 5 | Discussion Post + 2 Peer Feedback |
+
+
+## e. Grade Weight Summary
+
+| Grade Weight Summary |
+| :-- |
+| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
+| Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners |

@@ -51,7 +51,7 @@ The hands-on project is a Multi-Agent System Architecture Specification for a co
 | Grade Weight Summary |
 | :-- |
 | Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
-| Discussion Post + Peer Reply (Unit 6): required for certificate — completion only, but please give meaningful responses to your fellow learners |
+| Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners |
 
 
 ***

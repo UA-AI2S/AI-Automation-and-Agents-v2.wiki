@@ -1,18 +1,4 @@
-
-## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
-
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI-RAG-and-Memory-Landscape.png" width=900>
-
-Module 3 addresses the most consequential limitation of the reasoning agents you built in Module 2: they do not remember. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff. This module eliminates that constraint by teaching you to design, implement, optimize, and evaluate memory architectures and Retrieval-Augmented Generation (RAG) pipelines that give agents persistent, updatable, grounded knowledge.
-
-
-The Module 3 source readings collectively establish five interconnected frameworks that address
-a single overarching question: how do AI agents access, retain, and reason over knowledge that
-was not encoded in their training parameters? The answers span foundational theory (parametric
-vs. non-parametric memory), architectural engineering (the six-stage RAG pipeline), systems
-design (conversational memory management), optimization methodology (retrieval and context
-window engineering), and empirical quality assurance (RAGAS evaluation). 
-
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
@@ -214,9 +200,10 @@ preserving information density — a particularly valuable optimization for chun
 long documents where only a portion of the chunk content is relevant to the specific query.
 
 > [!NOTE]
-> **THE OPTIMIZATION EXPERIMENT LOGIC** <br>
-> The Session 3 Optimization Experiment Lab is structured as controlled scientific inquiry: vary one parameter at a time (chunk size: 256 vs. > 512 tokens; retrieval method: similarity vs. MMR), hold all others constant, and measure the impact on RAGAS metrics. This structure is not >  pedagogically arbitrary — it is the correct professional practice for RAG optimization. In production, practitioners who vary multiple 
-> parameters simultaneously cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation >produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. 
+> **Practitioner tip:** <br>
+> When optimizing RAG, vary one parameter at a time (chunk size: 256 vs. 512 tokens; retrieval method: similarity vs. MMR). Hold all others constant, and measure the impact on RAGAS metrics.
+> If you vary multiple 
+> parameters simultaneously, you cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation >produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. 
 
 ### ii. Learning Resources
 
@@ -255,15 +242,6 @@ RAGAS metrics map systematically to three classes of RAG system failure, each wi
 diagnostic signature and a distinct remediation strategy:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Failure-Modes.png" width=800>
-
-The RAGAS Evaluation Report (LO 3.8, 25% of module grade) requires you to apply this
-diagnostic framework to a deliberately degraded RAG system — one exhibiting at minimum two
-failure modes — by running a structured evaluation protocol, producing a written report that ranks
-failure severity and justifies a prioritized remediation plan. The Remediation Design Brief (20% of
-module grade) then operationalizes the highest-priority remediation: specifying exactly what will
-change in the pipeline, predicting the expected RAGAS metric improvement, and identifying the
-leading indicator that would confirm the remediation's success in a follow-up evaluation.
-
 
 ### ii. Learning Resources
 
