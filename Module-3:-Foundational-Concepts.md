@@ -60,18 +60,15 @@ foundation for diagnosing failures in any RAG system.
 ### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
-* LangChain Documentation — [Document Loaders](https://docs.langchain.com/oss/python/integrations/document_loaders), [Text Splitters](https://docs.langchain.com/oss/python/integrations/splitters), [Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores), [RetrievalQA](https://docs.langchain.com/oss/python/integrations/retrievers)
+* LangChain Documentation — [Retrieval Guide](https://docs.langchain.com/oss/python/deepagents/retrieval), [Document Loaders](https://docs.langchain.com/oss/python/integrations/document_loaders), [Text Splitters](https://docs.langchain.com/oss/python/integrations/splitters), [Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores), [RetrievalQA](https://docs.langchain.com/oss/python/integrations/retrievers)
 
 
 **Video 2: "[RAG Explained For Beginners](https://www.youtube.com/watch?v=_HQ2H_0Ayy0)"** - KodeKloud (~10 min)
    * Watch focus: The full RAG pipeline - document ingestion, text splitting, embedding generation,
-vector store indexing, semantic retrieval, and augmented generation - with the visual diagrams.
-Pause at each pipeline stage and fill in that stage's cell in your template before continuing.
-   * Diagram target: After Video 2, your template must show all six pipeline stages, the data format at
-the input and output of each stage (raw text → chunks → embeddings → index → retrieved
-chunks → augmented prompt → answer), and the name of the LangChain component
-responsible for each stage (PyPDFLoader, RecursiveCharacterTextSplitter, embedding model,
-Chroma, retriever, RetrievalQA chain).
+vector store indexing, semantic retrieval, and augmented generation.
+
+**Reading 1: [Langchain Retrieval Documentation](https://docs.langchain.com/oss/python/deepagents/retrieval)**
++ Take note of the different building blocks LangChain provides for RAG (document loaders, text splitters, embedding models, vector stores, retrievers) and map them to the stages of the RAG pipeline.
 
 ### iii. Chapter 2 Quiz
 
