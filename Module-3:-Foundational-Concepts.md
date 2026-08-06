@@ -4,6 +4,8 @@
 
 ### i. Chapter 1 Lesson (~8 min)
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/How-Agents-Remember.png" width=800>
+
 Lewis et al. (2020) introduced Retrieval-Augmented Generation as a solution to a precise
 problem: large language models encode vast factual knowledge in their parameters during
 training, but this knowledge is static, potentially outdated, and inaccessible to external verification
@@ -12,8 +14,6 @@ grounded dialogue — parametric knowledge alone produces answers that may be co
 wrong. RAG augments the generative process with a retrieval component that dynamically
 fetches relevant documents at inference time, grounding the model's generation in retrieved
 evidence rather than in potentially stale training data.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Two-Classes-of-LLM-Memory.png" width=800>
 
 | | Parametric Memory | Non-Parametric Memory |
 | :-- | :-- | :-- |
