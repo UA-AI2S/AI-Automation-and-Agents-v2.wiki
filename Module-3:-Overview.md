@@ -1,4 +1,4 @@
-## AI with Memory: RAG & Agent Memory
+## Total Recall: Teaching Agents to Remember and Actually Know Stuff
 
 **Time:** 8 hours
 
