@@ -418,24 +418,9 @@ sentence must be written for a non-technical stakeholder who has not read the RA
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RAGAS-Metric.png" width=700>
 
 
+## Unit 6: Peer Discussion: Share Brief Outline and Provide Architectural Feedback [~60 minutes]
 
-## Unit 6: Peer Discussion and Capstone Submission
-
-**Duration:** 0.5 hours | **Learning Objectives:** LO 3.9 (peer review and final submission)
-
-**Unit 6: Peer Discussion and Memory Architecture Specification Brief - Final Submission**
-
-Unit 6 closes Module 3 with two activities: a structured peer discussion in which you share your capstone brief
-outline and provide substantive architectural feedback to a classmate; and the final submission of the Memory
-Architecture Specification Brief - the module's primary summative artifact. The peer discussion is not a formality:
-RAG architecture decisions are highly context-dependent, and cross-domain feedback from classmates working on
-different application domains will surface assumptions in your design that internal review cannot. Incorporate at
-least two specific insights from peer review into your final brief.
-
-
-***
-
-### Step 1 Peer Discussion - Share Brief Outline and Provide Architectural Feedback [~20 minutes]
+### Step 1: Discussion Post (~30 min)
 
 Post your Memory Architecture Brief Outline from Unit 4, Task 3 to the Module 3 Discussion Forum.
 After posting, read at least one classmate's outline before composing your reply.
@@ -465,24 +450,6 @@ property of their deployment context makes the assumption questionable.
 * Identify an unaddressed failure mode: identify one RAG failure mode (hallucination, retrieval failure,
 context overflow, semantic drift) that your classmate's described architecture may not adequately
 address, and explain why their configuration makes that failure mode more likely.
-
-| COMMON MISTAKE - READ BEFORE SUBMITTING |
-| :-- |
-| Generic encouragement does not constitute an acceptable peer reply. 'Great outline, I like your memory selection!' is not a substantive architectural observation. Your reply must demonstrate that you read the specific application, the specific memory type, and the specific RAG configuration your classmate described - not a generic RAG architecture. The peer review standard is: would a practitioner reading this reply receive actionable feedback for improving their system? |
-
-### Step 2 Memory Architecture Specification Brief - Final Submission [~10 minutes (writing) + peer feedback integration]
-
-Following peer feedback, complete and submit the full Memory Architecture Specification Brief as the
-primary summative artifact of Module 3. Expand the one-page outline from Unit 4, Task 3 into a
-complete specification of minimum 600 words.
-
-**Required Sections (all four must be present with substantive content)**
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Unit6-RequiredSections.png" width=700>
-
-**Memory Architecture Specification Brief - Grading Rubric (30% of module grade)**
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Unit6-MemoryArchitecture.png" width=700>
 
 | SUMMATIVE SUBMISSION |
 | :-- |
