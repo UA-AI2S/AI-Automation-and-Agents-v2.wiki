@@ -134,7 +134,7 @@ chunk from the second document - this is the retrieval precision tradeoff of exp
 | **Add to github: Completed Colab Notebook** (`.ipynb`): all cells executed with output visible. Filename: `Module3_Unit3_Lab_[YourName].ipynb`. |
 
 
-## Unit 4: Hands-On Project 
+## c. Hands-On Project 
 
 ### Task 1 Chunking and Retrieval Optimization Experiment [~75 minutes - LO 3.6]
 
@@ -213,7 +213,7 @@ sentence must be written for a non-technical stakeholder who has not read the RA
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RAGAS-Metric.png" width=700>
 
 
-## Unit 6: Peer Discussion: Share Brief Outline and Provide Architectural Feedback [~60 minutes]
+## d. Peer Discussion: Share Brief Outline and Provide Architectural Feedback [~60 minutes]
 
 ### Step 1: Discussion Post (~30 min)
 
