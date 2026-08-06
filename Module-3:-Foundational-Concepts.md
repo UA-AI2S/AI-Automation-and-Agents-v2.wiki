@@ -2,7 +2,7 @@
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
-### i. Chapter 1 Lesson (~10 min)
+### i. Chapter 1 Lesson (~12 min)
 
 LLMs are trained on vast amounts of information, but that knowledge is frozen at training time and can't be updated without expensive retraining. This "frozen" knowledge is known as parametric memory, permanantly encoded in the the model weights during training. 
 
@@ -46,12 +46,11 @@ what can be efficiently encoded in parameters — a particularly important capab
 
 ### i. Chapter 2 Lesson (~8 min)
 
-Gao et al. (2023), in the most comprehensive survey of the RAG literature to date, identify three
+Gao et al. (2023), in their survey of the RAG literature, identify three
 evolutionary RAG paradigms — Naive RAG, Advanced RAG, and Modular RAG — that represent
 increasing sophistication in pipeline design. However, all three paradigms share the same six
 functional stages. Understanding these stages and the design decisions made at each is the
-prerequisite for understanding the differences between paradigms and for diagnosing failures in
-any RAG system.
+foundation for diagnosing failures in any RAG system.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/SIx-Functional-Stages-RAG.png" width=800>
 
@@ -63,12 +62,6 @@ any RAG system.
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
 * LangChain Documentation — [Document Loaders](https://docs.langchain.com/oss/python/integrations/document_loaders), [Text Splitters](https://docs.langchain.com/oss/python/integrations/splitters), [Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores), [RetrievalQA](https://docs.langchain.com/oss/python/integrations/retrievers)
 
-
-**Reading 1 - Lewis et al. (2020): The Original RAG Paper [~12 min]**
-* Lewis, P. et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP
-tasks. NeurIPS 2020. 
-   * Read: Abstract + Sections 1–2 (introduction to RAG models)
-   * Extract: (1) What problem does RAG solve that a parametric-only LLM cannot? (2) What are thetwo distinct memory components in the RAG architecture (parametric memory = model weights; non-parametric memory = retrieval index)? (3) What is the formal definition of RAG as Lewis et al. describe it - a combination of what two types of component?
 
 **Video 2: "[RAG Explained For Beginners](https://www.youtube.com/watch?v=_HQ2H_0Ayy0)"** - KodeKloud (~10 min)
    * Watch focus: The full RAG pipeline - document ingestion, text splitting, embedding generation,
