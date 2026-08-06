@@ -6,7 +6,10 @@
 
 ## a. Introduction (~2 min)
 
-Module 3 addresses the greatest limitations of the reasoning agents you built in Module 2: 1) they do not remember and 2) they do not know you or your organization. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
+Module 3 addresses the greatest limitations of the reasoning agents you built in Module 2
+1. They do not remember and 
+2. They do not know you or your organization
+Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
 
 For example, all Anthropic models released in June 2026 (Fable 5, Opus 4.8, Sonnet 5) have a knowledge cutoff date of January 2026 (Anthropic Transparency Hub)[https://www.anthropic.com/transparency]. This means that an LLM model's knowledge is outdated by several months or even years. Some of this can be mitigated by giving your agent access to tools such as web search, as shown in Module 2. But what about when your models needs institutional or personal knowledge that isn't publicly available online?
 
