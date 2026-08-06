@@ -38,7 +38,8 @@ ______________________________________________________________________________
 **MODULE 4**
 
 * [**4.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Overview)
-* [**4.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Foundational-Concepts)
+* [**4.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Foundational-Concepts) / <br>
+[**4.2 Addendum**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4.2-Addendum)
 * [**4.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Activities)
 _______________________________________________________________________________
 
