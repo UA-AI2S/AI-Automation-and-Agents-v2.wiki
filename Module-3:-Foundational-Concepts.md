@@ -146,7 +146,7 @@ requirements such as the EU AI Act's Article 13.
 ### ii. Learning Resources
 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
-* LangChain Documentation — [`ConversationChain`](https://reference.langchain.com/python/langchain-classic/chains/conversation/base/ConversationChain), [Memory Types](https://docs.langchain.com/oss/python/concepts/memory), [LangGraph
+* LangChain Documentation — [Memory Types](https://docs.langchain.com/oss/python/concepts/memory), [LangGraph
 State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
 
 **Reading 4 - LangChain Memory Conceptual Guide [~10 min]**
