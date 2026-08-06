@@ -25,30 +25,12 @@ separate contacts. Which LangChain memory type would you select, and what is the
 of that choice? Your answer must name the memory type and the specific trade-off dimension (token
 cost, context fidelity, or entity tracking accuracy).
 
-## b: Guided Lab Exercise - RAG Pipeline and Memory Configuration
-
-**Duration:** 2.0 hours | **Learning Objectives:** LO 3.4 (primary), LO 3.5 (introductory)
-
-**Unit 3: Guided Lab - RAG Pipeline Construction and Memory Integration**
-
-Unit 3 translates the conceptual RAG model from Unit 1 into functional executable code. Two labs are sequenced
-to build implementation competency progressively: Lab A constructs a complete end-to-end RAG pipeline from
-document ingestion to answer generation; Lab B adds conversational memory and produces quantitative token cost
-data that feeds directly into Unit 4's Token Budget Management Report. Both labs use Google Colab (free tier) and
-a pre-configured starter notebook available in the LMS. Follow the worked-example approach: read the annotated
-code block fully before modifying it, then implement your extension.
+## b. Guided Lab Exercise - RAG Pipeline
 
 Platform setup: Download the Module 3 Lab Starter Notebook from the LMS ('Module3_Lab_Starter.ipynb'). Open
-it in Google Colab (colab.research.google.com → File → Upload Notebook). The notebook has four sections
-corresponding to the four Lab A steps and three sections for Lab B. All package installation cells are pre-written -
-run them first and verify successful installation before proceeding to any implementation step.
+it in Google Colab (colab.research.google.com → File → Upload Notebook).
 
-
-***
-
-### Lab A - End-to-End RAG Pipeline Construction (~60 min | LO 3.4)
-
-#### Step A1 Environment Setup and Document Loading [~15 minutes]
+### Step A1 Environment Setup and Document Loading [~15 minutes]
 
 Run the pre-written package installation cell. Verify that the following packages install without errors:
 langchain, chromadb, and either openai (paid path) or sentence-transformers (free path). If you
@@ -147,107 +129,12 @@ source documents now include chunks from the second corpus, and whether answer q
 degraded, or remained stable. Record one case where multi-corpus retrieval introduced an irrelevant
 chunk from the second document - this is the retrieval precision tradeoff of expanding the corpus.
 
-***
-
-### Lab B - Conversational Memory Integration (~60 min | LO 3.5)
-
-Lab B adds conversational memory to the RAG chain, enabling multi-turn conversations that maintain context
-across questions. The primary deliverable is a Memory Comparison Table populated with quantitative token cost
-data - this data directly informs Unit 4's Token Budget Management Report and the memory type selection in your
-capstone brief.
-
-
-#### Step B1 ConversationBufferMemory Integration [~20 minutes]
-
-Replace the RetrievalQA chain with a ConversationalRetrievalChain that includes
-ConversationBufferMemory:
-```
-    from langchain.memory import ConversationBufferMemory
-    from langchain.chains import ConversationalRetrievalChain
-    memory = ConversationBufferMemory(
-        memory_key='chat_history', return_messages=True)
-    conv_chain = ConversationalRetrievalChain.from_llm(
-        llm=llm, retriever=retriever, memory=memory)
-```
-Conduct the provided 8-turn test conversation (pre-written conversation script in your Lab Notebook
-- do not design your own, as the script is calibrated to trigger the token growth pattern you need to
-observe). After Turn 4 and after Turn 8, use the provided token counting utility to record the total token
-count of the chat_history buffer:
-```
-    # After each turn:
-    print(memory.chat_memory.messages) # inspect buffer
-    # Count tokens using provided utility function
-```
-Record the Turn 4 and Turn 8 token counts in your Memory Comparison Table template (downloadable
-from LMS).
-
-#### Step B2 Alternative Memory Type - ConversationSummaryMemory [~25 minutes]
-
-Replace ConversationBufferMemory with ConversationSummaryMemory.
-ConversationSummaryMemory is recommended for this comparison because it produces the most
-dramatic token cost difference at Turn 8, making the trade-off between token efficiency and context
-fidelity clearly observable:
-```
-    from langchain.memory import ConversationSummaryMemory
-    memory_summary = ConversationSummaryMemory(
-        llm=llm, memory_key='chat_history',
-        return_messages=True)
-    conv_chain_summary = ConversationalRetrievalChain.from_llm(
-        llm=llm, retriever=retriever, memory=memory_summary)
-```
-Run the exact same 8-turn conversation script. Record token counts at Turn 4 and Turn 8. Then run
-one additional Turn 9 where you ask the chain to recall a specific entity name introduced in Turn 2.
-Observe whether the summary memory preserved that entity accurately.
-
-If you wish to compare a third memory type (ConversationEntityMemory or
-VectorStoreRetrieverMemory), extend the conversation script to an additional run. This is optional but
-recommended if you are selecting entity memory for your capstone brief.
-
-#### Step B3 Memory Comparison Table - Complete and Interpret [~15 minutes]
-
-Complete all columns of the Memory Comparison Table for each memory type tested. The table is the
-primary deliverable of Lab B and the primary data source for your Unit 4 Token Budget Management
-Report.
-
-| Memory Type | Token Count Turn 4 | Token Count Turn 8 | Context Fidelity (1-5) | Optimal Deployment Scenario |
-| :-- | :--: | :--: | :--: | :-- |
-| ConversationBufferMemory | *[Record]* |  *[Record]*  | *[1-5 + justification]*  |  *[Describe deployment scenario]*  |
-| ConversationSummaryMemory | *[Record]* | *[Record]* | *[1-5 + justification]*. | *[Describe deployment scenario]* |
-
-Context Fidelity scoring guide: (5) entity names, specific facts, and exact phrasing from all 8 turns
-retained accurately; (4) all entity names retained with minor phrasing loss; (3) key entities retained but
-some details lost; (2) entities partially retained with notable accuracy degradation; (1) context
-significantly distorted or entity names confused. Justify your score with a specific example from your
-Turn 9 entity recall test.
-
-***
-
 | DELIVERABLE - SUBMISSION CHECKLIST |
 | :-- |
-| **Completed Colab Notebook** (`.ipynb`): all Lab A and Lab B cells executed with output visible. Lab Notebook template fields completed for Steps A1–A4 and B1–B2. Flag the potential faithfulness issue query identified in Step A3. Filename: `Module3_Unit3_Lab_[YourName].ipynb`. |
-| **Memory Comparison Table**: all columns completed for both memory types, including token counts at Turn 4 and Turn 8, context fidelity scores with justification, and deployment scenario recommendations. Filename: `Module3_Unit3_MemoryTable_[YourName]`.pdf. Submit both files together to unlock Unit 4.|
-
-***
+| **Add to github: Completed Colab Notebook** (`.ipynb`): all cells executed with output visible. Filename: `Module3_Unit3_Lab_[YourName].ipynb`. |
 
 
 ## Unit 4: Hands-On Project 
-
-**Duration:** 2.5 hours | **Learning Objectives:** LO 3.5 (extended), LO 3.6, LO 3.9 (draft initiation)\
-
-
-**Unit 4: Hands-On Project - RAG Optimization, Token Budget, and Architecture Brief Draft**
-
-Unit 4 advances from the guided pipeline of Unit 3 to independent design and optimization. You will systematically
-vary RAG configuration parameters, collect structured performance data, and draw evidence-based conclusions -
-developing the scientific reasoning habits that distinguish a practitioner who can configure a RAG system from one
-who understands why specific configurations produce specific quality outcomes. All three tasks contribute to the
-Module Portfolio and initiate the capstone brief that is completed after Unit 6 peer review.
-
-***
-
-| INSTRUCTOR NOTE |
-| :-- |
-| Tasks 1, 2, and 3 build on each other. Task 1 identifies your best-performing pipeline configuration. Task 2 profiles that configuration's token consumption to inform your token budget strategy. Task 3 uses both the configuration results and the token data as the evidentiary foundation for your capstone brief outline. Complete them in order. |
 
 ### Task 1 Chunking and Retrieval Optimization Experiment [~75 minutes - LO 3.6]
 
@@ -312,46 +199,29 @@ explains why the mechanism you expected did not produce the observed outcome.
 | :-- |
 | The mechanistic explanation is the most analytically demanding component of the Experiment Log. A mechanistic explanation specifies the causal pathway: 'Switching to MMR retrieval improved mean score from 2.7 to 3.1 because the query set contains several multi-faceted questions requiring evidence from multiple document sections. Similarity search retrieved four semantically similar chunks from the same passage, providing redundant context. MMR's diversity penalty selected chunks from four distinct sections, providing the breadth of evidence the LLM needed to answer completely.' This is mechanistic because it names the mechanism (diversity penalty) and the specific pathway from mechanism to outcome (breadth of evidence). 'MMR was better because it is more diverse' is descriptive, not mechanistic.| 
 
-***
-
-### Task 2 Context Window and Token Budget Analysis [~45 minutes - LO 3.5 extended]
-
-Using your best-performing RAG chain configuration from Task 1 (the configuration with the highest
-mean evaluation score), profile its token consumption across 10 query-response pairs using the
-provided token profiling utility in the Lab Notebook. This profiling data is the empirical foundation of
-your Token Budget Management Report.
-
-1. Profile the baseline chain: run 10 query-response pairs and compute mean input tokens, mean output
-tokens, and mean total tokens per turn. Record all three values.
-2. Identify the single largest source of token consumption. Compare: (a) the retrieved context block (k=4
-chunks × chunk_size tokens); (b) the conversation history buffer if memory is enabled; (c) the system
-prompt. Identify which component accounts for the largest proportion of total input tokens.
-3. Propose one concrete token reduction strategy targeting the largest-consumption component. Do not
-propose a general approach - propose a specific implementation: 'reduce k from 4 to 2', 'switch from
-ConversationBufferMemory to ConversationSummaryMemory', or 'compress the system prompt from
-350 tokens to under 150 tokens by removing the examples section.'
-4. Implement the proposed strategy in your notebook and re-profile the same 10 queries. Record new
-mean token values. Calculate percentage reduction in total tokens per turn.
-5. Assess quality impact: run the 10 evaluation queries from Task 1 on the reduced-token configuration.
-Record mean score. Compare to the Task 1 baseline mean score for this configuration.
-
-Token Budget Management Report (maximum 1 page): Present all five steps above as a structured
-report with sections: Baseline Profile, Largest Consumption Source, Proposed Strategy,
-Implementation Results (before/after token counts + percentage reduction), and Quality Impact
-Assessment. Reference the token data from your Unit 3 Memory Comparison Table as context for your
-memory-related findings.
-
-| COMMON MISTAKE - READ BEFORE SUBMITTING |
+| SUMMATIVE SUBMISSION |
 | :-- |
-| The most common Task 2 error is proposing a token reduction strategy that makes the system unusable. Reducing k from 4 to 2 saves roughly 50% of the retrieved context tokens - but if your Task 1 data shows that k=4 already retrieves marginal context (mean score 2.5/4), reducing to k=2 may push the system below useful quality. Your Quality Impact Assessment must address this risk explicitly. If the token reduction degrades mean score by more than 0.5 points (on a 1–4 scale), your report must explain why the token saving is worth the quality cost - or propose an alternative strategy.|
+| **Optimization Experiment Log**: completed template with all four experiment runs (or three if Run 4 was skipped), raw scores, mean scores per run, and two-paragraph conclusion. Filename: `Module3_Unit4_ExperimentLog_[YourName].pdf`. |
 
-***
 
-### Task 3 Memory Architecture Specification Brief - Draft Initiation [~30 minutes - LO 3.9]
+#### Step A1 Four-Metric Plain-Language Interpretation [~10 minutes]
 
-Begin the capstone deliverable by completing the structured Brief Outline template (downloadable from
-LMS as 'Module3_Brief_Outline_Template.docx'). The Brief Outline is a one-page scaffold that you will
-expand into the full Memory Architecture Specification Brief after receiving peer feedback in Unit 6.
+For each of the four RAGAS metrics, write one sentence interpreting the provided score in plain
+language - what does this specific score mean for the end-user experience of this RAG system? The
+sentence must be written for a non-technical stakeholder who has not read the RAGAS paper. Avoid restarting the metric definition - interpret score.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RAGAS-Metric.png" width=700>
+
+
+## Unit 6: Peer Discussion: Share Brief Outline and Provide Architectural Feedback [~60 minutes]
+
+### Step 1: Discussion Post (~30 min)
+
+Post your Memory Architecture Brief Outline from Unit 4, Task 3 to the Module 3 Discussion Forum.
+After posting, read at least one classmate's outline before composing your reply.
+
+**Initial Post Requirements**
+
 The outline has four required sections:
 
 **Section 1 - Target Application**
@@ -390,48 +260,6 @@ with an average 12-turn conversation - at ConversationBufferMemory's token growt
 [your Unit 3 data]), this yields [calculated] tokens per session at peak, which exceeds our [specified]
 cost target by [percentage]. ConversationSummaryMemory reduces this to [calculated] tokens per
 session, at the cost of [specific fidelity degradation observed in Unit 3 Turn 9 entity recall test].'
-
-| HINT |
-| :-- |
-| The most common Task 3 error is writing a generic brief outline that could describe any RAG system rather than the specific application you named in Section 1. Every sentence in the outline should contain at least one application-specific detail. A configuration decision that is justified by 'it works well for RAG' is not justified - it must be justified by a specific property of your target domain, your expected corpus characteristics, or your deployment constraints. The peer reviewer in Unit 6 will be reading your outline against your stated application context.|
-
-| SUMMATIVE SUBMISSION |
-| :-- |
-| **Optimization Experiment Log**: completed template with all four experiment runs (or three if Run 4 was skipped), raw scores, mean scores per run, and two-paragraph conclusion. Filename: `Module3_Unit4_ExperimentLog_[YourName].pdf`. |
-| **Token Budget Management Report**: maximum one page; five structured sections; before/after token counts with percentage reduction; quality impact assessment referencing Task 1 mean scores. Filename: `Module3_Unit4_TokenReport_[YourName].pdf`. |
-| **Memory Architecture Brief Outline**: one page; four sections completed with application-specific content; memory type justification references Unit 3 Memory Comparison Table data. Filename: `Module3_Unit4_BriefOutline_[YourName].pdf`. |
-
-
-#### Step A1 Four-Metric Plain-Language Interpretation [~10 minutes]
-
-For each of the four RAGAS metrics, write one sentence interpreting the provided score in plain
-language - what does this specific score mean for the end-user experience of this RAG system? The
-sentence must be written for a non-technical stakeholder who has not read the RAGAS paper. Avoid restarting the metric definition - interpret score.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RAGAS-Metric.png" width=700>
-
-
-## Unit 6: Peer Discussion: Share Brief Outline and Provide Architectural Feedback [~60 minutes]
-
-### Step 1: Discussion Post (~30 min)
-
-Post your Memory Architecture Brief Outline from Unit 4, Task 3 to the Module 3 Discussion Forum.
-After posting, read at least one classmate's outline before composing your reply.
-
-**Initial Post Requirements**
-
-Your initial post must address two specific points. Posts that do not address both will not receive
-participation credit.
-1. Memory type selection argument: State which memory type(s) you selected for your target application
-and present the most compelling argument for that choice relative to at least one alternative. Your
-argument must specifically address the token cost vs. context fidelity trade-off for your deployment
-context, referencing quantitative data from your Unit 3 Memory Comparison Table (e.g.,
-'ConversationSummaryMemory's token cost at turn 8 was [X] vs. ConversationBufferMemory's [Y],
-representing a [Z]% reduction, which is sufficient for our [N] sessions-per-hour volume target').
-2. Most difficult RAG configuration decision: Identify the RAG pipeline configuration decision you found
-most difficult to resolve - optimal chunk size, embedding model selection, retrieval method, or k
-value - and describe how your Task 1 experiment data informed your final choice. If the data was
-ambiguous or the experiment did not definitively answer the question, state that explicitly.
 
 **Peer Reply Requirements**
 
