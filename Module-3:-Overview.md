@@ -1,4 +1,4 @@
-## AI with Memory & Integrations: MCP, LangChain Tools & Agent Memory
+## AI with Memory: RAG & Agent Memory
 
 **Time:** 8 hours
 
