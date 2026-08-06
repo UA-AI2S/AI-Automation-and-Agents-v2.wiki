@@ -6,7 +6,7 @@
 
 ## a. Introduction (~2 min)
 
-Module 3 addresses the greatest limitations of the reasoning agents you built in Module 2
+Module 3 addresses the greatest limitations of the reasoning agents you built in the last module:
 1. They do not remember and 
 2. They do not know you or your organization
 Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
