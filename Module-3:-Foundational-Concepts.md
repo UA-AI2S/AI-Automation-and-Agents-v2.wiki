@@ -2,23 +2,19 @@
 
 ## a. Chapter 1: Parametric vs. Non-Parametric Memory
 
-### i. Chapter 1 Lesson (~8 min)
+### i. Chapter 1 Lesson (~10 min)
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/memory-types.png" width=800>
+LLMs are trained on vast amounts of information, but that knowledge is frozen at training time and can't be updated without expensive retraining. This "frozen" knowledge is known as parametric memory, permanantly encoded in the the model weights during training. 
 
-Lewis et al. (2020) introduced Retrieval-Augmented Generation as a solution to a precise
-problem: large language models encode vast factual knowledge in their parameters during
-training, but this knowledge is static, potentially outdated, and inaccessible to external verification
-or update. For knowledge-intensive NLP tasks — question answering, fact verification, document-
-grounded dialogue — parametric knowledge alone produces answers that may be confidently
-wrong. RAG augments the generative process with a retrieval component that dynamically
-fetches relevant documents at inference time, grounding the model's generation in retrieved
-evidence rather than in potentially stale training data.
+For tasks that require current or very specialized information, that frozen knowledge isn't enough. Models will hallucinate: generating answers that sound confident but are factually wrong or outdated.
+
+Non-parametric memory solves this by storing knowledge outside the model, in documents, databases, or files that can be updated, verified, and tailored to a specific domain or organization. Unlike parametric memory, it can be regularly updated with new information the model was never trained on.
+
+Retrieval-Augmented Generation (RAG) introduced by Lewis at al. is one of the most widely used forms of non-parametric memory in production AI systems, in which relevant documents are retrieved from an external knowledge store at the moment a question is asked and passed to the model as context — so answers are grounded in current, verifiable evidence.
 
 | | Parametric Memory | Non-Parametric Memory |
 | :-- | :-- | :-- |
-| **What it knows** | • Frozen at the training data cutoff; cannot reflect events or changes after that date<br>• Typically broad but not deep in specialized domains | • Knows whatever is in the external knowledge store — your documents, policies, data, and any information you choose to include<br>• Can be curated for a specific domain, organization, or task with high precision |
-| **Where it lives** | • Encoded in the model's neural network weights during training<br>• Requires retraining or fine-tuning to update — computationally expensive and time-consuming | • Stored in external databases, vector stores, files, or APIs — separate from the model<br>• Updated by modifying the external knowledge store — no retraining required  <br>• Can be updated in real time or on a scheduled refresh cycle|
+| **Summary** | • Knowledge is encoded in the model's weights during training and frozen at cutoff<br>• Broad but shallow in specialized domains; updating requires retraining | • Knowledge is stored externally in documents, databases, or APIs<br>• Scoped to your domain and updated without retraining |
 | **How reliable it is** | • Cannot be directly audited; sources cannot be traced to a specific document<br>• Failure mode: hallucination — confident generation of plausible but incorrect content | • Fully auditable — retrieved documents can be cited, inspected, and their provenance verified<br>• Failure modes: retrieval failure — correct documents not retrieved; context overflow — too much irrelevant context |
 | **When to use it** | Suitable for general reasoning, language tasks, and domains where training data is comprehensive and current | Required for organizational knowledge bases, recent information, proprietary data, and compliance-sensitive domains |
 
@@ -26,17 +22,13 @@ Bommasani et al. (2021), in the Stanford CRFM foundation models report, provide 
 theoretical context: the capabilities and limitations of foundation models are deeply shaped by the
 training data distribution and the model's capacity to generalize from it. RAG is, in their framing,
 an architectural strategy for extending a foundation model's effective knowledge boundary beyond
-what can be efficiently encoded in parameters — a particularly important capability for the long
-tail of specialized, proprietary, or dynamic knowledge that characterizes professional deployment
-environments.
+what can be efficiently encoded in parameters — a particularly important capability for the specialized, proprietary, or dynamic knowledge that characterizes professional deployment environments.
 
 >[!NOTE]
 > Every organization that deploys AI agents in knowledge-intensive contexts faces the same
 > core problem: the agent's parametric knowledge does not include the organization's internal
 > documents, policies, proprietary data, or recent developments. RAG is the current production-
-> standard solution to this problem. As of 2024–2025, it is the dominant pattern for enterprise
-> AI deployment (Gao et al., 2023). A practitioner who cannot design and evaluate a RAG
-> pipeline is not yet equipped for production AI work in any knowledge-intensive domain.
+> standard solution to this problem.
 
 
 ### ii. Learning Resources
