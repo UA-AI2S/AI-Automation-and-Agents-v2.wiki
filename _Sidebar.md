@@ -20,7 +20,8 @@
 **MODULE 2**
 
 * [**2.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview)
-* [**2.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Foundational-Concepts) / <br> [**2.2 Addendum - OLD**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum-%E2%80%90-OLD)
+* [**2.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Foundational-Concepts) / <br> [**Module 2.2 Addendum**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum) /
+<br> [**2.2 Addendum - OLD**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2.2-Addendum-%E2%80%90-OLD)
 * [**2.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Activities)
 * [**2.4 Additional Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Additional-Suggested--Resources)
 
