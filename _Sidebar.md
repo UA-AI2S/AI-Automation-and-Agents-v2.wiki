@@ -29,7 +29,8 @@ ______________________________________________________________________________
 **MODULE 3**
 
 * [**3.1 Module Overview**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Overview)
-* [**3.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Foundational-Concepts)
+* [**3.2 Foundational Concepts**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Foundational-Concepts) / <br>
+[**3.2 Addendum**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3.2-Addendum)
 * [**3.3 Activities**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Activities)
 * [**3.4 Additional Resources**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Additional-Suggested-Resources)
 ______________________________________________________________________________
