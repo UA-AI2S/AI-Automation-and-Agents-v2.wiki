@@ -127,8 +127,7 @@ Guo et al. (2024) provide a critical analysis of these frameworks, noting that t
 abstractions can obscure important coordination dynamics and make debugging difficult when
 systems fail. They recommend that production deployments instrument multi-agent systems with
 full execution logging — recording every agent invocation, every message passed, and every
-state transition — before relying on these abstractions for reliability-sensitive tasks. This
-recommendation directly motivates the structured logging requirement in LO 4.4 and 4.5.
+state transition — before relying on these abstractions for reliability-sensitive tasks.
 
 ### ii. Learning Resources
 
@@ -154,9 +153,7 @@ Coordination failures are the characteristic failure mode of multi-agent systems
 occur in single-agent systems and require fundamentally different diagnostic approaches. The
 four failure classes below are structurally caused — they arise from mismatches between the
 coordination architecture and the task's actual dependency structure. This means they cannot be
-fixed by revising agent prompts; they require architectural intervention. Developing the ability to
-identify the architectural cause from an execution log and prescribe the specific structural fix is
-the core competency of Skill 4.4.
+fixed by revising agent prompts; they require architectural intervention.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent-Failure-Modes.png" width=700>
 
