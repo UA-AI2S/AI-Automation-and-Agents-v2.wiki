@@ -1,6 +1,5 @@
-# Module 3.2 Reading Guide
+# Module 3.2 Reading Guides
 
-# Module 3 Reading Guides
 ## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
 
 These reading guides accompany the assigned sources for each chapter of Module 3. Work through the guiding questions as you read — they focus your attention on the concepts the chapter lessons, labs, and quizzes will assess. Complete the extraction tasks embedded in each guide before moving to the next chapter.
@@ -377,7 +376,6 @@ Es et al. (2024) introduced RAGAS to solve a reproducibility and scalability pro
 
 # Module 3.2 Quizzes
 
-# Module 3 Chapter Quizzes
 ## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
 
 These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just verify your answer.
