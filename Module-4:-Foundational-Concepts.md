@@ -173,9 +173,8 @@ Reading Note: Pay attention to the  proposed systematic classification of failur
 
 The central evidence question of Module 4 is empirical: for a given task class, does a multi-agent
 system produce demonstrably better outcomes than a single advanced agent — and at what
-cost? The answer cannot be deduced from architectural theory alone; it must be measured. The
-comparative benchmarking exercise (LO 4.8) operationalizes this principle through four
-dimensions:
+cost? The following table provides four
+dimensions for evaluation:
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Evidence-Based-Benchmarking.png" width=700>
 
