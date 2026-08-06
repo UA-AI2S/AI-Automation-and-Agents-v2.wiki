@@ -183,22 +183,15 @@ long documents where only a portion of the chunk content is relevant to the spec
 
 > [!NOTE]
 > **Practitioner tip:** <br>
-> When optimizing RAG, vary one parameter at a time (chunk size: 256 vs. 512 tokens; retrieval method: similarity vs. MMR). Hold all others constant, and measure the impact on RAGAS metrics.
+> When optimizing RAG, vary one parameter at a time (chunk size, retrieval method). Hold all others constant, and measure the impact on RAGAS metrics (covered in Chapter 5).
 > If you vary multiple 
-> parameters simultaneously, you cannot attribute performance changes to specific design decisions. Systematic single-variable experimentation >produces transferable knowledge about the corpus-architecture relationship that remains valid even when the corpus is updated. 
+> parameters simultaneously, you cannot attribute performance changes to specific design decisions.
 
 ### ii. Learning Resources
 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32. Sections 5 (Advanced RAG patterns)
 * LangChain Expression Language [LCEL Documentation](https://www.langchain.com/blog/langchain-expression-language)
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
-
-**Reading 2 - Gao et al. (2023): RAG Survey [~15 min]**
-* Gao, Y. et al. (2023). Retrieval-augmented generation for large language models: A
-survey. arXiv:2312.10997. 
-   * Read: Sections 1–3 (Introduction, Background, and RAG Framework).
-   * Extract: (1) The six stages of the RAG pipeline as Gao et al. enumerate them. (2) The distinction between naive RAG, advanced RAG, and modular RAG - which does this module's lab implement? (3) The two main retrieval quality dimensions (context precision and context recall)
-and how each maps to a specific pipeline design decision.
 
 ### iii. Chapter 4 Quiz
 
