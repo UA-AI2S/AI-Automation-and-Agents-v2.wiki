@@ -117,9 +117,7 @@ How agents coordinate — who talks to whom, who holds authority, who sees what 
 Three orchestration frameworks dominate current LLM-based multi-agent development. Each
 embodies specific design philosophies about state management, agent communication, and
 system observability. The choice of framework is not merely a stylistic preference — it has real
-implications for the maintainability, debuggability, and scalability of the resulting system. The
-Module 4 framework comparison exercise gives you direct experience with at least two
-frameworks so that your professional recommendations are empirically grounded.
+implications for the maintainability, debuggability, and scalability of the resulting system.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-Orchestration-Frameworks.png" width=700>
 
