@@ -366,7 +366,7 @@ Floridi et al.'s AI4People framework synthesizes ethical AI principles from majo
 ****
 ****
 
-# Module 1 Chapter Quizzes
+# B. Module 1.2 Chapter Quizzes
 ## From Prompts to Pipelines: Thinking Like an Automation Designer
 
 These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just check your answer.
