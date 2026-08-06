@@ -1,4 +1,4 @@
-# Module 2 Reading Guides
+# Module 2.2 Reading Guides
 ## Agent Reasoning Architectures and Tool Integration
 
 These guides structure your engagement with the assigned readings. For each guide, complete the tasks in sequence: **read → extract → synthesize**. The extraction tasks map directly to quiz and project rubric items. Do not proceed to a chapter quiz until you can complete the synthesis task without re-reading.
