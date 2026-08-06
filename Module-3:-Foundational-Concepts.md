@@ -15,6 +15,13 @@ evidence rather than in potentially stale training data.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Two-Classes-of-LLM-Memory.png" width=800>
 
+| | Parametric Memory | Non-Parametric Memory |
+| :-- | :-- | :-- |
+| **What it knows** | • Frozen at the training data cutoff; cannot reflect events or changes after that date<br>• Typically broad but not deep in specialized domains | • Knows whatever is in the external knowledge store — your documents, policies, data, and any information you choose to include<br>• Can be curated for a specific domain, organization, or task with high precision |
+| **Where it lives** | • Encoded in the model's neural network weights during training<br>• Requires retraining or fine-tuning to update — computationally expensive and time-consuming | • Stored in external databases, vector stores, files, or APIs — separate from the model<br>• Updated by modifying the external knowledge store — no retraining required  <br>• Can be updated in real time or on a scheduled refresh cycle|
+| **How reliable it is** | • Cannot be directly audited; sources cannot be traced to a specific document<br>• Failure mode: hallucination — confident generation of plausible but incorrect content | • Fully auditable — retrieved documents can be cited, inspected, and their provenance verified<br>• Failure modes: retrieval failure — correct documents not retrieved; context overflow — too much irrelevant context |
+| **When to use it** | Suitable for general reasoning, language tasks, and domains where training data is comprehensive and current | Required for organizational knowledge bases, recent information, proprietary data, and compliance-sensitive domains |
+
 Bommasani et al. (2021), in the Stanford CRFM foundation models report, provide the broader
 theoretical context: the capabilities and limitations of foundation models are deeply shaped by the
 training data distribution and the model's capacity to generalize from it. RAG is, in their framing,
