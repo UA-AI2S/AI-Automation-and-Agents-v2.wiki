@@ -230,16 +230,12 @@ diagnostic signature and a distinct remediation strategy:
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) 
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
 
-**Reading 5 - Es et al. (2023): RAGAS Framework [~5 min]**
+**Reading 5 - Es et al. (2023): RAGAS Framework [~10 min]**
 * Es, S. et al. (2023). RAGAS: Automated evaluation of retrieval augmented generation.
 arXiv:2309.15217. 
-   * Read: Abstract + Sections 1–2. This is a preview read - you will apply RAGAS in detail in Unit 5.
-Your goal here is to understand what the four RAGAS metrics (faithfulness, answer relevance,
-context precision, context recall) measure and why automated evaluation of RAG systems is non-
-trivial.
-   * Extract: What does each of the four RAGAS metrics measure, in one sentence each? Which
-metric captures the failure mode of an LLM generating a plausible answer that contradicts the
-retrieved source documents?
+   * Read: Section 3: Evaluation Strategies. 
+   * Extract: What does each of the four RAGAS metrics measure (faithfulness, answer relevance, context precision, context recall)?\
+   * Which metric captures the failure mode of an LLM generating a plausible answer that contradicts the retrieved source documents?
 
 ### iii. Chapter 5 Quiz
 
