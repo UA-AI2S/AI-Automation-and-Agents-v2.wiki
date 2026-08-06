@@ -147,7 +147,9 @@ Coordination failures are the characteristic failure mode of multi-agent systems
 occur in single-agent systems and require fundamentally different diagnostic approaches. The
 four failure classes below are structurally caused — they arise from mismatches between the
 coordination architecture and the task's actual dependency structure. This means they cannot be
-fixed by revising agent prompts; they require architectural intervention. Guo et al. (2024) recommend that production deployments instrument multi-agent systems with
+fixed by revising agent prompts; they require architectural intervention.
+
+Guo et al. (2024) recommend that production deployments instrument multi-agent systems with
 full execution logging — recording every agent invocation, every message passed, and every
 state transition — before relying on these abstractions for reliability-sensitive tasks.
 
