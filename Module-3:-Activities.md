@@ -9,10 +9,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 **Prompt 1 - Parametric vs. Non-Parametric Memory**
 
-In your own words, explain the difference between parametric and non-parametric memory. Give one
-concrete example from a professional domain - healthcare, legal, finance, or education - where
-non-parametric memory would be essential. Your answer should be precise enough that a colleague
-could use it to correctly classify any given knowledge source as parametric or non-parametric.
+In your own words, explain the difference between parametric and non-parametric memory. Give one concrete example from a professional domain (healthcare, legal, education, etc.) where non-parametric memory would be essential.
 
 **Prompt 2 - RAG Pipeline Trace**
 

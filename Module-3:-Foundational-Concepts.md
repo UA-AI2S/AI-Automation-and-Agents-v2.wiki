@@ -35,13 +35,6 @@ what can be efficiently encoded in parameters — a particularly important capab
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
 * Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). [On the opportunities and risks of foundation models](https://arxiv.org/pdf/2108.07258). arXiv preprint arXiv:2108.07258.
 
-**Reading 3 - Bommasani et al. (2021): Foundation Models [~8 min]**
-* Bommasani, R. et al. (2021). On the opportunities and risks of foundation models.
-arXiv:2108.07258. 
-   * Read: Section 2.1 only - parametric vs. non-parametric knowledge in foundation models.
-   * Extract: The precise definition of parametric knowledge (encoded in model weights, fixed at training time) vs. non-parametric knowledge (stored externally, retrievable at inference time, updatable without retraining). Write one concrete example from a domain you work in -
-healthcare, legal, finance, education - where non-parametric memory would be essential and parametric memory alone would be insufficient.
-
 **Video 1: "[What is Retrieval-Augmented Generation (RAG)?](https://www.youtube.com/watch?v=T-D1OfcDW1M)"** - IBM Technology (~6 min)
    * Watch focus: RAG concept and how RAG is used with LLMs.
 
