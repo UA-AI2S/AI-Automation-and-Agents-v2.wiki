@@ -45,8 +45,6 @@ criteria.
 | **Project** | Hands-On Project | Optimization Experiment Log + Token Budget Report + Brief Outline |
 | **Discussion** | Peer Discussion | Discussion Post + Response |
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module4_Units_Plan.png" width=700>
-
 ## e. Grade Weight Summary (~2 min)
 
 | Grade Weight Summary |
