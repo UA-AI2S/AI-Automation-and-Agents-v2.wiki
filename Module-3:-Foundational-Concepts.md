@@ -211,7 +211,7 @@ diagnostic signature and a distinct remediation strategy:
 * Es, S. et al. (2023). RAGAS: Automated evaluation of retrieval augmented generation.
 arXiv:2309.15217. 
    * Read: Section 3: Evaluation Strategies. 
-   * Extract: What does each of the four RAGAS metrics measure (faithfulness, answer relevance, context precision, context recall)?\
+   * Extract: What does each of the four RAGAS metrics measure (faithfulness, answer relevance, context precision, context recall)?
    * Which metric captures the failure mode of an LLM generating a plausible answer that contradicts the retrieved source documents?
 
 ### iii. Chapter 5 Quiz
