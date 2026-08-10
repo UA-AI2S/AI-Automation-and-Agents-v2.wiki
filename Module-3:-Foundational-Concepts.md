@@ -96,9 +96,7 @@ Each conversation gets a unique `session_id`, so one chain can serve many concur
 
 ### The Four Memory Patterns
 
-The key question isn't "which pattern is best?" — it's "which trade-off fits this use case?"
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/The_Four_Memory_Patterns.png" width=800>
+There is no single "best" pattern — each trades off token cost against context fidelity differently:
 
 | Pattern | How it works | Token cost | Best use case |
 | :-- | :-- | :-- | :-- |
