@@ -113,19 +113,7 @@ For multi-agent systems and complex orchestration workflows, LangGraph (introduc
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
 * [LangGraph State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
 
-**Reading 4 - LangChain Memory Conceptual Guide [~10 min]**
-* LangChain Documentation: Memory conceptual guide - ConversationBufferMemory,
-ConversationSummaryMemory, ConversationEntityMemory,
-VectorStoreRetrieverMemory. [python.langchain.com/docs/concepts/memory]
-   * Read the full Memory section of the LangChain Conceptual Guide. Focus on: (1) how each of the
-four memory types stores and retrieves context; (2) the token cost implications of each type
-across a multi-turn conversation; (3) the scenarios in which each type is optimal.
-   * Create a personal reference table while reading: four rows (one per memory type), three columns - storage mechanism, token cost profile, optimal deployment scenario. This table is the primary
-study aid for the Unit 2 quiz's memory comparison questions.
 
-**Video 3: "[Memory in LangChain](https://www.youtube.com/watch?v=70lqvTFh_Yg)"** - Eden Marco (~20 min)
-   * Watch focus: Deepdive breakdown of all memory LangChain types with examples for easier digestion. 
-   * After Video 3, add the token cost data from the video demonstrations to your personal reference table from Reading 4. You should now have a complete four-row reference table populated from both the documentation and the video examples.
 
 ### iii. Chapter 3 Quiz
 
