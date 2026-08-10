@@ -16,7 +16,7 @@ Name each of the six functional stages of a RAG pipeline with a brief descriptio
 
 **Prompt 3 - RAGAS Diagnostic Interpretation**
 
-Your RAG system scores high on context recall but low on faithfulness. What does this diagnostic pattern tell you — is the problem in retrieval, generation, or both? Identify the specific failure mode this metric signature indicates, and describe one remediation you would try first.
+Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
 
 ## b. Guided Lab Exercise - RAG Pipeline (~2 hrs)
 
@@ -26,7 +26,7 @@ Your RAG system scores high on context recall but low on faithfulness. What does
 
 In this lab, you will build a working RAG pipeline using LangChain, from document loading through retrieval-augmented question answering over a multi-document corpus.
 
-**Open the lab notebook:** [Module-3-Guided-Lab-Notebook.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Guided-Lab-Notebook.ipynb)
+**Open the lab notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Lab.ipynb)
 
 ### Notebook Flow Summary
 
@@ -48,7 +48,7 @@ All detailed instructions, checks, and logging prompts are embedded directly in 
 
 In this project, you will conduct a controlled chunking and retrieval optimization experiment using the RAG pipeline from the guided lab. You will vary one parameter at a time across four experiment runs, score answer quality using a provided rubric, and write a mechanistic analysis of your results.
 
-**Open the project notebook:** [Module-3-Guided-Lab-Notebook.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Guided-Lab-Notebook.ipynb)
+**Open the project notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Lab.ipynb)
 
 ### Notebook Flow Summary
 
