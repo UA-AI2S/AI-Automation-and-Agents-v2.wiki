@@ -98,12 +98,12 @@ Each conversation gets a unique `session_id`, so one chain can serve many concur
 
 There is no single "best" pattern — each trades off token cost against context fidelity differently:
 
-| Pattern | How it works | Token cost | Best use case |
-| :-- | :-- | :-- | :-- |
-| **Buffer** | Stores every message verbatim | Grows with each turn | Short conversations (<10 turns) where complete fidelity matters — e.g., medical record review, compliance dialogue |
-| **Window** | Keeps only the last *k* turns; drops older messages | Stable once window is full | Customer support, coding assistants — where recent context matters most and early turns can be lost |
-| **Summary** | Uses an LLM to compress older messages into a summary; keeps recent messages verbatim | Low and stable | Extended multi-session discussions where key decisions must persist but exact wording doesn't |
-| **Hybrid** | Rolling summary of older turns + verbatim buffer of recent turns | Low to moderate | Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context — recommended default for production |
+| Pattern | How it works | Token cost | Best use case | Example implementation |
+| :-- | :-- | :-- | :-- | :-- |
+| **Buffer** | Stores every message verbatim | Grows with each turn | Short conversations (<10 turns) where complete fidelity matters — e.g., medical record review, compliance dialogue | [`InMemoryChatMessageHistory`](https://reference.langchain.com/python/langchain-core/chat_history/InMemoryChatMessageHistory) |
+| **Window** | Keeps only the last *k* turns; drops older messages | Stable once window is full | Customer support, coding assistants — where recent context matters most and early turns can be lost | [Lesson 8: Window Memory](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) |
+| **Summary** | Uses an LLM to compress older messages into a summary; keeps recent messages verbatim | Low and stable | Extended multi-session discussions where key decisions must persist but exact wording doesn't | [Lesson 8: Summary Memory](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) |
+| **Hybrid** | Rolling summary of older turns + verbatim buffer of recent turns | Low to moderate | Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context — recommended default for production | [Lesson 8: Hybrid Memory](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) |
 
 ### Persistent Memory Across Sessions
 
