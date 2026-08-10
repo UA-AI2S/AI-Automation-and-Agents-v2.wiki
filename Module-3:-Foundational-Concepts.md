@@ -78,44 +78,40 @@ vector store indexing, semantic retrieval, and augmented generation.
 
 ### i. Chapter 3 Lesson
 
-An agent without memory cannot maintain context across conversation turns. Every exchange
-begins from scratch — the agent has no record of what was discussed, decided, or discovered in
-previous turns. For most professional applications — a document-review assistant, a research
-helper, a customer support agent — this statelessness produces frustrating, repetitive interactions
-that violate basic expectations of conversational coherence. LangChain provides four distinct
-memory types that address this problem with different engineering trade-offs. Selecting the right
-memory type for a given use case requires understanding these trade-offs precisely.
+An agent without memory cannot maintain context across conversation turns. Every exchange begins from scratch — the agent has no record of what was discussed, decided, or discovered in previous turns. For most professional applications — a document-review assistant, a research helper, a customer support agent — this statelessness produces frustrating, repetitive interactions that violate basic expectations of conversational coherence.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-LangChain-Memory-Types.png" width=800>
+Modern LangChain addresses this through `RunnableWithMessageHistory`, the current production-standard interface for injecting conversation history into any LCEL (LangChain Expression Language) chain. The legacy `ConversationChain` class has been deprecated; all new implementations must use `RunnableWithMessageHistory` from `langchain_core.runnables.history`, paired with a `BaseChatMessageHistory` backend such as `InMemoryChatMessageHistory`. This architectural shift aligns memory management with the composable, type-safe LCEL paradigm introduced in LangChain v0.2 and is the only supported approach as of 2025.
 
-**LangGraph State Schema as an Alternative Memory Architecture**
+**The Modern Memory Architecture: `RunnableWithMessageHistory`** <br>
+The fundamental building block of modern LangChain memory is a three-component assembly:
+* A ChatPromptTemplate with a MessagesPlaceholder — reserves a named slot in the prompt where the conversation history is injected at inference time.
+* An LCEL chain (prompt | llm) — the stateless processing pipeline.
+* `RunnableWithMessageHistory` as a wrapper — binds a session-aware history retrieval function to the chain, automatically reading prior messages from the history store and appending new turns after each invocation.
 
-LangChain's ConversationChain provides a simplified single-agent memory interface.
-LangGraph, LangChain's framework for stateful multi-agent systems (introduced in Module 4),
-exposes a more explicit state schema that manages memory as a typed, structured graph node
-rather than as an opaque memory object. For production systems, the LangGraph state schema
-approach is preferable because it makes memory state explicit, testable, and auditable —
-properties that are essential for production reliability and for compliance with interpretability
-requirements such as the EU AI Act's Article 13.
+Session identity is passed at invocation time via a config dictionary ({"configurable": {"session_id": "<id>"}}), enabling a single chain instance to serve multiple concurrent, isolated conversations without any shared mutable state.
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/The_Four_Memory_Patterns.png" width=800>
+
+**Persistent Memory Across Sessions** <br>
+All four patterns above are in-process and ephemeral — history is lost when the Python process terminates. Production deployments require a durable `BaseChatMessageHistory` backend, typically a database-backed implementation (PostgreSQL, MongoDB, Redis) or a file-based intermediate. LangChain provides first-party integrations for several backends (e.g., `RedisChatMessageHistory`, `SQLChatMessageHistory`). The pattern is identical: substitute the backend class in the get_session_history factory; the `RunnableWithMessageHistory` wrapper is unchanged. For GDPR-compliant deployments, the clear() method on any `BaseChatMessageHistory` instance provides the required right-to-erasure capability.
+
+**LangGraph State Schema as a Production-Grade Alternative** <br>
+For multi-agent systems and complex orchestration workflows, LangGraph (introduced in Module 4) manages conversation state as a typed, structured graph node rather than an opaque history object. The LangGraph state schema approach makes memory state explicit, inspectable, testable, and auditable — properties essential for production reliability and for compliance with interpretability requirements such as the EU AI Act's Article 13. For single-agent conversational applications, `RunnableWithMessageHistory` is sufficient; for multi-agent pipelines, prefer LangGraph's state management.
+
+
 
 > [!NOTE]
-> **MEMORY TYPE SELECTION IS A COST-QUALITY TRADE-OFF** <br>
-> The memory type decision is not 'which memory type is best?' — it is 'which trade-off profile
-> matches this use case's constraints?' A conversational agent for a medical record review use
-> case has different requirements than a general customer support agent: the medical use case
-> requires complete fidelity (ConversationBufferMemory or EntityMemory) and will accept
-> higher token cost; the customer support use case serves thousands of long conversations
-> daily and cannot sustain the token cost of full buffer memory (ConversationSummaryMemory
-> or VectorStoreRetrieverMemory). The Module 3 Memory Configuration Lab requires you to
-> demonstrate both implementations and measure the quantitative difference in token
-> consumption at 4 and 8 conversation turns.
-
+> **MEMORY PATTERN SELECTION IS A COST-QUALITY TRADE-OFF** <br>
+> The memory pattern decision is not "which pattern is best?" — it is "which trade-off profile matches this use case's constraints?" A conversational agent for medical record review has different requirements than a customer support bot: the medical use case requires complete fidelity (Buffer Memory) and will accept higher token cost per turn; the customer support use case serves thousands of long conversations daily and cannot sustain unbounded token growth (Window or Hybrid Memory). The Module 3 Memory Configuration Lab requires you to implement both Buffer and Summary patterns using RunnableWithMessageHistory and measure the quantitative difference in token consumption at 4 and 8 conversation turns, then justify the pattern selection for two contrasting deployment scenarios.
 
 ### ii. Learning Resources
 
+
+* LangChain Documentation — [`RunnableWithMessageHistory`](https://reference.langchain.com/python/langchain-core/runnables/history/RunnableWithMessageHistory)
+* [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory), LangGraph State Schema 
+* LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8)
 * Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
-* LangChain Documentation — [Memory Types](https://docs.langchain.com/oss/python/concepts/memory), [LangGraph
-State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
+* [LangGraph State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
 
 **Reading 4 - LangChain Memory Conceptual Guide [~10 min]**
 * LangChain Documentation: Memory conceptual guide - ConversationBufferMemory,
