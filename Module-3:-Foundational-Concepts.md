@@ -74,7 +74,7 @@ vector store indexing, semantic retrieval, and augmented generation.
 
 ***
 
-## c. Chapter 3: Conversational Memory Management — Four Types, Four Trade-off Profiles
+## c. Chapter 3: Conversational Memory Management — Four Patterns, Modern LCEL Architecture
 
 ### i. Chapter 3 Lesson
 
