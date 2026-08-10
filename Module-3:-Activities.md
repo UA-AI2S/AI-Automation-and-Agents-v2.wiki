@@ -39,16 +39,9 @@ The notebook walks you through a complete RAG pipeline build sequence in four ph
 
 All detailed instructions, checks, and logging prompts are embedded directly in the notebook.
 
-| WHAT TO SUBMIT |
-| :-- |
-| **Add to github**: Submit the `.ipynb` file with all cells executed and output visible. Filename: `Module3_Unit3_Lab_[YourName].ipynb`. |
-
-
 ## c. Hands-On Project (~2 hours)
 
-In this project, you will conduct a controlled chunking and retrieval optimization experiment using the RAG pipeline from the guided lab. You will vary one parameter at a time across four experiment runs, score answer quality using a provided rubric, and write a mechanistic analysis of your results.
-
-**Open the project notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Lab.ipynb)
+In this project, you will continue in the same notebook from the guided lab to conduct a controlled chunking and retrieval optimization experiment. You will vary one parameter at a time across four experiment runs, score answer quality using a provided rubric, and write a mechanistic analysis of your results.
 
 ### Notebook Flow Summary
 
@@ -64,7 +57,7 @@ Detailed instructions are embedded directly in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with all cells executed and output visible. Filename: `Module3_HandsOnProject_[YourName].ipynb`. |
+| **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project) with all cells executed and output visible. Filename: `Module3_Lab_[YourName].ipynb`. |
 
 
 ## d. Peer Discussion: RAG Corpus Design for Your Domain (~60 minutes)
