@@ -141,9 +141,9 @@ seconds); the SLA is the contractual commitment. This distinction is tested in t
 observability report in Unit 3. Build a personal glossary of the six SRE terms you encounter most frequently — it is
 your primary reference during the LangSmith instrumentation lab. 
 
-**Video 1: Video 1: Deploying LLM Applications in Production (~20 minutes)**
+**Video 1: [Deploying LLM Applications in Production](https://www.youtube.com/watch?v=IZabCqyBJLg) (~16 minutes)**
 
-Source: LangChain / LangSmith Official YouTube Channel. This video covers containerization patterns for agent
+Source: LangChain Official YouTube Channel. This video covers containerization patterns for agent
 deployments, LangSmith tracing setup, and production monitoring dashboards. Watch with your LangSmith
 documentation open alongside — the video demonstrates the trace capture API you will use in Unit 3 Lab A. Note
 specifically: (a) how LangSmith captures structured metadata at each invocation boundary; (b) what deployment
