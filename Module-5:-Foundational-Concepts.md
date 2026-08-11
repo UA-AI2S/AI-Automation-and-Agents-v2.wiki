@@ -377,7 +377,7 @@ Comprehensive AI Agent System Proposal (LO 5.9). As you read, draft a skeleton m
 you built in Module 4 — this prototype becomes the documentation foundation for your capstone proposal's
 governance section.
 
-**Video 2: AI Governance and the EU AI Act — What Developers Need to Know (~15 minutes)**
+**Video 2: [AI Governance and the EU AI Act — What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes)**
 
 Source: AI governance practitioner series. This video provides a practitioner-oriented overview of the EU AI Act's
 four-tier risk classification and the practical compliance obligations for developers building AI agent systems. Pay
