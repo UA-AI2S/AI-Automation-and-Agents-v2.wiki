@@ -46,6 +46,9 @@ same principle to any framework
 
 ## c. Learning Objectives
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5-LearningOutcomes.png" width=700>
+
+
 | Tier I —  Units 1–2  (~2 Hours) |
 | :-- |
 | **LO 5.1:**  Define and describe the primary components of a production infrastructure stack for AI agent systems — containerization (Docker, Kubernetes), API gateway, autoscaling, load balancing, and secrets management — specifying the operational function of each component, the failure mode it mitigates, and the deployment pattern (blue-green, canary, rolling) best suited to AI agent workloads with their characteristic latency variability and stochastic output profiles. |
