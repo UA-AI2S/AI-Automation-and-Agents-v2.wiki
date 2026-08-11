@@ -161,8 +161,7 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 ----
 
-# Module 3 — Chapter 3 Reading Guide  
-## Conversational Memory Management
+## Module 3 — Chapter 3 Reading Guide  - Conversational Memory Management
 
 **Assigned:** Reading 4 (LangChain Memory Conceptual Guide) · Video 3 (Eden Marco, "Memory in LangChain")  
 **Estimated time:** 60 minutes reading + 20 minutes video
