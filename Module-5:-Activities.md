@@ -2,34 +2,6 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
 
-***
-
-This Activity Guide is your primary navigational document for Module 5, the course capstone. It describes — in
-step-by-step terms — every reading, implementation task, risk assessment, evaluation report, and submission you
-are expected to complete across the six units. Module 5 addresses the production realities that follow the build
-phase covered in Modules 1–4: how do you deploy an AI agent system safely, evaluate it rigorously across multiple
-quality dimensions, and govern it in compliance with the emerging regulatory environment? The culminating
-deliverable — the Comprehensive AI Agent System Proposal — synthesizes all five modules into a single
-professional artifact that mirrors the document an AI systems architect would present to a technical review board.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5_Units_Plan.png" width=700>
-
-(*) Unit 3 is formative (ungraded) but required to unlock Unit 4. Summative assessments: 6-Dimension Evaluation
-Report (Unit 5 Part A, 25%), EU AI Act Governance Compliance Analysis (Unit 5 Part B, 20%), Comprehensive AI
-Agent System Proposal (Unit 6 final, 30%).
-
-| GRADE WEIGHT SUMMARY |
-| :-- |
-| 6-Dimension Agent Evaluation Report (Unit 5, Part A), 25% of module grade — summative|
-| EU AI Act Governance Compliance Analysis (Unit 5, Part B), 20% of module grade — summative |
-| Comprehensive AI Agent System Proposal (Unit 6 - Course Capstone), 30% of module grade — summative |
-|  Module Portfolio: Risk Register + Gap Analysis + Proposal Outline (Unit 4). Portfolio grade — required artifact collection |
-| Concept Quiz (Unit 2). Formative only — 80% threshold gates Unit 3 access  |
-| Lab Notebook + Observability Report + Pipeline Report (Unit 3). Formative — required to unlock Unit 4 |
-
-| INSTRUCTOR NOTE |
-| :-- |
-| Module 5 is the course capstone: the Comprehensive AI Agent System Proposal (LO 5.9) integrates all five modules — agent architecture (Modules 1–2), memory and RAG (Module 3), multi-agent coordination (Module 4), and production infrastructure, evaluation, and governance (Module 5). Every unit in this module produces an artifact that feeds directly into the capstone: Lab A traces become the basis for your observability evaluation; the risk register informs the governance plan; the gap analysis sharpens your compliance documentation requirements. Follow the units in strict sequence. This is not a module where individual units can be completed in isolation. |
 
 ## Unit 1: Reading + Video Content
 

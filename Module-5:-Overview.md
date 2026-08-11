@@ -6,7 +6,7 @@
 
 ***
 
-## Introduction
+## a. Introduction
 
 Agents that can autonomously read files, send emails, run code, and browse the web are genuinely powerful.
 That power comes with commensurate responsibility. Module 5 is the capstone of this course, and its question is
@@ -26,7 +26,7 @@ logged in Module 3, the framework you selected in Module 4, and the safety princ
 
 ***
 
-## Topics Covered
+## b. Topics Covered
 
 * The agentic risk spectrum: low-stakes automation (file renaming) vs. high-stakes autonomous action
 (sending emails, executing financial transactions)
@@ -44,7 +44,7 @@ same principle to any framework
 
 ***
 
-## Learning Objectives
+## c. Learning Objectives
 
 | Tier I —  Units 1–2  (~2 Hours) |
 | :-- |
@@ -62,26 +62,20 @@ same principle to any framework
 | **LO 5.9:** Design and document a Comprehensive AI Agent System Proposal (minimum 1,000 words) for an original AI agent application of the student's choosing, integrating learning from all five course modules. The proposal must address: (a) the agent architecture pattern and reasoning loop (Modules 1–2); (b) the memory architecture and RAG pipeline design, including context management strategy (Module 3); (c) the multi-agent coordination structure, role specifications, and orchestration framework, if applicable (Module 4); (d) the production infrastructure design — containerization, API gateway, autoscaling, and deployment pattern; (e) the evaluation framework — specifying metrics across all six evaluation dimensions and CI/CD integration; and (f) the responsible AI governance plan — including EU AI Act tier classification, NIST RMF risk register summary, and documentation artifacts. The proposal must constitute a document suitable for presentation to a technical review board in an organizational context. |
 
 
+## d. Module 5 Checklist
 
-***
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5_Units_Plan.png" width=700>
 
-## HANDS-ON PROJECT
+## e. Grade Weight Summary
 
-| Workflow Audit & Responsible Deployment Policy (Capstone) |
+| GRADE WEIGHT SUMMARY |
 | :-- |
-| Select one of the workflows you built in Modules 2, 3, or 4. Using the provided audit rubric, evaluate it across all five dimensions: (1) data sensitivity, (2) reversibility, (3) permissions, (4) human checkpoints, and (5) failure modes. |
-| Then write a Responsible Deployment Policy for this workflow, using the template aligned to the NIST AI Risk Management Framework. The policy should be 1–2 pages and suitable for sharing with a manager, IT department, or institutional review board. |
-| Submit both the completed audit rubric and the policy document. Participate in the asynchronous peer review by reviewing one classmate's policy and providing structured written feedback using the peer review rubric. |
-
-***
-
-## Curated References
-
-* [NIST AI Risk Management Framework 1.0](https://www.nist.gov/itl/ai-risk-management-framework)
-* [Claude's Constitution on Responsible AI Behavior](https://www.anthropic.com/constitution)
-* [The European Union Artificial Intelligence Act](https://artificialintelligenceact.eu/)
-* [OWASP 2025 Top 10 Risk & Mitigations for LLMs and Gen AI Apps](https://genai.owasp.org/llm-top-10/)
-* [AI Incident Database](https://incidentdatabase.ai/)
+| 6-Dimension Agent Evaluation Report (Unit 5, Part A), 25% of module grade — summative|
+| EU AI Act Governance Compliance Analysis (Unit 5, Part B), 20% of module grade — summative |
+| Comprehensive AI Agent System Proposal (Unit 6 - Course Capstone), 30% of module grade — summative |
+|  Module Portfolio: Risk Register + Gap Analysis + Proposal Outline (Unit 4). Portfolio grade — required artifact collection |
+| Concept Quiz (Unit 2). Formative only — 80% threshold gates Unit 3 access  |
+| Lab Notebook + Observability Report + Pipeline Report (Unit 3). Formative — required to unlock Unit 4 |
 
 ***
 
