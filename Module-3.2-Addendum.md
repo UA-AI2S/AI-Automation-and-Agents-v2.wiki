@@ -684,144 +684,138 @@ D. Reduce chunk_overlap from 50 to 0; this improves context recall because non-o
 
 ---
 
-# Module 3 — Chapter 3 Self-Evaluating Quiz  
+# Module 3 — Chapter 3 Quiz
 ## Conversational Memory Management
-
-**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option. Questions are based exclusively on the Chapter 3 Reading Guide.
 
 ---
 
 ### Question 1
 
-A conversational agent is built to support clinical pharmacists reviewing complex drug interaction cases. Each session involves a single patient record and typically spans 15–25 turns. Specific drug names, dosages, and contraindication details mentioned in early turns must be precisely recalled in later turns. Which memory type is most appropriate?
+A clinical documentation agent assists physicians during 8–10 turn patient encounters. Specific drug names, dosages, and contraindication details mentioned in early turns must be recalled exactly in later turns. Which memory pattern is most appropriate?
 
-**A.** ConversationSummaryMemory, because clinical sessions are bounded and summarization will retain the key facts efficiently.
+**A.** Summary — compresses older turns to save tokens while retaining key facts.
 
-**B.** VectorStoreRetrieverMemory, because semantic search will surface the most relevant clinical details on demand.
+**B.** Window — keeps only the last *k* turns, which is sufficient for short sessions.
 
-**C.** ConversationBufferMemory, because sessions are short enough to avoid context overflow and maximum fidelity is required.
+**C.** Buffer — stores every message verbatim, preserving complete fidelity.
 
-**D.** ConversationEntityMemory, because drug names and dosages qualify as named entities and will be indexed in the entity store.
+**D.** Hybrid — combines summary with recent buffer, which is the recommended production default.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. ConversationSummaryMemory is a lossy compression: specific drug names, dosages, and numerical values are precisely the details that may not survive summarization (semantic drift). For a use case where any missed clinical detail could constitute a patient safety failure, lossy memory is unacceptable. The bounded session length makes ConversationBufferMemory viable.
+**A** ❌ — Summary memory uses lossy compression. Specific drug names and numerical dosages are precisely the details that may not survive summarization. In a clinical context where any missed detail is a patient safety risk, lossy memory is unacceptable.
 
-**B** ❌ — Incorrect. VectorStoreRetrieverMemory retrieves only the *k* most semantically similar prior turns — it does not guarantee that all relevant details from a 25-turn session will be retrieved. In a clinical context where completeness of recall is required, selective retrieval introduces unacceptable risk of omission. VectorStoreRetrieverMemory is designed for very long sessions where selectivity is a feature, not a liability.
+**B** ❌ — Window memory drops messages older than *k* turns. If a contraindication was mentioned in turn 2 and the window is set to k=5, that information is permanently lost by turn 8. The scenario requires recall across the full session.
 
-**C** ✅ — Correct. The two decisive factors align: (1) sessions are bounded at 15–25 turns, so linear token growth will not overflow the context window; (2) maximum fidelity is required — every specific clinical term must be preserved verbatim. ConversationBufferMemory's verbatim transcript storage satisfies both conditions. This is the medical record review scenario from the cost-quality trade-off framework in the reading guide.
+**C** ✅ — Buffer stores every message verbatim. Sessions are short (8–10 turns), so token growth will not overflow the context window. Maximum fidelity is required — every clinical detail must be preserved exactly. Both conditions align with Buffer memory.
 
-**D** ❌ — Partially plausible but incorrect. ConversationEntityMemory would capture drug names and dosages as entities — but it does not preserve the *relational context* in which those details appeared (e.g., "contraindicated with Drug X when patient has Condition Y"). Entity storage is optimized for facts *about* entities, not for the full clinical narrative. For a case where relational precision is also critical, ConversationBufferMemory is more appropriate.
+**D** ❌ — Hybrid is the recommended default for long, dense conversations. For a short session where complete fidelity is required, Buffer is simpler and provides the same (or better) fidelity without the complexity of managing a summary component.
 
 ---
 
 ### Question 2
 
-A company deploys a customer support chatbot handling 50,000 sessions per day. Each session averages 20 turns. The agent needs to maintain enough context to resolve the current issue coherently, but precise recall of specific phrasing from earlier turns is not required. Inference cost is the primary operational constraint. Which memory type best matches this deployment profile?
+A coding assistant handles long debugging sessions averaging 40+ turns. The user frequently references decisions made 20–30 turns ago, but also relies heavily on the last few turns of code output. Token cost must remain manageable. Which memory pattern best fits?
 
-**A.** ConversationBufferMemory, because it provides the highest fidelity and ensures the agent never misses a user statement.
+**A.** Buffer — ensures nothing is lost across the full session.
 
-**B.** ConversationEntityMemory, because customer support interactions involve named entities such as account numbers and product names.
+**B.** Window (k=5) — keeps the most recent context, which is what matters for debugging.
 
-**C.** VectorStoreRetrieverMemory, because embedding storage scales well to 50,000 simultaneous sessions.
+**C.** Summary — compresses the full session into a bounded summary.
 
-**D.** ConversationSummaryMemory, because its approximately constant token cost profile minimizes inference cost across long, high-volume sessions.
+**D.** Hybrid — rolling summary of older turns + verbatim buffer of recent turns.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. ConversationBufferMemory's token cost grows linearly with turn count. Across 50,000 sessions of 20 turns each, this produces very high aggregate inference cost — the opposite of what the deployment constraint requires. Maximum fidelity is valuable when errors are costly; in general customer support, it is unnecessary overhead.
+**A** ❌ — Buffer stores all 40+ turns verbatim. At this session length, token cost grows linearly and may approach context window limits — violating the cost constraint.
 
-**B** ❌ — Plausible but incorrect. While ConversationEntityMemory does track named entities such as account numbers and product names, its token cost scales with entity count per session. More critically, the deployment scenario specifies cost as the primary constraint and does not indicate entity-dense interactions. ConversationEntityMemory is optimal when entity-level tracking is the primary need, not when cost minimization is the primary constraint.
+**B** ❌ — A window of k=5 discards everything beyond the last 5 turns. The scenario specifies that the user references decisions from 20–30 turns ago — Window memory cannot recall those.
 
-**C** ❌ — Incorrect. VectorStoreRetrieverMemory has a low per-query inference cost, but it requires vector embedding infrastructure (an embedding model and a vector store) for 50,000 simultaneous sessions. This is engineering overhead the question does not indicate is justified. More importantly, VectorStoreRetrieverMemory is optimal for *very long or persistent* sessions where selective recall is needed — not for 20-turn sessions where a running summary is sufficient.
+**C** ❌ — Summary compresses older turns but loses exact code snippets and specific variable names from earlier debugging steps. When the user references a decision from turn 12, the summary may not preserve the precise details needed.
 
-**D** ✅ — Correct. ConversationSummaryMemory's token cost profile is approximately constant regardless of turn count: the context window receives only the current running summary, not the full transcript. Across 50,000 sessions of 20 turns each, this produces the lowest aggregate inference cost of any memory type while still providing general conversational context. This is the high-volume customer support scenario from the cost-quality trade-off framework in the reading guide.
+**D** ✅ — Hybrid keeps a rolling summary of older turns (preserving key decisions at low cost) and a verbatim buffer of recent turns (preserving exact code output). This satisfies both requirements: long-range context and recent fidelity, within a manageable token budget. The lesson identifies this as the recommended default for production.
 
 ---
 
 ### Question 3
 
-A developer is designing a long-running project management assistant. The agent will track 15 team members, their current assignments, upcoming deadlines, and weekly progress updates across many interactions. Sessions are medium-length (10–15 turns) but recur daily over months. Which memory type's token cost profile is most directly sensitive to the specific characteristics of this deployment?
+Which statement correctly describes the role of `RunnableWithMessageHistory` in LangChain's memory architecture?
 
-**A.** ConversationBufferMemory, because daily recurrence means total transcript length will eventually overflow any context window.
+**A.** It is a memory pattern that compresses conversation history into a summary before passing it to the LLM.
 
-**B.** ConversationEntityMemory, because its token cost scales with the number of distinct entities tracked — which is the dominant variable in this scenario.
+**B.** It is a wrapper that connects a chain to a history store, automatically loading prior messages before each call and saving new messages after.
 
-**C.** ConversationSummaryMemory, because the running summary will compress months of project history into a bounded token budget.
+**C.** It replaces the need for a prompt template by injecting conversation history directly into the LLM's system prompt.
 
-**D.** VectorStoreRetrieverMemory, because the months-long history makes retrieval-based access to prior turns necessary.
+**D.** It is a LangGraph-specific component that manages typed state across graph nodes.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. ConversationBufferMemory's token cost profile is sensitive to *turn count per session*, not to cross-session recurrence (each session would begin a new context window). However, 10–15 turns is manageable for the buffer; the more disqualifying factor is that the buffer does not structure information about entities — it just stores raw transcript, which is inefficient for an entity-dense use case.
+**A** ❌ — `RunnableWithMessageHistory` is not a memory pattern — it is the infrastructure that *implements* memory. Summarization is a specific pattern choice; the wrapper itself is pattern-agnostic.
 
-**B** ✅ — Correct. ConversationEntityMemory's token cost is *entity-count dependent* — a distinctive property that directly matches this scenario's dominant feature: 15 distinct team members plus their associated assignments, deadlines, and progress updates. The reading guide's reference table identifies entity-count dependence as the defining cost characteristic of ConversationEntityMemory, and multi-entity tracking as its optimal deployment scenario. This is not merely plausible — it is the scenario the memory type was designed for.
+**B** ✅ — `RunnableWithMessageHistory` wraps a chain and handles the mechanics of memory: loading stored messages into the prompt before each LLM call, and saving the new exchange afterward. Each conversation is identified by a `session_id`, allowing one chain to serve many concurrent conversations.
 
-**C** ❌ — Partially plausible but incorrect. ConversationSummaryMemory would compress project history into a bounded token budget — which sounds efficient. However, summarization is lossy, and specific deadline dates, assignment details, and progress metrics are exactly the kind of precise information that may not survive compression. For an agent whose value depends on accurately tracking entity-specific facts, semantic drift is a serious risk.
+**C** ❌ — A prompt template with a history slot is still required. `RunnableWithMessageHistory` fills that slot with stored messages — it does not replace the template.
 
-**D** ❌ — Incorrect. VectorStoreRetrieverMemory is optimized for *very long or persistent* sessions where selective retrieval is needed across a large corpus of prior turns. For a project management agent, the issue is not retrieving similar prior conversations — it is maintaining a current, structured representation of 15 people's assignments. VectorStoreRetrieverMemory does not structure entity-level facts; it retrieves semantically similar passages, which is a different (and less appropriate) operation for this use case.
+**D** ❌ — This describes LangGraph State Schema, which is a different approach to memory management used for multi-agent systems. `RunnableWithMessageHistory` is a LangChain abstraction for single-agent conversational memory.
 
 ---
 
 ### Question 4
 
-A graduate student is reviewing the four LangChain memory types and makes the following claim: *"ConversationSummaryMemory is strictly better than ConversationBufferMemory for most production use cases because it has lower token cost and will never overflow the context window."* Which response best identifies the flaw in this reasoning?
+A student claims: "Window memory is strictly worse than Hybrid memory because Hybrid includes a buffer for recent turns and also preserves older context via summary." What is the flaw in this reasoning?
 
-**A.** The claim is false because ConversationSummaryMemory also grows linearly with turn count once the summary exceeds a certain length threshold.
+**A.** Window memory has lower token cost and simpler implementation — for applications where older context genuinely doesn't matter (e.g., a customer support bot where each issue is resolved within a few turns), the added complexity of Hybrid provides no benefit.
 
-**B.** The claim conflates cost efficiency with deployment suitability. ConversationSummaryMemory's lower token cost comes from lossy compression, which introduces semantic drift — making it inappropriate for use cases requiring precise recall of specific details.
+**B.** Window memory actually preserves older context through compression, making it equivalent to Hybrid.
 
-**C.** The claim is false because ConversationSummaryMemory requires a separate summarizer LLM call per turn, which adds latency rather than reducing cost.
+**C.** Hybrid memory requires two LLM calls per turn (one for summary, one for generation), making it twice as expensive as Window in all cases.
 
-**D.** The claim is correct as stated: ConversationSummaryMemory is the default choice for production systems, and ConversationBufferMemory should only be used in development/testing contexts.
+**D.** The claim is correct — Hybrid is always preferred over Window in production systems.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. ConversationSummaryMemory does not grow linearly with turn count; the reading guide explicitly characterizes its token cost profile as approximately constant. The summary is rewritten to incorporate each new turn but remains bounded by the summarizer's output length. This option misrepresents the memory type's actual cost profile.
+**A** ✅ — Memory pattern selection is a cost-quality trade-off, not a universal ranking. Window memory is simpler, cheaper, and sufficient for use cases where only recent context matters. A customer support agent resolving issues in 5–8 turns gains nothing from summarizing older turns. "Strictly worse" ignores that the best pattern depends on the deployment scenario.
 
-**B** ✅ — Correct. The flaw in the student's reasoning is a cost–fidelity conflation: lower token cost is not the same as greater suitability. ConversationSummaryMemory achieves cost efficiency through lossy compression — it discards or paraphrases information to produce a shorter representation. This introduces semantic drift, making it unsuitable for use cases requiring exact recall (e.g., medical, legal, or scientific contexts). The reading guide's cost-quality trade-off framework explicitly states that memory type selection is not a search for a universally "best" type but a match between mechanism properties and deployment constraints.
+**B** ❌ — Window memory does not compress older turns — it drops them entirely. This is the key distinction from Hybrid, which preserves older context via summary.
 
-**C** ❌ — Incorrect. The reading guide does not claim ConversationSummaryMemory reduces cost by eliminating LLM calls — the summarizer does require an additional inference pass. However, framing this as the primary cost concern misses the larger point. The relevant question is not latency per turn but total token consumption across a multi-turn session, which is what the cost profiles in the reference table address.
+**C** ❌ — Hybrid does add a summarization step, but the cost comparison depends on session length. For long sessions, Hybrid's bounded summary is cheaper than Buffer's unbounded growth. The claim that it's "twice as expensive in all cases" is incorrect.
 
-**D** ❌ — Incorrect. The reading guide does not rank memory types in a universal preference order. The cost-quality trade-off framework explicitly states that the appropriate memory type depends on deployment constraints — and identifies specific scenarios (short sessions requiring maximum fidelity) where ConversationBufferMemory is the correct choice, not a "development-only" fallback.
+**D** ❌ — The lesson presents four patterns as trade-offs, not a hierarchy. Each pattern has a best-fit use case.
 
 ---
 
 ### Question 5
 
-An enterprise is deploying a financial advisory agent classified as high-risk under the EU AI Act. Article 13 requires that the agent's operations be transparent and interpretable to human overseers. The engineering team is debating between ConversationSummaryMemory and LangGraph State Schema for managing multi-turn context. Which argument most accurately reflects the reading guide's position on this choice?
+The Chapter 3 lesson states that for multi-agent systems (Module 4), LangGraph manages conversation state as a typed, structured graph node. Why is this preferred over `RunnableWithMessageHistory` for multi-agent applications?
 
-**A.** ConversationSummaryMemory satisfies Article 13 because the natural-language summary it produces is human-readable and therefore transparent.
+**A.** LangGraph supports longer context windows than LangChain's memory abstractions.
 
-**B.** LangGraph State Schema is preferred because it uses typed, explicitly declared fields, making the agent's memory state auditable, testable, and loggable at each graph step — properties ConversationSummaryMemory cannot provide.
+**B.** LangGraph state is explicit, inspectable, and testable — each agent's memory is declared as typed fields in the state schema, making it possible to log, assert on, and audit state at each step.
 
-**C.** Both mechanisms satisfy Article 13 equally; the choice should be made solely on the basis of token cost.
+**C.** `RunnableWithMessageHistory` cannot store messages persistently, while LangGraph automatically persists state to a database.
 
-**D.** LangGraph State Schema is preferred only when the agent's conversation history exceeds a certain length threshold that ConversationSummaryMemory cannot handle.
-
-**E.** ConversationSummaryMemory is preferred because LangGraph State Schema requires manual definition of all memory fields, introducing engineering overhead that increases the risk of implementation errors.
+**D.** LangGraph is required because `RunnableWithMessageHistory` does not support `session_id` for concurrent conversations.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. A natural-language summary is human-readable in the sense that a person can read it — but it is not auditable in the Article 13 sense. Auditability requires that a regulator or overseer can reconstruct exactly what information the agent had access to at each decision step, trace how that information shaped the agent's output, and verify it against a log. A running summary that is continuously rewritten and not logged step-by-step cannot support this level of accountability. "Human-readable" ≠ "auditable."
+**A** ❌ — Context window size is determined by the LLM model, not by the memory framework. Both approaches face the same context window constraints.
 
-**B** ✅ — Correct. The reading guide identifies three properties of LangGraph State Schema that are directly relevant to Article 13: it is **explicit** (all fields are declared, no implicit state), **testable** (state can be asserted on after each node), and **auditable** (the full state at each graph step can be logged and reviewed). ConversationSummaryMemory is rewritten continuously — prior summary states are not preserved — making it impossible to reconstruct what the agent "knew" at an earlier decision point. For a high-risk AI system requiring interpretability, LangGraph State Schema is the reading guide's indicated choice.
+**B** ✅ — LangGraph State Schema makes memory explicit: all fields are declared, state is inspectable after each node execution, and the full state at each step can be logged and reviewed. For multi-agent systems where multiple agents read and write shared state, this explicitness is essential for debugging and auditability. `RunnableWithMessageHistory` is sufficient for single-agent applications but does not provide the structured, typed state that multi-agent coordination requires.
 
-**C** ❌ — Incorrect. The reading guide does not treat Article 13 compliance and token cost as commensurable trade-offs of equal weight for high-risk deployments. Article 13 is a legal requirement; non-compliance is not a cost-fidelity trade-off but a compliance failure. The reading guide distinguishes LangGraph State Schema as the production-preferred, compliance-relevant option precisely because it satisfies requirements that ConversationSummaryMemory cannot.
+**C** ❌ — `RunnableWithMessageHistory` can be configured with persistent backends. The distinction is not about persistence but about explicit structure and multi-agent coordination.
 
-**D** ❌ — Incorrect. The reading guide does not tie the preference for LangGraph State Schema to a conversation length threshold. The preference is grounded in architectural properties — explicitness, testability, auditability — that are valuable regardless of conversation length. This option substitutes a technical heuristic (length threshold) for the actual reasoning given in the guide.
-
-**E** ❌ — Incorrect. The reading guide does not present the engineering overhead of field declaration as a risk that outweighs LangGraph's compliance advantages. Explicit field declaration is characterized as a *feature* (it makes memory transparent and auditable), not a liability. Framing mandatory schema definition as an error-introduction risk inverts the reading guide's argument.
+**D** ❌ — `RunnableWithMessageHistory` does support `session_id` for concurrent conversations. The preference for LangGraph in multi-agent systems is about typed state structure, not session management.
 
 
 ---
