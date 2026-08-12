@@ -202,20 +202,20 @@ The tables below detail each failure mode within these categories, along with mi
 The central evidence question of Module 4 is empirical: for a given task class, does a multi-agent system produce demonstrably better outcomes than a single advanced agent — and at what cost? Evaluate across four dimensions:
 
 **Task Accuracy**
-- Measure: Score each system's output against a ground-truth reference or rubric (0–100). Compute mean and standard deviation across the task set.
-- Interpret: A statistically meaningful accuracy gain justifies MAS complexity. A difference within evaluation noise does not.
+- **Measure:** Run both systems (single-agent and multi-agent) on the same set of benchmark tasks. Grade each output using a scoring rubric, then compare average scores.
+- **Interpret:** A statistically meaningful accuracy gain justifies MAS complexity. If the difference is small enough that it could be due to random variation in scoring, it does not justify the added cost.
 
 **Total Token Consumption**
-- Measure: Total input + output tokens per task, including all inter-agent communication and coordinator overhead.
-- Interpret: Tokens = API cost. 10% higher accuracy at 4× token cost may not be worthwhile depending on budget constraints.
+- **Measure:** The total number of tokens used to complete a task — including every message agents send to each other, not just the final output.
+- **Interpret:** More tokens means higher API cost. A multi-agent system that is slightly more accurate but uses 4× more tokens may not be worth the expense.
 
 **Wall-Clock Latency**
-- Measure: Elapsed time from task submission to final output. Report mean, P90 (90% of requests finish within this time), and P99 (99% finish within this time).
-- Interpret: For user-facing apps, tail latency (P90/P99) matters more than mean. Higher tail latency from coordination failures may be worse than stable single-agent latency.
+- **Measure:** How long (in seconds) from when the user submits a task to when they receive the final output. Report mean, P90 (90% of requests finish within this time), and P99 (99% finish within this time).
+- **Interpret:** Average latency can hide problems. A multi-agent system may be fast most of the time but occasionally very slow when coordination goes wrong. P90 and P99 reveal these worst-case delays — which matter most when real users are waiting for a response.
 
 **Coordination Overhead**
-- Measure: Ratio of tokens spent on coordination (inter-agent messages, supervisor reasoning, aggregation) versus actual task computation.
-- Interpret: High overhead = over-engineering. If the system spends more on managing itself than doing the task (>40%), simplify the architecture.
+- **Measure:** How much of the total token usage goes to agents talking to each other (delegating, checking in, combining results) versus actually doing the work.
+- **Interpret:** If the system spends more effort coordinating than producing useful output, it is over-engineered. A coordination overhead ratio above 40% is a signal to simplify the architecture.
 
 
 ### ii. Learning Resources
