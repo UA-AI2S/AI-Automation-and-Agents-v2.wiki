@@ -737,113 +737,113 @@ D. LLM-based routing requires a more capable and expensive model than the specia
 
 ---
 
-**Question 1.** Cemri et al. (2026) organize the MAST taxonomy into three categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification failures. A practitioner observes that in their three-role pipeline (Researcher → Analyst → Critic), the critic agent approves analyst outputs even when they contain factual errors that contradict the retrieved research. Under the MAST taxonomy, what is the most precise classification of this failure, and what structural intervention addresses its root cause?
+**Question 1.** In a three-role pipeline (Researcher → Analyst → Critic), the critic approves analyst outputs even when they contain factual errors contradicting the research. Which MAST failure mode is this, and what is the correct mitigation?
 
-A. Inter-agent misalignment — the critic and analyst have conflicting definitions of "factual accuracy"; the structural fix is to align their system prompts so both agents use the same evaluation criteria.
+A. "Ignored Other Agent's Input" — require the critic to explicitly reference the researcher's output in its evaluation.
 
-B. Task verification failure — the critic's role is to verify the analyst's output against the research before approval, but the critic's approval criteria do not include a factual consistency check against the researcher's output; the structural fix is to modify the critic's evaluation schema to require explicit cross-reference of analyst claims against the research_output state field.
+B. "Incorrect Verification" — use multiple independent verifiers and require verification against a structured checklist that cross-references analyst claims against the research output.
 
-C. System design issue — the pipeline lacks a human-in-the-loop checkpoint before the critic stage, allowing the automated system to approve incorrect outputs without human review; the structural fix is to add a human approval step.
+C. "Disobey Task Specification" — use structured output schemas that enforce the required verification format.
 
-D. Inter-agent misalignment — the critic agent is using a less capable LLM than the analyst agent, so it cannot detect errors that the analyst introduced; the structural fix is to use a more capable model for the critic role.
+D. "Reasoning-Action Mismatch" — add a step comparing the critic's stated plan to its executed action.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This is a task verification failure in the MAST taxonomy: the mechanism for verifying sub-task output quality before handoff is flawed or incomplete. The critic agent exists precisely to verify the analyst's output — but without an explicit schema requirement to cross-reference analyst claims against the researcher's original output, the critic's verification is based only on internal coherence ("does this analysis sound reasonable?"), not factual grounding ("does this analysis accurately represent the research?"). The structural fix is architectural: expand the critic's evaluation schema to include a factual consistency check that requires the critic to compare specific claims in the analyst's output against source statements in `state['research_output']`. This is a schema and routing logic change — not a prompt revision — because it changes what information the critic accesses and what criterion must be satisfied for approval.
+> ✅ **B is correct.** This is "Incorrect Verification" (9.1%) — the verifier accepts flawed output as correct. The critic performs its evaluation but produces a wrong judgment because its criteria don't include factual consistency. The mitigation: use multiple independent verifiers and verify against all criteria in a structured checklist cross-referencing the research output.
 >
-> ❌ **A is incorrect** as the most precise classification. While misaligned evaluation criteria between the critic and analyst are a symptom, the root cause is a task verification failure — the verification mechanism itself is incomplete. Aligning system prompts (a prompt revision) is insufficient: even with aligned definitions of "factual accuracy," the critic still has no structural mechanism to access and compare the original research output against analyst claims unless the state schema and routing logic are modified.
+> ❌ **A is incorrect.** "Ignored Other Agent's Input" describes an agent disregarding another's information during execution. Here the critic evaluates the analyst's work — it isn't ignoring input, it's verifying incorrectly.
 >
-> ❌ **C is incorrect.** Adding a human-in-the-loop checkpoint is a valid architectural mitigation for high-stakes deployments, but it is not the minimal structural fix for the specific failure described. The task verification failure arises from the critic's incomplete evaluation schema — a structural fix that does not require human intervention. Requiring human review is an appropriate escalation for cases where automated verification cannot be made reliable, but it is not the targeted structural fix that MAST analysis prescribes.
+> ❌ **C is incorrect.** "Disobey Task Specification" means the agent deviates from its instructions. The critic may be following its instructions — the instructions themselves are incomplete (missing a factual check criterion).
 >
-> ❌ **D is incorrect.** Attributing the failure to model capability (less capable LLM) misidentifies the failure category as a capability problem rather than a structural one. Even a highly capable LLM cannot verify factual consistency against the research output if it does not have access to that output during its evaluation step. The failure is structural (access and schema), not capability-based.
+> ❌ **D is incorrect.** "Reasoning-Action Mismatch" means an agent says one thing but does another. The scenario describes incorrect judgment, not a disconnect between plan and action.
 
 ---
 
-**Question 2.** The Chapter 4 lesson states: "Coordination failures are structurally caused — they arise from mismatches between the coordination architecture and the task's actual dependency structure. This means they cannot be fixed by revising agent prompts; they require architectural intervention." A practitioner experiencing infinite revision loops (the critic never approves the analyst's output) argues that the fix is to "tell the critic in its system prompt to be less strict." Why is this diagnosis incorrect, and what is the correct structural analysis?
+**Question 2.** A practitioner's pipeline enters an infinite revision loop — the critic never approves the analyst's output. They propose fixing it by telling the critic to "be less strict" in its system prompt. Why is this wrong?
 
-A. The diagnosis is incorrect because the system prompt has a character limit — extending it to include additional strictness instructions would exceed the limit and truncate the critic's instructions.
+A. System prompts have character limits that prevent adding detailed strictness instructions.
 
-B. The diagnosis is incorrect because the infinite loop is an architectural failure: the pipeline has no termination condition that enforces a maximum revision count; a prompt instruction to "be less strict" does not add a termination condition to the routing logic, so the loop will still run indefinitely if the critic happens to apply strict criteria in any given iteration — the structural fix is to add a `revision_count` field to the state schema and a hard-stop condition in the routing function (`if state['revision_count'] >= 2: return 'end'`).
+B. The infinite loop is an architectural failure: the pipeline lacks a termination condition. A prompt change may reduce rejection probability but does not guarantee termination. The fix is to add a `revision_count` state field and a hard stop in routing logic (`if revision_count >= 2: return 'end'`).
 
-C. The diagnosis is incorrect because prompt instructions are ignored by LLMs in multi-turn conversations; architectural logging is required to determine which instruction the critic is actually following.
+C. LLMs ignore system prompt instructions in multi-turn conversations.
 
-D. The diagnosis is incorrect because the critic's strictness is calibrated by its underlying LLM's training, not by system prompt instructions; only fine-tuning the critic's model on more lenient evaluation examples would change its behavior.
+D. Strictness is determined by the LLM's training data, not system prompts — only fine-tuning would change it.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This is a canonical illustration of the chapter's core principle: the infinite loop is an architectural failure, not a prompt content failure. The routing function has no termination condition that would exit the revision cycle regardless of the critic's verdict — if the routing function's only exit condition is `critic_verdict == 'APPROVED'`, and the critic never approves, the loop runs indefinitely. Telling the critic to "be less strict" in its system prompt may statistically increase the probability of an APPROVED verdict, but it does not structurally guarantee termination — on any given iteration, the critic may still apply strict criteria and reject the output, and the loop will continue. The structural fix — adding a `revision_count` state field and a routing condition `if revision_count >= 2: return 'end'` — guarantees termination regardless of the critic's verdict, which is what architectural reliability requires. The Chapter 4 lesson explicitly identifies this fix as a structural intervention, not a prompt revision.
+> ✅ **B is correct.** The infinite loop maps to "Step Repetition" (15.7%) — the most prevalent system design failure. The routing function has no exit condition other than critic approval, so if the critic ever rejects, the loop continues indefinitely. "Be less strict" is a probabilistic nudge, not a structural guarantee. The mitigation: track executed actions in a state log and add a hard stop after N iterations.
 >
-> ❌ **A is incorrect.** System prompt length limits are a real engineering constraint, but they are not the reason prompt revision is insufficient for this failure. The argument is not about prompt length — it is about the architectural distinction between a probabilistic behavioral change (more lenient critic) and a deterministic structural guarantee (hard-stop termination condition).
+> ❌ **A is incorrect.** Prompt length is not the issue — the distinction is between probabilistic behavior change and deterministic structural guarantee.
 >
-> ❌ **C is incorrect.** LLMs do process system prompt instructions in multi-turn conversations — the claim that "prompt instructions are ignored" is factually incorrect. The argument against the prompt fix is not that prompts don't work; it is that a prompt instruction that changes the critic's average behavior does not provide the same architectural guarantee as a hard termination condition.
+> ❌ **C is incorrect.** LLMs do process system prompt instructions. The argument is that a prompt change doesn't guarantee termination, not that prompts don't work.
 >
-> ❌ **D is incorrect.** While fine-tuning affects model behavior, it is not the appropriate intervention for this failure, and the claim that system prompts cannot affect strictness is incorrect — system prompts demonstrably influence LLM evaluation behavior. More importantly, fine-tuning is an even less structural intervention than prompt revision — it changes the model's probabilistic behavior distribution, not the routing architecture, and provides no termination guarantee.
+> ❌ **D is incorrect.** System prompts demonstrably influence LLM behavior. The problem is that no behavioral nudge provides the same guarantee as an architectural termination condition.
 
 ---
 
-**Question 3.** Cemri et al.'s MAST taxonomy emerged from systematic analysis of real-world multi-agent system failures. Section 4 describes the MAST-Data methodology. Which claim about the MAST taxonomy's scope most accurately represents the paper's methodology?
+**Question 3.** Cemri et al. (2026) studied 150 interaction traces across six frameworks. Which statement best describes the MAST taxonomy's scope?
 
-A. MAST covers all possible failure modes for any multi-agent system, providing a complete taxonomy that exhausts the failure space.
+A. MAST covers all possible MAS failure modes exhaustively.
 
-B. MAST's 14 failure modes were derived from systematic analysis of a defined dataset of real-world MAS failures across multiple frameworks; the taxonomy represents the failure modes observed in that dataset, which the authors validate for coverage but acknowledge may not be exhaustive for all future architectures or task types.
+B. MAST's 14 failure modes were derived from systematic analysis of observed failures across multiple frameworks; the taxonomy is validated for coverage within that dataset but may not capture failure modes in future architectures.
 
-C. MAST focuses exclusively on LangGraph-based systems, as the paper's evaluation dataset was collected from LangGraph production deployments.
+C. MAST applies only to LangGraph-based systems.
 
-D. MAST's three categories (system design issues, inter-agent misalignment, task verification) map one-to-one to the three orchestration frameworks covered in Chapter 3 (LangGraph, AutoGen, CrewAI), with each framework exhibiting primarily its associated failure category.
+D. MAST's three categories map one-to-one to the three frameworks (LangGraph, AutoGen, CrewAI).
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The MAST taxonomy is grounded in a systematic methodology: Cemri et al. collect a dataset of real-world MAS failures, apply a coding scheme to classify each failure, validate the scheme's inter-rater reliability, and arrive at 14 modes grouped into 3 categories. This empirical grounding provides strong evidence that the taxonomy covers observed failure patterns, but it does not guarantee exhaustiveness — as multi-agent architectures evolve (new frameworks, new coordination patterns, new task types), new failure modes may emerge that the current dataset did not include. The authors validate coverage within their dataset but appropriately scope their claims to observed failures rather than claiming a provably complete taxonomy.
+> ✅ **B is correct.** MAST is empirically grounded — derived from coding real failures, validated for inter-rater reliability, and scoped to the observed dataset. The authors do not claim exhaustiveness for all future systems.
 >
-> ❌ **A is incorrect.** Claiming completeness for a failure taxonomy is epistemically very strong — it would require proving the absence of failure modes not covered by the 14 identified modes, which the paper does not claim. The taxonomy is comprehensive relative to the observed dataset, not provably complete for all possible future systems.
+> ❌ **A is incorrect.** Proving a taxonomy is exhaustive would require demonstrating no other failure modes exist — the paper does not claim this.
 >
-> ❌ **C is incorrect.** MAST is designed as a framework-agnostic taxonomy covering failures across multiple orchestration frameworks, not exclusively LangGraph. The paper explicitly applies the taxonomy across different MAS implementations to validate its generalizability.
+> ❌ **C is incorrect.** MAST is framework-agnostic, analyzing failures across six different frameworks.
 >
-> ❌ **D is incorrect.** The three MAST categories (system design issues, inter-agent misalignment, task verification failures) are failure mode categories, not framework-specific classifications. Each failure category can occur in any of the three orchestration frameworks — the categories are structurally defined, not framework-defined. A LangGraph system can exhibit inter-agent misalignment; an AutoGen system can exhibit task verification failures.
+> ❌ **D is incorrect.** The three categories are failure types, not framework labels. Any framework can exhibit any failure category.
 
 ---
 
-**Question 4.** Stone and Veloso (2000) distinguish between "cooperation" (agents acting together toward a shared goal) and "coordination" (managing the interdependencies among agents' activities). In a LangGraph supervisor-worker system, a developer observes that the specialist agent correctly completes its assigned sub-task but the supervisor agent fails to incorporate the specialist's output into the final response, instead regenerating the answer from scratch. Using Stone and Veloso's distinction, how should this failure be classified?
+**Question 4.** An analyst agent states in its reasoning trace: "I will focus on the three key findings from the research." It then produces output covering five unrelated topics. Under MAST, which failure mode is this, and what mitigation addresses it?
 
-A. This is a cooperation failure: the specialist agent is not aligned with the shared goal, producing output that the supervisor cannot use.
+A. "Task Derailment" — insert periodic objective-check gates that compare output against the original task goal.
 
-B. This is a coordination failure: the interdependency between the supervisor and specialist (the supervisor must read `state['specialist_output']` before generating the final response) is not managed correctly in the routing logic or state schema, causing the supervisor to ignore the specialist's contribution.
+B. "Reasoning-Action Mismatch" — add a verification step that compares the agent's stated plan to its executed action and flags discrepancies before passing output downstream.
 
-C. This is both a cooperation and coordination failure simultaneously: the specialist cooperated (completed its task) but coordination failed (the result was not integrated), demonstrating that the two concepts are not independent.
+C. "Disobey Task Specification" — use structured output schemas that enforce the required format.
 
-D. This is neither a cooperation nor coordination failure — it is a generation failure caused by the supervisor LLM's parametric memory overriding the retrieved specialist output, which is a model capability issue rather than a coordination issue.
+D. "Information Withholding" — design agents with explicit output schemas that mandate passing all relevant context forward.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Stone and Veloso define coordination as "managing the interdependencies among agents' activities." The interdependency in question is clear: the supervisor's final response generation depends on the specialist's output (`state['specialist_output']`). If the supervisor's node implementation does not read from that state field before generating its response — or if the routing logic allows the supervisor to execute a "generate final response" LLM call without conditioning it on the specialist's output — then the interdependency is not being managed correctly. This is a coordination failure in Stone and Veloso's precise sense: the activity dependencies between agents are not architecturally enforced. The specialist cooperated (it completed its assigned task and wrote to state), but coordination failed (the dependency was not honored). The structural fix is to modify the supervisor's final-response generation step to explicitly include `state['specialist_output']` in its prompt context.
+> ✅ **B is correct.** "Reasoning-Action Mismatch" (13.2%) — the second most prevalent failure mode overall — describes exactly this: the agent's stated reasoning ("focus on three findings") does not match its action (covers five unrelated topics). The mitigation: add a verification step comparing plan to output before handoff.
 >
-> ❌ **A is incorrect.** The specialist is aligned with the shared goal — it completed its assigned sub-task. A cooperation failure would occur if the specialist worked on a different goal than the supervisor intended, or refused to complete its assigned task. The failure described is not about goal alignment; it is about the dependency between the specialist's output and the supervisor's subsequent action.
+> ❌ **A is incorrect.** "Task Derailment" is collective drift away from the objective across multiple agents. This scenario is a single agent's internal disconnect between plan and action.
 >
-> ❌ **C is incorrect** as a precise classification. While it is true that cooperation succeeded and coordination failed, describing the failure as "both simultaneously" misapplies Stone and Veloso's analytical distinction. The two concepts are analytically separable — the scenario precisely instantiates a coordination failure in the absence of a cooperation failure. Merging them into "both" obscures the diagnostic precision that the distinction is designed to provide.
+> ❌ **C is incorrect.** "Disobey Task Specification" means deviating from assigned instructions. Here the agent's own reasoning is correct — it's the action that diverges from its own plan, not from external instructions.
 >
-> ❌ **D is incorrect.** While LLM parametric memory can influence generation behavior (a real concern discussed in Module 3), the described failure — the supervisor regenerating from scratch rather than using the specialist's output — is more precisely an architectural failure: the supervisor's node does not properly use the state field containing the specialist's output. If the state field is correctly populated and the supervisor's generation prompt explicitly references it, parametric override is much less likely. The root cause is the coordination architecture, not model capability.
+> ❌ **D is incorrect.** "Information Withholding" is about failing to share relevant information with other agents, not about internal plan-action inconsistency.
 
 ---
 
-**Question 5.** The Chapter 4 lesson states that the coordination failure diagnosis task requires the practitioner to: "(1) read the full log before annotating any segment; (2) form a hypothesis about each failure class from the log's structure; (3) identify the architectural cause — not the prompt, not the model, the architecture; (4) prescribe a specific structural fix." A student's diagnosis report states: "The agents are confused about their roles and should be given clearer instructions." Which assessment most precisely identifies the diagnostic failure in this response?
+**Question 5.** A pipeline completes a research task successfully, but the researcher agent continues executing — generating additional summaries, re-querying sources, and appending redundant content to the output. Which MAST failure mode is this, and what is the correct mitigation?
 
-A. The response is too brief — a complete diagnosis requires at least 500 words of analysis per failure mode.
+A. "Step Repetition" — track executed actions in a state log and halt after N identical steps.
 
-B. The response has not performed architectural analysis: "confused about their roles" is an interpretive characterization of agent behavior, not an identification of the architectural component (routing logic, state schema, termination condition, or role boundary specification) that is structurally deficient; "given clearer instructions" is a prompt engineering remedy, not a structural intervention — the MAST framework requires identifying the architectural cause and prescribing a structural fix.
+B. "Premature Termination" — add a high-level objective verifier that checks whether the goal is satisfied.
 
-C. The response is correct but uses informal language — replacing "confused" with "experiencing inter-agent misalignment" and "clearer instructions" with "refined system prompts" would make it an acceptable diagnosis.
+C. "Unaware of Termination Conditions" — define explicit completion criteria in the task prompt and add a post-step check that evaluates whether those criteria have been met.
 
-D. The response has not read the execution log — the diagnosis should be based on specific log entries that evidence the failure, not on a general characterization of agent behavior.
+D. "Task Derailment" — insert objective-check gates to prevent drift from the original goal.
 
-> **Correct Answer: B**
+> **Correct Answer: C**
 >
-> ✅ **B is correct.** The Chapter 4 lesson is explicit: "A response that says 'the agents are confused and should be given better instructions' has not performed architectural analysis — it has performed prompt engineering, which is the wrong diagnostic category for coordination failures." The student's response fails on both the diagnostic and remediation dimensions. Diagnostically: "confused about their roles" characterizes observable agent behavior without identifying the architectural component responsible — is the role boundary specification missing from the state schema? Is the routing function sending agents tasks outside their defined scope? Is the handoff condition absent? These are the architectural questions the diagnosis must answer. Prescriptively: "given clearer instructions" is a prompt revision — the chapter lesson explicitly states that coordination failures "require architectural intervention," not prompt changes.
+> ✅ **C is correct.** "Unaware of Termination Conditions" (12.4%) — the third most prevalent failure mode — describes an agent continuing after the task is complete because it lacks explicit criteria for recognizing when to stop. The mitigation: define completion criteria and add a post-step evaluation gate.
 >
-> ❌ **A is incorrect.** The chapter lesson's diagnostic standard is defined by the four-step protocol, not by a word count requirement. A precise, architecturally grounded diagnosis can be expressed concisely; a verbose response full of incorrect reasoning does not meet the standard regardless of length.
+> ❌ **A is incorrect.** "Step Repetition" is repeating the same action without progress. This agent is doing different things (summaries, re-queries, appending) — it's not stuck in a loop, it simply doesn't know when to stop.
 >
-> ❌ **C is incorrect.** Replacing informal vocabulary with MAST terminology does not transform a prompt engineering recommendation into an architectural analysis. "Experiencing inter-agent misalignment" uses MAST vocabulary, but if the underlying reasoning still leads to a prompt revision ("refined system prompts"), the diagnosis has not performed architectural analysis — it has only used more technical-sounding language to describe the same non-architectural recommendation.
+> ❌ **B is incorrect.** "Premature Termination" is the opposite problem — stopping too early. This agent stops too late.
 >
-> ❌ **D is partially correct but is not the primary diagnostic failure.** Not citing specific log entries is a methodological gap in the response, but the more fundamental failure is the content of the diagnosis: it prescribes a prompt fix for a structural problem. Even if the student had cited specific log entries, concluding with "give clearer instructions" would still constitute a failure to perform architectural analysis.
+> ❌ **D is incorrect.** "Task Derailment" is collective drift from the objective. This agent stays on-topic (still doing research) — it just doesn't recognize the task is already done.
 
 ---
 
