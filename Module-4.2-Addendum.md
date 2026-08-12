@@ -897,11 +897,11 @@ D. All published MAS benchmarks are unreliable, so practitioners must always run
 
 ---
 
-**Question 3.** A student concludes: "The multi-agent pipeline scored 4.1 vs. 3.8 for single-agent, but used more tokens and time. Both approaches have trade-offs depending on context." What is wrong with this conclusion?
+**Question 3.** A student's evaluation report concludes: "The multi-agent pipeline scored 4.1 vs. 3.8 for single-agent, but used more tokens and time. Both approaches have trade-offs depending on context." What is wrong with this as a formal recommendation?
 
 A. Nothing — acknowledging trade-offs is a balanced, professional recommendation.
 
-B. It describes trade-offs but does not commit to a recommendation. A qualified recommendation must state whether MAS is warranted, under what conditions, and what would change the recommendation.
+B. It describes trade-offs but never makes a decision. A formal recommendation must commit to a position (e.g., "MAS is warranted for this task class when [conditions]"), specify the boundary conditions under which that position holds, and state what would change it.
 
 C. It fails to calculate the coordination overhead ratio, which is required before making any recommendation.
 
@@ -909,13 +909,13 @@ D. It needs to be longer — at least 300 words of analysis.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** "Both have trade-offs" is an observation, not a recommendation. A qualified recommendation commits to a position: e.g., "MAS is warranted when accuracy gain > X AND token cost per query < Y; otherwise use single-agent." It specifies boundary conditions rather than leaving the decision entirely open.
+> ✅ **B is correct.** A formal recommendation requires three things: (1) a clear position — is MAS warranted or not; (2) the conditions under which that position holds (e.g., "when accuracy gain > 0.3 points AND cost per query < $X"); (3) what would change the recommendation. "Both have trade-offs" delivers none of these — it is a description of results, not a recommendation a decision-maker can act on.
 >
-> ❌ **A is incorrect.** Acknowledging trade-offs is necessary but not sufficient. The module explicitly rejects "both approaches have merits" as a conclusion.
+> ❌ **A is incorrect.** Acknowledging trade-offs is necessary context, but a recommendation must go further and commit to a course of action with stated conditions.
 >
-> ❌ **C is partially valid** but not the main issue. Calculating the ratio is required, but the primary failure is the absence of a committed recommendation.
+> ❌ **C is partially valid** but not the main issue. Calculating the ratio is required, but the primary failure is the absence of a committed position.
 >
-> ❌ **D is incorrect.** Quality is defined by analytical rigor, not word count. A concise qualified recommendation is better than a long description without a conclusion.
+> ❌ **D is incorrect.** Quality is defined by analytical rigor, not word count. A concise recommendation with clear boundary conditions is better than a long description without a conclusion.
 
 ---
 
