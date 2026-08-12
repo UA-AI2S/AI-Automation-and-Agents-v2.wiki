@@ -199,7 +199,13 @@ The tables below detail each failure mode within these categories, along with mi
 
 ### i. Chapter 5 Lesson
 
-The central evidence question of Module 4 is empirical: for a given task class, does a multi-agent system produce demonstrably better outcomes than a single advanced agent — and at what cost? Evaluate across four dimensions:
+In their comparison of single-agent vs. multi-agent systems on benchmark tasks like coding, math, and general reasoning, Gao et al. (2025) find that:
+
+- MAS can solve complex tasks that single-agent systems cannot.
+- However, as LLMs improve, the performance gap between MAS and single-agent narrows, while MAS efficiency challenges remain.
+- On simple tasks, MAS can underperform a single agent due to unnecessary coordination overhead.
+
+As discussed in Chapter 1, multi-agent is not always the right choice. The decision requires evidence. To determine whether MAS is justified for a given task, evaluate across four dimensions:
 
 **Task Accuracy**
 - **Measure:** Run both systems (single-agent and multi-agent) on the same set of benchmark tasks. Grade each output using a scoring rubric, then compare average scores.
@@ -220,6 +226,7 @@ The central evidence question of Module 4 is empirical: for a given task class, 
 
 ### ii. Learning Resources
 
+- Gao, M., Li, Y., Liu, B., Yu, Y., Wang, P., Lin, C-Y., & Lai, F. (2025). [Single-agent or Multi-agent Systems? Why Not Both?](https://arxiv.org/abs/2505.18286) arXiv:2505.18286.
 
 ### iii. Chapter 5 Quiz
 
