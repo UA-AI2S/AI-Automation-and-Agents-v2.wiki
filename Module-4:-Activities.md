@@ -5,17 +5,17 @@
 
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
-**Prompt 1 - Architecture Topology Mapping**
+**Prompt 1 - When Not to Use Multi-Agent Architecture**
 
-Sketch the communication topology for each of the four coordination architectures (hierarchical supervisor-worker, peer collaboration network, role-based sequential pipeline, market-mechanism allocation). For each architecture, identify one type of professional workflow from your own domain or experience that it would naturally map to, and explain which structural property of the workflow — not just the number of participants — makes that architecture the better fit.
+Describe one concrete scenario where a single ReAct agent would be a better choice than a multi-agent pipeline. What characteristic of that task makes it unsuitable for multi-agent decomposition?
 
-**Prompt 2 - Task Lifecycle Trace**
+**Prompt 2 - Coordination Architectures**
 
-Trace the lifecycle of a single user task through a LangGraph supervisor-worker system: describe what happens at each stage from initial query input to final response output, naming the specific LangGraph component responsible at each transition (StateGraph, supervisor node, conditional edge, specialist node, result aggregation). At which transition point is coordination overhead highest, and why?
+Compare the two most common coordination architectures: hierarchical supervisor-worker and role-based sequential pipeline. For each, identify a workflow from your own domain that would naturally fit and explain why in two to three sentences.
 
-**Prompt 3 - When Not to Use Multi-Agent Architecture**
+**Prompt 3 - Coordination Failure Diagnosis**
 
-Module 2's ReAct loop is a single-agent reasoning paradigm. Describe two concrete scenarios where a single advanced ReAct agent would be a better choice than a multi-agent pipeline. What specific characteristics of those tasks — relating to decomposability, interdependency structure, or context window constraints — make them unsuitable for multi-agent decomposition?
+A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: the Critic keeps rejecting the Analyst's output and sending it back for revision, but the Analyst's revisions never satisfy the Critic's criteria. Diagnose what is most likely causing this failure, and suggest one structural remediation (a change to routing, state design, or termination conditions) that would prevent it.
 
 ***
 
