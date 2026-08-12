@@ -40,7 +40,7 @@ While multi-agent systems offer several advantages over single-agent designs (in
 | **5** | Evidence-Based Benchmarking | LO 4, 5 | Chapter 5 Quiz |
 | **Lab** | Guided Lab Exercise | LO 2, 3 | Colab Notebook: Build 3-agent system with LangGraph |
 | **Project** | Hands-On Project | LO 3, 4 | CrewAI vs. LangGraph for 3-agent system |
-| **Discussion** | Peer Review | LO 5 | Discussion Post + Peer Reply |
+| **Discussion** | Multi-agent system outline for your domain | LO 5 | Discussion Post + Peer Reply |
 
 
 
