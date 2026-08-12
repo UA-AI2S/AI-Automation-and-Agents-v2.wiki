@@ -77,6 +77,8 @@ For this discussion post, identify a complex workflow from your domain that you 
 
 **Failure modes:** Identify at least two coordination failure modes specific to your workflow — not generic failures, but ones that arise from its structural properties. For each, describe a structural mitigation (a change to routing logic, state schema design, or termination conditions — not a prompt change).
 
+Optional: Feel free to mention anything surprising or unexpected about the multi-agent systems you built in the lab/hands-on.
+
 ### Part B: Peer Response
 
 Reply to at least one classmate's post with substantive feedback to their proposal. Consider: does their mitigation strategy actually prevent the failure they described, or does a structural gap remain? Would a different agent division or coordination pattern serve their workflow better, and why?
