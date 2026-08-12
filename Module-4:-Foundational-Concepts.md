@@ -137,32 +137,59 @@ implications for the maintainability, debuggability, and scalability of the resu
 
 ***
 
-## d. Chapter 4: Coordination Failure Taxonomy — Four Failure Modes, Four Structural Causes
+## d. Chapter 4: Coordination Failure Taxonomy — The MAST Framework
 
 ### i. Chapter 4 Lesson
 
 Coordination failures are the characteristic failure mode of multi-agent systems — they do not
-occur in single-agent systems and require fundamentally different diagnostic approaches. The
-four failure classes below are structurally caused — they arise from mismatches between the
-coordination architecture and the task's actual dependency structure. This means they cannot be
-fixed by revising agent prompts; they require architectural intervention.
+occur in single-agent systems and require fundamentally different diagnostic approaches.
+Cemri et al. (2026) conducted the first large-scale empirical study of multi-agent LLM system
+failures, analyzing 150 interaction traces across six popular frameworks. Their Multi-Agent
+System Failure Taxonomy (MAST) identifies 14 failure modes clustered into three categories,
+mapped to the inter-agent conversation stages where they occur (pre-execution, execution,
+post-execution).
 
-Guo et al. (2024) recommend that production deployments instrument multi-agent systems with
-full execution logging — recording every agent invocation, every message passed, and every
-state transition to help diagnose causes of failure.
+The three failure categories and their relative prevalence:
 
-| Failure Mode | Execution Log Signature | Architectural Cause | Structural Remediation |
+- **System Design Issues (44.2%)** — failures caused by how the system is architected: role definitions, task specifications, memory management, and termination logic.
+- **Inter-Agent Misalignment (32.3%)** — failures in how agents communicate and coordinate during task execution: information sharing, clarification, and action consistency.
+- **Task Verification (23.5%)** — failures in how agents validate and confirm task completion: premature stopping, incomplete checks, or incorrect acceptance of flawed outputs.
+
+The tables below detail each failure mode within these categories, along with mitigation strategies.
+
+#### System Design Issues
+
+| Failure Mode | Prevalence | Description | Mitigation Strategy |
 | :-- | :-- | :-- | :-- |
-| **Task Duplication** | Two or more agents produce outputs for the same sub-task; the supervisor or aggregator receives multiple redundant results for the same work item. | Missing or ambiguous task assignment logic in the coordinator; no mechanism to track which tasks have been claimed by which agents. | Implement explicit task assignment with state-tracked claims; add a task registry that records which agent owns each sub-task; enforce atomic claim-and-process transactions. |
-| **Coordination Deadlock** | One or more agents are in a waiting state, blocked on an input that another agent is waiting to receive before it can produce its output; the system halts with no forward progress. | Circular dependency in the task graph: Agent A waits for Agent B's output while Agent B waits for Agent A's output; or Agent A waits for a resource that no current agent will produce. | Reconstruct the task dependency graph and identify the cycle; eliminate the circular dependency by restructuring the task decomposition; add timeout-and-fallback logic for agents waiting more than T seconds. |
-| **Contradictory Outputs** | Two agents produce outputs on related topics that are factually inconsistent, logically contradictory, or mutually incompatible — and no mechanism exists to detect or resolve the contradiction before the final response is generated. | Missing output reconciliation stage; agents working on related sub-tasks have no mechanism to share or align intermediate results; no critic agent or consistency checker in the pipeline. | Add an explicit reconciliation or synthesis stage after parallel worker execution; implement a critic agent whose sole role is consistency verification; define explicit protocols for sub-task result sharing among related agents. |
-| **Communication Bottleneck** | The execution log shows an excessive number of inter-agent message exchanges per completed task unit; system latency is dominated by communication overhead rather than task computation; token costs are disproportionately high relative to output quality. | Over-communication pattern: agents are passing intermediate results too frequently rather than completing meaningful work units before communicating; or the coordinator requires too many status updates from worker agents. | Restructure task granularity — increase the size of work units delegated to workers so each worker does more computation between communications; reduce coordinator polling frequency; implement asynchronous result delivery where possible. |
+| **Step Repetition** | 15.7% | An agent repeats the same action or reasoning step multiple times without making progress, often due to missing state tracking or loop-detection logic. | Track executed actions in a state log and add a loop-detection gate that halts the agent after N identical steps. |
+| **Unaware of Termination Conditions** | 12.4% | An agent continues executing after the task is already complete, or fails to recognize when to stop — lacking explicit termination criteria in the system design. | Define explicit completion criteria in the task prompt and add a post-step check that evaluates whether the criteria have been met. |
+| **Disobey Task Specification** | 11.8% | An agent deviates from its assigned task instructions, producing output that does not match what was specified — often caused by ambiguous or underspecified task prompts. | Use structured output schemas that enforce the required format; add a verification agent that rejects outputs not conforming to the spec. |
+| **Loss of Conversation History** | 2.8% | An agent loses access to prior context due to context window limits or faulty memory management, causing it to repeat questions or contradict earlier decisions. | Store key decisions in external memory (not just the context window) and inject a summary of prior state at each turn. |
+| **Disobey Role Specification** | 1.5% | An agent acts outside its defined role boundaries — e.g., a researcher agent starts making editorial decisions — due to insufficiently constrained role definitions. | Constrain each agent's available tools and output types to its role; add a gate that rejects actions outside the agent's defined scope. |
+
+#### Inter-Agent Misalignment
+
+| Failure Mode | Prevalence | Description | Mitigation Strategy |
+| :-- | :-- | :-- | :-- |
+| **Reasoning-Action Mismatch** | 13.2% | An agent's stated reasoning does not match its subsequent action — it describes one plan but executes another, indicating a disconnect between the reasoning trace and the action layer. | Add a verification step that compares the agent's stated plan to its executed action and flags discrepancies before passing output downstream. |
+| **Task Derailment** | 7.4% | Agents collectively drift away from the original objective during execution, often through a chain of tangential responses that each seem locally reasonable. | Insert periodic objective-check gates that compare current output against the original task goal; halt and re-route if drift is detected. |
+| **Fail to Ask for Clarification** | 6.8% | An agent proceeds with an ambiguous or incomplete instruction rather than requesting clarification, producing output based on incorrect assumptions. | Require agents to output a confidence score on task interpretation; route low-confidence cases to a disambiguation step before execution. |
+| **Conversation Reset** | 2.2% | An agent restarts the conversation or ignores prior exchanges, losing all accumulated context and forcing redundant work. | Persist conversation state in external memory (not just the context window) and validate continuity at each turn before allowing a response. |
+| **Ignored Other Agent's Input** | 1.9% | An agent disregards information or instructions provided by another agent, acting solely on its own reasoning without integrating collaborative input. | Require agents to explicitly reference or acknowledge prior agent outputs in their response; reject outputs that contain no such reference. |
+| **Information Withholding** | 0.8% | An agent possesses information relevant to another agent's task but fails to share it, causing downstream agents to operate with incomplete context. | Design agents with explicit output schemas that mandate passing all task-relevant context forward; use shared state objects rather than message-only communication. |
+
+#### Task Verification
+
+| Failure Mode | Prevalence | Description | Mitigation Strategy |
+| :-- | :-- | :-- | :-- |
+| **Incorrect Verification** | 9.1% | A verifier agent accepts flawed output as correct, or rejects correct output as flawed — the verification logic itself produces wrong judgments. | Use multiple independent verifiers and accept only on consensus; generate unit tests as executable verification rather than relying on LLM judgment alone. |
+| **No or Incomplete Verification** | 8.2% | The system produces a final output without any verification step, or the verification checks only a subset of the required criteria. | Add a mandatory verification node in the workflow graph that must pass before output is returned; verify against all criteria in a structured checklist. |
+| **Premature Termination** | 6.2% | The system declares the task complete before all required steps have been executed, often due to an agent incorrectly signaling completion. | Add a high-level objective verifier that checks whether the original goal is fully satisfied before accepting a completion signal from any sub-agent. |
 
 ### ii. Learning Resources
 
 **Reading 5: Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., ... & Stoica, I. (2026). [Why do multi-agent llm systems fail?](https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf)**. Advances in Neural Information Processing Systems, 38.
 *Scope: Read Section 1 and Section 4 about the Multi-Agent System Failure Taxonomy (MAST).* <br>
-Reading Note: Pay attention to the  proposed systematic classification of failures for MAST-Data, resulting in 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification.
 
 ### iii. Chapter 4 Quiz
 
@@ -193,4 +220,4 @@ dimensions for evaluation:
 ***
 
 Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 05/14/2026 (C. Lizárraga)
+Updated: 08/12/2026 (M. Yung)
