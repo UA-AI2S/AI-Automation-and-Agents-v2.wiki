@@ -849,117 +849,117 @@ D. "Task Derailment" — insert objective-check gates to prevent drift from the 
 
 ## Chapter 5 Quiz — Evidence-Based Benchmarking: When Does Multi-Agent Add Value?
 
-*Based on Reading Guide 5: Wu et al. (2024) AutoGen, Hong et al. (2024) MetaGPT, Guo et al. (2024)*
+*Based on Reading Guide 5: Wu et al. (2024) AutoGen, Hong et al. (2024) MetaGPT*
 
 ---
 
-**Question 1.** The Unit 4 benchmarking notebook produces the following results for a complex multi-domain research synthesis task: Multi-agent pipeline — accuracy 4.2/5, total tokens 18,400, latency 47 seconds. Single ReAct agent — accuracy 3.9/5, total tokens 4,200, latency 12 seconds. Calculate the coordination overhead ratio and provide the correct interpretation.
+**Question 1.** A benchmark produces: Multi-agent pipeline — accuracy 4.2/5, tokens 18,400, latency 47s. Single ReAct agent — accuracy 3.9/5, tokens 4,200, latency 12s. What is the coordination overhead ratio, and how should it be interpreted?
 
-A. Coordination overhead ratio = (18,400 − 4,200) / 4,200 = 338%. This means the multi-agent pipeline consumed 338% more tokens than the single agent to produce a 7.7% accuracy improvement; whether this overhead is justified depends on the deployment context's cost sensitivity and the value of the accuracy gain in the specific application domain.
+A. (18,400 − 4,200) / 4,200 = 338%. The pipeline used 338% more tokens for a 7.7% accuracy gain. Whether this is justified depends on the deployment context — how much accuracy is worth relative to cost.
 
-B. Coordination overhead ratio = 18,400 / 4,200 = 4.38 = 438%. The multi-agent pipeline used 4.38 times more tokens, which means it is always more expensive and should be used only when accuracy is the sole criterion.
+B. 18,400 / 4,200 = 438%. The pipeline used 4.38× more tokens, so it is always too expensive unless accuracy is the only criterion.
 
-C. Coordination overhead ratio = (4.2 − 3.9) / 4.2 = 7.1%. The accuracy improvement justifies the token increase because 7.1% improvement exceeds the 1% threshold recommended by Guo et al. for production deployment decisions.
+C. (4.2 − 3.9) / 4.2 = 7.1%. This measures accuracy improvement, not token overhead.
 
-D. Coordination overhead ratio = 47 / 12 = 3.9. The latency ratio is the primary metric because production deployments are more latency-sensitive than token-cost-sensitive.
+D. 47 / 12 = 3.9. Latency ratio is the correct metric because users care about speed more than cost.
 
 > **Correct Answer: A**
 >
-> ✅ **A is correct.** The coordination overhead ratio is defined as: (Multi-Agent Tokens − Single-Agent Tokens) / Single-Agent Tokens × 100% = (18,400 − 4,200) / 4,200 × 100% = 338%. This metric quantifies the token cost of inter-agent communication — the overhead introduced by routing messages, supervisor decomposition calls, and multi-node state transitions — relative to the single-agent baseline. The interpretation is context-dependent: a 338% token overhead for a 0.3-point (7.7%) accuracy gain may be justified in a high-stakes domain (medical literature synthesis, legal document review) where that accuracy increment prevents costly errors, but unjustified in a cost-sensitive production pipeline processing thousands of queries per day. The correct response to this data is a qualified recommendation — not a categorical judgment — as the chapter lesson requires.
+> ✅ **A is correct.** Coordination overhead = (MAS tokens − single-agent tokens) / single-agent tokens = 338%. Whether 338% overhead is worth a 0.3-point accuracy gain depends on context: in high-stakes domains (medical, legal), that gain may prevent costly errors; in high-volume cost-sensitive pipelines, it may not be worthwhile.
 >
-> ❌ **B is incorrect** in two ways: the formula divides by the single-agent baseline, not produces a ratio greater than 1 without subtracting (the correct formula yields 338%, not 438%); and the conclusion that overhead "always" makes single agent preferable unless accuracy is the sole criterion is an unqualified claim that the module explicitly rejects. The qualified recommendation framework requires acknowledging conditions under which 338% overhead is justified.
+> ❌ **B is incorrect.** The formula is wrong (must subtract before dividing), and "always too expensive" is the kind of unqualified claim the module rejects. Context determines whether overhead is justified.
 >
-> ❌ **C is incorrect.** The coordination overhead ratio measures token cost differential, not accuracy improvement. The formula given in C calculates accuracy improvement percentage, which is a separate metric. Guo et al. do not provide a universal 1% accuracy improvement threshold — the chapter lesson explicitly rejects universal thresholds in favor of deployment-context-specific qualified recommendations.
+> ❌ **C is incorrect.** This formula calculates accuracy improvement, not coordination overhead. They are separate metrics.
 >
-> ❌ **D is incorrect.** Wall-clock latency ratio is a relevant comparison dimension but is not the coordination overhead ratio as defined in the module. The coordination overhead ratio specifically measures token cost differential. Latency may be a more relevant metric in some deployment contexts, but it is a separate metric from the coordination overhead ratio, not an alternative formula for it.
+> ❌ **D is incorrect.** Latency is a separate evaluation dimension, not the coordination overhead ratio. The overhead ratio specifically measures token cost.
 
 ---
 
-**Question 2.** Wu et al.'s AutoGen paper reports performance improvements over single-agent GPT-4 on code generation tasks. Guo et al. (2024) critique published MAS evaluations for "selection bias" — choosing benchmark tasks specifically because they decompose well into sub-tasks. Which statement most precisely applies this critique to AutoGen's evaluation?
+**Question 2.** Wu et al.'s AutoGen paper shows MAS outperforms single-agent GPT-4 on code generation. What is the main limitation when generalizing these results to other tasks?
 
-A. Wu et al.'s results are invalid because the AutoGen paper was published by Microsoft, creating a conflict of interest that biases the benchmarking methodology.
+A. The results are invalid because Microsoft published the paper, creating a conflict of interest.
 
-B. Code generation is a task with natural decomposition properties (specification → design → implementation → testing) and well-defined inter-stage interfaces (each stage produces artifacts consumed by the next), making it a favorable benchmark for multi-agent evaluation; the AutoGen results may not generalize to tasks that lack natural decomposition — for example, single-topic analytical writing or complex causal reasoning requiring holistic integration rather than sub-task aggregation.
+B. Code generation naturally decomposes into stages (spec → design → code → test) with clean handoffs between stages. Tasks that require holistic reasoning rather than decomposition may not show the same MAS advantage.
 
-C. Wu et al.'s evaluation is biased because it uses GPT-4 as the single-agent baseline, which is a less capable model than the multi-agent pipeline's ensemble; the fair comparison would use a system with the same total parameter count as the multi-agent system.
+C. The evaluation is biased because single-agent GPT-4 is weaker than the multi-agent ensemble.
 
-D. Guo et al.'s selection bias critique applies to all published MAS evaluations equally, rendering all benchmarking results unreliable and requiring practitioners to run their own evaluations rather than relying on published results.
+D. All published MAS benchmarks are unreliable, so practitioners must always run their own evaluations.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This is a precise application of Guo et al.'s selection bias critique: code generation is specifically favorable for multi-agent evaluation because it naturally decomposes into stages with well-defined outputs (specification document, architecture diagram, code files, test results), making inter-agent handoffs clean and well-structured. A MAS that performs well on code generation may not demonstrate the same advantage on tasks that lack these properties — tasks requiring holistic integration of information from multiple domains simultaneously, tasks where sub-task decomposition is ambiguous or controversial, or tasks where the value of the final output depends on coherence properties that are lost when synthesis is distributed across agents. Recognizing this limitation is what Guo et al. mean by selection bias awareness, and it directly informs how practitioners should interpret published benchmarks.
+> ✅ **B is correct.** Code generation is a favorable MAS benchmark because it decomposes naturally into stages with well-defined outputs. Results may not generalize to tasks requiring holistic integration (e.g., analytical writing, complex causal reasoning) where decomposition is unclear or loses coherence.
 >
-> ❌ **A is incorrect.** Conflict of interest from institutional affiliation is a legitimate concern in published research generally, but it is not Guo et al.'s selection bias argument. Selection bias in MAS benchmarking refers specifically to task selection, not to author affiliation. Dismissing results based on institutional origin without evidence of methodological bias is not a valid scientific critique.
+> ❌ **A is incorrect.** Selection bias is about task selection, not author affiliation. The critique is that the chosen task happens to favor MAS, not that the authors are biased.
 >
-> ❌ **C is incorrect.** Wu et al.'s evaluation holds the underlying model constant — the single-agent and multi-agent conditions use the same LLM, ensuring that observed performance differences are attributable to the architectural difference (single vs. multi-agent), not to model capability differences. This is methodologically appropriate. The "total parameter count" comparison proposed in C is not a relevant metric — agent systems are evaluated on their behavioral outputs, not their parameter counts.
+> ❌ **C is incorrect.** Wu et al. use the same underlying model for both conditions, so the comparison is fair. Performance differences are attributable to architecture, not model capability.
 >
-> ❌ **D is incorrect.** Guo et al.'s critique does not render all MAS benchmarking results unreliable or require practitioners to ignore published results. The critique is more targeted: results from benchmark tasks with natural decomposition properties should not be extrapolated to tasks without those properties. Practitioners should interpret results with this scope limitation in mind — not dismiss them categorically.
+> ❌ **D is incorrect.** The critique is more targeted: results from easily decomposable tasks should not be assumed to generalize to all tasks. Published results are still informative within their scope.
 
 ---
 
-**Question 3.** The Comparative Evaluation Report requires "a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." A student submits the following conclusion: "The multi-agent pipeline performed better on accuracy (4.1 vs. 3.8) but required more tokens (15,200 vs. 4,800) and latency (38s vs. 11s). Both approaches have trade-offs depending on what the deployment context values." Which assessment of this conclusion is most precise?
+**Question 3.** A student concludes: "The multi-agent pipeline scored 4.1 vs. 3.8 for single-agent, but used more tokens and time. Both approaches have trade-offs depending on context." What is wrong with this conclusion?
 
-A. The conclusion is acceptable — acknowledging trade-offs is the definition of a balanced, professional recommendation.
+A. Nothing — acknowledging trade-offs is a balanced, professional recommendation.
 
-B. The conclusion is insufficient: it describes the observed trade-offs correctly but fails to make a specific recommendation — it does not state whether multi-agent orchestration is or is not warranted for the tested task class, does not specify the deployment conditions under which the recommendation holds, and does not identify the threshold values (cost per token, latency requirement, accuracy requirement) that would shift the recommendation. A qualified recommendation must commit to a position and specify its boundary conditions.
+B. It describes trade-offs but does not commit to a recommendation. A qualified recommendation must state whether MAS is warranted, under what conditions, and what would change the recommendation.
 
-C. The conclusion is incorrect because it does not calculate the coordination overhead ratio (216%), which is required by the rubric before a recommendation can be made.
+C. It fails to calculate the coordination overhead ratio, which is required before making any recommendation.
 
-D. The conclusion is acceptable for the Unit 4 Benchmark Results Table but would need to be expanded for the Unit 5 Comparative Evaluation Report, which requires 300+ words of analysis.
+D. It needs to be longer — at least 300 words of analysis.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The chapter lesson is explicit: the Comparative Evaluation Report requires "a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." The student's response makes three correct observations (accuracy improvement, token cost increase, latency increase) but then retreats to an observation rather than a recommendation: "Both approaches have trade-offs depending on what the deployment context values." This is precisely the "both approaches have merits" conclusion the module rejects. A qualified recommendation would commit to a position — for example: "Multi-agent orchestration is warranted for this task class when (1) accuracy improvement > 0.3 points justifies the use case requirements AND (2) token costs per query are below [calculated threshold] AND (3) latency under 40 seconds is acceptable. If any of these conditions fails, the single ReAct agent is recommended." The key requirement is a commitment to a position with specified boundary conditions — not a description of trade-offs without a recommendation.
+> ✅ **B is correct.** "Both have trade-offs" is an observation, not a recommendation. A qualified recommendation commits to a position: e.g., "MAS is warranted when accuracy gain > X AND token cost per query < Y; otherwise use single-agent." It specifies boundary conditions rather than leaving the decision entirely open.
 >
-> ❌ **A is incorrect.** Acknowledging trade-offs is necessary but not sufficient for a professional recommendation. The chapter lesson explicitly targets the "both approaches have merits" formulation as an insufficient conclusion. Professional recommendations require commitment to a position backed by evidence, with stated boundary conditions — not equivocation.
+> ❌ **A is incorrect.** Acknowledging trade-offs is necessary but not sufficient. The module explicitly rejects "both approaches have merits" as a conclusion.
 >
-> ❌ **C is incorrect** as the primary issue, though calculating the coordination overhead ratio is a required deliverable. The student can calculate the ratio (216%) and still produce an insufficient conclusion. The primary failure of the student's submission is the absence of a committed recommendation — the ratio calculation is a component of the analysis that should precede the recommendation, not a substitute for it.
+> ❌ **C is partially valid** but not the main issue. Calculating the ratio is required, but the primary failure is the absence of a committed recommendation.
 >
-> ❌ **D is incorrect.** The standard for the Comparative Evaluation Report is defined by the module requirements, not by a word count. A 100-word qualified recommendation that commits to a position and specifies boundary conditions is more valuable than 300 words of accurate description without a recommendation.
+> ❌ **D is incorrect.** Quality is defined by analytical rigor, not word count. A concise qualified recommendation is better than a long description without a conclusion.
 
 ---
 
-**Question 4.** MetaGPT's evaluation benchmarks it against both single-agent GPT-4 and other multi-agent frameworks (ChatDev). The Chapter 5 Reading Guide asks: "What is the methodological advantage of comparing against other MAS frameworks, beyond comparing only against a single-agent baseline?" Which answer most precisely identifies this advantage?
+**Question 4.** MetaGPT benchmarks against both single-agent GPT-4 and another MAS framework (ChatDev). Why is comparing against another MAS framework valuable?
 
-A. Comparing against other MAS frameworks is required by conference publication standards — ICLR reviewers require at least two baselines for acceptance, making the ChatDev comparison a publication requirement rather than a methodological choice.
+A. Conference reviewers require at least two baselines for publication.
 
-B. Comparing against other MAS frameworks controls for the architectural contribution of multi-agent coordination itself: if MetaGPT outperforms both a single agent AND ChatDev, the performance advantage is more specifically attributable to MetaGPT's specific architectural choices (role specification, shared message pool, sequential pipeline design) rather than to multi-agent coordination in general — distinguishing "MAS is better than single-agent" from "this specific MAS design is better than other MAS designs."
+B. It distinguishes "MAS is better than single-agent" from "this specific MAS design is better than other MAS designs." If MetaGPT outperforms ChatDev, the advantage is attributable to MetaGPT's specific architectural choices, not just multi-agent coordination in general.
 
-C. Comparing against other MAS frameworks demonstrates that the evaluated task is suitable for multi-agent systems in general, validating the benchmark task's appropriateness and reducing Guo et al.'s selection bias concern.
+C. It validates that the benchmark task is suitable for multi-agent systems.
 
-D. Comparing against other MAS frameworks allows the authors to report a higher number of experimental conditions, increasing the statistical power of their conclusions.
+D. More experimental conditions increase statistical power.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Comparing against a single-agent baseline answers: "Is a MAS better than a single agent for this task?" But it cannot answer: "Is this MAS's specific design better than alternative MAS designs?" The ChatDev comparison answers this second question, which is analytically valuable: if MetaGPT outperforms ChatDev, the performance advantage is attributable to MetaGPT's specific architectural choices — role specification with explicit input-output schemas, the shared message pool, the sequential pipeline pattern — rather than to the generic benefit of multi-agent coordination. This distincts contributes to the field's understanding of which architectural choices produce which performance characteristics, rather than simply demonstrating that "MAS > single agent" for a specific task.
+> ✅ **B is correct.** Comparing against a single agent only shows that MAS helps. Comparing against another MAS shows that MetaGPT's specific choices (role specification, shared message pool, sequential pipeline) are better than alternative MAS designs — a more precise and useful conclusion.
 >
-> ❌ **A is incorrect.** While publication standards influence experimental design, the methodological advantage of the comparison is the analytical insight it provides, not compliance with reviewer requirements. Characterizing the comparison as a "publication requirement" rather than a "methodological choice" misses the more important analytical reason for the comparison.
+> ❌ **A is incorrect.** The advantage is analytical insight, not compliance with publication requirements.
 >
-> ❌ **C is incorrect.** Comparing against other MAS frameworks does not address Guo et al.'s selection bias concern, which is about task selection (choosing tasks that favor decomposition) rather than about baseline selection. If the benchmark task is selected to favor decomposable tasks, comparing MetaGPT against ChatDev on that same task does not validate the task's representativeness.
+> ❌ **C is incorrect.** Comparing two MAS on the same task doesn't address selection bias, which is about task choice.
 >
-> ❌ **D is incorrect.** Statistical power is increased by more experimental trials on the same comparison, not by the number of distinct experimental conditions. Adding a ChatDev comparison adds a new condition (a new comparison) but does not increase the statistical power of any individual comparison unless the same number of trials is run for the new condition.
+> ❌ **D is incorrect.** Statistical power comes from more trials per condition, not more conditions.
 
 ---
 
-**Question 5.** Guo et al. (2024) provide a framework for evaluating when multi-agent architecture adds measurable value. A practitioner is designing a production MAS for a high-volume enterprise document classification task: 10,000 documents per day, each requiring routing to one of six specialist categories. The practitioner's benchmark shows: single-agent accuracy 91%, multi-agent accuracy 93%, coordination overhead ratio 180%. Which qualified recommendation most precisely applies Guo et al.'s evaluation framework?
+**Question 5.** A practitioner benchmarks a document classification system (10,000 docs/day): single-agent 91% accuracy, multi-agent 93%, coordination overhead 180%. Which recommendation is most appropriate?
 
-A. Multi-agent architecture is warranted — a 2-point accuracy improvement always justifies additional coordination overhead for enterprise deployments.
+A. MAS is warranted — 2-point accuracy gain always justifies overhead for enterprise use.
 
-B. Multi-agent architecture is not warranted — a 180% coordination overhead ratio exceeds the maximum acceptable overhead for any production system regardless of accuracy gain.
+B. MAS is not warranted — 180% overhead exceeds the 40% threshold, so the architecture should be simplified.
 
-C. Multi-agent architecture may be warranted if the 2-point accuracy improvement translates to sufficient business value to justify the 180% token cost increase at 10,000 documents/day volume; the recommendation should specify the cost-per-accurate-classification calculation, identify the latency implications for real-time classification requirements, and note that the recommendation would change if accuracy parity could be achieved through single-agent prompt optimization — which should be tested before committing to MAS architecture.
+C. MAS may be warranted if the 2-point accuracy gain translates to enough business value to justify the token cost at 10,000 docs/day. Calculate cost-per-classification, check latency requirements, and test whether single-agent prompt optimization could close the accuracy gap before committing to MAS.
 
-D. The benchmark sample size (implied single run) is insufficient to support any recommendation — the practitioner must run at least 30 benchmark trials before a qualified recommendation is possible.
+D. The benchmark is insufficient — at least 30 trials are needed before any recommendation is possible.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** This is a model qualified recommendation: it commits to a conditional position ("may be warranted if..."), specifies the evidence required to confirm the condition (cost-per-accurate-classification calculation at 10,000 documents/day), acknowledges the context under which the recommendation would change (accuracy parity through prompt optimization), and identifies a required prior step (testing single-agent optimization before committing to MAS). At 10,000 documents/day, a 180% coordination overhead ratio translates to a specific daily token cost differential that must be compared against the business value of the 2-point accuracy improvement. If misclassification causes costly downstream errors, a 2-point improvement may be economically dominant. If misclassification is low-cost and correctible, it likely is not. The recommendation cannot be made without this contextual calculation — but it can be structured and conditions specified, which is what a qualified recommendation requires.
+> ✅ **C is correct.** This is a qualified recommendation: it takes a conditional position, specifies what evidence would confirm it, and identifies a prerequisite (test prompt optimization first). At scale, 180% overhead is a specific dollar amount that must be weighed against what 2% more accurate classification is worth to the business.
 >
-> ❌ **A is incorrect.** "Always justifies" is an unqualified categorical claim that the chapter lesson explicitly rejects. The value of a 2-point accuracy improvement is entirely context-dependent — in low-stakes document routing, it may have no meaningful business value; in high-stakes classification, it may be significant. No universal threshold exists.
+> ❌ **A is incorrect.** "Always justifies" is an unqualified claim. A 2-point gain may matter little in low-stakes routing but matter greatly in high-stakes classification. Context determines value.
 >
-> ❌ **B is incorrect.** A 180% coordination overhead ratio does not trigger a universal "too expensive" threshold — Guo et al. do not provide such a threshold. At 10,000 documents/day, the absolute token cost and the per-document cost must be calculated and compared to the value of the accuracy gain. A high coordination overhead ratio is a cost signal, not a categorical veto.
+> ❌ **B is incorrect.** The 40% threshold signals that coordination is disproportionate to useful work, but it is a guideline for when to investigate architectural simplification — not an absolute ceiling that vetoes all deployments above it. At this scale, the relevant question is whether the accuracy gain's business value exceeds the additional cost.
 >
-> ❌ **D is incorrect** as the primary response. Statistical insufficiency is a real limitation that should be acknowledged in the recommendation — but it is not the only response available. A qualified recommendation can be made with the current data while explicitly noting the statistical limitation and the confidence interval it implies. "Insufficient sample size" should appear as a qualifying condition in the recommendation, not as a reason to produce no recommendation at all.
+> ❌ **D is incorrect.** Statistical limitations should be noted as a qualifying condition, but "no recommendation possible" is too strong. A qualified recommendation can be made while acknowledging limited sample size.
 
 ---
 
