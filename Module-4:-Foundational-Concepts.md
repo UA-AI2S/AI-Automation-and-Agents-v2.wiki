@@ -199,17 +199,23 @@ The tables below detail each failure mode within these categories, along with mi
 
 ### i. Chapter 5 Lesson
 
-The central evidence question of Module 4 is empirical: for a given task class, does a multi-agent
-system produce demonstrably better outcomes than a single advanced agent — and at what
-cost? The following table provides four
-dimensions for evaluation:
+The central evidence question of Module 4 is empirical: for a given task class, does a multi-agent system produce demonstrably better outcomes than a single advanced agent — and at what cost? Evaluate across four dimensions:
 
-| Dimension | What to Measure | How to Interpret |
-| :-- | :-- | :-- |
-| **Task Accuracy** | For a shared set of benchmark tasks, evaluate each system's output against a ground-truth reference or a structured rubric. Express as a score (0–1 or 0–100) and compute the mean and standard deviation across the task set. | A statistically meaningful accuracy advantage justifies the additional cost and complexity of the multi-agent system. An accuracy difference below the noise floor of evaluation variance does not. |
-| **Total Token Consumption** | Record the total number of input and output tokens consumed by each system per task completion — including all inter-agent communication, coordinator overhead, and worker agent calls. | Token consumption directly translates to API cost. A multi-agent system that achieves 10% higher accuracy at 4× the token cost may not be cost-effective depending on the accuracy requirement and the budget constraint. |
-| **Wall-Clock Latency** | Measure the elapsed time from task submission to final output delivery, including all inter-agent coordination and LLM API latency. Report mean, P90, and P99 latency. | For user-facing applications, P90 and P99 latency matter more than mean latency. A multi-agent system with lower mean latency but higher tail latency (due to occasional coordination failures) may be worse for user experience than a single-agent system with stable latency. |
-| **Coordination Overhead** | Compute the ratio of tokens and latency attributable to coordination (inter-agent communication, supervisor reasoning, task aggregation) versus task computation (actual sub-task execution by worker agents). | High coordination overhead relative to task computation is a signal of over-engineering: the system is spending more resources on managing itself than on doing the task. A coordination overhead ratio above 40% warrants architectural simplification. |
+**Task Accuracy**
+- Measure: Score each system's output against a ground-truth reference or rubric (0–100). Compute mean and standard deviation across the task set.
+- Interpret: A statistically meaningful accuracy gain justifies MAS complexity. A difference within evaluation noise does not.
+
+**Total Token Consumption**
+- Measure: Total input + output tokens per task, including all inter-agent communication and coordinator overhead.
+- Interpret: Tokens = API cost. 10% higher accuracy at 4× token cost may not be worthwhile depending on budget constraints.
+
+**Wall-Clock Latency**
+- Measure: Elapsed time from task submission to final output. Report mean, P90 (90% of requests finish within this time), and P99 (99% finish within this time).
+- Interpret: For user-facing apps, tail latency (P90/P99) matters more than mean. Higher tail latency from coordination failures may be worse than stable single-agent latency.
+
+**Coordination Overhead**
+- Measure: Ratio of tokens spent on coordination (inter-agent messages, supervisor reasoning, aggregation) versus actual task computation.
+- Interpret: High overhead = over-engineering. If the system spends more on managing itself than doing the task (>40%), simplify the architecture.
 
 
 ### ii. Learning Resources
