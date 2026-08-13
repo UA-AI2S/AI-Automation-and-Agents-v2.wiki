@@ -1,4 +1,4 @@
-# Module 5 — Reading Guides  
+# Module 5.2 — Reading Guides  
 ## Production Deployment, Evaluation, and Responsible AI Governance
 
 ---
@@ -379,7 +379,7 @@ Design an alert configuration for a production customer support agent. For each 
 ---
 ---
 
-## Chapter 5 Reading Guide  
+## Chapter 5.2 Reading Guide  
 ### Responsible AI — Regulatory Compliance and Governance Architecture
 
 **Assigned:** Reading 3 (EU AI Act, Articles 5–7 and Annex III); Reading 7 (Mitchell et al., 2019, full paper); Video 2 (AI Governance and the EU AI Act)  
@@ -1166,4 +1166,4 @@ An AI governance consultant is advising a company that is deploying a customer s
 ---
 
 
-*Created: 08/13/2026*
+**Created: 08/13/2026** (C. Lizárraga)
