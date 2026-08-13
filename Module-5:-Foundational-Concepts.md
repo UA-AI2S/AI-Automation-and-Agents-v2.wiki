@@ -127,29 +127,12 @@ engineering rationale for each layer's configuration choices.
 ### ii. Learning Resources
 
 * Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). [Site reliability engineering: How Google runs
-production systems](https://sre.google/sre-book/table-of-contents/). O'Reilly Media. 
+production systems](https://sre.google/sre-book/table-of-contents/). O'Reilly Media.
+* [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
+* [The Agent Development Lifecycle 101 by Harrison Chase (Video)](https://www.youtube.com/watch?v=ZUjijNrg5sQ). LangChain Official YouTube Channel.
 
-**Reading 2: Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). [Site reliability engineering: How
-Google runs production systems](https://www.google.com/books/edition/Site_Reliability_Engineering/tYrPCwAAQBAJ?hl=en&gbpv=1&dq=Site+reliability+engineering:+How+Google+runs+production+systems.&pg=PT28&printsec=frontcover)**. O'Reilly Media. 
-
-*Scope: Read Chapters 1–2 (SRE principles and production operations) and Chapter 6 (monitoring and alerting
-frameworks).* <br>
-Reading Note: The SRE framework introduces the Service Level Indicator (SLI) / Service Level Objective (SLO) /
-Service Level Agreement (SLA) hierarchy that governs production monitoring. For an AI agent system, the SLI is
-the actual measurement (e.g., p90 latency = 2.3 seconds); the SLO is the target threshold (e.g., p90 latency < 3
-seconds); the SLA is the contractual commitment. This distinction is tested in the Unit 2 quiz and applied in the
-observability report in Unit 3. Build a personal glossary of the six SRE terms you encounter most frequently — it is
-your primary reference during the LangSmith instrumentation lab. 
-
-**Video 1: [Deploying LLM Applications in Production](https://www.youtube.com/watch?v=IZabCqyBJLg) (~16 minutes)**
-
-Source: LangChain Official YouTube Channel. This video covers containerization patterns for agent
-deployments, LangSmith tracing setup, and production monitoring dashboards. Watch with your LangSmith
-documentation open alongside — the video demonstrates the trace capture API you will use in Unit 3 Lab A. Note
-specifically: (a) how LangSmith captures structured metadata at each invocation boundary; (b) what deployment
-pattern (blue-green, canary, rolling) the presenter recommends for LLM applications with stochastic outputs; (c)
-what the presenter identifies as the most operationally significant latency metric for production LLM systems (hint:
-it is not mean latency).
+**Video 1: [The Agent Development Lifecycle 101 by Harrison Chase](https://www.youtube.com/watch?v=IZabCqyBJLg) (~45 minutes)**
+* Extract: 
 
 ### iii. Chapter 2 Quiz
 
