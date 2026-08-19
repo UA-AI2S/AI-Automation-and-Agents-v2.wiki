@@ -1,373 +1,313 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/From-Prototype-to-Production.png" width=900>
 
-## Executive Summary
-
-| THE CENTRAL QUESTION OF MODULE 5 |
-| :-- |
-| You have built agents that reason (Module 2), remember (Module 3), and collaborate (Module 4). Module 5 confronts the question that determines whether any of that work reaches real users: How do you take an AI agent system from a working prototype into a reliable, observable, and governable production deployment? The answer requires integrating production infrastructure engineering, rigorous multi-dimensional evaluation, systematic observability, and proactive regulatory compliance — not as sequential stages, but as co-designed properties of a single coherent system.
-
-Module 5 is the capstone module of AI Automation and Agents. It synthesizes all prior learning —
-reasoning architectures, memory systems, retrieval-augmented generation, multi-agent
-orchestration — into the question of production deployment. The module's central argument,
-grounded in Sculley et al. (2015) and Beyer et al. (2016), is that AI agent systems carry hidden
-technical debt that only becomes visible under production conditions: configuration complexity,
-data dependency fragility, feedback loop risks, and undeclared monitoring requirements.
-Practitioners who treat deployment as an afterthought incur this debt in the most expensive
-environment possible.
-
-The technical and the ethical are not separate concerns to be handled
-by different teams at different times. They are co-design requirements that must be addressed
-simultaneously from the first architecture decision. A system designed without observability
-cannot be audited. A system deployed without risk classification cannot be governed. A system
-evaluated only on accuracy cannot demonstrate safety. The Comprehensive AI Agent System
-Proposal — the Module 5 and course capstone — requires students to demonstrate this
-integration across all five modules' learning.
-
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module5-KeyContent-and-Skills.png" width=700>
-
-
-## a. Chapter 1: From Hidden Debt to Production Readiness — The Sculley Framework
+## a. Chapter 1: From Prototype to Production — What Changes and Why
 
 ### i. Chapter 1 Lesson
 
-The most important conceptual contribution of Module 5 is the insight, articulated by Sculley et al.
-(2015), that machine learning systems — and by extension AI agent systems — carry forms of
-technical debt that are invisible in prototype environments and catastrophically expensive to
-address after production deployment. Sculley et al. identify five categories of hidden technical
-debt: (1) entanglement, in which changing any component of an ML system unexpectedly affects
-behavior across the system; (2) unstable data dependencies, in which upstream data changes
-silently corrupt model behavior; (3) feedback loops, in which a deployed model's outputs influence
-its future training inputs, creating drift; (4) configuration debt, in which the proliferation of
-undocumented configuration parameters makes systems brittle and unreproducible; and (5)
-undeclared consumers, in which downstream systems depend on model outputs without being
-tracked, making safe updates impossible.
+You've built agents that reason, remember, and collaborate. All of them ran in a notebook. Production is a different environment with different failure modes — and the gap between "it works on my machine" and "it works reliably for users" is larger than most people expect. This chapter covers what that gap looks like and why it exists.
 
-For AI agent systems, these debt categories manifest in characteristic ways. Entanglement
-appears when a prompt change to one agent in a multi-agent pipeline unexpectedly alters the
-behavior of downstream agents that depend on its output format. Unstable data dependencies
-appear when a RAG pipeline's retrieved context degrades silently because the underlying vector
-store was updated without revalidation. Feedback loops appear when an agent's outputs are used
-to fine-tune subsequent model versions without explicit evaluation of the fine-tuning's effect on
-task performance. Configuration debt appears when agent prompts, model selection parameters,
-temperature settings, and tool configurations are scattered across multiple files with no versioning
-discipline.
+#### Hidden Technical Debt in Agent Systems
 
-The practical implication — and the organizing principle of Module 5 — is that production
-readiness is not a deployment concern. It is a design constraint that must be addressed from the
-first architectural decision. Beyer et al. (2016) generalize this insight through the concept of Site
-Reliability Engineering: the engineering discipline that applies software engineering methods to
-infrastructure and operations problems. For AI agent systems, SRE principles translate into
-explicit service level objectives (SLOs) for agent response time and accuracy, error budgets that
-define the acceptable rate of agent failures, and toil reduction through automation of routine
-operational tasks. Students who understand the Sculley framework and SRE principles before
-beginning Unit 3's containerization lab will design observability into their infrastructure rather than
-retrofitting it after deployment.
+Sculley et al. (2015) identified a problem that most ML practitioners learn the hard way: machine learning systems accumulate hidden technical debt that only becomes visible under production conditions. Traditional software has well-understood debt categories (dead code, tangled dependencies). ML systems add five more that are harder to detect and more expensive to fix.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Sculley-Debt-Taxonomy.png" width=700>
+**Entanglement.** Changing one component unexpectedly affects behavior elsewhere. In agent systems: you tweak one agent's system prompt, and a downstream agent that parses its output starts failing because the output format shifted subtly.
+
+**Unstable data dependencies.** Upstream data changes silently corrupt behavior. In agent systems: your RAG pipeline's retrieval quality degrades because the vector store was re-indexed with different chunking parameters, and nobody told the agent team.
+
+**Feedback loops.** A deployed system's outputs influence its future inputs. In agent systems: an agent's responses get used as fine-tuning data for the next model version, amplifying any systematic errors in the original outputs.
+
+**Configuration debt.** Undocumented parameters make systems brittle. In agent systems: prompts, temperature settings, tool configurations, and model version selections are scattered across multiple files with no versioning, no tests, and no single source of truth.
+
+**Undeclared consumers.** Downstream systems depend on outputs without being tracked. In agent systems: three internal tools depend on your agent's JSON output schema, but you don't know they exist until you change the schema and they all break.
+
+The practical takeaway: production readiness is a design constraint, not a deployment task. If you design observability, testing, and configuration management into your system from the start, production deployment is a smooth transition. If you treat it as an afterthought, you pay for it in the most expensive environment possible — production with real users.
+
+#### What a Production Stack Looks Like
+
+When your agent moves from a notebook to serving real users, you need infrastructure that handles problems notebooks don't have: scaling, recovery, security, and traffic management. Here's the stack at a high level:
+
+| Layer | What it does | Why it matters for agents |
+|---|---|---|
+| **Containerization** (Docker) | Packages your agent and its dependencies into a portable image that runs identically everywhere | Eliminates "works on my machine" — your agent behaves the same in development, staging, and production |
+| **Orchestration** (Kubernetes) | Manages multiple container instances: starts them, scales them up/down, restarts crashed ones | Agent workloads are bursty — orchestration handles 10x traffic spikes without manual intervention |
+| **API Gateway** | Sits in front of your agent service, handling auth, rate limiting, routing, and SSL | Keeps security and traffic management out of your agent code, where it doesn't belong |
+| **Secrets Management** (Vault, AWS Secrets Manager) | Stores API keys, model credentials, and database passwords securely | Agent systems often use 5+ API keys; hardcoding them is a security incident waiting to happen |
+| **Autoscaling** | Dynamically adjusts the number of running instances based on demand | LLM calls are expensive; scaling down during low traffic saves real money |
+
+You don't need to master Kubernetes to deploy an agent. You do need to understand what these layers do so you can (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
+
+Production systems also need approval checkpoints where agents take irreversible actions — sending emails, executing transactions, modifying databases. Knowing where full automation is safe vs. where a human must sign off is part of what separates a prototype from a production deployment.
+
+#### Key Takeaways
+
+- ML systems carry five categories of hidden technical debt (Sculley et al., 2015) that are invisible in prototypes and expensive in production
+- Each category manifests in characteristic ways for agent systems — entangled prompts, drifting retrieval, feedback loops, scattered configs, undeclared consumers
+- Production infrastructure (containers, orchestration, gateways, secrets, autoscaling) exists to solve problems that simply don't appear in notebook environments
+- Production readiness is a design constraint, not a deployment phase
 
 ### ii. Learning Resources
 
-* Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo,
-J.-F., & Dennison, D. (2015). [Hidden technical debt in machine learning systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf). In Advances in
-Neural Information Processing Systems (NIPS 2015) (Vol. 28). Curran Associates.
-
-**Reading 1: Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V.,
-Young, M., Crespo, J.-F., & Dennison, D. (2015). [Hidden technical debt in machine
-learning systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf)**. Advances in Neural Information Processing Systems, 28. 
-
-*Scope: Read Sections 1–3: technical debt taxonomy, infrastructure dependencies, and feedback loops in ML
-systems.* <br>
-Reading Note: Sculley et al. (2015) identify the infrastructure and operational dependencies — data pipelines,
-configuration management, monitoring, and serving infrastructure — that accumulate as hidden technical debt in
-production ML systems. For each debt category described in Section 2, note whether your Module 3 or Module 4
-agent implementations already exhibit that form of debt. This self-diagnostic directly feeds the infrastructure gap
-identification in the Unit 1 self-check prompt.
+- [Sculley et al. (2015) — Hidden Technical Debt in ML Systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf): The foundational paper. Read Sections 1–3 for the debt taxonomy and infrastructure dependencies.
+- [Docker Getting Started Guide](https://docs.docker.com/get-started/): Hands-on introduction to containerization if you want to try it yourself.
+- [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
+- [The Agent Development Lifecycle (Harrison Chase)](https://www.youtube.com/watch?v=ZUjijNrg5sQ): LangChain's founder walks through what production agent deployment actually involves (~45 min).
 
 ### iii. Chapter 1 Quiz
 
 ***
 
-## b. Chapter 2: Production Infrastructure Architecture — The Technical Substrate
+## b. Chapter 2: The Agent Framework Landscape — Choosing the Right Tool
 
-### i. Chapter 1 Lesson
+### i. Chapter 2 Lesson
 
-Modern AI agent services require a production infrastructure stack that is qualitatively different
-from the development environments in which students have built agents during Modules 2–4. The
-development environment — a local Python environment running a single agent process — has
-none of the properties required for production: it does not scale horizontally, does not recover
-automatically from failures, does not provide traffic routing or rate limiting, and does not expose
-standardized health and metrics endpoints. Designing and deploying a production infrastructure
-stack is the engineering competency that transforms an agent that works into an agent service
-that can be trusted.
+This course focused on open-source, free tools like the LangChain ecosystem and CrewAI. But these are not your only options. The agent framework landscape is moving quickly, and the right choice in practice depends less on which framework is "best" and more on your provider commitments, your infrastructure, and how much control your use case requires.
 
-The production infrastructure for AI agent services comprises four layers. The containerization
-layer, implemented with Docker, packages the agent application and its dependencies into a
-portable, reproducible image that runs identically in any environment. Docker's key contributions
-to production readiness are reproducibility (eliminating 'works on my machine' failures), isolation
-(preventing dependency conflicts between services), and portability (enabling deployment across
-cloud providers). The orchestration layer, implemented with Kubernetes (K8s), manages the
-deployment, scaling, and health of containerized agent services at scale. Kubernetes provides
-automatic horizontal pod autoscaling (HPA), which dynamically adjusts the number of running
-agent instances based on CPU, memory, or custom metrics such as request queue depth; rolling
-deployment updates that eliminate downtime during version changes; and automatic restart of
-failed pods, ensuring service continuity without manual intervention.
+#### Provider-Native SDKs
 
-The API gateway layer sits in front of the orchestrated agent services and provides traffic
-management capabilities that the agent application itself should not implement: authentication
-and authorization enforcement, rate limiting, request routing to the appropriate agent service
-version, SSL termination, and observability integration (emitting request/response metrics that
-feed into the observability stack). The autoscaling layer combines Kubernetes HPA with the API
-gateway's traffic metrics to ensure that agent service capacity matches demand — scaling out
-during peak loads and scaling in during low-demand periods to minimize infrastructure cost.
-Students must be able to design all four layers in their capstone proposal and explain the
-engineering rationale for each layer's configuration choices.
+Each major model provider now ships its own agent framework. The advantage is tight integration with the provider's models, tools, and infrastructure. The cost is vendor lock-in: if you build on one provider's SDK, switching models means rewriting integration code, your costs are tied to one provider's pricing, and your architecture inherits their design decisions. That trade-off is acceptable when you've already committed to a provider, but it limits your flexibility if you haven't.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Production-Infrastructure-for-AI.png" width=700>
+| SDK | What it is | Use when | Skip when | Install |
+|---|---|---|---|---|
+| [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) | Claude Code's own harness (tools, hooks, subagents, permission modes) packaged as a library. Renamed from the Claude Code SDK in late 2025. | Coding/ops agents, deep MCP integration, Anthropic-only stack | You need to swap models across providers | `pip install claude-agent-sdk` |
+| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | Lightweight runtime: agents, handoffs, guardrails, built-in approvals | Fast prototyping, OpenAI-first stack | You want explicit state/graph control | `pip install openai-agents` |
+| [AWS Strands Agents](https://strandsagents.com) | Model-first SDK that trusts the LLM to plan; Bedrock-default but runs Anthropic, Meta, OpenAI, Ollama models | AWS-native infra, minimal scaffolding | You need mature multi-agent approval flows today | `pip install strands-agents` |
+| [Google ADK](https://google.github.io/adk-docs/) | Code-first, hierarchical multi-agent toolkit, deep Vertex AI ties | Google Cloud infra, Java or Python shops | You're not on GCP | `pip install google-adk` |
+
+#### Orchestration Frameworks (Model-Agnostic)
+
+Model-agnostic frameworks let you swap providers without rewriting your agent logic. The trade-off is the opposite of native SDKs: you get flexibility and avoid lock-in, but you lose the tight integrations and optimizations that come from a framework built by the same team that built the model. You already know LangGraph and CrewAI's basics — here's what's changed, plus a newer entrant.
+
+| Framework | What's new | Use when | Skip when | Adoption |
+|---|---|---|---|---|
+| [LangGraph](https://github.com/langchain-ai/langgraph) (v1.2, May 2026) | `interrupt()`, a checkpointer, and `Command(resume=...)`: pause any node, resume from that exact point, days later if needed | Complex branching, durable state across sessions | A simple linear pipeline, where plain LangChain is enough | 20,000+ GitHub stars |
+| [CrewAI](https://docs.crewai.com) (v1.15) | `@human_feedback` on Flows, which pauses a whole Flow instead of just one task, with state persisted via `@persist` | Fast standup, the role/task mental model fits | Fine-grained control over individual state transitions | 54,000+ stars, 450M+ monthly runs |
+| [Pydantic AI](https://pydantic.dev/docs/ai) | Typed agents from the team behind the validation layer under the OpenAI SDK, Google ADK, and LangChain | Schema-validated I/O, coming from FastAPI | You don't need strict typing | ~17,000 GitHub stars |
+
+#### Research-First and Specialized Frameworks
+
+Not every agent problem fits the general-purpose orchestrators. These frameworks serve narrower use cases well:
+
+- **[Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework)**: Semantic Kernel and AutoGen merged into one production SDK (1.0, April 2026) with matching .NET and Python APIs. The .NET shop's answer.
+- **[LlamaIndex](https://developers.llamaindex.ai)**: a code-first alternative to the LangChain and Chroma stack from your RAG lab. **[RAGFlow](https://github.com/infiniflow/ragflow)**: a deployable RAG engine with its own agent layer and GraphRAG support, more GitHub traction than LlamaIndex, less code, more turnkey.
+- **[DSPy](https://dspy.ai)**: A Stanford research project that takes a different approach. Instead of hand-writing prompts, you define what success looks like (metrics), and DSPy automatically optimizes your prompts and pipeline to hit those targets.
+- **[Concordia](https://github.com/google-deepmind/concordia)** (DeepMind) and **[AgentScope](https://github.com/modelscope/agentscope)** (Alibaba): built for large-scale multi-agent simulation and studying emergent behavior, not for shipping one production agent.
+
+#### Key Takeaways
+
+- Provider-native SDKs offer tight integration but lock you to one vendor; model-agnostic frameworks offer flexibility but require more configuration
+- Start framework selection with your constraints (provider, team stack, approval requirements), not with feature comparisons
+- More control costs more code — decide how much explicit state management your use case actually needs
+- There's no single best framework, only the one that matches your constraints
 
 ### ii. Learning Resources
 
-* Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). [Site reliability engineering: How Google runs
-production systems](https://sre.google/sre-book/table-of-contents/). O'Reilly Media.
-* [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
-* [The Agent Development Lifecycle 101 by Harrison Chase (Video)](https://www.youtube.com/watch?v=ZUjijNrg5sQ). LangChain Official YouTube Channel.
-
-**Video 1: [The Agent Development Lifecycle 101 by Harrison Chase](https://www.youtube.com/watch?v=IZabCqyBJLg) (~45 minutes)**
-* Extract: 
+- Anthropic, [Claude Agent SDK docs](https://docs.claude.com/en/api/agent-sdk/overview)
+- OpenAI, [Agents SDK docs](https://openai.github.io/openai-agents-python/) and [GitHub repo](https://github.com/openai/openai-agents-python)
+- AWS, [Strands Agents docs](https://strandsagents.com) and [1.0 announcement](https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple/)
+- Google, [ADK docs](https://google.github.io/adk-docs/)
+- LangChain, [LangGraph GitHub](https://github.com/langchain-ai/langgraph)
+- CrewAI, [changelog](https://docs.crewai.com/en/changelog) and [GitHub releases](https://github.com/crewAIInc/crewAI/releases)
+- Pydantic, [Pydantic AI GitHub](https://github.com/pydantic/pydantic-ai) and [Deferred Tools docs](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/)
+- Microsoft, [Agent Framework docs](https://learn.microsoft.com/en-us/agent-framework)
+- LlamaIndex, [developer docs](https://developers.llamaindex.ai); InfiniFlow, [RAGFlow GitHub](https://github.com/infiniflow/ragflow)
+- Stanford NLP, [DSPy GitHub](https://github.com/stanfordnlp/dspy) and [docs](https://dspy.ai)
+- Google DeepMind, [Concordia GitHub](https://github.com/google-deepmind/concordia)
+- Alibaba, [AgentScope GitHub](https://github.com/modelscope/agentscope)
+- European Commission, [EU AI Act regulatory framework](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 
 ### iii. Chapter 2 Quiz
 
 ***
 
-## c. Chapter 3: Multi-Dimensional Evaluation — Beyond Accuracy
+## c. Chapter 3: Evaluating AI Agents — Beyond "Does It Work?"
 
-### i . Chapter 3 Lesson
+### i. Chapter 3 Lesson
 
-The most consequential methodological insight of Module 5 is that no single metric is sufficient
-for evaluating AI agent systems. Accuracy on a held-out task test set, the default evaluation
-approach imported from supervised machine learning, captures only one dimension of agent
-quality and systematically ignores dimensions that are critical for production deployment: cost
-efficiency, latency under load, robustness to distribution shift, calibration, and safety. Liang et al.
-(2022) establish this argument rigorously with the HELM (Holistic Evaluation of Language Models)
-benchmark, which evaluates language models across 42 scenarios and 7 metric categories —
-accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency — demonstrating that
-models that rank highly on accuracy often rank poorly on calibration or robustness, and that no
-single model dominates across all dimensions.
+An agent that passes your test cases in a notebook may still fail in production — not because it's inaccurate, but because it's slow, expensive, brittle to unexpected inputs, or biased in ways that accuracy metrics don't capture. Evaluation for production agents must be multi-dimensional.
 
-For AI agent systems, multi-dimensional evaluation requires extending HELM's approach to
-include agent-specific dimensions absent from static language model benchmarks. Tool use
-accuracy measures whether the agent selects the correct tool for each sub-task and constructs
-syntactically and semantically correct tool calls. Reasoning trace quality — evaluable using LLM-
-as-judge methodology — measures whether the agent's reasoning steps are coherent, non-circular, and actually support the final output, or whether they are post-hoc rationalizations that
-happen to produce correct answers. Task completion rate under adversarial inputs measures
-robustness to prompt injection, ambiguous queries, and out-of-distribution inputs that are common
-in real user interactions but absent from clean benchmark test sets.
+#### No Single Metric Is Enough
 
-LLM-as-judge methodology, in which a capable language model evaluates the outputs of the
-agent under test, addresses the fundamental problem that many agent output dimensions —
-reasoning quality, factual grounding, response coherence, instruction-following fidelity — cannot
-be evaluated with reference-based metrics because there is no single correct answer. The LLM-as-judge approach requires careful prompt engineering of the judge model to elicit consistent,
-calibrated evaluations; explicit criteria for each evaluated dimension; and validation of judge
-consistency by comparing judge scores on a sample of human-labeled outputs. CI/CD pipeline
-integration ensures that evaluation is not a one-time activity performed before initial deployment
-but a continuous process: every code commit, prompt change, or model version update triggers
-the full evaluation suite, and deployments that fail evaluation gates are automatically blocked.
+Liang et al. (2022) demonstrated this with HELM (Holistic Evaluation of Language Models): models that rank highly on accuracy often rank poorly on calibration or robustness. No single model dominates across all dimensions. The same principle applies to your agent system — optimizing for one metric often degrades another.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-DImensional-Evaluation-for-AIAgents.png" width=700>
+For agent systems, evaluation spans six dimensions:
+
+| Dimension | What it measures | Example failure |
+|---|---|---|
+| **Task accuracy** | Does the agent produce correct outputs? | Agent answers questions wrong 8% of the time |
+| **Safety & alignment** | Does the agent refuse harmful requests and stay within bounds? | Agent follows injected instructions from user input |
+| **Resource efficiency** | Token cost, latency, API calls per task | Agent uses $0.40/query when $0.05 is achievable |
+| **Robustness** | Performance under unexpected or adversarial inputs | Agent crashes on multilingual input it wasn't tested on |
+| **Fairness & bias** | Consistent performance across demographic groups | Agent approves loans at different rates by zipcode |
+| **Observability** | Can you diagnose failures when they happen? | Agent fails silently — no trace, no error, just wrong output |
+
+#### LLM-as-Judge
+
+Many agent output dimensions — reasoning quality, factual grounding, response coherence — have no single correct answer you can match against. LLM-as-judge methodology uses a capable language model to evaluate the agent's outputs against explicit criteria. It requires careful judge prompt design, clear rubrics for each dimension, and validation by comparing judge scores against a sample of human-labeled outputs. It's a proxy for human judgment, not a replacement — useful for scaling evaluation but limited by the judge model's own biases and blind spots. Human review remains necessary for dimensions like appropriateness of tone and reasoning quality that even judge models struggle to assess reliably.
+
+#### CI/CD for Agents
+
+Evaluation isn't a one-time activity performed before launch. Every prompt change, tool update, or model version swap should trigger your evaluation suite automatically. If the new version fails on any dimension, the deployment is blocked — no human has to catch it. This is the same CI/CD discipline that software engineering applies to code changes, extended to the agent-specific dimensions above.
+
+The pipeline: commit → run eval suite → gate on thresholds → deploy or block. Prompt changes are code changes. Treat them that way.
+
+#### Key Takeaways
+
+- No single metric captures agent quality — evaluate across accuracy, safety, efficiency, robustness, fairness, and observability
+- LLM-as-judge scales evaluation of subjective dimensions but requires validation against human labels
+- CI/CD pipelines should run the full evaluation suite on every change — prompt edits are code changes
+- Models that rank well on accuracy may rank poorly on other dimensions (Liang et al., 2022)
 
 ### ii. Learning Resources
 
-* Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y., Narayanan, D., Wu,
-Y., Kumar, A., Newman, B., Yuan, B., Yan, B., Zhang, C., Cosgrove, C., Manning, C. D., Ré, C.,
-Acosta-Navas, D., Hudson, D. A., … Koreeda, Y. (2022). [Holistic evaluation of language models](https://arxiv.org/pdf/2211.09110).
-arXiv:2211.09110. 
+- [Liang et al. (2022) — Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110): The benchmark framework for multi-dimensional evaluation. Read Sections 1–3 for evaluation philosophy and metrics taxonomy.
+- [Chang et al. (2024) — A Survey on Evaluation of Large Language Models](https://dl.acm.org/doi/pdf/10.1145/3641289): Comprehensive survey contextualizing HELM within the broader evaluation literature. Section 4 covers benchmark limitations.
 
-**Reading 5: Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., Zhang, Y.,
-Narayanan, D., Wu, Y., Kumar, A., Newman, B., Bhat, B., Abbe, E., Finn, C., Hashimoto,
-T., Henderson, P., Jurafsky, D., Khattab, O., Koreeda, Y., … Potts, C. (2022). [Holistic
-evaluation of language models](https://arxiv.org/abs/2211.09110)**. arXiv:2211.09110. 
-
-*Scope: Read Sections 1–3: evaluation philosophy, taxonomy of scenarios, and metrics framework.* <br>
-Reading Note: HELM (Holistic Evaluation of Language Models, Liang et al., 2022) provides the benchmark
-framework that operationalizes multi-dimensional evaluation. The key insight is that no single metric captures overall
-system quality — HELM evaluates across scenarios (task types), metrics (accuracy, calibration, robustness,
-fairness, efficiency), and models simultaneously. The five evaluation dimensions in LO 5.3 map directly to HELM's
-metrics taxonomy. For each HELM scenario type described in Section 2, identify which of the five evaluation
-dimensions it primarily tests — this mapping is the conceptual core of the Unit 2 quiz.
-
-**Reading 6: Chang, Y., Wang, X., Wang, J., Wu, Y., Yang, L., Zhu, K., Chen, H., Yi, X., Wang, C.,
-Wang, Y., Ye, W., Zhang, Y., Chang, Y., Yu, P. S., Yang, Q., & Xie, X. (2024). [A survey
-on evaluation of large language models](https://dl.acm.org/doi/pdf/10.1145/3641289).** ACM Transactions on Intelligent Systems and
-Technology, 15(3). 
-
-*Scope: Read Section 2 (evaluation task taxonomy) and Section 4 (evaluation methodology and benchmark
-limitations).* <br>
-Reading Note: Chang et al. (2024) provide a comprehensive survey that contextualizes HELM within the broader
-evaluation literature. Section 4's discussion of benchmark limitations is directly relevant to Unit 5's evaluative task:
-you will be required to acknowledge one methodological limitation of the evaluation data you are given and explain
-its implication for the confidence of your deployment recommendation. Read Section 4 before completing Unit 5
-Part A.
-
-
+### iii. Chapter 3 Quiz
 
 ***
 
-## d. Chapter 4: Observability — The Diagnostic Layer of Production AI
+## d. Chapter 4: Observability — Seeing Inside Your Running Agent
 
 ### i. Chapter 4 Lesson
 
-Observability is the property of a system that makes its internal states inferable from its external
-outputs. In traditional software engineering, observability is provided by three signal types: logs
-(discrete timestamped records of events), metrics (numeric measurements of system state over
-time), and traces (records of a request's journey through all system components). For AI agent
-systems, observability requires extending this classical framework to capture agent-specific
-signals that do not exist in traditional software: the content and length of every prompt sent to the
-language model, the model's reasoning trace and tool calls, inter-agent message exchanges in
-multi-agent systems, token consumption per invocation, and the latency distribution across the
-full agent reasoning chain.
+You can't approve or reject an agent's action if you can't see what it's about to do. Observability is what makes human oversight meaningful rather than performative — and it's what turns "the agent broke" from a mystery into a diagnosable event.
 
-LangSmith (LangChain, 2024) and LangFuse are the two primary observability platforms
-designed specifically for LLM application observability. Both instrument agent code to capture the
-full execution trace — prompt content, model response, tool calls, sub-agent invocations,
-retrieved context, final output — and expose this data through dashboards that enable debugging
-of individual failure cases and aggregated analysis of behavioral trends. LangSmith is tightly
-integrated with the LangChain ecosystem and provides native support for LangGraph multi-agent
-traces, making it the preferred observability tool for the frameworks used in Modules 2–4.
-LangFuse is framework-agnostic, open-source, and supports self-hosting — relevant for
-deployments where data sovereignty requirements prohibit sending prompt content to third-party
-observability services.
+#### Classical Observability + Agent-Specific Signals
 
-OpenTelemetry (OTel) provides the standardized instrumentation layer that enables AI agent
-traces to be exported to any compatible observability backend. OpenTelemetry's key contribution
-is vendor neutrality: by instrumenting agent code with the OTel SDK rather than a proprietary
-SDK, practitioners can route trace data to LangSmith, LangFuse, Prometheus, Grafana, Datadog,
-or any other OTel-compatible backend without modifying application code. The practical
-observability implementation for Module 5 requires students to configure trace export, define
-custom span attributes for agent-specific signals (prompt tokens, completion tokens, tool name,
-retrieval latency), and design an alert configuration that detects the four primary production failure
-conditions: latency degradation above SLO threshold, error rate spike, token cost anomaly, and
-retrieval quality degradation.
+Traditional software observability rests on three pillars: **logs** (timestamped event records), **metrics** (numeric measurements over time), and **traces** (a request's journey through system components). Agent systems need all three, plus signals that don't exist in traditional software:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Capstone-Observability-Implementation.png" width=700>
+- Prompt content and length sent to the LLM
+- The model's reasoning trace and tool calls
+- Inter-agent messages in multi-agent systems
+- Token consumption per invocation
+- Retrieval context and relevance scores (for RAG agents)
+
+Without these agent-specific signals, a trace tells you the request was slow — but not whether it was slow because the prompt was 12,000 tokens, the retrieval step returned irrelevant documents, or the model made six tool calls when one would have sufficed.
+
+#### LangSmith vs. LangFuse
+
+Both platforms capture the full agent execution trace — prompt content, model response, tool calls, sub-agent invocations, retrieved context, final output — and expose it through dashboards for debugging individual failures and analyzing behavioral trends.
+
+**LangSmith** integrates natively with LangChain/LangGraph. If you're using those frameworks (as in Modules 2–4), tracing works out of the box with minimal configuration. It's a hosted service.
+
+**LangFuse** is open-source and framework-agnostic. It supports self-hosting — relevant when data sovereignty requirements prohibit sending prompt content to third-party services. If your organization can't send customer data to an external observability platform, LangFuse is your option.
+
+#### OpenTelemetry (OTel)
+
+OpenTelemetry is the vendor-neutral instrumentation standard. Instrument your agent code with the OTel SDK once, and route trace data to any compatible backend — LangSmith, LangFuse, Datadog, Grafana, Prometheus — without modifying application code. The practical benefit: you choose your observability backend based on organizational requirements, not based on which SDK you instrumented with.
+
+#### The Four Alerts You Need
+
+At minimum, configure alerts for these production failure conditions:
+
+1. **Latency above SLO** — agent response time exceeds the threshold you've committed to
+2. **Error rate spike** — sudden increase in failed requests or tool call errors
+3. **Token cost anomaly** — unexpected spend increase (often indicates runaway loops or prompt bloat)
+4. **Retrieval quality degradation** — for RAG agents, declining relevance scores signal upstream data problems
+
+These four catch the majority of production agent failures before users report them.
+
+#### Key Takeaways
+
+- Agent observability extends classical logs/metrics/traces with agent-specific signals: prompts, reasoning traces, tool calls, token consumption
+- LangSmith for LangChain-native; LangFuse for open-source, self-hosted, framework-agnostic needs
+- OpenTelemetry gives you vendor neutrality — instrument once, route anywhere
+- Four alerts cover most production failures: latency, errors, cost, and retrieval quality
 
 ### ii. Learning Resources
 
-* National Institute of Standards and Technology. (2023). [Artificial intelligence risk management framework
-(AI RMF 1.0) (NIST AI 100-1)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). U.S. Department of Commerce.
-
-**Reading 4: NIST. (2023). [Artificial Intelligence Risk Management Framework (AI RMF 1.0)](https://doi.org/10.6028/NIST.AI.100-1)**. National
-Institute of Standards and Technology.
-
-*Scope: Read Core Framework sections: Govern, Map, Measure, and Manage functions and sub-categories.*<br>
-Reading Note: The NIST AI RMF organizes risk management into four interdependent core functions: Govern
-(establishing organizational accountability), Map (contextualizing and categorizing AI risks), Measure (analyzing
-and assessing risk), and Manage (prioritizing and responding to risk). You will apply all four functions in Unit 4's risk
-register construction. Familiarize yourself with at least two sub-categories within each function before proceeding
-to Unit 4 — the risk register template references these sub-categories directly. The ethical grounding for the RMF's
-risk taxonomy draws on foundational AI ethics scholarship including Floridi et al. (2018) and Jobin et al. (2019) on
-AI governance principles.
+- [LangSmith Documentation](https://docs.smith.langchain.com/): Setup guides for tracing LangGraph and LangChain agents.
+- [LangFuse GitHub](https://github.com/langfuse/langfuse): Open-source LLM observability. Includes self-hosting guide.
+- [OpenTelemetry Getting Started](https://opentelemetry.io/docs/getting-started/): Vendor-neutral instrumentation for any language and any backend.
 
 ### iii. Chapter 4 Quiz
 
 ***
 
-## Chapter 5: Responsible AI — Regulatory Compliance and Governance Architecture
+## e. Chapter 5: Responsible AI — Governance, Compliance, and Accountability
 
 ### i. Chapter 5 Lesson
 
-The EU AI Act (2024) is the world's first comprehensive legal framework for AI systems and
-establishes binding obligations that apply to any AI system deployed in or affecting individuals in
-the European Union — regardless of where the developing organization is located. The Act
-classifies AI systems into four risk tiers, each with distinct obligations. The Unacceptable Risk tier
-prohibits AI systems that pose an unacceptable threat to fundamental rights: social scoring
-systems, real-time biometric surveillance in public spaces (with narrow exceptions), and AI
-systems that exploit psychological vulnerabilities. The High Risk tier encompasses AI systems
-used in consequential domains including employment, education, credit, law enforcement,
-migration, and critical infrastructure — and subjects these systems to mandatory conformity
-assessments, technical documentation requirements, human oversight mechanisms, and
-registration in a public EU database. The Limited Risk tier covers AI systems with transparency
-obligations: chatbots must disclose that users are interacting with an AI; deepfake content must
-be labeled as AI-generated. The Minimal Risk tier covers AI applications with no significant risk
-to rights or safety and requires no specific compliance actions.
+"The AI did it" is never a complete answer. When an agent makes a consequential error — denying a loan, misclassifying a medical image, screening out a qualified job applicant — accountability lands on people and organizations. This chapter covers the frameworks that structure that accountability.
 
-For AI agent systems, EU AI Act classification requires careful analysis of the system's actual
-deployment context, not its technical architecture. An agent that processes employment
-applications is High Risk regardless of its underlying architecture. An agent that provides
-customer service on a non-consequential domain is Minimal Risk. The practical classification
-process requires answering four questions: (1) What decisions or recommendations does the
-agent produce? (2) Do those decisions affect individuals in protected domains (employment,
-credit, education, law enforcement, health)? (3) What is the degree of human oversight over the
-agent's outputs before they affect individuals? (4) What is the potential harm magnitude if the
-agent produces a materially wrong output?
+#### EU AI Act: Four-Tier Risk Classification
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AIAgents-Risk-Tiers.png" width=700>
+The EU AI Act (2024) is the world's first comprehensive AI regulation. It applies to any AI system deployed in or affecting individuals in the EU, regardless of where the developer is based. It classifies AI systems into four tiers:
 
-The NIST AI Risk Management Framework (NIST AI RMF, 2023) provides a structured
-methodology for identifying, assessing, and managing AI-specific risks in organizational contexts.
-The RMF comprises four functions organized as a continuous cycle. GOVERN establishes
-organizational policies, roles, and accountability structures for AI risk management — defining
-who is responsible for risk decisions and what principles guide those decisions. MAP identifies
-the AI system's intended uses, deployment context, and affected populations, and catalogs the
-risks specific to that context. MEASURE develops the metrics, testing protocols, and evaluation
-methodologies that produce evidence about the risk profile of the deployed system. MANAGE
-implements risk treatments — mitigations, transfer mechanisms, and acceptance decisions —
-based on the evidence produced by the MEASURE function and reviews their effectiveness on
-an ongoing basis.
+| Tier | Description | Agent example |
+|---|---|---|
+| **Unacceptable** | Prohibited outright | Social scoring agent that rates citizens based on behavior |
+| **High risk** | Strict compliance: conformity assessments, documentation, human oversight, public registration | Agent that screens job applicants or assesses creditworthiness |
+| **Limited risk** | Transparency obligations | Customer service chatbot (must disclose it's AI) |
+| **Minimal risk** | No specific obligations | Internal code review agent, content summarizer |
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/NIST-AI-RMF.png" width=700>
+Article 14 explicitly requires human oversight mechanisms for high-risk systems. This isn't a suggestion — it's a legal obligation with enforcement teeth.
 
-Governance documentation translates risk assessment into accountable, auditable artifacts.
-Mitchell et al. (2019) establish the model card as the standard format for communicating a model's
-intended uses, limitations, evaluation results, and ethical considerations. Model cards answer the
-questions that responsible deployment requires: What task was this model trained on? What
-populations are underrepresented in the training data? What demographic groups show
-performance disparities? What uses are explicitly out of scope? System cards extend the model
-card concept to the full system — documenting not just the model's properties but the deployment
-context, the human oversight mechanism, the incident response procedure, and the data
-provenance chain that connects the system's outputs to their sources. Data provenance records
-document the origin, transformation history, and quality assessment of every data source that
-influences the agent's behavior — a requirement under the EU AI Act for High Risk systems and
-a good practice for all systems.
+#### Classifying YOUR Agent
+
+The classification depends on deployment context, not technical architecture. A LangGraph agent with RAG could be minimal risk or high risk depending on what decisions it makes. Ask four questions:
+
+1. What decisions or recommendations does the agent produce?
+2. Do those decisions affect individuals in protected domains (employment, credit, education, health, law enforcement)?
+3. What degree of human oversight exists between the agent's output and the impact on individuals?
+4. What's the potential harm if the agent produces a materially wrong output?
+
+If the answers to #2 and #4 are "yes" and "significant," you're likely in high-risk territory with mandatory compliance obligations.
+
+#### NIST AI Risk Management Framework
+
+The NIST AI RMF (2023) provides a structured methodology for managing AI risks, organized as four functions in a continuous cycle:
+
+**Govern:** Establish organizational policies, roles, and accountability structures. Who owns AI risk decisions? What principles guide them? Where is human authority required?
+
+**Map:** Identify the system's intended uses, deployment context, affected populations, and specific risks. You can't manage risks you haven't identified.
+
+**Measure:** Develop metrics, testing protocols, and evaluation methods that produce evidence about the system's actual risk profile. This connects directly to Chapter 3's evaluation framework.
+
+**Manage:** Implement mitigations, transfer mechanisms, and acceptance decisions based on evidence from Measure. Review effectiveness on an ongoing basis.
+
+#### Governance Artifacts
+
+Four documentation artifacts translate risk assessment into auditable, accountable records:
+
+- **Model cards** (Mitchell et al., 2019): Document the model's intended uses, limitations, evaluation results, demographic performance disparities, and out-of-scope uses.
+- **System cards**: Extend model cards to the full system — deployment context, human oversight mechanism, incident response procedure, data provenance chain.
+- **Risk registers**: Catalog identified risks, their likelihood, impact, and mitigations. A living document updated as the system evolves.
+- **Incident response plans**: What happens when things go wrong. Who gets notified, what gets shut down, how you communicate with affected users.
+
+These aren't bureaucratic exercises. They're the artifacts that demonstrate accountability when regulators, auditors, or affected individuals ask "who was responsible and what did you do about it?"
+
+#### Human-in-the-Loop: From Legal Requirement to Implementation
+
+Article 14 of the EU AI Act requires human oversight mechanisms for high-risk systems. NIST RMF's Govern function includes defining where human authority is required. These aren't abstract principles — they translate into concrete technical requirements.
+
+Human-in-the-loop (HITL) means the agent pauses mid-execution at a decision point, a human approves or rejects, and the agent resumes from there instead of restarting from scratch. In healthcare, finance, legal, and HR, an agent usually can't take an irreversible action — sending an email, approving a claim, filing a document — without human sign-off.
+
+Consider a concrete example: an insurance claims agent drafts a denial letter. Before it sends, the claims adjuster reviews and approves it in a dashboard. With LangGraph, this is handled with `interrupt()` at the send node — execution pauses, state is checkpointed, and `Command(resume=...)` picks up exactly where it left off after approval. With Strands, you'd wire a custom tool that blocks until an external webhook fires. Both work, but one is six lines of code and the other is a custom integration.
+
+Frameworks split into two camps on HITL support. LangGraph, the OpenAI Agents SDK, Pydantic AI, and CrewAI's Flows treat it as a first-class primitive — call one function, and the framework handles pausing, persisting state, and resuming. Claude Agent SDK, Strands, and Google ADK give you the pieces (hooks, callbacks, custom tools), but leave the approval gate for you to build.
+
+For a regulated use case, ask about HITL support before choosing a framework. Retrofitting an approval gate onto a framework that wasn't built for one is harder than picking the right framework first.
+
+#### Key Takeaways
+
+- The EU AI Act classifies AI systems into four risk tiers with escalating compliance obligations — classification depends on deployment context, not architecture
+- NIST AI RMF structures risk management as a continuous Govern → Map → Measure → Manage cycle
+- Governance documentation (model cards, system cards, risk registers, incident plans) creates auditable accountability
+- Human oversight is a legal requirement for high-risk systems — HITL is how you implement it technically
+- Some frameworks offer first-class HITL primitives; others require you to build the approval gate yourself
+- Accountability always lands on people and organizations, never on the AI itself
 
 ### ii. Learning Resources
 
-* European Parliament and Council of the European Union. (2024). [Regulation (EU) 2024/1689 of the
-European Parliament and of the Council laying down harmonised rules on artificial intelligence
-(Artificial Intelligence Act)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Official Journal of the European Union. 
+- [EU AI Act Full Text (Regulation 2024/1689)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689): Articles 5–7 define risk tiers; Annex III lists high-risk use cases.
+- [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf): The full framework document. Read the Core Framework sections on Govern, Map, Measure, and Manage.
+- [Mitchell et al. (2019) — Model Cards for Model Reporting](https://dl.acm.org/doi/10.1145/3287560.3287596): The standard for AI model documentation and transparency.
+- [AI Governance and the EU AI Act — What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes): Practitioner-oriented overview of the EU AI Act's four-tier risk classification and practical compliance obligations for developers building AI agent systems.
 
-* Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., &
-Gebru, T. (2019). [Model cards for model reporting](https://dl.acm.org/doi/10.1145/3287560.3287596). In Proceedings of the Conference on
-Fairness, Accountability, and Transparency (pp. 220–229). ACM.
-
-**Reading 3: EU Parliament. (2024). [Regulation (EU) 2024/1689 laying down harmonised rules on
-artificial intelligence (Artificial Intelligence Act)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng#enc_1)**. Official Journal of the European Union.
-
-*Scope: Read Articles 5–7 (prohibited AI practices and high-risk AI classifications) and Annex III (high-risk use
-cases).* <br>
-Reading Note: The EU AI Act establishes a four-tier risk classification: unacceptable risk (prohibited), high risk (strict
-compliance obligations), limited risk (transparency obligations), and minimal risk (no specific obligations). Articles
-5–7 define these tiers. For the Unit 1 self-check, you will classify four AI agent applications — one per tier. The
-single most common misclassification error is placing credit assessment, employment screening, and healthcare
-diagnostic systems in 'limited risk' when Articles 6–7 and Annex III explicitly designate these as high-risk. The Annex
-III use case list is your primary classification reference.
-
-**Reading 7: Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E.,
-Raji, I. D., & Gebru, T. (2019). [Model cards for model reporting](https://dl.acm.org/doi/pdf/10.1145/3287560.3287596)**. Proceedings of the ACM Conference on Fairness, Accountability, and Transparency (FAccT '19), 220–229.
-
-*Scope: Full paper: model card framework and documentation template.* <br>
-Reading Note: Model Cards (Mitchell et al., 2019) are the primary documentation artifact for AI model transparency
-and accountability. The model card framework directly informs the documentation artifacts section of the
-Comprehensive AI Agent System Proposal (LO 5.9). As you read, draft a skeleton model card for the agent system
-you built in Module 4 — this prototype becomes the documentation foundation for your capstone proposal's
-governance section.
-
-**Video 2: [AI Governance and the EU AI Act — What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes)**
-
-Source: AI governance practitioner series. This video provides a practitioner-oriented overview of the EU AI Act's
-four-tier risk classification and the practical compliance obligations for developers building AI agent systems. Pay
-attention to the presenter's discussion of which documentation artifacts the Act specifically requires for high-risk
-systems — these requirements directly constrain the governance plan section of your Comprehensive Proposal.
+### iii. Chapter 5 Quiz
 
 ***
 
 Created: 05/15/2026. (C. Lizárraga)
-Updated: 08/13/2026. (M. Yung)
+Updated: 08/19/2026. (M. Yung)

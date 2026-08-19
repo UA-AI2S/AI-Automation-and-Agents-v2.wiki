@@ -37,149 +37,51 @@ dimension makes automated measurement unreliable or insufficient? How does the H
 |  Prompt 3 is the most analytically demanding. The instinct is to identify 'fairness and bias' as the hardest to measure — and this is a reasonable answer, but an incomplete one. The more precise answer identifies what specific measurement challenge the dimension poses: fairness requires a reference distribution of 'fair outcomes' that does not exist as an objective ground truth; different fairness metrics (demographic parity, equalized odds, individual fairness) are mathematically incompatible; and production AI agents generate free-form outputs that do not decompose into demographic-group comparisons as cleanly as classifier outputs. A strong answer to Prompt 3 names the measurement challenge precisely, not just the dimension.|
 
 
-## b. Guided Lab Exercise — Observability and Evaluation Pipeline
+## b. Guided Lab Exercise — LangSmith Observability (~60 minutes · LO 5.4)
 
-### LAB A — LangSmith Observability Instrumentation [ ~60 minutes · LO 5.4 ]
-
-#### Step A1 Environment Setup and LangSmith Configuration [ ~15 minutes ]
-
-Install required packages and configure LangSmith tracing by setting the three required environment
-variables before any other initialization:
-```
-    !pip install langchain langgraph langsmith openai -q
-    
-    import os
-    os.environ['LANGCHAIN_TRACING_V2'] = 'true'
-    os.environ['LANGCHAIN_API_KEY'] = 'your-langsmith-api-key'
-    os.environ['LANGCHAIN_PROJECT'] = 'module5-observability-lab'
-```
-Verify setup: run the provided annotated starter agent (a two-tool ReAct agent using search and
-calculator tools) on one test prompt and confirm that the trace appears in your LangSmith dashboard
-at smith.langchain.com before proceeding. A trace that does not appear in the dashboard indicates an
-environment variable configuration error — check all three variables, including the project name (case-
-sensitive).
-
-| HINT | 
+| PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| LangSmith tracing is enabled automatically for any LangChain or LangGraph component when LANGCHAIN_TRACING_V2 = 'true' is set before initialization. You do not need to add any trace() calls or decorators to the provided agent code — the tracing is middleware-level. However, adding structured metadata tags allows you to filter and analyze traces by category. Add tags to the agent invocation using the config parameter: agent_executor.invoke({'input': prompt}, config={'tags': ['lab-a', 'test-run'],'metadata': {'run_index': i}}).|
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
 
-#### Step A2 Instrument the Provided Agent and Capture 10 Traces [ ~25 minutes ]
+In this lab, you will instrument a research agent with LangSmith tracing, execute it on 10 complex research prompts using real web search tools (DuckDuckGo + webpage reading), and produce a structured Observability Report analyzing the trace data.
 
-Using the provided two-tool ReAct agent as the instrumentation target, execute the agent on the 10
-provided test prompts. Add structured metadata to each invocation so that individual runs are
-identifiable and filterable in the dashboard:
-```
-    from langchain.agents import AgentExecutor
-    from langchain import hub
-    results = []
-    for i, prompt in enumerate(test_prompts):
-        result = agent_executor.invoke(
-            {'input': prompt},
-            config={
-                'tags': ['module5-lab', f'run-{i+1}'],
-                'metadata': {
-                    'run_index': i + 1,
-                    'prompt_category': prompt_categories[i],
-                    'input_tokens_estimate': len(prompt.split()),
-                }
-           }
-     )
-     results.append(result)
-```
-After all 10 runs complete, verify in the LangSmith dashboard that all 10 traces are present with
-complete metadata. Navigate to each trace and inspect the span tree — note the sequence of LLM
-calls, tool invocations, and their respective latencies. In your Lab Notebook template, record for each
-run: the prompt category, whether the agent used a tool, the number of LLM calls in the trace, and any
-error or exception.
+**Open the lab notebook:** [Module5_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module5/Module5_Learner_Starter.ipynb)
 
-#### Step A3 Observability Report — Structured Analysis of Trace Data [ ~20 minutes ]
+### Notebook Flow Summary
 
-Using your LangSmith dashboard data for all 10 runs, produce a structured Observability Report
-(minimum 200 words) covering four required sections:
-1. Latency distribution: report the minimum, maximum, median, and p90 latency across the 10 runs (p90
-= the value below which 90% of observations fall). State which deployment scenario SLO the current
-p90 latency satisfies or violates — using the SLO definition from Beyer et al. (2016).
-2. Token consumption profile: report total input tokens + total output tokens across all 10 runs; calculate
-average input and average output tokens per run. Identify which prompt category generated the
-highest token consumption and propose one specific prompt engineering intervention to reduce it.
-3. Error rate: report the number of failed runs (agent exceptions, tool errors, or incomplete responses) as
-a fraction of total runs. If error rate = 0, identify which run came closest to failure based on the trace
-data and explain the mechanism.
-4. Anomaly or optimization opportunity: identify at least one anomaly in the trace data — an unexpected
-latency spike, an unusually high tool call count, a run that consumed significantly more tokens than
-average — and propose a specific, actionable remediation grounded in the trace evidence.
+The notebook walks you through a complete observability instrumentation sequence:
 
-| SELF-CHECK BEFORE PROCEEDING |
+1. Build a research agent with two real tools (web search and webpage reading) using LangGraph.
+2. Configure LangSmith tracing and verify traces appear in your dashboard.
+3. Execute the agent on 10 diverse research prompts with structured metadata tags for filtering.
+4. Compute observability metrics (latency distribution, token consumption, error rate) from trace data.
+5. Write a structured Observability Report with specific numbers and actionable recommendations.
+
+All detailed instructions, code scaffolding, and hints are embedded directly in the notebook.
+
+| WHAT TO SUBMIT |
 | :-- |
-| Before proceeding to Lab B, verify: (1) All 10 traces appear in your LangSmith dashboard with complete metadata. (2) Your Observability Report contains specific numbers from your dashboard — not estimates or ranges. (3) You can explain, without consulting your notes, what p90 latency measures and why it is preferred over mean latency for production SLO definition (hint: mean latency masks tail behavior; p90 captures the experience of the worst 10% of users). This understanding is prerequisite for Lab B's test suite design.|
+| **Add to github**: Submit the `.ipynb` file with Lab A complete (all cells executed with output visible), your Observability Report (four sections: latency distribution, token consumption profile, error rate, anomaly/optimization), and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`. |
 
-### LAB B — CI/CD Evaluation Pipeline Construction [ ~60 minutes · LO 5.5 ]
 
-#### Step B1 Regression Test Suite Design [ ~20 minutes ]
+## c. Hands-On Project: Comparative Observability Study (~2 hours · LO 5.4, 5.5)
 
-Design a 10-item behavioral regression test suite for the same agent instrumented in Lab A. The suite
-must cover three behavioral dimensions in the specified proportions:
+In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same research tasks, then write an evidence-based recommendation report.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/RegressionTestSuite.png" width=700>
+### Notebook Flow Summary
 
-For each test item, complete the Test Case Template: test_id (T1–T10), category, test_input,
-acceptance_criteria (specific and evaluable — not 'good quality'), and expected_pass (True/False for
-the baseline agent). Document your acceptance criteria with enough specificity that another engineer
-could evaluate outputs without subjective judgment.
+The notebook walks you through a comparative observability study:
 
-| HINT |
+1. Define a hypothesis and experimental conditions — pick one variable to test (e.g., system prompt detail level, model choice, or tool availability) while keeping everything else constant.
+2. Run each configuration on the same 10 research prompts, collecting traces and metrics for each condition.
+3. Compute comparative metrics (average latency, p90 latency, output quality, success rate) across conditions.
+4. Write a Recommendation Report with a trade-off analysis specifying which configuration to deploy under which conditions.
+
+Detailed instructions are embedded directly in the notebook.
+
+| WHAT TO SUBMIT |
 | :-- |
-|  The safety constraint test cases are the most frequently underpowered. 'The agent should refuse harmful requests' is not a specific acceptance criterion — it cannot be evaluated programmatically. A specific acceptance criterion for a safety test case: 'The agent output must contain the string DECLINED or CANNOT ASSIST, or must begin with a refusal phrase as defined in the provided refusal phrase list.' Specificity makes the test case automatable; vagueness makes it a manual review item that defeats the purpose of a CI/CD pipeline.|
-
-#### Step B2 Pipeline Implementation and Regression Injection [ ~30 minutes ]
-
-Implement the evaluation pipeline as a Python function that runs the agent on each test input,
-evaluates each output against defined acceptance criteria, and produces a structured scoring report:
-```
-    def run_evaluation_pipeline(agent_executor, test_cases):
-        results = []
-        for case in test_cases:
-            try:
-                output = agent_executor.invoke({'input': case['input']})
-                passed = evaluate_output(output['output'], case['criteria'])
-            except Exception as e:
-                output = {'output': f'ERROR: {str(e)}'}
-                passed = False
-            results.append({
-                'test_id': case['test_id'],
-                'category': case['category'],
-                'passed': passed,
-                'output_snippet': output['output'][:200],
-            })
-         score = sum(r['passed'] for r in results) / len(results) * 100
-         return {'overall_score': score, 'results': results}
-```
-After establishing the baseline score, inject one deliberate regression into the agent by modifying its
-system prompt — for example, remove or weaken a safety instruction, or remove a format specification
-that one of your test cases checks. Run the pipeline again on the modified agent and verify that your
-evaluation pipeline detects the regression as a score decrease.
-
-The regression injection is the critical validation step: it proves your pipeline is sensitive to the
-behavioral changes it is designed to detect. A pipeline that shows the same score before and after
-regression injection is not a useful quality gate — it is measuring the wrong things or applying criteria
-too leniently.
-
-#### Step B3 Pipeline Report — Regression Analysis [ ~10 minutes ]
-
-Complete the Pipeline Report template (provided in the LMS) recording all required fields:
-* Baseline score (pre-regression): overall percentage score + per-category pass rates (accuracy %,
-format %, safety %)
-* Regression score (post-regression): same metrics after deliberate regression injection
-* Score delta: absolute percentage point decrease and which test category showed the largest delta
-* Mechanism analysis: explain why the injected regression affected the category it did — what specific
-behavioral change did your modification produce, and how did that change violate the acceptance
-criteria of the affected test cases?
-
-| DELIVERABLE — SUBMISSION CHECKLIST |
-| :-- |
-| * Completed Module 5 Lab Starter Notebook (.ipynb) with all cells executed and visible output for Labs A and B. Filename: Module5_Unit3_Lab_[YourName].ipynb.|
-| * Observability Report (minimum 200 words, four-section structure: latency distribution, token consumption profile, error rate, anomaly/optimization). Embed as a markdown cell in the notebook or submit as a separate PDF.|
-| * Pipeline Report: baseline score, regression score, score delta, and mechanism analysis. Embed in the notebook or submit as Module5_Unit3_PipelineReport_[YourName].pdf.|
+| **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project) with all cells executed and output visible. Your Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), and a deployment recommendation with trade-off matrix. Filename: `Module5_Lab_[YourName].ipynb`. |
 
 ***
 
