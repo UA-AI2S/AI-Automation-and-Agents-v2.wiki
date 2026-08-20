@@ -9,7 +9,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 **Prompt 1 - Where a Human Has to Approve**
 
-Pick an agent you have built or proposed in this course. List every action it takes that would be hard or impossible to undo — sending, publishing, filing, paying, deleting, or changing a record someone else relies on. For each one, decide whether you would let it run unattended, and say why. Then answer two harder questions. For the actions you would gate, what does the reviewer need to see in order to approve responsibly? ("The agent's final answer" is usually not enough.) And what would have to change about who is affected by the output for an action you were willing to automate to become one you would gate?
+Pick an agent you have built or proposed in this course and find its riskiest action — the one that would be hardest to undo. Would you let it run unattended? If not, what does the reviewer need to see in order to approve it responsibly? ("The agent's final answer" is usually not enough.)
 
 **Prompt 2 - What the Trace Tells You That the Output Doesn't**
 
@@ -25,7 +25,7 @@ Describe a change to an agent that would improve one evaluation dimension while 
 | :-- |
 | All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
 
-In this lab, you will instrument a research agent with LangSmith tracing, execute it on 10 complex research prompts using real web search tools (DuckDuckGo + webpage reading), and produce a structured Observability Report analyzing the trace data.
+In this lab, you will instrument a research agent with LangSmith tracing, execute it on 10 complex research prompts using real web search tools (DuckDuckGo + webpage reading), and explore what the resulting traces reveal about how your agent actually behaves.
 
 **Open the lab notebook:** [Module5_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module5/Module5_Learner_Starter.ipynb)
 
@@ -37,13 +37,13 @@ The notebook walks you through a complete observability instrumentation sequence
 2. Configure LangSmith tracing and verify traces appear in your dashboard.
 3. Execute the agent on 10 diverse research prompts with structured metadata tags for filtering.
 4. Compute observability metrics (latency distribution, token consumption, error rate) from trace data.
-5. Write a structured Observability Report with specific numbers and actionable recommendations.
+5. Interpret what the metrics and traces reveal about how your agent behaves.
 
-All detailed instructions, code scaffolding, and hints are embedded directly in the notebook.
+All detailed instructions, code scaffolding, and reflection questions are embedded directly in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with Lab A complete (all cells executed with output visible), your Observability Report (four sections: latency distribution, token consumption profile, error rate, anomaly/optimization), and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`. |
+| **Add to github**: Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`. |
 
 
 ## c. Hands-On Project: Comparative Observability Study (~2 hours)
@@ -99,7 +99,7 @@ Aim for questions whose answers would change your design, not ones a tutorial wo
 
 ### Part B: Peer Response
 
-Reply to at least one classmate's post with something they could use. Their system is one you don't know well, so read closely before responding — the useful comments usually come from taking their design seriously rather than from spotting a flaw. Things worth thinking about as you read:
+Reply to at least one classmate's post with something they could use. Things worth thinking about as you read:
 
 * **Their risk tier.** Would you have classified it the same way? If your deployment context differs from theirs, say how that changes your read.
 * **Their oversight decisions.** Where they chose to automate or gate an action, does that match your instinct? If you'd draw the line elsewhere, explain what you'd be worried about.
