@@ -67,60 +67,51 @@ Detailed instructions are embedded directly in the notebook.
 
 ***
 
-## d. Peer Discussion: Capstone — Responsible Deployment Plan (~60 minutes)
+## d. Peer Discussion: Capstone — Responsible Deployment Plan
 
-This is the course capstone. You have been carrying one agent system through the discussion posts since Module 2 — you chose the application and reasoning architecture there, designed its RAG corpus in Module 3, and decided whether it needed multi-agent coordination in Module 4. In this final post you will revise that design with what you now know, then add the piece it has been missing: a plan for deploying it responsibly.
+You have been carrying one agent system through the discussion posts since Module 2. In this final post, revise that design with what you now know and add a plan for deploying it responsibly.
 
-### Part A: Discussion Post (~40 minutes)
+### Part A: Discussion Post
 
-Post to the Module 5 Discussion Forum addressing all four sections below. Sections 1 and 2 revisit your existing design; Sections 3 and 4 are new.
+Post to the Module 5 Discussion Forum addressing all four sections.
 
-**Section 1 — Revised System Design**
+**Section 1 — Revised Design**
 
-Restate your agent system briefly: the application, its users, and what decisions or recommendations it produces. Then describe what you would change about the design you proposed in earlier modules and why. Be specific about at least two revisions — a different reasoning pattern, a change to the memory or retrieval strategy, dropping or adding multi-agent coordination, a different framework. Ground each revision in something you learned rather than a change of preference: your Module 3 chunking results, your Module 4 benchmark evidence, the framework trade-offs from Chapter 2, or what the traces in this module's lab revealed about where time and tokens actually go.
+Restate your agent system in a few sentences: what it does, who uses it, what it produces. Then name two things you would change about your earlier design, and what you learned that changed your mind — your Module 3 or 4 results, the framework trade-offs from Chapter 2, or what the lab traces showed you. If nothing changed, defend your design against one alternative you rejected.
 
-If your original proposal survives unchanged, say so — but defend it against one specific alternative you considered and rejected.
+**Section 2 — Open Questions about Deployment**
 
-**Section 2 — Open Questions About Deployment**
+Deployment is its own discipline, and this module only opened the door to it. So rather than a deployment plan, give us the questions you would still need answered — two or three of them, with where you would go to find each answer.
 
-You are not expected to know how to deploy this system. Nobody hands you that knowledge in five modules, and pretending otherwise is how prototypes become outages. Instead, identify what you would need to find out.
+Aim for questions whose answers would change your design, not ones a tutorial would settle. Two examples: "Would my organization allow prompt content to leave its network, or do I need self-hosted observability?" and "How often does my source data change, and who is responsible for re-indexing it when it does?"
 
-List two or three open questions you would have to answer before this system could serve real users, and for each one, say where you would go to answer it. A question is useful here if you can imagine the answer changing your design. "How do I use Kubernetes?" is a tutorial request. "My users would hit this in bursts during end-of-month reporting — do I need autoscaling, or is a queue with a slower guaranteed response time acceptable to them?" is a design question, and the person who can answer it may be a user rather than a document.
+**Section 3 — Risk and Governance**
 
-Then name one thing you would want to measure before launch that you cannot measure in a notebook, and say why the notebook can't tell you.
+* Which EU AI Act tier does your system fall in? Justify it in two sentences, citing the criterion — and remember the tier depends on what your agent's output affects, not how it's built.
+* Name your three biggest risks, using the NIST RMF functions (Govern, Map, Measure, Manage) as a checklist. For each: who is affected, how bad it would be, and one specific mitigation. "Add monitoring" is too vague to count.
 
-**Section 3 — Risk and Governance Assessment**
+**Section 4 — Oversight and Gates**
 
-Classify your system under the EU AI Act's four tiers (unacceptable, high, limited, minimal). Justify it in two sentences citing the specific criterion that drives the classification — the Article or Annex III use case, not a general description. Remember that the tier follows from deployment context, not architecture: the same technical system can land in different tiers depending on what decisions it influences.
+* **Where a human approves.** List the actions your agent takes that are hard to undo. Which need sign-off, and which would you automate? For the gated ones, what does the reviewer need to see to approve responsibly?
+* **How you'd build it.** Name the mechanism — LangGraph's `interrupt()`, CrewAI's `@human_feedback`, or a custom gate — and whether your framework makes this easy.
+* **What gets tested automatically.** Which evaluation dimensions would you gate on before a change ships, and what result blocks a deploy? Note anything a test can't judge for you.
 
-Then use the NIST AI RMF functions (Govern, Map, Measure, Manage) as a lens to identify the three most significant risks for this system. For each, note who is affected, roughly how likely and how severe it is, and one targeted mitigation. A mitigation is a specific intervention, not a category — "implement monitoring" is a category; "alert when p90 latency exceeds 5s and roll back after three consecutive alerts" is a mitigation.
 
-Finally, name the governance artifacts you would have to produce given your tier, and what the hardest field in each would be to fill in honestly.
+### Part B: Peer Response
 
-**Section 4 — Human-in-the-Loop and Evaluation Gates**
+Reply to at least one classmate's post with something they could use. Their system is one you don't know well, so read closely before responding — the useful comments usually come from taking their design seriously rather than from spotting a flaw. Things worth thinking about as you read:
 
-This is the heart of the capstone. Specify where a human must stand between your agent and the world, and where full automation is safe.
+* **Their risk tier.** Would you have classified it the same way? If your deployment context differs from theirs, say how that changes your read.
+* **Their oversight decisions.** Where they chose to automate or gate an action, does that match your instinct? If you'd draw the line elsewhere, explain what you'd be worried about.
+* **Their gates and tests.** Do the tests they described connect to the risks they named? If a risk seems hard to test for, that's worth naming — you may not have a solution, and that's fine.
+* **Their open questions.** If you know something about one of them, or have faced it yourself, share what you learned.
 
-* **Approval checkpoints:** Identify every action your agent takes that is irreversible or consequential — sending, filing, approving, publishing, modifying a record. For each, decide whether it requires human sign-off, and justify the ones you are willing to automate. Say what the reviewer actually sees at each checkpoint: an agent that pauses and shows a human an opaque final answer is not meaningful oversight, which is why observability and HITL are the same problem.
-* **How you would implement it:** Describe the mechanism in your chosen framework — LangGraph's `interrupt()` and `Command(resume=...)`, CrewAI's `@human_feedback`, or a custom approval gate — and note whether your framework choice from Section 1 makes this easy or requires you to build it.
-* **Evaluation gates:** Specify what your CI/CD pipeline tests before any change reaches users. Which of the six evaluation dimensions do you gate on, what does one concrete test case look like for each, and what result blocks a deploy? Distinguish clearly between what an automated gate can decide and what has to escalate to a person.
-
-Optional: mention anything that surprised you in the observability lab — especially if a trace revealed behavior you would not have caught from the final output alone.
-
-### Part B: Peer Response (~20 minutes)
-
-Reply to at least one classmate's post with substantive feedback. Your reply must do one of the following:
-
-* **Challenge the tier classification:** Argue that their system belongs in a different EU AI Act tier, or that they have underweighted an obligation the tier they chose imposes. Cite the criterion or Article.
-* **Find the oversight gap:** Identify an irreversible or consequential action they have proposed automating that you believe needs human sign-off, or a checkpoint where the reviewer would not have enough information to approve responsibly.
-* **Test the gates:** Argue that their evaluation pipeline would not catch one of the risks they identified — that a gap remains between the risk and the test that is supposed to detect it.
-
-Generic encouragement is not a critique. Allocate real time to reading their post before replying.
+A useful reply gives them something specific to think about. "Great post, I agree" doesn't.
 
 | WHAT TO SUBMIT |
 | :-- |
 | **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all four sections. No file attachment needed. |
-| **Peer Reply**: substantive engagement (≥100 words) challenging a tier classification, identifying an oversight gap, or testing an evaluation gate. |
+| **Peer Reply**: substantive engagement (≥100 words) with at least one classmate's system design, governance analysis, or oversight plan. |
 
 ***
 
