@@ -3,38 +3,21 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
 
 
-## a. Self-Check Prompts (Ungraded)
+## a. Self-Check Prompts (~20 minutes)
 
-Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've  learned. If you're unsure how to answer, revisit the relevant reading before continuing.
+Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
-**Prompt 1 — Infrastructure Gap Audit**
+**Prompt 1 - Where a Human Has to Approve**
 
-Consider the agent system you built in Module 4 (or any system from Modules 1–3). What would be required to
-deploy it as a production service serving 100 concurrent users? Identify at least three specific infrastructure gaps
-between your current notebook/Colab implementation and a production-grade deployment — draw on Sculley et al.
-(2015) and Beyer et al. (2016) for the gap taxonomy. For each gap, identify which component of the production
-infrastructure stack (containerization, orchestration, API gateway, secrets management, autoscaling) would close it.
+Pick an agent you have built or proposed in this course. List every action it takes that would be hard or impossible to undo — sending, publishing, filing, paying, deleting, or changing a record someone else relies on. For each one, decide whether you would let it run unattended, and say why. Then answer two harder questions. For the actions you would gate, what does the reviewer need to see in order to approve responsibly? ("The agent's final answer" is usually not enough.) And what would have to change about who is affected by the output for an action you were willing to automate to become one you would gate?
 
-**Prompt 2 — EU AI Act Risk Tier Classification**
+**Prompt 2 - What the Trace Tells You That the Output Doesn't**
 
-Classify one AI agent application from each of the four EU AI Act risk tiers (unacceptable risk, high risk, limited risk,
-minimal risk), drawing from professional domains relevant to your own background or research area. For each
-classification, cite the specific Article or Annex III use case list criterion that drives your classification — not a general
-description — and identify the single most significant compliance obligation the Act imposes on the system
-developer under that tier.
+Your agent returns a correct answer, but it takes 40 seconds and costs four times what you expected. The final output alone cannot tell you why. Name three specific things you would look for in the trace, and what each one would point to as the cause.
 
-**Prompt 3 — Hardest Evaluation Dimension**
+**Prompt 3 - Why One Metric Isn't Enough**
 
-Review the six evaluation dimensions from Chapter 3 (task accuracy, safety and alignment, resource efficiency,
-robustness, fairness and bias, observability). Which dimension is most difficult to operationalize
-with fully automated metrics for an AI agent system, and why? Specifically, what property of that evaluation
-dimension makes automated measurement unreliable or insufficient? How does the HELM benchmark framework
-(Liang et al., 2022) approach this challenge, and what does it sacrifice to make the dimension measurable?
-
-| HINT |
-| :-- |
-|  Prompt 3 is the most analytically demanding. The instinct is to identify 'fairness and bias' as the hardest to measure — and this is a reasonable answer, but an incomplete one. The more precise answer identifies what specific measurement challenge the dimension poses: fairness requires a reference distribution of 'fair outcomes' that does not exist as an objective ground truth; different fairness metrics (demographic parity, equalized odds, individual fairness) are mathematically incompatible; and production AI agents generate free-form outputs that do not decompose into demographic-group comparisons as cleanly as classifier outputs. A strong answer to Prompt 3 names the measurement challenge precisely, not just the dimension.|
-
+Describe a change to an agent that would improve one evaluation dimension while making another worse. Use two of the six dimensions (task accuracy, safety, resource efficiency, robustness, fairness, observability) and be concrete about the change. Then say which dimension you would protect with an automated test, and which one you would not trust a test to judge.
 
 ## b. Guided Lab Exercise — LangSmith Observability (~60 minutes)
 
@@ -98,9 +81,13 @@ Restate your agent system briefly: the application, its users, and what decision
 
 If your original proposal survives unchanged, say so — but defend it against one specific alternative you considered and rejected.
 
-**Section 2 — What Production Would Require**
+**Section 2 — Open Questions About Deployment**
 
-Identify what stands between your notebook design and a system serving real users. Name the two or three infrastructure layers that matter most for your application (containerization, orchestration, API gateway, secrets management, autoscaling) and what each one solves in your specific case. Then define one SLI and one SLO for the dimension your users would notice first — and say what evidence from the lab informed the threshold you picked.
+You are not expected to know how to deploy this system. Nobody hands you that knowledge in five modules, and pretending otherwise is how prototypes become outages. Instead, identify what you would need to find out.
+
+List two or three open questions you would have to answer before this system could serve real users, and for each one, say where you would go to answer it. A question is useful here if you can imagine the answer changing your design. "How do I use Kubernetes?" is a tutorial request. "My users would hit this in bursts during end-of-month reporting — do I need autoscaling, or is a queue with a slower guaranteed response time acceptable to them?" is a design question, and the person who can answer it may be a user rather than a document.
+
+Then name one thing you would want to measure before launch that you cannot measure in a notebook, and say why the notebook can't tell you.
 
 **Section 3 — Risk and Governance Assessment**
 
