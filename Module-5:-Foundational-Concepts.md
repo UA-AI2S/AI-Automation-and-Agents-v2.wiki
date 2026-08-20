@@ -309,5 +309,5 @@ For a regulated use case, ask about HITL support before choosing a framework. Re
 
 ***
 
-Created: 05/15/2026. (C. Lizárraga)
+Created: 05/15/2026. (C. Lizárraga) <br>
 Updated: 08/19/2026. (M. Yung)
