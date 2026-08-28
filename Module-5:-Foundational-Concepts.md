@@ -1,26 +1,33 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/From-Prototype-to-Production.png" width=900>
 
-## a. Chapter 1: From Prototype to Production — What Changes and Why
+## a. Chapter 1: From Prototype to Production
 
 ### i. Chapter 1 Lesson
 
-You've built agents that reason, remember, and collaborate. All of them ran in a notebook. Production is a different environment with different failure modes — and the gap between "it works on my machine" and "it works reliably for users" is larger than most people expect. This chapter covers what that gap looks like and why it exists.
-
 #### Hidden Technical Debt in Agent Systems
 
-Sculley et al. (2015) identified a problem that most ML practitioners learn the hard way: machine learning systems accumulate hidden technical debt that only becomes visible under production conditions. Traditional software has well-understood debt categories (dead code, tangled dependencies). ML systems add five more that are harder to detect and more expensive to fix.
+Sculley et al. (2015) identified a problem often learned the hard way: machine learning systems accumulate hidden technical debt that only becomes visible under production conditions. The framework predates LLM agents, but each category can be mapped to Agentic systems:
 
-**Entanglement.** Changing one component unexpectedly affects behavior elsewhere. In agent systems: you tweak one agent's system prompt, and a downstream agent that parses its output starts failing because the output format shifted subtly.
+**Entanglement.** Changing one component unexpectedly affects behavior elsewhere.
+- **In agent systems:** You tweak one agent's system prompt, and a downstream agent that parses its output starts failing because the output format shifted subtly.
+- **How to prevent it:** Define explicit output schemas between agents so changes are caught by validation before they cascade.
 
-**Unstable data dependencies.** Upstream data changes silently corrupt behavior. In agent systems: your RAG pipeline's retrieval quality degrades because the vector store was re-indexed with different chunking parameters, and nobody told the agent team.
+**Unstable data dependencies.** Upstream data changes silently corrupt behavior.
+- **In agent systems:** Your RAG pipeline's retrieval quality degrades because the vector store was re-indexed with different chunking parameters.
+- **How to prevent it:** Run automated retrieval quality checks after any data source update.
 
-**Feedback loops.** A deployed system's outputs influence its future inputs. In agent systems: an agent's responses get used as fine-tuning data for the next model version, amplifying any systematic errors in the original outputs.
+**Feedback loops.** A deployed system's outputs influence its future inputs.
+- **In agent systems:** One agent writes a result to shared state, and a later agent reads it as ground truth without verifying it. If that first result was wrong, the error propagates forward and compounds.
+- **How to prevent it:** Tag agent-generated content so it can be distinguished from original sources, and validate before reuse.
 
-**Configuration debt.** Undocumented parameters make systems brittle. In agent systems: prompts, temperature settings, tool configurations, and model version selections are scattered across multiple files with no versioning, no tests, and no single source of truth.
+**Configuration debt.** Undocumented parameters make systems brittle.
+- **In agent systems:** Prompts, temperature settings, tool configurations, and model version selections are scattered across multiple files with no versioning, no tests, and no single source of truth.
+- **How to prevent it:** Store all configuration in a single versioned location and require changes to go through the same review process as code.
 
-**Undeclared consumers.** Downstream systems depend on outputs without being tracked. In agent systems: three internal tools depend on your agent's JSON output schema, but you don't know they exist until you change the schema and they all break.
+**Undeclared consumers.** Downstream systems depend on outputs without being tracked.
+- **In agent systems:** You change your agent's output format and discover that other processes were parsing that output. If the dependency isn't documented, there's no way to know the change will break anything until it does.
+- **How to prevent it:** Version your agent's output schema and document what depends on it.
 
-The practical takeaway: production readiness is a design constraint, not a deployment task. If you design observability, testing, and configuration management into your system from the start, production deployment is a smooth transition. If you treat it as an afterthought, you pay for it in the most expensive environment possible — production with real users.
 
 #### What a Production Stack Looks Like
 
@@ -28,100 +35,31 @@ When your agent moves from a notebook to serving real users, you need infrastruc
 
 | Layer | What it does | Why it matters for agents |
 |---|---|---|
-| **Containerization** (Docker) | Packages your agent and its dependencies into a portable image that runs identically everywhere | Eliminates "works on my machine" — your agent behaves the same in development, staging, and production |
-| **Orchestration** (Kubernetes) | Manages multiple container instances: starts them, scales them up/down, restarts crashed ones | Agent workloads are bursty — orchestration handles 10x traffic spikes without manual intervention |
-| **API Gateway** | Sits in front of your agent service, handling auth, rate limiting, routing, and SSL | Keeps security and traffic management out of your agent code, where it doesn't belong |
-| **Secrets Management** (Vault, AWS Secrets Manager) | Stores API keys, model credentials, and database passwords securely | Agent systems often use 5+ API keys; hardcoding them is a security incident waiting to happen |
-| **Autoscaling** | Dynamically adjusts the number of running instances based on demand | LLM calls are expensive; scaling down during low traffic saves real money |
+| **Containerization** (Docker) | Packages your agent and its dependencies into a portable image that runs identically everywhere | Ensures consistent behavior across development, staging, and production environments |
+| **Orchestration** (Kubernetes) | Manages multiple container instances: starts them, scales them up/down, restarts crashed ones | Agent workloads have unpredictable demand; orchestration absorbs traffic spikes and restarts failed instances automatically |
+| **API Gateway** | Sits in front of your agent service, handling auth, rate limiting, routing, and SSL | Centralizes security and traffic management outside of agent application code |
+| **Secrets Management** (Vault, AWS Secrets Manager) | Stores API keys, model credentials, and database passwords securely | Agent systems typically require multiple API keys; centralized secrets management prevents credential exposure |
+| **Autoscaling** | Dynamically adjusts the number of running instances based on demand | Reduces cost during low traffic while maintaining capacity during peaks |
 
-You don't need to master Kubernetes to deploy an agent. You do need to understand what these layers do so you can (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
+Understanding what these layers do helps you (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
 
-Production systems also need approval checkpoints where agents take irreversible actions — sending emails, executing transactions, modifying databases. Knowing where full automation is safe vs. where a human must sign off is part of what separates a prototype from a production deployment.
+Readings:
+- [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
 
-#### Key Takeaways
-
-- ML systems carry five categories of hidden technical debt (Sculley et al., 2015) that are invisible in prototypes and expensive in production
-- Each category manifests in characteristic ways for agent systems — entangled prompts, drifting retrieval, feedback loops, scattered configs, undeclared consumers
-- Production infrastructure (containers, orchestration, gateways, secrets, autoscaling) exists to solve problems that simply don't appear in notebook environments
-- Production readiness is a design constraint, not a deployment phase
 
 ### ii. Learning Resources
 
-- [Sculley et al. (2015) — Hidden Technical Debt in ML Systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf): The foundational paper. Read Sections 1–3 for the debt taxonomy and infrastructure dependencies.
+- [Sculley et al. (2015) — Hidden Technical Debt in ML Systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf)
 - [Docker Getting Started Guide](https://docs.docker.com/get-started/): Hands-on introduction to containerization if you want to try it yourself.
-- [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
-- [The Agent Development Lifecycle (Harrison Chase)](https://www.youtube.com/watch?v=ZUjijNrg5sQ): LangChain's founder walks through what production agent deployment actually involves (~45 min).
+- [The Agent Development Lifecycle (Harrison Chase)](https://www.youtube.com/watch?v=ZUjijNrg5sQ): LangChain's founder walks through what production agent deployment  involves (~45 min).
 
 ### iii. Chapter 1 Quiz
 
 ***
 
-## b. Chapter 2: The Agent Framework Landscape — Choosing the Right Tool
+## b. Chapter 2: Evaluating AI Agents — Beyond "Does It Work?"
 
 ### i. Chapter 2 Lesson
-
-This course focused on open-source, free tools like the LangChain ecosystem and CrewAI. But these are not your only options. The agent framework landscape is moving quickly, and the right choice in practice depends less on which framework is "best" and more on your provider commitments, your infrastructure, and how much control your use case requires.
-
-#### Provider-Native SDKs
-
-Each major model provider now ships its own agent framework. The advantage is tight integration with the provider's models, tools, and infrastructure. The cost is vendor lock-in: if you build on one provider's SDK, switching models means rewriting integration code, your costs are tied to one provider's pricing, and your architecture inherits their design decisions. That trade-off is acceptable when you've already committed to a provider, but it limits your flexibility if you haven't.
-
-| SDK | What it is | Use when | Skip when | Install |
-|---|---|---|---|---|
-| [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) | Claude Code's own harness (tools, hooks, subagents, permission modes) packaged as a library. Renamed from the Claude Code SDK in late 2025. | Coding/ops agents, deep MCP integration, Anthropic-only stack | You need to swap models across providers | `pip install claude-agent-sdk` |
-| [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/) | Lightweight runtime: agents, handoffs, guardrails, built-in approvals | Fast prototyping, OpenAI-first stack | You want explicit state/graph control | `pip install openai-agents` |
-| [AWS Strands Agents](https://strandsagents.com) | Model-first SDK that trusts the LLM to plan; Bedrock-default but runs Anthropic, Meta, OpenAI, Ollama models | AWS-native infra, minimal scaffolding | You need mature multi-agent approval flows today | `pip install strands-agents` |
-| [Google ADK](https://google.github.io/adk-docs/) | Code-first, hierarchical multi-agent toolkit, deep Vertex AI ties | Google Cloud infra, Java or Python shops | You're not on GCP | `pip install google-adk` |
-
-#### Orchestration Frameworks (Model-Agnostic)
-
-Model-agnostic frameworks let you swap providers without rewriting your agent logic. The trade-off is the opposite of native SDKs: you get flexibility and avoid lock-in, but you lose the tight integrations and optimizations that come from a framework built by the same team that built the model. You already know LangGraph and CrewAI's basics — here's what's changed, plus a newer entrant.
-
-| Framework | What's new | Use when | Skip when | Adoption |
-|---|---|---|---|---|
-| [LangGraph](https://github.com/langchain-ai/langgraph) (v1.2, May 2026) | `interrupt()`, a checkpointer, and `Command(resume=...)`: pause any node, resume from that exact point, days later if needed | Complex branching, durable state across sessions | A simple linear pipeline, where plain LangChain is enough | 20,000+ GitHub stars |
-| [CrewAI](https://docs.crewai.com) (v1.15) | `@human_feedback` on Flows, which pauses a whole Flow instead of just one task, with state persisted via `@persist` | Fast standup, the role/task mental model fits | Fine-grained control over individual state transitions | 54,000+ stars, 450M+ monthly runs |
-| [Pydantic AI](https://pydantic.dev/docs/ai) | Typed agents from the team behind the validation layer under the OpenAI SDK, Google ADK, and LangChain | Schema-validated I/O, coming from FastAPI | You don't need strict typing | ~17,000 GitHub stars |
-
-#### Research-First and Specialized Frameworks
-
-Not every agent problem fits the general-purpose orchestrators. These frameworks serve narrower use cases well:
-
-- **[Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework)**: Semantic Kernel and AutoGen merged into one production SDK (1.0, April 2026) with matching .NET and Python APIs. The .NET shop's answer.
-- **[LlamaIndex](https://developers.llamaindex.ai)**: a code-first alternative to the LangChain and Chroma stack from your RAG lab. **[RAGFlow](https://github.com/infiniflow/ragflow)**: a deployable RAG engine with its own agent layer and GraphRAG support, more GitHub traction than LlamaIndex, less code, more turnkey.
-- **[DSPy](https://dspy.ai)**: A Stanford research project that takes a different approach. Instead of hand-writing prompts, you define what success looks like (metrics), and DSPy automatically optimizes your prompts and pipeline to hit those targets.
-- **[Concordia](https://github.com/google-deepmind/concordia)** (DeepMind) and **[AgentScope](https://github.com/modelscope/agentscope)** (Alibaba): built for large-scale multi-agent simulation and studying emergent behavior, not for shipping one production agent.
-
-#### Key Takeaways
-
-- Provider-native SDKs offer tight integration but lock you to one vendor; model-agnostic frameworks offer flexibility but require more configuration
-- Start framework selection with your constraints (provider, team stack, approval requirements), not with feature comparisons
-- More control costs more code — decide how much explicit state management your use case actually needs
-- There's no single best framework, only the one that matches your constraints
-
-### ii. Learning Resources
-
-- Anthropic, [Claude Agent SDK docs](https://docs.claude.com/en/api/agent-sdk/overview)
-- OpenAI, [Agents SDK docs](https://openai.github.io/openai-agents-python/) and [GitHub repo](https://github.com/openai/openai-agents-python)
-- AWS, [Strands Agents docs](https://strandsagents.com) and [1.0 announcement](https://aws.amazon.com/blogs/opensource/introducing-strands-agents-1-0-production-ready-multi-agent-orchestration-made-simple/)
-- Google, [ADK docs](https://google.github.io/adk-docs/)
-- LangChain, [LangGraph GitHub](https://github.com/langchain-ai/langgraph)
-- CrewAI, [changelog](https://docs.crewai.com/en/changelog) and [GitHub releases](https://github.com/crewAIInc/crewAI/releases)
-- Pydantic, [Pydantic AI GitHub](https://github.com/pydantic/pydantic-ai) and [Deferred Tools docs](https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/)
-- Microsoft, [Agent Framework docs](https://learn.microsoft.com/en-us/agent-framework)
-- LlamaIndex, [developer docs](https://developers.llamaindex.ai); InfiniFlow, [RAGFlow GitHub](https://github.com/infiniflow/ragflow)
-- Stanford NLP, [DSPy GitHub](https://github.com/stanfordnlp/dspy) and [docs](https://dspy.ai)
-- Google DeepMind, [Concordia GitHub](https://github.com/google-deepmind/concordia)
-- Alibaba, [AgentScope GitHub](https://github.com/modelscope/agentscope)
-- European Commission, [EU AI Act regulatory framework](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
-
-### iii. Chapter 2 Quiz
-
-***
-
-## c. Chapter 3: Evaluating AI Agents — Beyond "Does It Work?"
-
-### i. Chapter 3 Lesson
 
 An agent that passes your test cases in a notebook may still fail in production — not because it's inaccurate, but because it's slow, expensive, brittle to unexpected inputs, or biased in ways that accuracy metrics don't capture. Evaluation for production agents must be multi-dimensional.
 
@@ -162,13 +100,13 @@ The pipeline: commit → run eval suite → gate on thresholds → deploy or blo
 - [Liang et al. (2022) — Holistic Evaluation of Language Models (HELM)](https://arxiv.org/abs/2211.09110): The benchmark framework for multi-dimensional evaluation. Read Sections 1–3 for evaluation philosophy and metrics taxonomy.
 - [Chang et al. (2024) — A Survey on Evaluation of Large Language Models](https://dl.acm.org/doi/pdf/10.1145/3641289): Comprehensive survey contextualizing HELM within the broader evaluation literature. Section 4 covers benchmark limitations.
 
-### iii. Chapter 3 Quiz
+### iii. Chapter 2 Quiz
 
 ***
 
-## d. Chapter 4: Observability — Seeing Inside Your Running Agent
+## c. Chapter 3: Observability — Seeing Inside Your Running Agent
 
-### i. Chapter 4 Lesson
+### i. Chapter 3 Lesson
 
 You can't approve or reject an agent's action if you can't see what it's about to do. Observability is what makes human oversight meaningful rather than performative — and it's what turns "the agent broke" from a mystery into a diagnosable event.
 
@@ -220,6 +158,40 @@ These four catch the majority of production agent failures before users report t
 - [LangFuse GitHub](https://github.com/langfuse/langfuse): Open-source LLM observability. Includes self-hosting guide.
 - [OpenTelemetry Getting Started](https://opentelemetry.io/docs/getting-started/): Vendor-neutral instrumentation for any language and any backend.
 
+### iii. Chapter 3 Quiz
+
+***
+
+## d. Chapter 4: Security Risks for LLM Applications — The OWASP Top 10
+
+### i. Chapter 4 Lesson
+
+The agents you built in Modules 2–4 accept user input, call external tools, retrieve documents from vector stores, and pass outputs to downstream systems. Each of these capabilities is also an attack surface. The OWASP Top 10 for LLM Applications (2025) catalogs the most critical security risks specific to Agent systems.
+
+This chapter covers the risks most relevant to the agent architectures you've already built, with concrete mitigations you can apply.
+
+#### The OWASP Top 10 for LLM Applications
+
+| # | Risk | What it means for your agents |
+|---|---|---|
+| **LLM01** | Prompt Injection | An attacker crafts input that overrides your agent's system prompt, causing it to ignore instructions, leak information, or take unauthorized actions |
+| **LLM02** | Sensitive Information Disclosure | Your agent reveals training data, system prompts, API keys, or user data from its context window in its responses |
+| **LLM05** | Improper Output Handling | Your agent's output is passed to another system (a tool call, a database query, a web page) without validation, enabling injection attacks downstream |
+| **LLM06** | Excessive Agency | Your agent has more permissions, tools, or autonomy than its task requires — so when something goes wrong, the blast radius is larger than it needs to be |
+| **LLM07** | System Prompt Leakage | An attacker extracts your system prompt through carefully crafted queries, revealing your agent's logic, constraints, and potentially sensitive instructions |
+| **LLM08** | Vector and Embedding Weaknesses | Your RAG pipeline's vector store is poisoned with adversarial documents, or retrieval is manipulated to surface attacker-controlled content |
+| **LLM09** | Misinformation | Your agent generates confident but false outputs that users act on — particularly dangerous when the agent cites fabricated sources |
+| **LLM10** | Unbounded Consumption | Your agent enters runaway loops, processes adversarial inputs designed to maximize token usage, or allows a single user to exhaust shared resources |
+
+Assigned Readings/Videos:
+
+Video: [OWASPS's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed (2025)](https://www.youtube.com/watch?v=gUNXZMcd2jU)
+
+### ii. Learning Resources
+
+- [OWASP Top 10 for LLM Applications (2026)](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/): The full reference. The vulnerabilities are the same in 2025 but have changed in order.
+- [OWASP Agentic AI Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/): Extends the Top 10 specifically to agentic architectures — multi-agent systems, tool-using agents, and autonomous decision-making systems.
+
 ### iii. Chapter 4 Quiz
 
 ***
@@ -262,7 +234,7 @@ The NIST AI RMF (2023) provides a structured methodology for managing AI risks, 
 
 **Map:** Identify the system's intended uses, deployment context, affected populations, and specific risks. You can't manage risks you haven't identified.
 
-**Measure:** Develop metrics, testing protocols, and evaluation methods that produce evidence about the system's actual risk profile. This connects directly to Chapter 3's evaluation framework.
+**Measure:** Develop metrics, testing protocols, and evaluation methods that produce evidence about the system's actual risk profile. This connects directly to Chapter 2's evaluation framework.
 
 **Manage:** Implement mitigations, transfer mechanisms, and acceptance decisions based on evidence from Measure. Review effectiveness on an ongoing basis.
 
