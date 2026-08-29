@@ -99,15 +99,21 @@ This is the same CI/CD discipline that software engineering applies to code chan
 
 ***
 
-## c. Chapter 3: Observability — Seeing Inside Your Running Agent
+## c. Chapter 3: Observability
 
 ### i. Chapter 3 Lesson
 
-You can't approve or reject an agent's action if you can't see what it's about to do. Observability is what makes human oversight meaningful rather than performative — and it's what turns "the agent broke" from a mystery into a diagnosable event.
+Observability is what lets you see what your agent actually did, step by step, so you can diagnose failures and verify behavior before approving actions.
 
-#### Classical Observability + Agent-Specific Signals
+#### Classical Signals and Agent-Specific Signals
 
-Traditional software observability rests on three pillars: **logs** (timestamped event records), **metrics** (numeric measurements over time), and **traces** (a request's journey through system components). Agent systems need all three, plus signals that don't exist in traditional software:
+Traditional software observability rests on three pillars:
+
+- **Logs** record discrete timestamped events
+- **Metrics** track numeric measurements over time (latency, error rate, throughput)
+- **Traces** follow a single request's journey through all system components
+
+Agent systems need all three, plus signals that traditional software does not produce:
 
 - Prompt content and length sent to the LLM
 - The model's reasoning trace and tool calls
@@ -115,37 +121,33 @@ Traditional software observability rests on three pillars: **logs** (timestamped
 - Token consumption per invocation
 - Retrieval context and relevance scores (for RAG agents)
 
-Without these agent-specific signals, a trace tells you the request was slow — but not whether it was slow because the prompt was 12,000 tokens, the retrieval step returned irrelevant documents, or the model made six tool calls when one would have sufficed.
+Without these agent-specific signals, a trace can tell you a request was slow but cannot tell you *why*. Was the prompt 12,000 tokens? Did the retrieval step return irrelevant documents? Did the model make six tool calls when one would have been sufficient?
 
 #### LangSmith vs. LangFuse
 
-Both platforms capture the full agent execution trace — prompt content, model response, tool calls, sub-agent invocations, retrieved context, final output — and expose it through dashboards for debugging individual failures and analyzing behavioral trends.
+LangSmith and LangFuse are observability platforms built specifically for LLM applications. Both capture the full agent execution trace (prompt content, model response, tool calls, sub-agent invocations, retrieved context, final output) and expose it through dashboards for debugging and trend analysis.
 
-**LangSmith** integrates natively with LangChain/LangGraph. If you're using those frameworks (as in Modules 2–4), tracing works out of the box with minimal configuration. It's a hosted service.
+**LangSmith** integrates natively with LangChain/LangGraph. If you are using those frameworks (as in Modules 2–4), tracing works with minimal configuration. It is a hosted service.
 
-**LangFuse** is open-source and framework-agnostic. It supports self-hosting — relevant when data sovereignty requirements prohibit sending prompt content to third-party services. If your organization can't send customer data to an external observability platform, LangFuse is your option.
+**LangFuse** is open-source and framework-agnostic. It supports self-hosting, which matters when data sovereignty requirements prohibit sending prompt content to third-party services.
 
 #### OpenTelemetry (OTel)
 
-OpenTelemetry is the vendor-neutral instrumentation standard. Instrument your agent code with the OTel SDK once, and route trace data to any compatible backend — LangSmith, LangFuse, Datadog, Grafana, Prometheus — without modifying application code. The practical benefit: you choose your observability backend based on organizational requirements, not based on which SDK you instrumented with.
+OpenTelemetry is a vendor-neutral instrumentation standard. Instead of writing instrumentation code specific to LangSmith or LangFuse, you instrument once with the OTel SDK and route trace data to any compatible backend (LangSmith, LangFuse, Datadog, Grafana, Prometheus). If you later switch platforms, you change the routing configuration, not your application code.
 
-#### The Four Alerts You Need
+#### What to Monitor
 
-At minimum, configure alerts for these production failure conditions:
+These are the signals that indicate something is going wrong in a production agent system. For any system serving real users, set up automated alerts on these rather than relying on manual dashboard checks.
 
-1. **Latency above SLO** — agent response time exceeds the threshold you've committed to
-2. **Error rate spike** — sudden increase in failed requests or tool call errors
-3. **Token cost anomaly** — unexpected spend increase (often indicates runaway loops or prompt bloat)
-4. **Retrieval quality degradation** — for RAG agents, declining relevance scores signal upstream data problems
+1. **Error rate spike.** Sudden increase in failed requests or tool call errors.
+2. **Token cost anomaly.** Unexpected spend increase, often indicating runaway loops or prompts that have grown too large (e.g., unbounded conversation history or too many retrieved chunks).
+3. **Retrieval quality degradation.** For RAG agents, if relevance scores on retrieved documents start dropping, it usually means the underlying data changed (re-indexed, deleted, or corrupted) and the retrieval pipeline is now returning less useful context.
+4. **Safety or guardrail violations.** The agent produces outputs that violate its defined constraints, such as following injected instructions, leaking system prompt content, or acting outside its allowed scope. This is covered more in Chapter 4.
+5. **Tool call failure rate.** A specific tool starts failing (API down, credentials expired, rate limited) but the agent still returns output by working around it. The response looks normal but is missing data the agent was supposed to retrieve.
+6. **Latency above target.** Agent response time consistently exceeds what users or downstream systems expect. Often a symptom of the other issues above (runaway loops, excessive tool calls) rather than a root cause itself.
 
-These four catch the majority of production agent failures before users report them.
-
-#### Key Takeaways
-
-- Agent observability extends classical logs/metrics/traces with agent-specific signals: prompts, reasoning traces, tool calls, token consumption
-- LangSmith for LangChain-native; LangFuse for open-source, self-hosted, framework-agnostic needs
-- OpenTelemetry gives you vendor neutrality — instrument once, route anywhere
-- Four alerts cover most production failures: latency, errors, cost, and retrieval quality
+Assigned Readings:
+- [LangSmith Observability Quickstart](https://docs.langchain.com/langsmith/observability-quickstart): Short guide on setting up tracing in LangSmith.
 
 ### ii. Learning Resources
 
