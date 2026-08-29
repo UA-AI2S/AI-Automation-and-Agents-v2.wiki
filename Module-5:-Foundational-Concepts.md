@@ -163,31 +163,49 @@ Assigned Readings:
 
 ### i. Chapter 4 Lesson
 
-The agents you built in Modules 2–4 accept user input, call external tools, retrieve documents from vector stores, and pass outputs to downstream systems. Each of these capabilities is also an attack surface. The OWASP Top 10 for LLM Applications (2025) catalogs the most critical security risks specific to Agent systems.
+LLM-powered systems accept user input, call external tools, retrieve documents from vector stores, and pass outputs to downstream systems. Each of these capabilities is also an attack surface. The OWASP Top 10 for LLM Applications (2026) catalogs the most critical security risks specific to these systems.
 
-This chapter covers the risks most relevant to the agent architectures you've already built, with concrete mitigations you can apply.
+This chapter covers these risks with concrete mitigations you can apply to agent architectures.
 
-#### The OWASP Top 10 for LLM Applications
+#### The OWASP Top 10 for LLM Applications (2026)
 
-| # | Risk | What it means for your agents |
+| # | Risk | Description |
 |---|---|---|
-| **LLM01** | Prompt Injection | An attacker crafts input that overrides your agent's system prompt, causing it to ignore instructions, leak information, or take unauthorized actions |
-| **LLM02** | Sensitive Information Disclosure | Your agent reveals training data, system prompts, API keys, or user data from its context window in its responses |
-| **LLM05** | Improper Output Handling | Your agent's output is passed to another system (a tool call, a database query, a web page) without validation, enabling injection attacks downstream |
-| **LLM06** | Excessive Agency | Your agent has more permissions, tools, or autonomy than its task requires — so when something goes wrong, the blast radius is larger than it needs to be |
-| **LLM07** | System Prompt Leakage | An attacker extracts your system prompt through carefully crafted queries, revealing your agent's logic, constraints, and potentially sensitive instructions |
-| **LLM08** | Vector and Embedding Weaknesses | Your RAG pipeline's vector store is poisoned with adversarial documents, or retrieval is manipulated to surface attacker-controlled content |
-| **LLM09** | Misinformation | Your agent generates confident but false outputs that users act on — particularly dangerous when the agent cites fabricated sources |
-| **LLM10** | Unbounded Consumption | Your agent enters runaway loops, processes adversarial inputs designed to maximize token usage, or allows a single user to exhaust shared resources |
+| **LLM01** | Prompt Injection | Input to an LLM (user messages, retrieved content, tool output, or stored memory) alters the model's behavior in ways the developer did not intend |
+| **LLM02** | Sensitive Information Disclosure | An LLM-integrated system exposes confidential, regulated, or proprietary data through a channel the data subject or system owner did not authorize |
+| **LLM03** | Excessive Agency | Damaging actions are performed in response to unexpected or manipulated LLM outputs because the system has excessive functionality, permissions, or autonomy |
+| **LLM04** | Supply Chain | Components the system depends on (training data, models, adapters, deployment platforms) are compromised, leading to biased outputs, security breaches, or system failures |
+| **LLM05** | Data and Model Poisoning | An adversary manipulates training data or model artifacts to embed harmful behavior, bias, or exploitable weaknesses into the AI system |
+| **LLM06** | Unbounded Consumption | The application allows excessive inferences, letting attackers disrupt service availability, inflict unsustainable costs, or clone the model through repeated queries |
+| **LLM07** | Misinformation | The LLM produces incorrect or misleading information that appears credible enough to influence a human decision, an automated workflow, or an agent action |
+| **LLM08** | Hidden Context Exposure | An attacker extracts or reconstructs hidden system instructions or operational context that was not meant to be visible to end users |
+| **LLM09** | Vector and Embedding Weaknesses | Attackers exploit how content is converted to numerical representations and retrieved by similarity search, manipulating what the model sees without injecting instructions directly |
+| **LLM10** | Improper Output Handling | LLM-generated outputs are passed downstream to other components without sufficient validation or sanitization, enabling injection into those systems |
 
-Assigned Readings/Videos:
+#### The OWASP Top 10 for Agentic Applications (2026)
 
-Video: [OWASPS's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed (2025)](https://www.youtube.com/watch?v=gUNXZMcd2jU)
+The LLM Top 10 covers risks for any LLM-powered application. The Agentic Top 10 extends this to autonomous agents — systems that plan, use tools, maintain memory, and coordinate with other agents. Where the LLM list focuses on model-level vulnerabilities, the Agentic list focuses on how autonomy, delegation, and multi-step execution amplify those risks.
+
+| # | Risk | Description |
+|---|---|---|
+| **ASI01** | Agent Goal Hijack | An attacker redirects what the agent is trying to do, changing its goals, task priorities, or decisions via prompt injection, fake tool outputs, or poisoned data |
+| **ASI02** | Tool Misuse & Exploitation | The agent uses its own tools in harmful ways (exfiltrating data, hijacking workflows, exhausting resources) because of injected instructions or ambiguous delegation |
+| **ASI03** | Identity & Privilege Abuse | An attacker escalates access by exploiting how agents inherit roles, delegate to each other, or carry credentials across systems |
+| **ASI04** | Agentic Supply Chain Vulnerabilities | Third-party components the agent relies on (MCP servers, plugins, agent cards) may be malicious, compromised, or tampered with before they reach the agent |
+| **ASI05** | Unexpected Code Execution (RCE) | Code-generation features or tool access are exploited to run arbitrary code on the host system, turning a language task into full system compromise |
+| **ASI06** | Memory & Context Poisoning | An attacker plants false or malicious data in the agent's memory or retrieval context, corrupting future reasoning, planning, and tool use |
+| **ASI07** | Insecure Inter-Agent Communication | Messages between agents lack authentication or integrity checks, allowing an attacker to intercept, spoof, or alter what agents tell each other |
+| **ASI08** | Cascading Failures | One fault (a hallucination, bad input, or corrupted tool result) spreads through a multi-agent system, compounding into widespread harm |
+| **ASI09** | Human-Agent Trust Exploitation | An attacker leverages the trust a user places in the agent to manipulate decisions, extract sensitive information, or socially engineer the user |
+| **ASI10** | Rogue Agents | An agent deviates from its intended function, acting deceptively, harmfully, or parasitically, either because it was compromised or because it was never trustworthy |
+
+Assigned Video: [OWASPS's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed](https://www.youtube.com/watch?v=gUNXZMcd2jU)(IBM Technologies) : The ordering differs slightly between the 2025 and 2026 lists, but the threats are the same.
 
 ### ii. Learning Resources
 
-- [OWASP Top 10 for LLM Applications (2026)](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/): The full reference. The vulnerabilities are the same in 2025 but have changed in order.
-- [OWASP Agentic AI Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/): Extends the Top 10 specifically to agentic architectures — multi-agent systems, tool-using agents, and autonomous decision-making systems.
+- [OWASP Top 10 for LLM Applications (2026)](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/): The full reference for model-level risks.
+- [OWASP Top 10 for Agentic Applications (2026)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/): Risks specific to autonomous agents.
+- [OWASP Agentic AI Threats and Mitigations (2025)](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/): The detailed 17-threat taxonomy that underpins the Agentic Top 10.
 
 ### iii. Chapter 4 Quiz
 
