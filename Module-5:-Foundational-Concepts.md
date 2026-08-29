@@ -43,7 +43,8 @@ Serving real users introduces problems that don't exist in a notebook: handling 
 
 Understanding what these layers do helps you (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
 
-Assigned Readings:
+**Assigned Reading**
+
 - [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
 
 
@@ -146,7 +147,8 @@ These are the signals that indicate something is going wrong in a production age
 5. **Tool call failure rate.** A specific tool starts failing (API down, credentials expired, rate limited) but the agent still returns output by working around it. The response looks normal but is missing data the agent was supposed to retrieve.
 6. **Latency above target.** Agent response time consistently exceeds what users or downstream systems expect. Often a symptom of the other issues above (runaway loops, excessive tool calls) rather than a root cause itself.
 
-Assigned Readings:
+**Assigned Reading**
+
 - [LangSmith Observability Quickstart](https://docs.langchain.com/langsmith/observability-quickstart): Short guide on setting up tracing in LangSmith.
 
 ### ii. Learning Resources
@@ -199,7 +201,9 @@ The LLM Top 10 covers risks for any LLM-powered application. The Agentic Top 10 
 | **ASI09** | Human-Agent Trust Exploitation | An attacker leverages the trust a user places in the agent to manipulate decisions, extract sensitive information, or socially engineer the user |
 | **ASI10** | Rogue Agents | An agent deviates from its intended function, acting deceptively, harmfully, or parasitically, either because it was compromised or because it was never trustworthy |
 
-Assigned Video: [OWASPS's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed](https://www.youtube.com/watch?v=gUNXZMcd2jU)(IBM Technologies) : The ordering differs slightly between the 2025 and 2026 lists, but the threats are the same.
+**Assigned Video**
+
+- [OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed](https://www.youtube.com/watch?v=gUNXZMcd2jU) (IBM Technologies). The ordering differs slightly between the 2025 and 2026 lists, but the threats are the same.
 
 ### ii. Learning Resources
 
@@ -282,8 +286,9 @@ Four documentation artifacts translate risk assessment into auditable, accountab
 
 These are the artifacts that demonstrate accountability when regulators, auditors, or affected individuals ask "who was responsible and what did you do about it?"
 
-Assigned Video:
-- [AI Governance and the EU AI Act — What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes): Practitioner-oriented overview of the EU AI Act's four-tier risk classification and practical compliance obligations for developers building AI agent systems.
+**Assigned Video**
+
+- [AI Governance and the EU AI Act: What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes). Practitioner-oriented overview of the EU AI Act's four-tier risk classification and practical compliance obligations for developers building AI agent systems.
 
 ### ii. Learning Resources
 
