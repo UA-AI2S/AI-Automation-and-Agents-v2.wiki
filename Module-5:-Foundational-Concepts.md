@@ -6,7 +6,7 @@
 
 #### Hidden Technical Debt in Agent Systems
 
-Sculley et al. (2015) identified a problem often learned the hard way: machine learning systems accumulate hidden technical debt that only becomes visible under production conditions. The framework predates LLM agents, but each category can be mapped to Agentic systems:
+Sculley et al. (2015) identified a problem often learned the hard way: machine learning systems accumulate hidden technical debt that only becomes visible under production conditions. They categorized five types of debt, and while their framework predates LLM agents, each category still applies to agent systems:
 
 **Entanglement.** Changing one component unexpectedly affects behavior elsewhere.
 - **In agent systems:** You tweak one agent's system prompt, and a downstream agent that parses its output starts failing because the output format shifted subtly.
@@ -31,7 +31,7 @@ Sculley et al. (2015) identified a problem often learned the hard way: machine l
 
 #### What a Production Stack Looks Like
 
-When your agent moves from a notebook to serving real users, you need infrastructure that handles problems notebooks don't have: scaling, recovery, security, and traffic management. Here's the stack at a high level:
+Serving real users introduces problems that don't exist in a notebook: handling concurrent requests, recovering from crashes, managing credentials securely, and scaling up or down based on demand. The following layers address these:
 
 | Layer | What it does | Why it matters for agents |
 |---|---|---|
@@ -50,7 +50,7 @@ Readings:
 ### ii. Learning Resources
 
 - [Sculley et al. (2015) — Hidden Technical Debt in ML Systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf)
-- [Docker Getting Started Guide](https://docs.docker.com/get-started/): Hands-on introduction to containerization if you want to try it yourself.
+- [Docker Getting Started Guide](https://docs.docker.com/get-started/)
 - [The Agent Development Lifecycle (Harrison Chase)](https://www.youtube.com/watch?v=ZUjijNrg5sQ): LangChain's founder walks through what production agent deployment  involves (~45 min).
 
 ### iii. Chapter 1 Quiz
