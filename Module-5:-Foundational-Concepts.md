@@ -217,9 +217,27 @@ Assigned Video: [OWASPS's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed
 
 "The AI did it" is never a complete answer. When an agent denies a loan, screens out a qualified applicant, or misclassifies a medical image, accountability lands on people and organizations. This chapter covers the frameworks that structure that accountability.
 
+#### NIST AI Risk Management Framework
+
+The National Institute of Standards and Technology (NIST) is the U.S. federal agency that develops measurement standards, guidelines, and best practices across science and technology. Their AI Risk Management Framework (AI RMF 1.0, 2023) provides a structured methodology for managing AI risks, organized as four functions in a continuous cycle.
+
+To make this concrete, consider a claims-processing agent that reviews insurance documents and drafts approval or denial letters:
+
+**Govern:** Establish policies, roles, and accountability. *For the claims agent: designate who owns the agent's risk decisions, require human sign-off on all denials, and define what "out of scope" means for this agent.*
+
+**Map:** Identify the system's intended uses, deployment context, affected populations, and specific risks. *For the claims agent: it affects policyholders financially, could produce biased outcomes by zip code, and has access to sensitive health records.*
+
+**Measure:** Develop metrics and testing protocols that produce evidence about the system's actual risk profile. *For the claims agent: track denial rates by demographic group, measure hallucination rate on document extraction, run adversarial prompt injection tests.*
+
+**Manage:** Implement mitigations based on evidence from Measure. Review effectiveness on an ongoing basis. *For the claims agent: add a confidence threshold below which cases route to a human, retrain quarterly on corrected decisions, maintain an incident log.*
+
+The NIST RMF is voluntary, not legally binding. It gives you a methodology for thinking about risk. The EU AI Act, covered next, makes some of that thinking mandatory.
+
 #### EU AI Act: Four-Tier Risk Classification
 
-The EU AI Act (2024) is the world's first comprehensive AI regulation. It applies to any AI system deployed in or affecting individuals in the EU, regardless of where the developer is based. It classifies AI systems into four tiers:
+The EU AI Act (2024) is the world's first comprehensive AI regulation. It applies to any AI system deployed in or affecting individuals in the EU, regardless of where the developer is based. Understanding the EU AI Act prepares you for the regulatory direction globally, not just in Europe.
+
+It classifies AI systems into four tiers:
 
 | Tier | Description | Agent example |
 |---|---|---|
@@ -241,17 +259,17 @@ The classification depends on deployment context, not technical architecture. Th
 
 If the answers to #2 and #4 are "yes" and "significant," you're likely in high-risk territory with mandatory compliance obligations.
 
-#### NIST AI Risk Management Framework
+#### Human-in-the-Loop
 
-The NIST AI RMF (2023) provides a structured methodology for managing AI risks, organized as four functions in a continuous cycle. To make this concrete, consider a claims-processing agent that reviews insurance documents and drafts approval or denial letters:
+Both the EU AI Act (Article 14) and the NIST RMF (Govern function) require defining where human authority is needed. For high-risk systems, this translates into a concrete technical requirement: the agent must pause at irreversible decision points so a human can approve or reject before the action takes effect.
 
-**Govern:** Establish policies, roles, and accountability. *For the claims agent: designate who owns the agent's risk decisions, require human sign-off on all denials, and define what "out of scope" means for this agent.*
+Human-in-the-loop (HITL) means the agent stops mid-execution, presents the pending action and its reasoning to a reviewer, and resumes only after approval. The key design questions are:
 
-**Map:** Identify the system's intended uses, deployment context, affected populations, and specific risks. *For the claims agent: it affects policyholders financially, could produce biased outcomes by zip code, and has access to sensitive health records.*
+1. **Which actions require a gate?** Any action that is hard to undo (sending a denial letter, filing a legal document, approving a financial transaction).
+2. **What does the reviewer need to see?** Not just the final output, but the reasoning trace, the source documents, and the confidence level.
+3. **What happens on rejection?** Does the agent retry with different parameters, escalate to a specialist, or terminate the workflow?
 
-**Measure:** Develop metrics and testing protocols that produce evidence about the system's actual risk profile. *For the claims agent: track denial rates by demographic group, measure hallucination rate on document extraction, run adversarial prompt injection tests.*
-
-**Manage:** Implement mitigations based on evidence from Measure. Review effectiveness on an ongoing basis. *For the claims agent: add a confidence threshold below which cases route to a human, retrain quarterly on corrected decisions, maintain an incident log.*
+For a regulated use case, evaluate HITL support before choosing a framework. Some frameworks (LangGraph, OpenAI Agents SDK, CrewAI Flows) treat approval gates as a first-class primitive. Others (Strands, Google ADK) give you hooks and callbacks but leave the gate for you to build.
 
 #### Governance Artifacts
 
@@ -263,18 +281,6 @@ Four documentation artifacts translate risk assessment into auditable, accountab
 - **Incident response plans**: What happens when things go wrong. Who gets notified, what gets shut down, how affected users are informed.
 
 These are the artifacts that demonstrate accountability when regulators, auditors, or affected individuals ask "who was responsible and what did you do about it?"
-
-#### Human-in-the-Loop as a Governance Requirement
-
-Both the EU AI Act (Article 14) and the NIST RMF (Govern function) require defining where human authority is needed. For high-risk systems, this translates into a concrete technical requirement: the agent must pause at irreversible decision points so a human can approve or reject before the action takes effect.
-
-Human-in-the-loop (HITL) means the agent stops mid-execution, presents the pending action and its reasoning to a reviewer, and resumes only after approval. The key design questions are:
-
-1. **Which actions require a gate?** Any action that is hard to undo (sending a denial letter, filing a legal document, approving a financial transaction).
-2. **What does the reviewer need to see?** Not just the final output, but the reasoning trace, the source documents, and the confidence level.
-3. **What happens on rejection?** Does the agent retry with different parameters, escalate to a specialist, or terminate the workflow?
-
-For a regulated use case, evaluate HITL support before choosing a framework. Some frameworks (LangGraph, OpenAI Agents SDK, CrewAI Flows) treat approval gates as a first-class primitive. Others (Strands, Google ADK) give you hooks and callbacks but leave the gate for you to build.
 
 ### ii. Learning Resources
 
