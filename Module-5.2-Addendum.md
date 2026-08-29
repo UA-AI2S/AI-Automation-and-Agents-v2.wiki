@@ -1,4 +1,4 @@
-# Module 5.2 — Reading Guides and Quizzes
+# Module 5.2: Reading Guides and Quizzes
 ## Production Deployment, Evaluation, and Responsible AI
 
 ---
@@ -168,7 +168,7 @@ Key entries to internalize:
 ---
 
 ## Chapter 5 Reading Guide
-### Responsible AI — Governance, Compliance, and Accountability
+### Responsible AI: Governance, Compliance, and Accountability
 
 **Assigned Video:** [AI Governance and the EU AI Act: What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes)
 **Estimated time:** 25 minutes (chapter) + 15 minutes (video)
@@ -223,7 +223,7 @@ Four documentation types: model cards, system cards, risk registers, and inciden
 ---
 ---
 
-# Module 5 — Chapter Quizzes
+# Module 5: Chapter Quizzes
 
 **Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option.
 
@@ -770,7 +770,7 @@ A team installs a third-party MCP server that provides useful tools. Unknown to 
 ---
 
 ## Chapter 5 Quiz
-### Responsible AI — Governance, Compliance, and Accountability
+### Responsible AI: Governance, Compliance, and Accountability
 
 ---
 
