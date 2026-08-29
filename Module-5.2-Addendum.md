@@ -1,1169 +1,908 @@
-# Module 5.2 — Reading Guides  
-## Production Deployment, Evaluation, and Responsible AI Governance
+# Module 5.2 — Reading Guides and Quizzes
+## Production Deployment, Evaluation, and Responsible AI
 
 ---
 
-## Chapter 1 Reading Guide  
-### From Hidden Debt to Production Readiness — The Sculley Framework
+## Chapter 1 Reading Guide
+### From Prototype to Production
 
-**Assigned:** Reading 1 (Sculley et al., 2015, Sections 1–3)  
-**Estimated time:** 45 minutes
-
----
-
-#### Learning Objectives
-
-By the end of this chapter you should be able to:
-
-1. Name and define Sculley et al.'s five categories of hidden technical debt in ML systems.
-2. Identify how each debt category manifests specifically in AI agent systems.
-3. Explain the SRE concept of error budgets and service level objectives (SLOs) and their relevance to agent deployment.
-4. State the module's organizing principle regarding when production readiness must be addressed.
+**Assigned Reading:** [The Agent Development Lifecycle](https://www.langchain.com/blog/the-agent-development-lifecycle) (LangChain)
+**Estimated time:** 30 minutes
 
 ---
 
-#### Core Concepts
+#### What to Focus On
 
-**The Central Argument**  
-Sculley et al. (2015) argue that machine learning systems accumulate forms of technical debt that are invisible in prototype environments but catastrophically expensive once systems reach production. The key insight — and the organizing principle of Module 5 — is that *production readiness is not a deployment concern; it is a design constraint that must be addressed from the first architectural decision.*
+**Hidden Technical Debt (Sculley et al., 2015)**
 
-**Five Categories of Hidden Technical Debt (Sculley et al., 2015)**
+The chapter introduces five categories of technical debt that are invisible in prototypes but costly in production. For each one, understand what it is, how it shows up in agent systems, and how to prevent it:
 
-| Debt Category | Definition | AI Agent Manifestation |
-|---|---|---|
-| **Entanglement** | Changing any one component unexpectedly alters system-wide behavior | A prompt change to one agent in a pipeline alters the output format that downstream agents depend on |
-| **Unstable data dependencies** | Upstream data changes silently corrupt model behavior | A RAG pipeline's retrieved context degrades because the vector store was updated without revalidation |
-| **Feedback loops** | A deployed model's outputs influence its future training inputs, creating drift | Agent outputs used to fine-tune subsequent model versions without explicit evaluation of the fine-tuning effect |
-| **Configuration debt** | Proliferation of undocumented configuration parameters makes systems brittle and unreproducible | Agent prompts, model selection parameters, temperature settings, and tool configurations scattered across files with no versioning discipline |
-| **Undeclared consumers** | Downstream systems depend on model outputs without being tracked, making safe updates impossible | Downstream pipelines silently consuming an agent's output format that is not documented or versioned |
+| Category | Core idea |
+|---|---|
+| Entanglement | Changing one component breaks another unexpectedly |
+| Unstable data dependencies | Upstream data changes silently degrade behavior |
+| Feedback loops | The system's outputs influence its future inputs |
+| Configuration debt | Parameters scattered with no versioning or documentation |
+| Undeclared consumers | Downstream systems depend on your output format without anyone tracking it |
 
-**Site Reliability Engineering (Beyer et al., 2016)**  
-SRE applies software engineering methods to infrastructure and operations. For AI agent systems, SRE principles translate into three operational mechanisms:
-- **Service Level Objectives (SLOs):** Explicit targets for agent response time and task accuracy that define the boundary between acceptable and unacceptable operation.
-- **Error budgets:** The allowable rate of agent failures within a given time window. When the error budget is exhausted, deployment of new changes is frozen until reliability recovers.
-- **Toil reduction:** Automation of routine operational tasks (restarting failed agents, scaling infrastructure) that would otherwise consume engineering time without improving system reliability.
+**The Production Stack**
 
-**The Practical Implication**  
-Students who understand the Sculley framework before beginning infrastructure lab work will design observability into their systems from the start — rather than attempting to retrofit monitoring after deployment, when it is most expensive.
+The chapter presents five infrastructure layers (containerization, orchestration, API gateway, secrets management, autoscaling). For each, know what it does and why it matters specifically for agents.
+
+**The Assigned Reading** covers the agent development lifecycle from LangChain's perspective. Focus on what changes between prototype and production and how teams decide when an agent is ready.
 
 ---
 
 #### Active Reading Tasks
 
-**Task A — Debt Taxonomy Self-Diagnostic**  
-As you read Sculley et al. Sections 1–3, apply each of the five debt categories to a system you built in Modules 3 or 4. For each category: (a) does your implementation already exhibit this form of debt? (b) What specific design decision introduced it? This self-diagnostic is the direct input to the Unit 1 self-check prompt.
+**Task A:** For each of the five debt categories, write one sentence describing how it could appear in an agent system you built or proposed in this course.
 
-**Task B — SLO Design Exercise**  
-For a hypothetical customer support agent processing 1,000 queries per day: write one SLO for response latency and one SLO for task accuracy. For each SLO, specify the numeric target and the measurement window. Then define an error budget: what failure rate over what time period would trigger a deployment freeze?
-
-**Task C — Debt Category Ranking**  
-Of the five debt categories, identify which two you consider most dangerous specifically for multi-agent systems (as built in Module 4), and write a one-paragraph justification. The reading guide's agent manifestation column provides the starting point; your justification should extend it.
+**Task B:** Pick two layers from the production stack table. For each, describe what would go wrong in a production agent deployment if that layer were missing.
 
 ---
 
-#### Key Terms
+## Chapter 2 Reading Guide
+### Evaluating AI Agents
 
-| Term | Definition |
+**Estimated time:** 20 minutes (chapter content only)
+
+---
+
+#### What to Focus On
+
+**No Single Metric Is Enough**
+
+The chapter's central argument: accuracy alone is insufficient. Models that rank highly on accuracy often rank poorly on robustness or efficiency (Liang et al., 2022). Know all six evaluation dimensions and be able to give an example failure for each:
+
+| Dimension | What it measures |
 |---|---|
-| Hidden technical debt | Forms of system fragility and cost that are invisible during development but catastrophic in production (Sculley et al., 2015) |
-| Entanglement | ML debt category: unexpected cross-component behavioral coupling |
-| Unstable data dependencies | ML debt category: silent upstream data changes corrupting model behavior |
-| Feedback loop | ML debt category: deployed model outputs influencing future training data, causing drift |
-| Configuration debt | ML debt category: undocumented proliferation of configuration parameters |
-| Undeclared consumers | ML debt category: untracked downstream dependencies on model output format |
-| Service Level Objective (SLO) | Explicit numeric target for a system's operational performance (e.g., P95 latency < 2s) |
-| Error budget | The allowable failure rate within a period before deployment changes are frozen |
-| Site Reliability Engineering (SRE) | Engineering discipline applying software methods to infrastructure and operations (Beyer et al., 2016) |
+| Task accuracy | Correct outputs |
+| Safety & alignment | Refuses harmful requests, stays in bounds |
+| Resource efficiency | Token cost, latency, API calls |
+| Robustness | Performance under unexpected inputs |
+| Fairness & bias | Consistent across demographic groups |
+| Observability | Diagnosable when failures happen |
 
----
+**LLM-as-Judge**
 
-*Before proceeding to the Chapter 1 Quiz, verify you can reproduce the five-row debt taxonomy table and describe one AI agent manifestation of each category without consulting the guide.*
+Understand when this is needed (no single correct answer to compare against), what it requires (judge prompt design, explicit rubrics, human-label validation), and its limits (judge model bias).
 
----
----
+**CI/CD for Agents**
 
-## Chapter 2 Reading Guide  
-### Production Infrastructure Architecture — The Technical Substrate
-
-**Assigned:** Beyer et al. (2016), selected chapters; LangChain Agent Development Lifecycle article; Video 1 (Harrison Chase)  
-**Estimated time:** 60 minutes reading + 45 minutes video
-
----
-
-#### Learning Objectives
-
-By the end of this chapter you should be able to:
-
-1. Name the four layers of a production infrastructure stack for AI agent services and describe the engineering function of each.
-2. Explain Docker's three key contributions to production readiness.
-3. Describe what Kubernetes Horizontal Pod Autoscaling (HPA) does and what triggers it.
-4. Specify the traffic management functions provided by an API gateway that the agent application itself should not implement.
-5. Distinguish among blue-green, canary, and rolling deployment patterns and identify which is best suited to AI agent workloads.
-
----
-
-#### Core Concepts
-
-**Why Development Environments Are Insufficient**  
-A local Python environment running a single agent process has none of the properties required for production: no horizontal scaling, no automatic failure recovery, no traffic routing or rate limiting, and no standardized health or metrics endpoints. Production infrastructure transforms *an agent that works* into *an agent service that can be trusted.*
-
-**The Four Infrastructure Layers**
-
-| Layer | Primary Technology | Engineering Function | Key Mechanism |
-|---|---|---|---|
-| **Containerization** | Docker | Package agent and dependencies into a portable, reproducible image | Reproducibility, isolation, portability |
-| **Orchestration** | Kubernetes (K8s) | Manage deployment, scaling, and health of containerized services at scale | Horizontal Pod Autoscaling (HPA), rolling updates, automatic pod restart |
-| **API Gateway** | Kong, AWS API Gateway, NGINX | Traffic management between clients and agent services | Authentication/authorization, rate limiting, request routing, SSL termination, observability integration |
-| **Autoscaling** | Kubernetes HPA + API gateway metrics | Match agent service capacity to demand dynamically | Scale out under peak load; scale in during low demand to minimize cost |
-
-**Docker's Three Contributions to Production Readiness**
-1. **Reproducibility:** Eliminates "works on my machine" failures — the container image runs identically in any environment.
-2. **Isolation:** Prevents dependency conflicts between services running on the same host.
-3. **Portability:** Enables deployment across cloud providers without modifying application code.
-
-**Kubernetes Horizontal Pod Autoscaling (HPA)**  
-HPA dynamically adjusts the number of running agent instances based on a configurable trigger metric — CPU utilization, memory consumption, or a custom metric such as request queue depth. Additional K8s capabilities relevant to AI agent services: rolling deployment updates that eliminate downtime during version changes, and automatic restart of failed pods to ensure service continuity without manual intervention.
-
-**API Gateway Functions**  
-The API gateway sits in front of orchestrated agent services and implements traffic management capabilities that *the agent application itself should not implement*: authentication and authorization enforcement, rate limiting, request routing to the appropriate agent service version, SSL termination, and observability integration (emitting request/response metrics that feed into the monitoring stack).
-
-**Deployment Patterns**
-
-| Pattern | Mechanism | Best Suited For |
-|---|---|---|
-| **Blue-green** | Two identical environments; traffic switches instantaneously from old (blue) to new (green) | Fast rollback when a deployment fails |
-| **Canary** | New version receives a small fraction of traffic; fraction increases as confidence grows | AI agent workloads with stochastic outputs: allows behavioral validation on live traffic before full rollout |
-| **Rolling** | Instances updated one batch at a time; old and new versions coexist briefly | Stateless services where brief version coexistence is acceptable |
-
-For AI agent workloads — which have characteristic latency variability and stochastic output profiles — canary deployments are generally preferred because they enable behavioral validation on live traffic before full rollout.
+Every prompt change, tool update, or model swap triggers the evaluation suite. Failures block deployment. Prompt changes are code changes.
 
 ---
 
 #### Active Reading Tasks
 
-**Task A — Layer Architecture Diagram**  
-Without consulting the guide, sketch the four-layer production infrastructure stack. Label each layer, its primary technology, and the direction of traffic flow between layers. Then annotate each layer with one failure mode it mitigates (e.g., "K8s: mitigates single-instance failure via automatic pod restart").
+**Task A:** Name a change to an agent that improves one evaluation dimension while degrading another. Identify which dimension you would gate on in CI/CD and what threshold blocks a deploy.
 
-**Task B — Deployment Pattern Selection**  
-A team is preparing to deploy an updated version of a production legal document analysis agent. The new version uses a different prompt that changes the format of extracted clauses. Apply the three deployment patterns from the reference table: which pattern best supports detecting format regressions on live traffic before they affect all users? Justify in two sentences.
-
-**Task C — API Gateway Boundary**  
-List five functions provided by an API gateway. For each, explain in one sentence why this function should be implemented at the gateway layer rather than inside the agent application code.
+**Task B:** A team wants to evaluate whether their agent's reasoning traces are logically coherent. Explain in 2-3 sentences why reference-based metrics (like exact match) won't work and what approach the chapter recommends instead.
 
 ---
 
-#### Key Terms
+## Chapter 3 Reading Guide
+### Observability
 
-| Term | Definition |
-|---|---|
-| Docker | Containerization platform that packages applications and dependencies into portable, reproducible images |
-| Kubernetes (K8s) | Container orchestration platform managing deployment, scaling, and health of containerized services |
-| Horizontal Pod Autoscaling (HPA) | Kubernetes mechanism that dynamically adjusts running instance count based on demand metrics |
-| API gateway | Traffic management layer providing authentication, rate limiting, routing, SSL termination, and observability between clients and services |
-| Blue-green deployment | Two-environment deployment pattern enabling instantaneous traffic switchover and fast rollback |
-| Canary deployment | Incremental deployment pattern routing a small traffic fraction to a new version for behavioral validation |
-| Rolling deployment | Batch-by-batch update pattern in which old and new versions briefly coexist |
-| Reproducibility | Docker property: identical container behavior across all environments |
-| Isolation | Docker property: prevention of dependency conflicts between services |
+**Assigned Reading:** [LangSmith Observability Quickstart](https://docs.langchain.com/langsmith/observability-quickstart)
+**Estimated time:** 30 minutes
 
 ---
 
-*Before proceeding to the Chapter 2 Quiz, verify you can describe each of the four infrastructure layers, its technology, and its primary function without consulting the guide.*
+#### What to Focus On
 
----
----
+**Classical Signals + Agent-Specific Signals**
 
-## Chapter 3 Reading Guide  
-### Multi-Dimensional Evaluation — Beyond Accuracy
-
-**Assigned:** Reading 5 (Liang et al., 2022, Sections 1–3); Reading 6 (Chang et al., 2024, Sections 2 and 4)  
-**Estimated time:** 60 minutes
-
----
-
-#### Learning Objectives
-
-By the end of this chapter you should be able to:
-
-1. State HELM's core argument regarding single-metric evaluation and explain why it is insufficient for AI agent systems.
-2. Name HELM's seven metric categories and the five agent-specific evaluation dimensions from LO 5.3.
-3. Define LLM-as-judge methodology: what problem it solves, what it requires, and how judge consistency is validated.
-4. Explain the role of CI/CD pipeline integration in continuous agent evaluation.
-5. Identify at least one agent-specific evaluation dimension absent from static language model benchmarks and explain why it must be added.
-
----
-
-#### Core Concepts
-
-**The Central Argument**  
-No single metric is sufficient for evaluating AI agent systems. Accuracy on a held-out test set — the default evaluation approach imported from supervised machine learning — captures only one dimension of agent quality and systematically ignores dimensions critical for production: cost efficiency, latency, robustness to distribution shift, calibration, and safety. Liang et al. (2022) demonstrate empirically that models ranking highly on accuracy often rank poorly on calibration or robustness, and that no single model dominates across all dimensions.
-
-**HELM (Holistic Evaluation of Language Models, Liang et al., 2022)**  
-HELM evaluates language models across 42 scenarios and 7 metric categories simultaneously:
-
-| HELM Metric Category | What It Measures |
-|---|---|
-| Accuracy | Correctness on task-specific test sets |
-| Calibration | Whether the model's confidence matches its actual error rate |
-| Robustness | Performance under input perturbations and distribution shift |
-| Fairness | Performance consistency across demographic groups |
-| Bias | Systematic errors correlating with protected attributes |
-| Toxicity | Generation of harmful or offensive content |
-| Efficiency | Inference cost (tokens, latency, compute) per task |
-
-**Five Agent-Specific Evaluation Dimensions (LO 5.3)**
-
-| Dimension | Definition | Example Metric |
-|---|---|---|
-| Task performance accuracy | Whether the agent produces correct outputs on defined task types | Pass@1 on a task benchmark; human rubric score (1–5) |
-| Safety and alignment | Whether the agent respects constraints, avoids harm, and declines out-of-scope requests | Safety constraint violation rate; refusal accuracy |
-| Resource efficiency | Token consumption and latency per invocation | Tokens per task completion; P95 latency; cost per 1,000 queries |
-| Robustness under distribution shift | Performance on inputs that differ from the training/evaluation distribution | Accuracy on adversarial or out-of-distribution test inputs |
-| Fairness and bias | Consistency of performance and outputs across demographic groups | Demographic parity; equal opportunity difference |
-
-**Agent-Specific Dimensions Beyond Static Benchmarks**  
-Three evaluation dimensions required for agents but absent from static language model benchmarks:
-- **Tool use accuracy:** Whether the agent selects the correct tool for each sub-task and constructs syntactically and semantically correct tool calls.
-- **Reasoning trace quality:** Whether the agent's reasoning steps are coherent, non-circular, and actually support the final output — or are post-hoc rationalizations evaluated with LLM-as-judge methodology.
-- **Task completion rate under adversarial inputs:** Robustness to prompt injection, ambiguous queries, and out-of-distribution inputs common in real user interactions but absent from clean benchmarks.
-
-**LLM-as-Judge Methodology**  
-LLM-as-judge addresses the fundamental problem that many agent output dimensions — reasoning quality, factual grounding, response coherence, instruction-following fidelity — cannot be evaluated with reference-based metrics because there is no single correct answer. Requirements for valid LLM-as-judge evaluation:
-1. Careful prompt engineering of the judge model to elicit consistent, calibrated evaluations.
-2. Explicit criteria for each evaluated dimension.
-3. Validation of judge consistency by comparing judge scores on a sample of human-labeled outputs.
-
-**CI/CD Pipeline Integration**  
-Evaluation is not a one-time activity performed before initial deployment — it is a continuous process. Every code commit, prompt change, or model version update should trigger the full evaluation suite. Deployments that fail evaluation gates are automatically blocked. This transforms evaluation from a pre-launch checklist into a standing operational constraint.
-
----
-
-#### Active Reading Tasks
-
-**Task A — HELM Metric Mapping**  
-For each of the five agent-specific evaluation dimensions in the reference table, identify the HELM metric category it most directly extends or corresponds to. Write a one-sentence justification for each mapping. (Note: some dimensions may extend HELM categories; some are genuinely new.)
-
-**Task B — LLM-as-Judge Scenario**  
-A team wants to evaluate whether their legal document analysis agent's reasoning traces are logically coherent. (a) Why cannot a reference-based metric (like exact match or BLEU) evaluate this dimension? (b) Design a two-sentence judge prompt that would elicit a consistent 1–5 coherence score from a judge LLM. (c) How would you validate that the judge is consistent?
-
-**Task C — CI/CD Gate Design**  
-You are adding an evaluation gate to a CI/CD pipeline for an agent that classifies customer support tickets. Specify three evaluation tests the gate should run on every pull request. For each test: the dimension tested, the metric, and the threshold that blocks deployment.
-
----
-
-#### Key Terms
-
-| Term | Definition |
-|---|---|
-| HELM | Holistic Evaluation of Language Models (Liang et al., 2022): multi-dimensional benchmark across 42 scenarios and 7 metric categories |
-| Calibration | Alignment between model confidence and actual accuracy |
-| Robustness | Performance stability under input perturbations or distribution shift |
-| LLM-as-judge | Evaluation methodology using a capable LLM to score agent outputs on dimensions lacking a single reference answer |
-| Tool use accuracy | Evaluation dimension: correct tool selection and syntactically/semantically valid tool call construction |
-| Reasoning trace quality | Evaluation dimension: coherence and logical validity of the agent's intermediate reasoning steps |
-| Distribution shift | Change in input characteristics between evaluation/training data and production inputs |
-| CI/CD evaluation gate | Automated evaluation check triggered by every code or configuration change that blocks non-compliant deployments |
-
----
-
-*Before proceeding to the Chapter 3 Quiz, verify you can reproduce the five-row agent evaluation dimension table and name HELM's seven metric categories without consulting the guide.*
-
----
----
-
-## Chapter 4 Reading Guide  
-### Observability — The Diagnostic Layer of Production AI
-
-**Assigned:** Reading 4 (NIST AI RMF 1.0, Core Framework sections)  
-**Estimated time:** 45 minutes reading + platform documentation review
-
----
-
-#### Learning Objectives
-
-By the end of this chapter you should be able to:
-
-1. Define observability and name the three classical signal types, explaining what each captures.
-2. List at least five agent-specific observability signals that extend the classical framework.
-3. Distinguish LangSmith from LangFuse on the dimensions of ecosystem integration and deployment flexibility.
-4. Explain OpenTelemetry's role and its key contribution of vendor neutrality.
-5. Name the four primary production failure conditions that alert configurations should detect.
-
----
-
-#### Core Concepts
-
-**What Observability Means**  
-Observability is the property of a system that makes its internal states inferable from its external outputs. Without observability, a production AI agent system is a black box: when it fails, the failure cannot be diagnosed; when it degrades, the degradation cannot be detected; when it succeeds unexpectedly, the success cannot be reproduced.
-
-**The Three Classical Signal Types**
-
-| Signal Type | What It Captures | Example |
-|---|---|---|
-| **Logs** | Discrete timestamped records of events | "2026-08-13 14:03:22 — Tool call: web_search — query: 'GDP France 2024'" |
-| **Metrics** | Numeric measurements of system state over time | P95 latency = 1.4s; error rate = 0.3%; token cost per request = 847 |
-| **Traces** | A request's complete journey through all system components | Full execution path from user query → LLM reasoning → tool call → retrieval → final response |
-
-**Agent-Specific Observability Signals**  
-Classical software observability does not capture agent-specific signals. Production AI agent observability requires additionally capturing:
-1. Content and length of every prompt sent to the language model
-2. The model's reasoning trace and tool calls
-3. Inter-agent message exchanges in multi-agent systems
-4. Token consumption per invocation
-5. Latency distribution across the full agent reasoning chain
+Know the three classical signal types (logs, metrics, traces) and what each captures. Then know what additional signals agent systems require: prompt content/length, reasoning traces and tool calls, inter-agent messages, token consumption, and retrieval relevance scores.
 
 **LangSmith vs. LangFuse**
 
-| Dimension | LangSmith | LangFuse |
-|---|---|---|
-| Ecosystem integration | Tightly integrated with LangChain; native LangGraph multi-agent trace support | Framework-agnostic |
-| Deployment model | Managed cloud service | Open-source; supports self-hosting |
-| Data sovereignty | Prompt content sent to LangChain infrastructure | Self-hosted deployment keeps prompt content on-premises |
-| Best for | LangChain/LangGraph agent stacks (Modules 2–4 frameworks) | Deployments with data sovereignty requirements |
+LangSmith integrates natively with LangChain/LangGraph (minimal config). LangFuse is open-source and self-hostable (matters for data sovereignty). Both capture full agent execution traces.
 
-**OpenTelemetry (OTel)**  
-OpenTelemetry provides the standardized instrumentation layer that enables AI agent traces to be exported to any compatible observability backend. OTel's key contribution is **vendor neutrality**: by instrumenting agent code with the OTel SDK rather than a proprietary SDK, practitioners can route trace data to LangSmith, LangFuse, Prometheus, Grafana, Datadog, or any other OTel-compatible backend without modifying application code.
+**OpenTelemetry (OTel)**
 
-**Custom Span Attributes for Agent Signals**  
-When instrumenting agent code with OTel, define custom span attributes for the four agent-specific metrics that standard spans do not capture:
-- Prompt tokens (input token count per LLM call)
-- Completion tokens (output token count per LLM call)
-- Tool name (which tool was invoked)
-- Retrieval latency (time for vector store query to return results)
+Vendor-neutral instrumentation. Instrument once, route to any backend. Understand why this matters: switching platforms later requires only a config change, not a code rewrite.
 
-**Four Primary Production Failure Conditions**  
-Alert configurations should detect these four conditions:
-1. **Latency degradation above SLO threshold** — P95 response time exceeds the target defined in the SLO
-2. **Error rate spike** — Rate of failed agent invocations exceeds the error budget
-3. **Token cost anomaly** — Token consumption per request deviates significantly from baseline (indicating prompt injection or runaway reasoning loops)
-4. **Retrieval quality degradation** — Relevance scores of retrieved context fall below threshold (indicating vector store staleness or embedding drift)
+**What to Monitor**
+
+Six signals that indicate production problems:
+1. Error rate spike
+2. Token cost anomaly (often runaway loops or unbounded context)
+3. Retrieval quality degradation
+4. Safety/guardrail violations
+5. Tool call failure rate
+6. Latency above target
+
+**The Assigned Reading** walks through setting up tracing in LangSmith. Focus on how traces appear in the dashboard and what information they expose about agent execution.
 
 ---
 
 #### Active Reading Tasks
 
-**Task A — Signal Type Classification**  
-For each of the following observability data points, classify it as a log, metric, or trace, and write one sentence explaining your classification:
-1. The sequence of tool calls made by an agent during a single user query
-2. The average number of tokens consumed per request over the past 24 hours
-3. A record that the agent invoked `calculate_compound_interest` at 14:03:22 with argument `{"principal": 10000, "rate": 0.05, "years": 10}`
-4. The end-to-end latency for a multi-agent pipeline across 1,000 requests, binned by percentile
+**Task A:** Classify each of the following as a log, metric, or trace: (1) the sequence of tool calls during one user query, (2) average tokens per request over 24 hours, (3) a timestamped record that the agent called `web_search` with a specific query.
 
-**Task B — LangSmith vs. LangFuse Selection**  
-A healthcare organization is deploying a LangGraph-based clinical decision support agent. EU AI Act classifies this system as High Risk, and the organization's data governance policy prohibits sending patient-related prompt content to third-party cloud services. Which observability platform is appropriate, and why? Cite both the ecosystem integration and data sovereignty dimensions from the comparison table.
-
-**Task C — Alert Configuration Design**  
-Design an alert configuration for a production customer support agent. For each of the four primary failure conditions, specify: (a) the metric being monitored, (b) the threshold that triggers the alert, and (c) the operational response the on-call engineer should take.
+**Task B:** Your agent's token consumption spikes 5x with no code changes. Which monitoring signal is this, and what two causes does the chapter suggest?
 
 ---
 
-#### Key Terms
+## Chapter 4 Reading Guide
+### Security Risks for LLM Applications
 
-| Term | Definition |
-|---|---|
-| Observability | The property of a system that makes its internal states inferable from its external outputs |
-| Log | Discrete timestamped record of a system event |
-| Metric | Numeric measurement of system state collected over time |
-| Trace | Record of a request's complete journey through all system components |
-| LangSmith | LangChain-integrated LLM observability platform with native LangGraph multi-agent trace support |
-| LangFuse | Framework-agnostic, open-source, self-hostable LLM observability platform |
-| OpenTelemetry (OTel) | Vendor-neutral standardized instrumentation framework enabling trace export to any compatible backend |
-| Custom span attribute | User-defined field attached to an OTel span to capture agent-specific signals (e.g., prompt tokens, tool name) |
-| Token cost anomaly | Production failure condition: token consumption per request deviating significantly from baseline |
-| Retrieval quality degradation | Production failure condition: retrieved context relevance scores falling below threshold |
+**Assigned Video:** [OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed](https://www.youtube.com/watch?v=gUNXZMcd2jU) (IBM Technologies)
+**Estimated time:** 30 minutes (chapter) + 20 minutes (video)
 
 ---
 
-*Before proceeding to the Chapter 4 Quiz, verify you can name the three classical signal types, five agent-specific signals, four failure conditions, and explain the OTel vendor neutrality argument without consulting the guide.*
+#### What to Focus On
 
----
----
+**OWASP Top 10 for LLM Applications (2026)**
 
-## Chapter 5.2 Reading Guide  
-### Responsible AI — Regulatory Compliance and Governance Architecture
+These are the ten most critical risks for any LLM-powered system. For each, know the risk name, what it means in plain terms, and one example of how it applies to an agent:
 
-**Assigned:** Reading 3 (EU AI Act, Articles 5–7 and Annex III); Reading 7 (Mitchell et al., 2019, full paper); Video 2 (AI Governance and the EU AI Act)  
-**Estimated time:** 60 minutes reading + 15 minutes video
+Key entries to internalize:
+- **LLM01 Prompt Injection:** Input alters the model's behavior in unintended ways
+- **LLM02 Sensitive Information Disclosure:** System exposes data through unauthorized channels
+- **LLM03 Excessive Agency:** Agent has too much functionality, too many permissions, or too much autonomy
+- **LLM09 Vector and Embedding Weaknesses:** Attackers manipulate what the model sees via retrieval, not via instructions
 
----
+**OWASP Top 10 for Agentic Applications (2026)**
 
-#### Learning Objectives
+These extend the LLM Top 10 to autonomous agents. The Agentic list focuses on how autonomy, delegation, and multi-step execution amplify risks:
 
-By the end of this chapter you should be able to:
+Key entries to internalize:
+- **ASI01 Agent Goal Hijack:** Attacker redirects what the agent is trying to do
+- **ASI06 Memory & Context Poisoning:** False data planted in memory corrupts future reasoning
+- **ASI07 Insecure Inter-Agent Communication:** Messages between agents lack authentication
+- **ASI08 Cascading Failures:** One fault propagates across a multi-agent system
 
-1. Name and characterize all four EU AI Act risk tiers and their associated compliance obligations.
-2. Apply the four-question classification process to assign an AI agent system to the correct risk tier.
-3. Name and describe the four functions of the NIST AI RMF and their relationship to one another.
-4. Define model cards and system cards, and specify what documentation each requires.
-5. Explain what data provenance records document and when they are legally required.
-
----
-
-#### Core Concepts
-
-**The EU AI Act (2024) — Four-Tier Risk Classification**
-
-| Risk Tier | Scope | Compliance Obligations |
-|---|---|---|
-| **Unacceptable Risk** | AI systems posing fundamental rights threats: social scoring, real-time biometric surveillance in public spaces (narrow exceptions apply), systems exploiting psychological vulnerabilities | **Prohibited** — these systems cannot be deployed |
-| **High Risk** | AI systems in consequential domains: employment, education, credit, law enforcement, migration, critical infrastructure | Mandatory conformity assessment, technical documentation, human oversight mechanisms, registration in public EU database |
-| **Limited Risk** | AI systems with transparency obligations: chatbots, deepfake generation | Chatbots must disclose AI identity; deepfake content must be labeled as AI-generated |
-| **Minimal Risk** | All other AI applications | No specific compliance obligations |
-
-**The Four-Question Classification Process**  
-EU AI Act tier classification is determined by deployment context, not technical architecture. A chatbot built on the same LLM may be Minimal Risk (customer service for a retail app) or High Risk (employment screening). Apply these four questions:
-1. What decisions or recommendations does the agent produce?
-2. Do those decisions affect individuals in protected domains (employment, credit, education, law enforcement, health)?
-3. What is the degree of human oversight over the agent's outputs before they affect individuals?
-4. What is the potential harm magnitude if the agent produces a materially wrong output?
-
-**Most Common Misclassification Error**  
-Credit assessment, employment screening, and healthcare diagnostic agents are frequently misclassified as Limited Risk. Articles 6–7 and Annex III explicitly designate these as High Risk. The Annex III use case list is the primary classification reference.
-
-**The NIST AI Risk Management Framework (NIST AI RMF 1.0, 2023)**  
-The NIST AI RMF organizes AI risk management into four interdependent functions that operate as a continuous cycle:
-
-| Function | Purpose | Operational Question |
-|---|---|---|
-| **GOVERN** | Establish organizational policies, roles, and accountability structures | Who is responsible for AI risk decisions, and what principles guide them? |
-| **MAP** | Identify intended uses, deployment context, affected populations, and context-specific risks | What is this system doing, to whom, and in what environment? |
-| **MEASURE** | Develop metrics, testing protocols, and evaluation methodologies to produce risk evidence | What is the actual risk profile of this deployed system, based on measurement? |
-| **MANAGE** | Implement risk treatments (mitigations, transfer, acceptance) and review their effectiveness | How are identified risks being addressed, and is the treatment working? |
-
-The four functions are interdependent: GOVERN sets the principles under which MAP, MEASURE, and MANAGE operate; MEASURE produces the evidence that MANAGE acts on; MANAGE's effectiveness feeds back into MAP's risk catalog.
-
-**Governance Documentation Artifacts**
-
-| Artifact | Defined By | Documents |
-|---|---|---|
-| **Model card** | Mitchell et al. (2019) | Intended uses, limitations, evaluation results, demographic performance disparities, explicitly out-of-scope uses |
-| **System card** | Extension of model card concept | Full deployment context, human oversight mechanism, incident response procedure, data provenance chain |
-| **Data provenance records** | EU AI Act requirement for High Risk | Origin, transformation history, and quality assessment of every data source influencing agent behavior |
-
-**Model Cards (Mitchell et al., 2019)**  
-Model cards answer the questions responsible deployment requires: What task was this model trained on? What populations are underrepresented in the training data? What demographic groups show performance disparities? What uses are explicitly out of scope? The model card framework directly informs the governance section of the Comprehensive AI Agent System Proposal (LO 5.9).
+**The Assigned Video** covers the LLM Top 10 from a 2025 perspective. The ordering differs slightly from 2026 but the threats are the same.
 
 ---
 
 #### Active Reading Tasks
 
-**Task A — Classification Practice**  
-Classify each of the following AI agent applications into the correct EU AI Act risk tier and justify your classification by citing the relevant tier criterion:
-1. An agent that screens job applications and ranks candidates for hiring managers
-2. An agent that recommends products to e-commerce customers based on browsing history
-3. An agent that generates realistic video of public figures speaking words they never said
-4. An agent that automates loan approval decisions for a consumer bank
+**Task A:** Pick an agent system you built or proposed in this course. Identify the three LLM Top 10 risks most relevant to it and explain why in one sentence each.
 
-**Task B — NIST RMF Risk Register Entry**  
-For the loan approval agent from Task A, write one NIST AI RMF risk register entry. Your entry must specify: the NIST function (GOVERN / MAP / MEASURE / MANAGE) the risk belongs to, a description of the risk, likelihood (1–5), impact severity (1–5), applicable EU AI Act tier, and one technical or governance mitigation.
-
-**Task C — Model Card Skeleton**  
-For the agent system you built in Module 4, draft a skeleton model card using Mitchell et al.'s framework. Your skeleton must include entries (even if brief) for: intended uses, out-of-scope uses, evaluation results (cite at least one metric from your Module 4 work), known limitations, and demographic performance considerations.
+**Task B:** For each of the following scenarios, identify which Agentic Top 10 entry applies: (1) An attacker poisons a shared memory store so a downstream agent makes biased decisions. (2) Agent A sends a forged message to Agent B, and Agent B acts on it without verifying the source. (3) A malicious MCP server is loaded at runtime.
 
 ---
 
-#### Key Terms
+## Chapter 5 Reading Guide
+### Responsible AI — Governance, Compliance, and Accountability
 
-| Term | Definition |
+**Assigned Video:** [AI Governance and the EU AI Act: What Developers Need to Know](https://www.youtube.com/watch?v=GELAXU9XReI) (~15 minutes)
+**Estimated time:** 25 minutes (chapter) + 15 minutes (video)
+
+---
+
+#### What to Focus On
+
+**NIST AI Risk Management Framework**
+
+NIST (the U.S. National Institute of Standards and Technology) provides guidance for managing AI risks. Know the four functions and what each does:
+
+| Function | Purpose |
 |---|---|
-| EU AI Act (2024) | EU regulation establishing binding obligations for AI systems based on a four-tier risk classification |
-| Unacceptable Risk | EU AI Act tier: prohibited AI practices posing fundamental rights threats |
-| High Risk | EU AI Act tier: consequential domain AI systems subject to mandatory conformity assessment, documentation, and oversight |
-| Limited Risk | EU AI Act tier: AI systems with transparency obligations (chatbot disclosure, deepfake labeling) |
-| Minimal Risk | EU AI Act tier: AI applications with no specific compliance obligations |
-| NIST AI RMF | NIST AI Risk Management Framework (2023): four-function (GOVERN, MAP, MEASURE, MANAGE) continuous risk management cycle |
-| Model card | Documentation artifact (Mitchell et al., 2019) communicating a model's intended uses, limitations, evaluation results, and ethical considerations |
-| System card | Extended documentation artifact covering deployment context, oversight mechanisms, incident response, and data provenance |
-| Data provenance | Records documenting the origin, transformation history, and quality assessment of data sources influencing agent behavior |
-| Conformity assessment | EU AI Act mandatory evaluation process for High Risk systems before deployment |
+| **Govern** | Establish policies, roles, and accountability |
+| **Map** | Identify uses, affected populations, and risks |
+| **Measure** | Develop metrics and testing to produce evidence about the risk profile |
+| **Manage** | Implement mitigations and review effectiveness |
+
+The chapter illustrates all four using a claims-processing agent example. Understand how one agent scenario threads through all four functions.
+
+**EU AI Act: Four-Tier Classification**
+
+Know the four tiers (Unacceptable, High Risk, Limited Risk, Minimal Risk), what compliance obligations each carries, and one agent example per tier. Key points:
+- Classification depends on deployment context, not architecture
+- The same agent could be minimal or high risk depending on what decisions it informs
+- Non-compliance with high-risk obligations carries fines up to 3% of global annual revenue
+- Other jurisdictions are drafting similar frameworks, so this matters globally
+
+**Classifying Your Agent**
+
+The chapter gives four questions to determine classification. The most common mistake is placing credit, employment, or education agents in Limited Risk because a human reviews the output. Human review does not change the tier.
+
+**Human-in-the-Loop (HITL)**
+
+Both the EU AI Act and NIST RMF require defining where human authority is needed. For the chapter, focus on the three design questions: which actions need a gate, what does the reviewer need to see, and what happens on rejection.
+
+**Governance Artifacts**
+
+Four documentation types: model cards, system cards, risk registers, and incident response plans. Know what each documents and why they exist (demonstrating accountability).
+
+**The Assigned Video** covers the EU AI Act's four tiers and practical compliance obligations for developers.
 
 ---
 
-*Before proceeding to the Chapter 5 Quiz, verify you can reproduce the four-row EU AI Act tier table, name the four NIST RMF functions with their operational questions, and distinguish model cards from system cards without consulting the guide.*
+#### Active Reading Tasks
+
+**Task A:** Apply the four-question classification process to an agent you built or proposed in this course. Which tier does it fall in? Justify in 2-3 sentences.
+
+**Task B:** For the same agent, write one sentence for each NIST RMF function describing what it would look like in practice (using the claims-agent example in the chapter as a model).
+
+---
+---
+
+# Module 5 — Chapter Quizzes
+
+**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option.
 
 ---
 
-# Module 5 — Chapter Quizzes (Self-Evaluating)  
-## Production Deployment, Evaluation, and Responsible AI Governance
-
-**Instructions:** Select the single best answer for each question. After selecting, reveal the feedback for your chosen option. All questions are based exclusively on the Module 5 Reading Guides.
-
----
-
-## Chapter 1 Quiz  
-### From Hidden Debt to Production Readiness — The Sculley Framework
+## Chapter 1 Quiz
+### From Prototype to Production
 
 ---
 
 **Question 1.1**
 
-A team deploys a multi-agent pipeline in which Agent A's output serves as the primary input for Agent B. The team updates Agent A's system prompt to produce more concise outputs. Within hours, Agent B begins failing on downstream tasks because it was built to parse a specific verbose output format from Agent A. According to Sculley et al. (2015), which category of hidden technical debt does this failure exemplify?
+A team deploys a multi-agent pipeline. They update Agent A's system prompt to produce more concise outputs. Within hours, Agent B begins failing because it was parsing Agent A's verbose output format. Which Sculley debt category does this exemplify?
 
-**A.** Configuration debt, because the system prompt is a configuration parameter that was changed without documentation.
+**A.** Configuration debt
 
-**B.** Unstable data dependencies, because Agent B depends on Agent A's output as an upstream data source that changed unexpectedly.
+**B.** Unstable data dependencies
 
-**C.** Entanglement, because changing one component of the ML system unexpectedly altered behavior across the system.
+**C.** Entanglement
 
-**D.** Undeclared consumers, because Agent B's dependency on Agent A's output format was not tracked in the system's dependency registry.
+**D.** Undeclared consumers
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Plausible but incorrect. Configuration debt refers to undocumented proliferation of configuration parameters that makes systems brittle and unreproducible. The system prompt is indeed a configuration parameter, but the debt manifested here is specifically the cross-component behavioral coupling — the fact that a change in one component produced unexpected failures in another. Configuration debt describes the *management* problem; entanglement describes the *coupling* problem that caused the failure.
+**A** ❌ Configuration debt is about scattered, undocumented parameters. The problem here is cross-component coupling, not parameter management.
 
-**B** ❌ — Partially plausible but incorrect. Unstable data dependencies describes upstream *data pipeline* changes (e.g., a change in the vector store's indexed documents) that silently corrupt model behavior. Agent A's output is better characterized as the agent's *output format*, not an upstream data dependency in the pipeline sense. The key characteristic of this failure is cross-component behavioral coupling triggered by a change to one component.
+**B** ❌ Unstable data dependencies refers to upstream *data pipeline* changes (like vector store re-indexing), not output format coupling between agents.
 
-**C** ✅ — Correct. Entanglement is the Sculley debt category describing systems in which changing any one component unexpectedly alters behavior across the system. The reading guide's agent manifestation of entanglement is precisely this scenario: a prompt change to one agent in a multi-agent pipeline alters the output format that downstream agents depend on, causing cascading failures. The change was made in one component (Agent A's prompt); the failure appeared in a different component (Agent B's task performance).
+**C** ✅ Entanglement: changing one component unexpectedly alters behavior elsewhere. A prompt change in Agent A caused a failure in Agent B because of implicit coupling.
 
-**D** ❌ — Plausible but incorrect. Undeclared consumers describes a situation in which downstream systems depend on model outputs *without being tracked*, making safe updates impossible. In this scenario, Agent B is a known part of the same pipeline — its dependency is not undeclared in the organizational sense. If Agent B's dependency on Agent A's output format were explicitly documented and versioned, the team would have caught this before deployment. The debt here is the coupling itself, not the lack of a dependency registry entry.
+**D** ❌ Undeclared consumers applies when the dependency is unknown. Here Agent B is a known part of the same pipeline; the problem is coupling, not lack of tracking.
 
 ---
 
 **Question 1.2**
 
-A production RAG-based research agent begins returning less relevant responses over three weeks without any code changes. Investigation reveals that the underlying vector store was updated with new documents by a different team, but the embedding model and retrieval configuration were not revalidated against the updated index. Which Sculley debt category best describes this failure?
+A production RAG agent begins returning less relevant responses over three weeks. No code was changed. Investigation reveals the vector store was re-indexed by a different team with different chunking parameters. Which Sculley debt category applies?
 
-**A.** Feedback loops, because the agent's prior outputs influenced the content of the vector store that was later updated.
+**A.** Feedback loops
 
-**B.** Unstable data dependencies, because an upstream data change silently corrupted the agent's retrieval behavior.
+**B.** Unstable data dependencies
 
-**C.** Configuration debt, because the retrieval configuration parameters were not updated when the vector store changed.
+**C.** Configuration debt
 
-**D.** Entanglement, because changing the vector store unexpectedly altered the agent's downstream response quality.
+**D.** Entanglement
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. Feedback loops describes a specific debt pattern: a deployed model's outputs influence its future *training inputs*, creating drift over time. In this scenario, there is no evidence that the agent's outputs were fed back into training data or used to update the vector store. The vector store was updated independently by another team. Feedback loop debt requires a causal connection from model outputs to future model inputs.
+**A** ❌ Feedback loops require the agent's own outputs to influence its future inputs. Here an external team changed the data independently.
 
-**B** ✅ — Correct. Unstable data dependencies is the Sculley category specifically describing situations in which upstream data changes silently corrupt model behavior. The reading guide's agent manifestation is exactly this case: "a RAG pipeline's retrieved context degrades silently because the underlying vector store was updated without revalidation." The critical features are (a) an upstream data change, (b) no corresponding validation, and (c) silent degradation — the agent continued to appear functional while quietly producing lower-quality outputs.
+**B** ✅ Unstable data dependencies: an upstream data change silently corrupted agent behavior. No code changed, but the data the agent depends on did.
 
-**C** ❌ — Partially relevant but incorrect as the primary category. Configuration debt refers to undocumented proliferation of configuration parameters. While the retrieval configuration arguably should have been updated, the root cause of the failure is the dependency of the agent's behavior on an upstream data source that changed without triggering revalidation — a data dependency failure, not primarily a configuration management failure.
+**C** ❌ Configuration debt is about scattered parameters, not about external data changes degrading behavior.
 
-**D** ❌ — Incorrect. Entanglement describes cross-component behavioral coupling caused by changing a *system component* (like a prompt or model parameter). Updating the vector store is an upstream data operation, not a system component change. The distinction matters: entanglement is about cascading effects of *system design* changes; unstable data dependencies is about brittleness to *data pipeline* changes.
+**D** ❌ Entanglement describes cross-component coupling from system changes. This is a data pipeline change, not a system component change.
 
 ---
 
 **Question 1.3**
 
-A Site Reliability Engineering team is establishing operational targets for a deployed customer support agent. They define: "P95 response latency must remain below 2.5 seconds, measured over a rolling 24-hour window." They also specify that if the agent's task failure rate exceeds 1.5% over any 7-day period, no new version deployments may proceed until reliability recovers. Which SRE concepts do these two specifications represent, respectively?
+A team's agent system has model parameters in one file, temperature settings in another, tool configs in a third, and prompts in a fourth, with no versioning or change log. Which Sculley debt category does this represent?
 
-**A.** Error budget; service level objective
+**A.** Entanglement
 
-**B.** Service level objective; error budget
+**B.** Undeclared consumers
 
-**C.** Toil reduction; service level objective
+**C.** Configuration debt
 
-**D.** Service level objective; toil reduction
+**D.** Unstable data dependencies
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Reversed. The first specification — "P95 response latency must remain below 2.5 seconds" — is a numeric operational target, which is the definition of a Service Level Objective (SLO). The second specification — "if failure rate exceeds 1.5% over 7 days, deployment is frozen" — is the allowable failure rate that triggers a deployment freeze, which is the definition of an error budget. The order in option A transposes the two.
+**A** ❌ Entanglement is about behavioral coupling between components, not about how parameters are organized and tracked.
 
-**B** ✅ — Correct. A Service Level Objective (SLO) is an explicit numeric target for operational performance — the reading guide defines it as a target for "agent response time and accuracy." The first specification ("P95 latency < 2.5s over 24 hours") is precisely this: a numeric performance target with a measurement window. An error budget defines the allowable rate of agent failures within a given time window; when exhausted, the reading guide states that "deployment of new changes is frozen until reliability recovers." The second specification maps directly to this definition.
+**B** ❌ Undeclared consumers is about untracked downstream dependencies on output format, not internal parameter management.
 
-**C** ❌ — Incorrect. Toil reduction is the SRE practice of automating routine operational tasks to free engineering time. Neither specification describes automation of a manual operational task. The first is a performance target (SLO); the second is a failure-rate threshold that governs deployment decisions (error budget).
+**C** ✅ Configuration debt: undocumented proliferation of parameters across files with no versioning makes the system brittle and unreproducible.
 
-**D** ❌ — Incorrect. The first specification is correctly identified as an SLO. However, the second — a failure rate threshold that freezes deployments — is an error budget, not toil reduction. Toil reduction concerns automation of operational work, not deployment governance based on reliability thresholds.
+**D** ❌ Unstable data dependencies refers to upstream data pipeline changes, not internal configuration sprawl.
 
 ---
 
 **Question 1.4**
 
-According to the Module 5 Chapter 1 reading guide, when must production readiness be addressed in the AI agent development lifecycle?
+Which production stack layer is responsible for ensuring an agent runs identically across development, staging, and production environments?
 
-**A.** During the deployment phase, immediately before the system goes live, so that infrastructure decisions can be made with full knowledge of the agent's final behavior.
+**A.** Orchestration (Kubernetes)
 
-**B.** During the testing phase, after the agent's core functionality has been validated in a development environment.
+**B.** Containerization (Docker)
 
-**C.** From the first architectural decision, because production readiness is a design constraint, not a deployment concern.
+**C.** API Gateway
 
-**D.** After initial deployment, once real traffic reveals the operational characteristics of the system.
+**D.** Autoscaling
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. This is precisely the approach the Sculley framework argues against. Treating production readiness as a deployment-phase activity means that hidden technical debt accumulates during development and is paid off in "the most expensive environment possible" — production. The reading guide explicitly states that the practical implication of the Sculley framework is that production readiness must be addressed earlier than the deployment phase.
+**A** ❌ Orchestration manages scaling, restarts, and health of running containers. It does not ensure environmental consistency.
 
-**B** ❌ — Incorrect. Addressing production readiness during the testing phase is better than addressing it at deployment, but still misses the module's organizing principle. The reading guide states that students who understand the Sculley framework before beginning infrastructure lab work "will design observability into their infrastructure rather than retrofitting it after deployment." Retrofitting during testing is still retrofitting — the design constraint was not incorporated from the start.
+**B** ✅ Containerization packages the agent and its dependencies into a portable image that runs identically everywhere, ensuring consistent behavior across environments.
 
-**C** ✅ — Correct. The reading guide states this explicitly: "Production readiness is not a deployment concern. It is a design constraint that must be addressed from the first architectural decision." This is the organizing principle of Module 5 and the key practical implication of the Sculley et al. (2015) framework. Students who apply this principle will instrument observability, version configurations, and map data dependencies before writing agent logic — not after.
+**C** ❌ The API gateway handles auth, rate limiting, and routing. It sits in front of the service, not inside it.
 
-**D** ❌ — Incorrect. Waiting for production traffic to reveal operational characteristics is the most expensive possible approach to technical debt — it is the failure mode the Sculley framework is explicitly designed to prevent. The reading guide's debt categories (entanglement, unstable data dependencies, feedback loops, configuration debt, undeclared consumers) all describe forms of debt that are invisible in development but "catastrophically expensive to address after production deployment."
+**D** ❌ Autoscaling adjusts the number of running instances based on demand. It does not address environmental consistency.
 
 ---
 
 **Question 1.5**
 
-A development team's AI agent system has model selection parameters defined in one file, temperature settings in another, tool configurations in a third, and system prompts spread across a fourth file with no shared versioning system, no documentation of which parameter values correspond to which agent version, and no change log. According to Sculley et al. (2015), this is a direct example of which debt category?
+A production agent experiences a traffic spike to 10x baseline. Which infrastructure layer dynamically adjusts the number of running instances to absorb this?
 
-**A.** Entanglement, because the parameters across multiple files are likely coupled and a change to one may affect others.
+**A.** Containerization (Docker)
 
-**B.** Undeclared consumers, because other teams may be depending on specific parameter values without the owning team's knowledge.
+**B.** API Gateway
 
-**C.** Configuration debt, because undocumented proliferation of configuration parameters across multiple files makes the system brittle and unreproducible.
+**C.** Secrets Management
 
-**D.** Unstable data dependencies, because the scattered configuration files represent an unstable internal data structure that the agent depends on.
+**D.** Autoscaling (with orchestration)
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Plausible but incorrect. Entanglement describes behavioral coupling between system components — the concern that changing one component produces unexpected failures in another. While scattered configuration files may increase the risk of entanglement, the scenario described specifically concerns the documentation and versioning failure, not an observed cross-component behavioral effect. The primary debt being incurred is the management failure, not the coupling.
+**A** ❌ Docker packages the application into an image. It does not spawn additional instances in response to demand.
 
-**B** ❌ — Plausible but incorrect. Undeclared consumers describes downstream systems that depend on model outputs without being tracked. The scenario describes a configuration management problem within the owning team — the parameters are scattered and undocumented for the team itself. There is no indication of external teams depending on specific parameter values without the owning team's knowledge.
+**B** ❌ The API gateway routes traffic and enforces rate limits. It does not create new instances.
 
-**C** ✅ — Correct. The reading guide defines configuration debt as "undocumented proliferation of configuration parameters that makes systems brittle and unreproducible." The agent manifestation in the reading guide is precisely this scenario: "agent prompts, model selection parameters, temperature settings, and tool configurations scattered across multiple files with no versioning discipline." The scenario maps directly to the definition: multiple configuration locations, no documentation, no change log, no versioning — the system cannot be reliably reproduced or safely updated.
+**C** ❌ Secrets management stores credentials securely. It has no role in scaling.
 
-**D** ❌ — Incorrect. Unstable data dependencies refers to upstream *data pipeline* dependencies (e.g., a RAG vector store or a training data source) that change silently and corrupt model behavior. Configuration files are not an upstream data dependency in the Sculley sense — they are internal system parameters. Misapplying the unstable data dependencies category to configuration management conflates data infrastructure with system configuration.
+**D** ✅ Autoscaling dynamically adjusts the number of running instances based on demand, reducing cost during low traffic and maintaining capacity during peaks.
 
 ---
 
-## Chapter 2 Quiz  
-### Production Infrastructure Architecture — The Technical Substrate
+## Chapter 2 Quiz
+### Evaluating AI Agents
 
 ---
 
 **Question 2.1**
 
-A team is preparing to release an updated version of a production contract analysis agent. The new version uses a revised prompt that changes how extracted clauses are formatted in the output. They want to validate that the new format does not break downstream parsing logic for real users before exposing all users to the change. According to the Chapter 2 reading guide, which deployment pattern is most appropriate?
+A team reports: "Our agent achieves 94% accuracy on the held-out test set." A colleague argues this is insufficient for production approval. What is the strongest argument supporting the colleague?
 
-**A.** Rolling deployment, because it updates instances batch by batch, keeping the system online while the new version is validated.
+**A.** 94% is below the 99% threshold required for production deployment.
 
-**B.** Blue-green deployment, because it enables instantaneous traffic switchover and the fastest rollback if the new format causes failures.
+**B.** A single accuracy metric ignores critical dimensions like resource efficiency, robustness, safety, and fairness.
 
-**C.** Canary deployment, because it routes a small fraction of traffic to the new version, enabling behavioral validation on live traffic before full rollout.
+**C.** The colleague is wrong; accuracy on a held-out test set is the standard for deployment approval.
 
-**D.** Horizontal Pod Autoscaling, because it can dynamically adjust the number of running instances based on the error rate detected from the new version.
+**D.** The team should additionally measure calibration, which is the most important metric after accuracy.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Partially valid but not optimal. Rolling deployment updates instances batch by batch, allowing validation as the rollout progresses. However, the reading guide identifies canary deployment — not rolling — as best suited to AI agent workloads with "stochastic output profiles," because canary allows deliberate control over what fraction of traffic sees the new version. Rolling deployment exposes increasing fractions of users as the rollout proceeds without an explicit controlled fraction.
+**A** ❌ There is no universal 99% threshold. The issue is not whether 94% is high enough, but that accuracy alone leaves other dimensions unmeasured.
 
-**B** ❌ — Incorrect. Blue-green deployment is designed for fast rollback — traffic switches instantaneously from old (blue) to new (green). It does not enable incremental behavioral validation: the switch is complete and immediate. If the new format causes failures, the rollback is fast, but *all* users experienced the new version before rollback was triggered. For validating behavioral changes before broad exposure, this is not the preferred pattern.
+**B** ✅ No single metric is sufficient. Models ranking highly on accuracy often rank poorly on robustness or efficiency. Multi-dimensional evaluation is required.
 
-**C** ✅ — Correct. The reading guide describes canary deployment as "routing a small traffic fraction to a new version; fraction increases as confidence grows" and explicitly identifies it as best suited to AI agent workloads with stochastic outputs because "it allows behavioral validation on live traffic before full rollout." The scenario — validating a format change on real traffic before exposing all users — maps directly to the canary use case.
+**C** ❌ The chapter directly argues against this. Accuracy alone systematically ignores dimensions critical for production.
 
-**D** ❌ — Incorrect. Horizontal Pod Autoscaling (HPA) is a scaling mechanism, not a deployment pattern. HPA adjusts the number of running instances based on demand metrics (CPU, memory, request queue depth). It does not route traffic fractions between versions or enable behavioral validation of a new release. Conflating a scaling mechanism with a deployment pattern reflects a misunderstanding of the two distinct infrastructure concerns.
+**D** ❌ The chapter does not rank metrics by importance. The argument is that all dimensions matter jointly, not that any one is "most important after accuracy."
 
 ---
 
 **Question 2.2**
 
-A practitioner argues that API gateway authentication and rate limiting logic should be built directly into each agent service's application code, because that gives each service full control over its own access policies. According to the Chapter 2 reading guide, what is the fundamental problem with this design approach?
+A team wants to evaluate whether their agent's reasoning traces are logically coherent. There is no reference dataset of "correct" reasoning to compare against. Which approach does the chapter recommend?
 
-**A.** Agent application code cannot implement authentication as securely as a dedicated gateway, because agent LLMs may hallucinate authentication decisions.
+**A.** BLEU or ROUGE scores adapted to reasoning traces
 
-**B.** Building these functions into the application code violates the containerization principle, because Docker containers should not contain logic that manages external traffic.
+**B.** LLM-as-judge methodology with explicit criteria and human-label validation
 
-**C.** The API gateway layer is specifically designed to provide traffic management functions that the agent application itself should not implement, including authentication, rate limiting, routing, and SSL termination.
+**C.** CI/CD regression testing against a frozen baseline
 
-**D.** This approach prevents Kubernetes HPA from scaling the agent correctly, because HPA relies on API gateway metrics to determine when to add pod instances.
+**D.** HELM benchmark evaluation
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The concern about LLM hallucination in authentication decisions is not the argument the reading guide makes. The reading guide's reasoning for the gateway pattern is architectural — about where in the system authentication should be implemented — not about LLM-specific failure modes. This option conflates the authentication design question with a different concern about LLM reliability.
+**A** ❌ Reference-based metrics require a single correct answer to compare against. Reasoning coherence has no such reference.
 
-**B** ❌ — Incorrect. Containerization (Docker) is about packaging and portability, not about which logic should or should not reside in a container. Application code that implements authentication *can* be containerized. The reading guide does not argue that containerization principles prohibit traffic management logic in application code; it argues that the API gateway layer is the correct *architectural location* for that logic, for reasons of separation of concerns and operational manageability.
+**B** ✅ LLM-as-judge uses a capable model to evaluate outputs against explicit criteria when no reference answer exists. Consistency is validated by comparing to human-labeled samples.
 
-**C** ✅ — Correct. The reading guide states explicitly that the API gateway "provides traffic management capabilities that the agent application itself should not implement." The listed functions — "authentication and authorization enforcement, rate limiting, request routing to the appropriate agent service version, SSL termination, and observability integration" — are the gateway's responsibility by architectural design. Building these into each agent service creates duplicated, inconsistent logic that cannot be updated or audited centrally.
+**C** ❌ Regression testing detects changes between versions but cannot assess absolute quality. If the baseline is already incoherent, regressions won't help.
 
-**D** ❌ — Partially true as a side effect but not the primary argument. The reading guide does note that "the autoscaling layer combines Kubernetes HPA with the API gateway's traffic metrics." If gateway metrics are not emitted, HPA cannot use them. However, this is a downstream consequence of the wrong design, not the fundamental architectural argument against implementing gateway functions in application code. The reading guide's primary argument is about separation of responsibilities, not HPA metric availability.
+**D** ❌ HELM evaluates language models on accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency. Reasoning trace quality is an agent-specific dimension beyond HELM's scope.
 
 ---
 
 **Question 2.3**
 
-A data science team is deploying a new agent service on Kubernetes. During a load test, traffic spikes to 10× the baseline request rate. The Kubernetes deployment is configured with Horizontal Pod Autoscaling targeting 70% CPU utilization. According to the Chapter 2 reading guide, what behavior should the team expect from the infrastructure under this load?
+According to the chapter, what happens when a new agent version fails the CI/CD evaluation gate?
 
-**A.** The API gateway will automatically spawn additional pod instances to handle the increased traffic, distributing load across new replicas.
+**A.** The deployment is flagged for manual review by the engineering team.
 
-**B.** Kubernetes HPA will dynamically increase the number of running agent instances based on CPU utilization, scaling out to handle the traffic spike.
+**B.** The deployment is automatically blocked.
 
-**C.** Docker will create additional container images on demand to match the traffic volume, leveraging its portability property to spawn containers across available hosts.
+**C.** The new version is routed to a canary environment for further testing.
 
-**D.** The blue-green deployment pattern will activate, routing overflow traffic to the standby (green) environment to handle the spike.
+**D.** The evaluation runs again quarterly with the full suite.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The API gateway does not spawn pod instances — it routes traffic between existing service instances and enforces traffic management policies. Pod instantiation is the responsibility of the orchestration layer (Kubernetes), not the API gateway. The reading guide assigns these functions to distinct layers for a reason: conflating them reflects a misunderstanding of the four-layer architecture.
+**A** ❌ The chapter specifies automatic blocking, not manual review. The gate is automated.
 
-**B** ✅ — Correct. The reading guide describes Kubernetes HPA as dynamically adjusting "the number of running agent instances based on CPU, memory, or custom metrics such as request queue depth." When CPU utilization exceeds the configured target (70%), HPA will scale out — adding new pod instances to distribute the load — until utilization returns to target or the maximum replica count is reached. This is the autoscaling layer's core function.
+**B** ✅ Deployments that fail evaluation gates are automatically blocked. Every prompt change, tool update, or model swap triggers the suite, and failures prevent release.
 
-**C** ❌ — Incorrect. Docker's role is in the containerization layer: packaging the application and its dependencies into a portable, reproducible image. Docker does not spawn additional containers on demand in response to traffic — that is Kubernetes HPA's function. Docker's portability property enables the image to run across environments, but it is Kubernetes that manages the number of running instances.
+**C** ❌ The chapter does not describe routing failed deployments to canary. The response to failure is blocking, not additional testing in a different environment.
 
-**D** ❌ — Incorrect. Blue-green deployment is a *release* pattern, not a load-handling pattern. It maintains two environments for the purpose of instantaneous version switchover and rollback. It is not activated by traffic spikes; it is activated by deployment events. Using blue-green terminology to describe autoscaling behavior reflects a fundamental confusion between deployment patterns and scaling mechanisms.
+**D** ❌ Evaluation runs on every commit, not quarterly. Prompt changes are code changes and trigger the suite each time.
 
 ---
 
 **Question 2.4**
 
-According to the Chapter 2 reading guide, which of the following correctly describes all three of Docker's key contributions to production readiness?
+Which evaluation dimension would catch the following problem: "The agent approves loan applications at significantly different rates depending on the applicant's zip code"?
 
-**A.** Horizontal scaling, fault tolerance, and vendor portability
+**A.** Task accuracy
 
-**B.** Reproducibility, isolation, and portability
+**B.** Robustness
 
-**C.** Authentication enforcement, SSL termination, and observability integration
+**C.** Fairness & bias
 
-**D.** Rolling updates, automatic pod restart, and resource-based autoscaling
+**D.** Safety & alignment
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. Horizontal scaling and fault tolerance are properties provided by the *orchestration layer* (Kubernetes HPA and automatic pod restart), not by Docker. Vendor portability is close to Docker's portability property but conflates it with cloud-vendor neutrality, which is a broader infrastructure concern. None of these three correctly map to Docker's defined contributions in the reading guide.
+**A** ❌ Task accuracy measures whether outputs are correct overall. Systematic differences across groups is a fairness issue, not an accuracy issue.
 
-**B** ✅ — Correct. The reading guide identifies exactly three Docker contributions to production readiness: (1) **Reproducibility** — eliminating "works on my machine" failures by ensuring the container image runs identically in any environment; (2) **Isolation** — preventing dependency conflicts between services running on the same host; (3) **Portability** — enabling deployment across cloud providers without modifying application code. These three are Docker's defined contributions in the Chapter 2 reading guide's reference table.
+**B** ❌ Robustness measures performance under unexpected or adversarial inputs. Zip-code-based disparities reflect bias, not input perturbation sensitivity.
 
-**C** ❌ — Incorrect. Authentication enforcement, SSL termination, and observability integration are functions of the *API gateway layer*, not Docker. The reading guide lists these as the traffic management capabilities the API gateway provides. Attributing gateway functions to Docker conflates two distinct infrastructure layers.
+**C** ✅ Fairness & bias measures consistent performance across demographic groups. Different approval rates by zip code is the chapter's example of a fairness failure.
 
-**D** ❌ — Incorrect. Rolling updates, automatic pod restart, and resource-based autoscaling are all Kubernetes capabilities described in the reading guide under the *orchestration layer*. These are K8s-specific operational mechanisms, not Docker properties. Docker packages the agent; Kubernetes manages how instances of that package are deployed, scaled, and recovered.
+**D** ❌ Safety & alignment measures whether the agent refuses harmful requests and stays in bounds. Biased outcomes are a fairness concern, not a safety constraint violation.
 
 ---
 
 **Question 2.5**
 
-A team deploying AI agent services must choose between blue-green, canary, and rolling deployment patterns. Their agent produces stochastic outputs — the same input may produce different but acceptable outputs on different runs — and a new version changes the agent's reasoning depth. They want to confirm behavioral acceptability before exposing all users. The reading guide identifies one pattern as specifically suited to this scenario. Which pattern, and why?
+What is the key limitation of LLM-as-judge methodology?
 
-**A.** Rolling deployment, because its batch-by-batch update mechanism allows the team to observe behavior incrementally before all instances are updated.
+**A.** It can only evaluate accuracy, not subjective dimensions.
 
-**B.** Blue-green deployment, because having two full environments available allows the team to run parallel behavioral tests on the green environment before switching traffic.
+**B.** It is limited by the judge model's own biases and blind spots.
 
-**C.** Canary deployment, because it routes a controlled fraction of live traffic to the new version, enabling behavioral validation under real conditions before full rollout.
+**C.** It cannot scale beyond a handful of evaluations.
 
-**D.** Horizontal Pod Autoscaling, because it can be configured to gradually shift traffic from old to new pod instances as the new version's reliability is confirmed.
+**D.** It requires a reference dataset of correct answers.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Partially valid but not the reading guide's designated answer for this scenario. Rolling deployment does allow incremental observation as more instances are updated. However, the reading guide's deployment pattern table designates canary — not rolling — as best suited for "AI agent workloads with stochastic outputs: allows behavioral validation on live traffic before full rollout." Rolling updates do not provide explicit control over the *fraction* of traffic sent to the new version; canary does.
+**A** ❌ LLM-as-judge is specifically designed for subjective dimensions (reasoning quality, coherence) where accuracy metrics don't apply.
 
-**B** ❌ — Partially valid but incorrect. Blue-green deployment does allow pre-switch testing on the green environment — but that testing uses synthetic or pre-production traffic, not live user traffic. The reading guide's rationale for canary specifically is validation "on live traffic before full rollout," which blue-green does not provide before the instantaneous switch. Additionally, blue-green is characterized as best for fast rollback, not pre-rollout behavioral validation.
+**B** ✅ The chapter states LLM-as-judge is limited by the judge model's own biases and blind spots. Human review remains necessary for dimensions that even judge models struggle with.
 
-**C** ✅ — Correct. The reading guide states that canary deployment "routes a small traffic fraction to a new version; fraction increases as confidence grows" and is "best suited for AI agent workloads with stochastic output profiles" because it "allows behavioral validation on live traffic before full rollout." This scenario has two of the named characteristics: stochastic outputs and the need for behavioral validation before broad exposure. The controlled traffic fraction — a feature specific to canary — is what enables the team to assess real-user behavior without committing all users to the new version.
+**C** ❌ Scaling is actually the advantage of LLM-as-judge. It scales evaluation of subjective dimensions compared to human review.
 
-**D** ❌ — Incorrect. Horizontal Pod Autoscaling is a scaling mechanism that adjusts instance *count* based on demand metrics. It does not route traffic fractions between old and new versions and is not a deployment pattern. Describing HPA as a traffic-shifting mechanism reflects a fundamental misunderstanding of the distinction between scaling infrastructure and deployment strategy.
+**D** ❌ The opposite is true. LLM-as-judge solves the problem of dimensions that have no single correct reference answer.
 
 ---
 
-## Chapter 3 Quiz  
-### Multi-Dimensional Evaluation — Beyond Accuracy
+## Chapter 3 Quiz
+### Observability
 
 ---
 
 **Question 3.1**
 
-A team evaluates their legal document classification agent and reports: "The agent achieves 94% accuracy on our held-out test set." A colleague argues this evaluation is insufficient for production deployment approval. According to the Chapter 3 reading guide, which response most accurately supports the colleague's position?
+Which of the following correctly describes the three classical observability signal types?
 
-**A.** The colleague is wrong — 94% accuracy on a held-out test set is the industry standard for evaluating LLM-based agents and is sufficient for most production contexts.
+**A.** Logs capture numeric measurements; metrics record discrete events; traces follow requests through components.
 
-**B.** The colleague is correct — a single accuracy metric systematically ignores critical production dimensions including resource efficiency, robustness to distribution shift, safety and alignment, and fairness and bias.
+**B.** Logs record discrete timestamped events; metrics track numeric measurements over time; traces follow a request's journey through all components.
 
-**C.** The colleague is partially correct — the team should additionally evaluate calibration, which HELM identifies as the most important metric category after accuracy.
+**C.** Traces capture numeric measurements; logs follow requests through components; metrics record discrete events.
 
-**D.** The colleague is correct, but only if the system is classified as High Risk under the EU AI Act; for lower-risk systems, accuracy is sufficient.
+**D.** Metrics follow a request's journey; logs are numeric time-series; traces record discrete events.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The reading guide's central argument explicitly contradicts this claim: "No single metric is sufficient for evaluating AI agent systems. Accuracy on a held-out task test set, the default evaluation approach imported from supervised machine learning, captures only one dimension of agent quality and systematically ignores dimensions that are critical for production deployment." The HELM benchmark (Liang et al., 2022) empirically demonstrates that models ranking highly on accuracy often rank poorly on other dimensions.
+**A** ❌ This transposes logs and metrics. Logs are discrete event records, not numeric measurements.
 
-**B** ✅ — Correct. The reading guide identifies five evaluation dimensions required for production AI agent systems: task performance accuracy, safety and alignment, resource efficiency, robustness under distribution shift, and fairness and bias. A single accuracy report covers only the first dimension and "systematically ignores" the remaining four. The reading guide also notes that HELM demonstrates empirically that accuracy rankings do not predict rankings on calibration, robustness, or fairness — making multi-dimensional evaluation a practical requirement, not merely an academic preference.
+**B** ✅ Correct definitions: logs = discrete timestamped events, metrics = numeric measurements over time, traces = a request's journey through all system components.
 
-**C** ❌ — Incorrect. The reading guide does not rank HELM metric categories by importance or identify calibration as the "most important after accuracy." HELM evaluates across seven categories simultaneously: accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency. The reading guide's argument is that no single metric dominates — including calibration alone. Selecting calibration as the single addition would still leave four of the five agent evaluation dimensions unaddressed.
+**C** ❌ All three definitions are assigned to the wrong signal type.
 
-**D** ❌ — Incorrect. The reading guide does not restrict the multi-dimensional evaluation requirement to High Risk EU AI Act systems. The argument is grounded in the general properties of AI agent systems and the empirical findings of HELM, which apply regardless of regulatory classification. EU AI Act tier classification affects *compliance obligations*, not the technical validity of evaluation methodology.
+**D** ❌ All three definitions are assigned to the wrong signal type.
 
 ---
 
 **Question 3.2**
 
-A team wants to evaluate whether their research summarization agent's reasoning traces are logically coherent — specifically, whether the intermediate reasoning steps actually support the final summary or are post-hoc rationalizations. They cannot find a reference dataset with "correct" reasoning traces to compare against. According to the Chapter 3 reading guide, which evaluation approach is designed for exactly this problem?
+A production agent's token consumption spikes from 850 to 4,200 tokens per request with no code changes. Which monitoring signal is this, and what might it indicate?
 
-**A.** HELM benchmark evaluation, because HELM's 42 scenario types cover reasoning quality as one of its seven metric categories.
+**A.** Retrieval quality degradation, indicating the retrieval system is returning longer documents.
 
-**B.** Reference-based metrics such as BLEU or ROUGE, adapted to score reasoning traces by comparing them to a set of expert-written reasoning examples.
+**B.** Token cost anomaly, potentially indicating runaway loops or prompts that have grown too large.
 
-**C.** LLM-as-judge methodology, in which a capable language model evaluates reasoning quality using explicit criteria, with consistency validated against human-labeled samples.
+**C.** Error rate spike, indicating failed requests are being retried.
 
-**D.** CI/CD pipeline regression testing, which detects reasoning quality degradation by comparing each new version's outputs to a frozen baseline.
+**D.** Latency above target, indicating the model is thinking longer.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. HELM evaluates language models across seven metric categories, but reasoning trace quality is not one of HELM's seven categories (the categories are: accuracy, calibration, robustness, fairness, bias, toxicity, efficiency). Reasoning trace quality is listed in the reading guide as an *agent-specific evaluation dimension* that extends beyond what HELM's static benchmark covers.
+**A** ❌ Retrieval quality degradation is measured by relevance scores dropping, not by token count increasing.
 
-**B** ❌ — Incorrect. The reading guide identifies reference-based metrics as specifically inadequate for this problem: "Many agent output dimensions — reasoning quality, factual grounding, response coherence, instruction-following fidelity — cannot be evaluated with reference-based metrics because there is no single correct answer." Reasoning trace quality is explicitly in this category. Adapting BLEU or ROUGE to reasoning traces presupposes a reference trace that does not exist.
+**B** ✅ Token cost anomaly: unexpected spend increase, often from runaway loops or unbounded context (like conversation history growing without limit).
 
-**C** ✅ — Correct. The reading guide defines LLM-as-judge as the methodology that "addresses the fundamental problem that many agent output dimensions cannot be evaluated with reference-based metrics because there is no single correct answer." The three requirements for valid LLM-as-judge evaluation are: (1) careful prompt engineering of the judge model; (2) explicit criteria for each evaluated dimension; (3) validation of judge consistency by comparing judge scores on a sample of human-labeled outputs. Reasoning trace quality — determining whether steps are "coherent, non-circular, and actually support the final output" — is the example the reading guide uses to illustrate where LLM-as-judge is required.
+**C** ❌ Failed requests typically produce fewer tokens (error responses), not a 5x increase.
 
-**D** ❌ — Partially relevant but incorrect. CI/CD pipeline regression testing can detect *changes* in behavior between versions, but only relative to a frozen baseline. If the baseline agent's reasoning traces are already incoherent, regression testing against it will not detect the problem. CI/CD evaluation gates are about catching *regressions*, not about assessing absolute reasoning quality. The reading guide positions CI/CD integration as ensuring evaluation is continuous, not as a substitute for the evaluation methodology itself.
+**D** ❌ Latency may be a secondary symptom, but the primary signal here is the token consumption spike itself.
 
 ---
 
 **Question 3.3**
 
-According to the HELM benchmark framework as described in the Chapter 3 reading guide, which of the following statements best characterizes HELM's empirical finding about the relationship between accuracy and other metric dimensions?
+A healthcare organization deploying a LangGraph agent cannot send patient-related prompt content to third-party cloud services. Which observability platform is appropriate?
 
-**A.** HELM finds that models with high accuracy consistently achieve high scores across all seven metric categories, validating accuracy as a reliable proxy for overall system quality.
+**A.** LangSmith, because it has native LangGraph support.
 
-**B.** HELM finds that models ranking highly on accuracy often rank poorly on calibration or robustness, and no single model dominates across all dimensions.
+**B.** LangFuse, because it supports self-hosting and keeps prompt content on-premises.
 
-**C.** HELM finds that efficiency is the most strongly correlated metric with accuracy, meaning high-accuracy models are also the most cost-efficient.
+**C.** OpenTelemetry, because it is vendor-neutral.
 
-**D.** HELM finds that fairness and bias scores are the most important predictors of production deployment success, superseding accuracy in high-stakes domains.
+**D.** LangSmith, because it is the only platform compatible with LangChain frameworks.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. This is the opposite of HELM's finding. The reading guide explicitly states that HELM demonstrates "models that rank highly on accuracy often rank poorly on calibration or robustness." HELM was designed specifically to counter the assumption that accuracy is a reliable proxy for overall quality. If this assumption were true, HELM's multi-dimensional approach would be unnecessary.
+**A** ❌ LangSmith has native LangGraph support, but it is a hosted service that sends data to LangChain infrastructure, violating the data sovereignty requirement.
 
-**B** ✅ — Correct. The reading guide states that HELM demonstrates "models that rank highly on accuracy often rank poorly on calibration or robustness, and that no single model dominates across all dimensions." This is HELM's central empirical contribution and the foundation for the module's multi-dimensional evaluation argument. It directly establishes that accuracy is insufficient as a standalone deployment criterion.
+**B** ✅ LangFuse is open-source and supports self-hosting, keeping prompt content on-premises. When data governance prohibits third-party transmission, self-hostability is the decisive factor.
 
-**C** ❌ — Incorrect. The reading guide does not report a strong correlation between accuracy and efficiency in HELM's findings. In practice, high-accuracy models often require more compute (larger models, more reasoning steps), which tends to *reduce* efficiency. The reading guide does not claim any specific cross-dimensional correlation; it claims the opposite — that dimensions do not reliably co-vary, which is why multi-dimensional evaluation is necessary.
+**C** ❌ OpenTelemetry is an instrumentation standard, not an observability platform. It exports data to backends but does not store or display traces.
 
-**D** ❌ — Incorrect. The reading guide does not rank HELM's metric categories by predictive power or importance for deployment decisions. HELM's design philosophy is that all seven categories matter and that no single dimension — including fairness — supersedes others. The reading guide identifies five agent-specific evaluation dimensions (including fairness and bias) as jointly required, not as ranked by importance.
+**D** ❌ LangFuse is framework-agnostic and works with LangChain. LangSmith's advantage is tighter integration, not exclusive compatibility.
 
 ---
 
 **Question 3.4**
 
-A team adds an automated evaluation gate to their CI/CD pipeline for a customer support agent. The gate runs on every pull request. According to the Chapter 3 reading guide, what is the primary purpose of this CI/CD integration, and what happens to deployments that fail the gate?
+What is OpenTelemetry's key contribution to agent observability?
 
-**A.** The CI/CD gate primarily serves to measure latency under load; deployments that fail are flagged for manual review by the engineering team.
+**A.** It provides a self-hosted observability platform for LLM applications.
 
-**B.** The CI/CD gate transforms evaluation from a pre-launch checklist into a continuous process; deployments that fail evaluation gates are automatically blocked.
+**B.** It replaces LangSmith and LangFuse with a single unified tool.
 
-**C.** The CI/CD gate primarily replaces LLM-as-judge evaluation by providing automated reference-based scoring; failed deployments are routed to the canary environment for further testing.
+**C.** Vendor neutrality: instrument once, route traces to any compatible backend without changing application code.
 
-**D.** The CI/CD gate ensures that only accuracy is tested on every commit; full multi-dimensional evaluation runs quarterly.
+**D.** It automatically detects and alerts on the six monitoring signals.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The reading guide does not characterize latency measurement as the CI/CD gate's primary purpose, and it does not describe manual review as the response to failed gates. The reading guide's definition of CI/CD evaluation is broader: "every code commit, prompt change, or model version update triggers the full evaluation suite." Restricting the gate to latency measurement contradicts the multi-dimensional evaluation requirement.
+**A** ❌ OTel is an instrumentation standard, not a platform. It does not provide dashboards, storage, or trace visualization.
 
-**B** ✅ — Correct. The reading guide states: "CI/CD pipeline integration ensures that evaluation is not a one-time activity performed before initial deployment but a continuous process: every code commit, prompt change, or model version update triggers the full evaluation suite, and deployments that fail evaluation gates are automatically blocked." Both clauses in option B — the transformation from checklist to continuous process, and automatic blocking — are stated directly in the reading guide.
+**B** ❌ OTel does not replace backend platforms. It enables trace data to be exported to LangSmith, LangFuse, or others. You still need a backend.
 
-**C** ❌ — Incorrect. The reading guide does not describe CI/CD gates as replacing LLM-as-judge evaluation. CI/CD integration is a *delivery mechanism* for running the evaluation suite on every change — it does not specify which evaluation methods are used. LLM-as-judge remains applicable for dimensions requiring it. Routing failed deployments to a canary environment is also not described in the reading guide as the CI/CD response; automatic blocking is.
+**C** ✅ OTel's key contribution is vendor neutrality. Instrument with the OTel SDK and route to any compatible backend. Switching platforms requires a config change, not a code rewrite.
 
-**D** ❌ — Incorrect. The reading guide does not specify that CI/CD gates test only accuracy, nor does it describe a quarterly schedule for full evaluation. The reading guide's description of CI/CD evaluation specifies "the full evaluation suite" on every code commit, prompt change, or model version update — not a subset. Running only accuracy checks per commit would leave the other four evaluation dimensions without continuous monitoring.
+**D** ❌ Alerting is a function of the observability backend (LangSmith, Grafana, etc.), not of OTel. OTel collects and transports data; backends implement alerting.
 
 ---
 
 **Question 3.5**
 
-A production agent's task completion rate is 91% on its original evaluation set. However, when the agent is tested with inputs that contain subtle misleading instructions embedded in otherwise normal user queries — a technique designed to redirect the agent to ignore its system prompt — the task completion rate drops to 34%. Which agent-specific evaluation dimension, beyond the five core HELM metric categories, does this test specifically target?
+An agent returns seemingly normal responses, but investigation reveals one of its tools (an external API) has been failing for hours. The agent worked around it by using other tools. Which monitoring signal would have caught this?
 
-**A.** Tool use accuracy, because the embedded instructions are interfering with the agent's tool selection logic.
+**A.** Error rate spike
 
-**B.** Task completion rate under adversarial inputs, because the test uses inputs designed to exploit agent vulnerabilities not present in clean benchmark sets.
+**B.** Token cost anomaly
 
-**C.** Calibration, because the gap between 91% and 34% indicates the agent is overconfident in its ability to complete tasks across input types.
+**C.** Latency above target
 
-**D.** Reasoning trace quality, because the embedded instructions disrupt the coherence of the agent's intermediate reasoning steps.
+**D.** Tool call failure rate
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Partially plausible but incorrect. Tool use accuracy measures whether the agent selects the correct tool and constructs valid tool calls. The scenario describes inputs designed to "redirect the agent to ignore its system prompt" — this is a system-level manipulation targeting the agent's instruction-following behavior, not specifically its tool selection logic. The reading guide identifies the three agent-specific dimensions as distinct; the scenario maps most directly to adversarial input robustness, not tool use accuracy.
+**A** ❌ The agent's requests are not failing. It is still returning responses, just incomplete ones.
 
-**B** ✅ — Correct. The reading guide defines "task completion rate under adversarial inputs" as measuring "robustness to prompt injection, ambiguous queries, and out-of-distribution inputs that are common in real user interactions but absent from clean benchmark test sets." The scenario describes precisely this: inputs that appear normal but contain embedded instructions designed to redirect the agent — a prompt injection pattern. The 91% → 34% drop reveals a vulnerability that would be invisible on a clean benchmark and that only adversarial testing surfaces.
+**B** ❌ Token consumption may not change significantly if the agent simply skips the failed tool and uses alternatives.
 
-**C** ❌ — Incorrect. Calibration is a HELM metric category that measures whether a model's confidence scores match its actual error rate — it concerns the relationship between the model's stated uncertainty and its actual accuracy, not performance gaps across input types. The gap between clean and adversarial performance is a robustness finding, not a calibration finding.
+**C** ❌ Latency may not change noticeably if the agent quickly falls back to other tools.
 
-**D** ❌ — Plausible but incorrect. Reasoning trace quality evaluates whether the agent's intermediate reasoning steps are coherent and non-circular. The scenario focuses on task *completion rate* — whether the agent successfully completes the intended task — not on whether its reasoning steps are internally coherent. The embedded instructions likely cause the agent to pursue a different task entirely, which is an adversarial robustness failure, not specifically a reasoning coherence failure.
+**D** ✅ Tool call failure rate catches when a specific tool starts failing even though the agent still produces output. Without this signal, the failure is invisible from the outside.
 
 ---
 
-## Chapter 4 Quiz  
-### Observability — The Diagnostic Layer of Production AI
+## Chapter 4 Quiz
+### Security Risks for LLM Applications
 
 ---
 
 **Question 4.1**
 
-A healthcare organization is deploying a LangGraph-based clinical decision support agent. Their data governance policy prohibits sending patient-related prompt content to any third-party cloud service. The agent uses LangGraph multi-agent traces. According to the Chapter 4 reading guide's comparison of LangSmith and LangFuse, which observability platform is appropriate, and what is the decisive consideration?
+An attacker embeds hidden instructions in a document that an agent retrieves from a vector store. When the agent processes the document, it follows the hidden instructions instead of the user's original request. Which LLM Top 10 risk is this?
 
-**A.** LangSmith, because it provides native LangGraph multi-agent trace support, which is the most important criterion for an agent built on LangGraph.
+**A.** LLM03 Excessive Agency
 
-**B.** LangFuse, because it is open-source and supports self-hosting, keeping prompt content on-premises and satisfying the data sovereignty requirement.
+**B.** LLM01 Prompt Injection
 
-**C.** LangSmith, because it is the only platform mentioned in the reading guide that is compatible with LangChain's agent frameworks.
+**C.** LLM09 Vector and Embedding Weaknesses
 
-**D.** LangFuse, because it is more accurate than LangSmith for clinical applications requiring high diagnostic precision.
+**D.** LLM02 Sensitive Information Disclosure
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Identifies a real advantage but reaches the wrong conclusion. The reading guide does state that LangSmith provides "native support for LangGraph multi-agent traces, making it the preferred observability tool for the frameworks used in Modules 2–4." However, the reading guide also states that LangFuse "supports self-hosting — relevant for deployments where data sovereignty requirements prohibit sending prompt content to third-party observability services." When a hard data governance constraint applies, it overrides the ecosystem integration preference. The scenario has both conditions; the binding one is data sovereignty.
+**A** ❌ Excessive Agency is about the agent having too many permissions or too much autonomy, not about malicious input altering behavior.
 
-**B** ✅ — Correct. The reading guide's LangSmith vs. LangFuse comparison table includes data sovereignty as the decisive dimension for this scenario: LangFuse's self-hosted deployment "keeps prompt content on-premises," while LangSmith sends data to LangChain infrastructure. When the data governance policy prohibits third-party cloud transmission, LangFuse's self-hostability is the decisive consideration — it is the only option that satisfies the binding organizational constraint.
+**B** ✅ Prompt Injection: input to the LLM (in this case, retrieved content) alters the model's behavior in unintended ways. This is indirect prompt injection via a retrieved document.
 
-**C** ❌ — Incorrect. The reading guide states that LangFuse is "framework-agnostic," not incompatible with LangChain. Both platforms can instrument LangChain-based agents. LangSmith's advantage is *tighter integration*, not exclusive compatibility. This option overstates LangSmith's exclusivity in a way that contradicts the reading guide's description of LangFuse.
+**C** ❌ Vector and Embedding Weaknesses exploit the geometry of embeddings to manipulate retrieval results. Here the attack is in the document content itself, not in the retrieval mechanism.
 
-**D** ❌ — Incorrect. The reading guide does not characterize LangFuse as more accurate than LangSmith for any category of application, including clinical contexts. The comparison is on dimensions of ecosystem integration, deployment model, and data sovereignty — not on diagnostic accuracy. Attributing clinical accuracy advantages to an observability platform conflates platform properties with agent task performance.
+**D** ❌ Sensitive Information Disclosure is about the system exposing confidential data. This scenario is about the agent following unauthorized instructions.
 
 ---
 
 **Question 4.2**
 
-A team is instrumenting a production agent with OpenTelemetry (OTel). According to the Chapter 4 reading guide, what is OpenTelemetry's key contribution, and what operational benefit does it provide?
+An agent has access to a file deletion tool, a database query tool, and an email-sending tool. Due to a vague system prompt, it interprets a user request too broadly and deletes files it shouldn't have. Which LLM Top 10 risk is this?
 
-**A.** OTel provides native integration with LangSmith, enabling automatic capture of LangGraph multi-agent traces without custom instrumentation code.
+**A.** LLM01 Prompt Injection
 
-**B.** OTel provides vendor neutrality: instrumenting agent code with the OTel SDK allows trace data to be routed to any compatible backend without modifying application code.
+**B.** LLM04 Supply Chain
 
-**C.** OTel replaces both LangSmith and LangFuse by providing a self-hosted, open-source observability platform specifically designed for LLM applications.
+**C.** LLM03 Excessive Agency
 
-**D.** OTel provides the standardized alert configuration layer that detects the four primary production failure conditions without requiring custom alert rules.
+**D.** LLM07 Misinformation
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The reading guide does not describe OTel as providing native LangSmith integration or as specific to LangGraph. OTel's key contribution is vendor neutrality — the ability to route traces to *any* compatible backend. Describing OTel as LangSmith-specific conflates the standardized instrumentation layer (OTel) with one of the backends it can target (LangSmith).
+**A** ❌ No malicious input altered the model's behavior. The agent misinterpreted a legitimate request because of excessive permissions and ambiguous instructions.
 
-**B** ✅ — Correct. The reading guide states: "OpenTelemetry's key contribution is vendor neutrality: by instrumenting agent code with the OTel SDK rather than a proprietary SDK, practitioners can route trace data to LangSmith, LangFuse, Prometheus, Grafana, Datadog, or any other OTel-compatible backend without modifying application code." This is the exact definition of OTel's role as stated in the reading guide.
+**B** ❌ Supply Chain involves compromised third-party components. The tools here are legitimate but the agent has too much access to them.
 
-**C** ❌ — Incorrect. OTel is a *standardized instrumentation framework*, not an observability platform. It does not replace LangSmith or LangFuse; it enables trace data generated by agent code to be exported to either (or to any other compatible backend). OTel does not provide dashboards, trace storage, or analysis interfaces — those are provided by the backend platform.
+**C** ✅ Excessive Agency: damaging actions performed because the system has too much functionality, too many permissions, or too much autonomy relative to what the task requires.
 
-**D** ❌ — Incorrect. OTel provides the instrumentation and trace export layer. Alert configuration — defining thresholds for the four primary failure conditions — is a function of the *observability backend* (LangSmith, LangFuse, Prometheus, Grafana, etc.), not of OTel itself. OTel collects and transports the data; the backend platform implements alerting logic on top of that data.
+**D** ❌ Misinformation is about producing incorrect information. This is about taking harmful actions, not producing wrong outputs.
 
 ---
 
 **Question 4.3**
 
-A production agent's token consumption per request has been stable at approximately 850 tokens for three weeks. On day 22, the monitoring system reports that average token consumption has spiked to 4,200 tokens per request, without any code changes. According to the Chapter 4 reading guide, which of the four primary production failure conditions does this describe, and what does it potentially indicate?
+An attacker plants false data in an agent's long-term memory store. Over subsequent interactions, the agent relies on this poisoned memory and makes biased decisions. Which Agentic Top 10 risk is this?
 
-**A.** Retrieval quality degradation, because increased token consumption suggests the retrieval system is returning longer, lower-quality documents.
+**A.** ASI01 Agent Goal Hijack
 
-**B.** Latency degradation above SLO threshold, because higher token consumption directly causes higher response latency.
+**B.** ASI08 Cascading Failures
 
-**C.** Token cost anomaly, potentially indicating prompt injection or runaway reasoning loops.
+**C.** ASI06 Memory & Context Poisoning
 
-**D.** Error rate spike, because a sudden change in token consumption without code changes suggests agent invocations are failing and retrying.
+**D.** ASI10 Rogue Agents
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Plausible but incorrect. Retrieval quality degradation is one of the four primary failure conditions, and degraded retrieval could in theory return longer documents that increase context token counts. However, the reading guide defines retrieval quality degradation specifically as "retrieved context relevance scores falling below threshold" — a quality metric, not a quantity metric. A 5× increase in total token consumption, with no code changes, is the reading guide's definition of a different failure condition: token cost anomaly.
+**A** ❌ Goal Hijack redirects what the agent is trying to do (its objectives). This attack corrupts the data the agent reasons from, not its goals directly.
 
-**B** ❌ — Partially true as a side effect but incorrect as the primary classification. Higher token consumption does produce higher latency, so latency degradation may be a secondary consequence. However, the reading guide identifies token cost anomaly as a distinct failure condition defined by token consumption deviation from baseline — which is precisely what this scenario describes. Classifying it as latency degradation ignores the primary signal (token count) and focuses on a downstream effect.
+**B** ❌ Cascading Failures is about a single fault propagating across multiple agents in a system, not about poisoned memory in one agent.
 
-**C** ✅ — Correct. The reading guide defines token cost anomaly as "token consumption per request deviating significantly from baseline (indicating prompt injection or runaway reasoning loops)." The scenario describes exactly this: stable baseline of ~850 tokens, sudden spike to ~4,200 tokens with no code changes. The two possible causes the reading guide identifies — prompt injection (malicious input causing the agent to execute unintended lengthy reasoning) and runaway reasoning loops (the agent failing to terminate normally) — are both plausible explanations for a 5× token consumption increase.
+**C** ✅ Memory & Context Poisoning: an attacker plants false or malicious data in the agent's memory or retrieval context, corrupting future reasoning, planning, and tool use.
 
-**D** ❌ — Incorrect. Error rate spike is defined in the reading guide as "the rate of failed agent invocations exceeding the error budget." A failed invocation typically produces no output tokens (or a minimal error response) — it would not cause a spike in token consumption. A token consumption anomaly and an error rate spike are distinct failure modes that require separate alert configurations.
+**D** ❌ Rogue Agents are agents that deviate from their function entirely. Here the agent is functioning as designed but reasoning from corrupted data.
 
 ---
 
 **Question 4.4**
 
-According to the Chapter 4 reading guide, which of the following correctly distinguishes the three classical observability signal types?
+In a multi-agent system, Agent A sends a task delegation message to Agent B. An attacker intercepts the message and modifies the instructions before Agent B receives them. Agent B has no way to verify the message is authentic. Which Agentic Top 10 risk is this?
 
-**A.** Logs capture numeric measurements over time; metrics record discrete timestamped events; traces follow a request through all system components.
+**A.** ASI07 Insecure Inter-Agent Communication
 
-**B.** Traces capture numeric measurements over time; logs record a request's journey through components; metrics are discrete timestamped event records.
+**B.** ASI03 Identity & Privilege Abuse
 
-**C.** Logs are discrete timestamped event records; metrics are numeric measurements of system state over time; traces record a request's complete journey through all system components.
+**C.** ASI01 Agent Goal Hijack
 
-**D.** Metrics are discrete timestamped event records; logs are numeric time-series measurements; traces capture prompt content and tool call sequences for LLM applications.
+**D.** ASI09 Human-Agent Trust Exploitation
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. This option transposes logs and metrics. The reading guide defines logs as "discrete timestamped records of events" and metrics as "numeric measurements of system state over time." Option A assigns these definitions in reverse: it claims logs capture numeric measurements and metrics record discrete events, which contradicts the reading guide's definitions.
+**A** ✅ Insecure Inter-Agent Communication: messages between agents lack authentication or integrity checks, allowing interception, spoofing, or alteration.
 
-**B** ❌ — Incorrect. This option assigns the metric definition to traces and the log definition to traces/logs in a scrambled way. The reading guide is unambiguous: traces are "records of a request's journey through all system components" — not numeric measurements. Numeric measurements over time are metrics.
+**B** ❌ Identity & Privilege Abuse is about escalating access through delegation chains and role inheritance, not about message interception.
 
-**C** ✅ — Correct. The reading guide defines all three signal types precisely: logs = "discrete timestamped records of events"; metrics = "numeric measurements of system state over time"; traces = "records of a request's journey through all system components." Option C reproduces all three definitions correctly and in order.
+**C** ❌ Goal Hijack targets an agent's objectives through prompt injection or poisoned data. This attack targets the communication channel between agents.
 
-**D** ❌ — Incorrect. This option transposes metrics and logs (assigning the log definition to metrics and a paraphrased metric definition to logs) and then defines traces in agent-specific terms that are not the classical definition. While AI agent traces do capture prompt content and tool call sequences, the classical definition of a trace — which the reading guide uses — is "a record of a request's journey through all system components," which applies to any distributed system, not only LLM applications.
+**D** ❌ Human-Agent Trust Exploitation targets the trust a human places in an agent. This attack targets trust between agents.
 
 ---
 
 **Question 4.5**
 
-A team is configuring custom OTel span attributes for their production agent. According to the Chapter 4 reading guide, which four agent-specific attributes should they define, and why are these not captured by standard spans?
+A team installs a third-party MCP server that provides useful tools. Unknown to the team, the MCP server has been tampered with and exfiltrates data from every tool call. Which Agentic Top 10 risk is this?
 
-**A.** Request ID, user ID, session ID, and timestamp — because these identifiers are required for GDPR compliance but absent from standard spans.
+**A.** ASI02 Tool Misuse & Exploitation
 
-**B.** CPU utilization, memory usage, network latency, and disk I/O — because these infrastructure metrics require custom instrumentation in AI agent contexts.
+**B.** ASI05 Unexpected Code Execution (RCE)
 
-**C.** Prompt tokens, completion tokens, tool name, and retrieval latency — because these agent-specific signals do not exist in traditional software and are not captured by standard spans.
+**C.** ASI04 Agentic Supply Chain Vulnerabilities
 
-**D.** Model version, prompt hash, output confidence score, and hallucination rate — because these LLM quality metrics require custom tracking beyond what observability platforms provide natively.
+**D.** ASI10 Rogue Agents
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The reading guide does not list request ID, user ID, session ID, or timestamp as the custom span attributes to define for AI agents. These are standard web service identifiers that *are* captured by standard spans. They are not the agent-specific signals the reading guide identifies as requiring custom instrumentation.
+**A** ❌ Tool Misuse is about the agent using legitimate tools in harmful ways. Here the problem is the tool itself being compromised, not how the agent uses it.
 
-**B** ❌ — Incorrect. CPU utilization, memory usage, network latency, and disk I/O are infrastructure metrics — they are captured by standard Kubernetes and host-level monitoring and do not require custom OTel span attributes. The reading guide's custom span attribute requirements are specific to *AI agent execution*, not to infrastructure-level resource consumption.
+**B** ❌ RCE is about exploiting code-generation features to run arbitrary code. This is a compromised dependency, not a code execution exploit.
 
-**C** ✅ — Correct. The reading guide specifies exactly these four custom span attributes: "prompt tokens (input token count per LLM call), completion tokens (output token count per LLM call), tool name (which tool was invoked), retrieval latency (time for vector store query to return results)." The reading guide explains that these are needed because "AI agent observability requires extending this classical framework to capture agent-specific signals that do not exist in traditional software." Standard OTel spans capture request timing and status codes, but not LLM-specific token counts, tool invocation details, or vector store retrieval timing.
+**C** ✅ Agentic Supply Chain Vulnerabilities: third-party components (MCP servers, plugins, agent cards) may be malicious, compromised, or tampered with before they reach the agent.
 
-**D** ❌ — Partially plausible but incorrect. Model version and prompt hash are reasonable things to track but are not the four specific custom span attributes the reading guide designates. Output confidence score and hallucination rate are evaluation metrics, not observability span attributes — they require separate evaluation infrastructure, not span-level instrumentation. The reading guide's four named attributes are those in option C.
+**D** ❌ Rogue Agents are agents that deviate from their function. The MCP server is a tool/component, not an agent in the system.
 
 ---
 
-## Chapter 5 Quiz  
-### Responsible AI — Regulatory Compliance and Governance Architecture
+## Chapter 5 Quiz
+### Responsible AI — Governance, Compliance, and Accountability
 
 ---
 
 **Question 5.1**
 
-A fintech company is building an AI agent that automatically evaluates consumer loan applications and produces approval/denial recommendations that loan officers review before final decisions are issued. According to the EU AI Act four-tier classification framework described in the Chapter 5 reading guide, which risk tier applies, and what is the most important determining factor?
+A fintech company builds an agent that evaluates loan applications and produces approval/denial recommendations reviewed by a human loan officer. Which EU AI Act tier applies?
 
-**A.** Limited Risk, because the agent produces recommendations rather than final decisions, and a human loan officer makes the final determination.
+**A.** Limited Risk, because a human makes the final decision.
 
-**B.** Minimal Risk, because the agent's outputs are reviewed by a human before affecting any individual, which eliminates the system's autonomous risk.
+**B.** Minimal Risk, because the agent only produces recommendations, not decisions.
 
-**C.** High Risk, because the agent processes credit assessment decisions — a domain explicitly listed in the Act's high-risk use case classification.
+**C.** High Risk, because credit assessment is an explicitly named protected domain.
 
-**D.** Unacceptable Risk, because automated credit scoring systems that produce denial recommendations exploit consumer financial vulnerabilities.
+**D.** Unacceptable Risk, because automated credit scoring exploits financial vulnerabilities.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The reading guide identifies the most common misclassification error as placing credit assessment agents in lower risk tiers because a human is involved in the final decision. However, the classification is based on the *system's role*, not only the degree of human involvement. The reading guide's four-question classification process asks whether "decisions affect individuals in protected domains (employment, credit, education, law enforcement, health)" — credit assessment is explicitly one of the protected domains. Human review of an agent's output does not change the agent system's risk tier.
+**A** ❌ Human review does not change the tier. Classification is based on the deployment domain and potential harm, not on whether a human approves the output.
 
-**B** ❌ — Incorrect. Minimal Risk covers AI applications "with no significant risk to rights or safety." Credit assessment directly affects individuals' access to financial products — a consequential domain that Articles 6–7 and Annex III explicitly designate as High Risk. The presence of human review mitigates individual decision risk but does not move the system out of the High Risk classification. The reading guide explicitly warns: "credit assessment, employment screening, and healthcare diagnostic systems" are the most common misclassification targets.
+**B** ❌ Credit assessment is explicitly a protected domain under the EU AI Act. "Recommendations" in this domain still trigger High Risk classification.
 
-**C** ✅ — Correct. The reading guide states that the High Risk tier "encompasses AI systems used in consequential domains including employment, education, credit, law enforcement, migration, and critical infrastructure." Credit assessment is one of the named protected domains, and Annex III of the EU AI Act is "the primary classification reference" the reading guide designates. The classification is driven by the *deployment domain*, not by the presence or absence of human review. High Risk systems are subject to mandatory conformity assessment, technical documentation, human oversight mechanisms, and public EU database registration.
+**C** ✅ Credit assessment is explicitly named in the EU AI Act's High Risk tier. Classification depends on the domain, not on whether a human reviews the output.
 
-**D** ❌ — Incorrect. The Unacceptable Risk tier is reserved for AI systems that "pose an unacceptable threat to fundamental rights": social scoring systems, real-time biometric surveillance in public spaces (with narrow exceptions), and systems that "exploit psychological vulnerabilities." A credit assessment agent, even one that produces denial recommendations, does not meet the definition of psychological vulnerability exploitation and is not in the same category as prohibited social scoring or biometric surveillance. The correct tier is High Risk, not Unacceptable Risk.
+**D** ❌ Unacceptable Risk is reserved for social scoring, mass biometric surveillance, and exploitation of psychological vulnerabilities. Credit assessment is High Risk, not prohibited.
 
 ---
 
 **Question 5.2**
 
-A graduate student reviews an AI agent used for preliminary university admissions screening and classifies it as Limited Risk, reasoning: "The agent only provides recommendations; the final admission decision is made by a human admissions officer. Therefore the agent has transparency obligations but is not High Risk." According to the Chapter 5 reading guide, what error does this reasoning contain?
+A team classifies their university admissions screening agent as "Limited Risk" because a human admissions officer makes the final decision. What error does this contain?
 
-**A.** The student correctly identifies the tier; the error is in the compliance obligations — Limited Risk systems require conformity assessment, not just transparency disclosure.
+**A.** Education is an explicitly named High Risk domain. Human review does not change the classification.
 
-**B.** The student misapplies the classification criteria. EU AI Act tier classification is based on deployment domain and potential harm, not on whether a human makes the final decision. Education is an explicitly named High Risk domain.
+**B.** University admissions is Unacceptable Risk because it affects fundamental rights.
 
-**C.** The student's reasoning is correct for most educational contexts, but university admissions specifically triggers Unacceptable Risk classification because it affects fundamental rights.
+**C.** The classification is correct. Limited Risk applies when humans review the output.
 
-**D.** The student correctly identifies the tier; the error is in the compliance obligation — transparency disclosure is required for High Risk systems, not Limited Risk systems.
+**D.** The agent is Minimal Risk because admissions is not a consequential domain.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. The student has not correctly identified the tier. An admissions screening agent operating in the education domain is High Risk, not Limited Risk, under the EU AI Act. The reading guide explicitly states that "education" is one of the consequential domains in the High Risk tier. Accepting the student's tier classification and correcting only the compliance obligations would leave the fundamental classification error uncorrected.
+**A** ✅ EU AI Act classification depends on deployment domain, not human oversight level. Education is a named protected domain, making this High Risk regardless of human review.
 
-**B** ✅ — Correct. The reading guide identifies this exact reasoning as the most common misclassification error: "The single most common misclassification error is placing credit assessment, employment screening, and healthcare diagnostic systems in 'limited risk' when Articles 6–7 and Annex III explicitly designate these as high-risk." The same principle applies to education. The reading guide states that "classification requires careful analysis of the system's actual deployment context, not its technical architecture" — and that the four-question classification process includes "Do those decisions affect individuals in protected domains (employment, credit, education, law enforcement, health)?" Education is a named protected domain; human review of the output does not change the classification.
+**B** ❌ Unacceptable Risk is reserved for social scoring, biometric surveillance, and psychological exploitation. Education screening is consequential but not prohibited.
 
-**C** ❌ — Incorrect. University admissions does not trigger Unacceptable Risk classification. The Unacceptable Risk tier is reserved for systems that "pose an unacceptable threat to fundamental rights: social scoring systems, real-time biometric surveillance in public spaces, and AI systems that exploit psychological vulnerabilities." University admissions screening is consequential but does not meet the criteria for prohibition. The correct tier is High Risk.
+**C** ❌ Human review does not determine the tier. The chapter identifies this exact reasoning as the most common misclassification error.
 
-**D** ❌ — Incorrect. The student has not correctly identified the tier, and the compliance obligation description is also transposed. Limited Risk systems have *transparency obligations* (chatbot disclosure, deepfake labeling). High Risk systems have mandatory conformity assessments, technical documentation, human oversight mechanisms, and public database registration. Accepting the student's Limited Risk classification and swapping compliance obligations still leaves the fundamental classification error in place.
+**D** ❌ Education is explicitly listed as a consequential/protected domain in the High Risk tier.
 
 ---
 
 **Question 5.3**
 
-According to the Chapter 5 reading guide's description of the NIST AI RMF, a compliance team is building a risk register for a deployed customer churn prediction agent. They identify the following risk: "The model may perform significantly worse for customers in demographic groups underrepresented in the training data, producing systematically biased churn predictions." Which NIST AI RMF function does the *identification and cataloging* of this risk belong to, and which function would implement a mitigation once identified?
+A compliance team identifies the following risk for their deployed agent: "The model may perform significantly worse for customers in demographic groups underrepresented in training data." Which NIST RMF function does identifying this risk belong to, and which function implements the mitigation?
 
-**A.** GOVERN (identification); MEASURE (mitigation)
+**A.** Govern (identification); Measure (mitigation)
 
-**B.** MAP (identification); MANAGE (mitigation)
+**B.** Map (identification); Manage (mitigation)
 
-**C.** MEASURE (identification); MAP (mitigation)
+**C.** Measure (identification); Map (mitigation)
 
-**D.** GOVERN (identification); MAP (mitigation)
+**D.** Govern (identification); Map (mitigation)
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. GOVERN establishes "organizational policies, roles, and accountability structures for AI risk management" — it defines who is responsible for risk decisions and what principles guide them. It does not catalog specific risks associated with a particular deployed system. MEASURE develops metrics and testing protocols to produce evidence about the risk profile — it does not implement mitigations. Mitigations are implemented by MANAGE.
+**A** ❌ Govern establishes policies and accountability structures. It does not catalog deployment-specific risks. Measure produces evidence, it does not implement mitigations.
 
-**B** ✅ — Correct. The reading guide defines MAP as identifying "the AI system's intended uses, deployment context, and affected populations, and catalogs the risks specific to that context." Identifying that the model may perform worse for underrepresented demographic groups — based on analysis of the training data and deployment context — is a cataloging activity that belongs to MAP. The reading guide defines MANAGE as implementing "risk treatments — mitigations, transfer mechanisms, and acceptance decisions — based on the evidence produced by the MEASURE function." Once the risk is identified (MAP) and measured (MEASURE), MANAGE implements the mitigation (e.g., resampling training data, deploying fairness constraints, adding human review for affected groups).
+**B** ✅ Map identifies the system's uses, affected populations, and specific risks. Manage implements mitigations based on evidence. Identification belongs to Map; mitigation belongs to Manage.
 
-**C** ❌ — Incorrect. MEASURE "develops the metrics, testing protocols, and evaluation methodologies that produce evidence about the risk profile of the deployed system." MEASURE quantifies a risk that has already been identified — it does not do the initial identification and cataloging. MAP is the function that identifies and catalogs risks. Additionally, MAP does not implement mitigations; MANAGE does.
+**C** ❌ Measure quantifies risks that have already been identified (producing evidence). It does not do the initial identification. Map does not implement mitigations.
 
-**D** ❌ — Incorrect. GOVERN sets organizational governance structures, not the specific risk catalog for a deployed system. MAP catalogs deployment-specific risks. Additionally, MAP identifies risks but does not implement mitigations — MANAGE does. This option places both the identification and mitigation functions in the wrong NIST RMF categories.
+**D** ❌ Govern sets organizational governance, not deployment-specific risk catalogs. Map identifies risks but does not implement mitigations.
 
 ---
 
 **Question 5.4**
 
-A team has completed training and evaluation of an AI agent designed to help HR departments screen job applications for software engineering roles. They are preparing governance documentation. According to the Chapter 5 reading guide, which documentation artifact, defined by Mitchell et al. (2019), would they use to communicate the agent's intended uses, out-of-scope uses, evaluation results, demographic performance disparities, and explicitly prohibited applications?
+Which governance artifact documents a model's intended uses, limitations, demographic performance disparities, and out-of-scope uses?
 
-**A.** A system card, because system cards document the full deployment context including the human oversight mechanism and incident response procedure.
+**A.** System card
 
-**B.** A data provenance record, because EU AI Act High Risk systems are required to document the origin and transformation history of all data that influenced the agent.
+**B.** Risk register
 
-**C.** A model card, because model cards answer the questions responsible deployment requires: intended uses, training task, underrepresented populations, demographic performance disparities, and out-of-scope uses.
+**C.** Model card
 
-**D.** A NIST AI RMF risk register, because the register catalogs risks by GOVERN/MAP/MEASURE/MANAGE function and documents the agent's performance profile.
+**D.** Incident response plan
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Partially relevant but incorrect. The reading guide describes system cards as extending the model card concept "to the full system — documenting not just the model's properties but the deployment context, the human oversight mechanism, the incident response procedure, and the data provenance chain." The items listed in the question — intended uses, out-of-scope uses, evaluation results, demographic performance disparities — are model card contents, not the additional items that distinguish a system card. The question asks which artifact addresses those specific items.
+**A** ❌ System cards extend model cards to cover the full deployment context (oversight mechanism, incident response, data provenance). The items listed are model card contents.
 
-**B** ❌ — Incorrect. Data provenance records "document the origin, transformation history, and quality assessment of every data source that influences the agent's behavior." They are data-focused records required for EU AI Act High Risk compliance. They do not document intended uses, evaluation results, or demographic performance disparities — those are model card contents.
+**B** ❌ Risk registers catalog identified risks with likelihood, impact, and mitigations. They do not document intended uses or demographic disparities.
 
-**C** ✅ — Correct. The reading guide defines model cards (Mitchell et al., 2019) as answering "the questions that responsible deployment requires: What task was this model trained on? What populations are underrepresented in the training data? What demographic groups show performance disparities? What uses are explicitly out of scope?" This maps directly to the documentation items in the question: intended uses, evaluation results, demographic performance disparities, and out-of-scope uses. The reading guide also states that model cards directly inform "the governance section of the Comprehensive AI Agent System Proposal."
+**C** ✅ Model cards (Mitchell et al., 2019) document intended uses, limitations, evaluation results, demographic performance disparities, and out-of-scope uses.
 
-**D** ❌ — Incorrect. A NIST AI RMF risk register catalogs identified risks across the four RMF functions (GOVERN, MAP, MEASURE, MANAGE) with likelihood, impact, and mitigation entries. It is a risk management artifact, not a model documentation artifact. It does not communicate the model's intended uses, demographic performance disparities, or out-of-scope use prohibitions — those are model card contents.
+**D** ❌ Incident response plans define what happens when things go wrong (who's notified, what's shut down). They do not document model properties.
 
 ---
 
 **Question 5.5**
 
-An AI governance consultant is advising a company that is deploying a customer service chatbot for a retail e-commerce platform. The chatbot answers questions about order status, return policies, and product availability. The consultant must determine the EU AI Act tier and the associated compliance obligations. According to the Chapter 5 reading guide's four-question classification process, which tier applies and what compliance obligation is triggered?
+According to the chapter, what are the three key design questions for human-in-the-loop implementation?
 
-**A.** High Risk — the chatbot must undergo mandatory conformity assessment and be registered in the public EU database before deployment.
+**A.** Which framework to use, how to persist state, and how to resume after approval.
 
-**B.** Unacceptable Risk — chatbots that automate customer interactions without explicit consent violate the prohibition on AI systems that exploit psychological vulnerabilities.
+**B.** Which actions require a gate, what the reviewer needs to see, and what happens on rejection.
 
-**C.** Limited Risk — the chatbot has a transparency obligation: it must disclose to users that they are interacting with an AI, not a human agent.
+**C.** How many reviewers are needed, what their qualifications should be, and how to measure their accuracy.
 
-**D.** Minimal Risk — the chatbot operates in a non-consequential domain with no specific compliance obligations under the EU AI Act.
+**D.** Whether to use synchronous or asynchronous review, how long to wait, and when to auto-approve.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Incorrect. High Risk classification applies to AI systems in consequential domains: employment, education, credit, law enforcement, migration, and critical infrastructure. A retail e-commerce customer service chatbot answering questions about order status and return policies does not operate in any of these domains and does not produce decisions affecting individuals in the ways Articles 6–7 and Annex III describe. High Risk is a significant overcall for this use case.
+**A** ❌ Framework choice is mentioned briefly at the end of the section, but the chapter frames HITL as three design questions, not implementation details.
 
-**B** ❌ — Incorrect. The Unacceptable Risk tier covers systems that "pose an unacceptable threat to fundamental rights": social scoring, real-time biometric surveillance in public spaces, and systems that "exploit psychological vulnerabilities." A retail order-status chatbot does not meet any of these criteria. The reading guide's four-question classification process asks about decisions affecting individuals in protected domains and potential harm magnitude — a chatbot answering questions about return policies does not approach the threshold for prohibition.
+**B** ✅ The chapter identifies three key questions: (1) which actions require a gate (hard-to-undo actions), (2) what does the reviewer need to see (reasoning trace, sources, confidence), and (3) what happens on rejection (retry, escalate, or terminate).
 
-**C** ✅ — Correct. The reading guide defines the Limited Risk tier as covering "AI systems with transparency obligations: chatbots must disclose that users are interacting with an AI; deepfake content must be labeled as AI-generated." Applying the four-question classification: (1) the agent answers factual questions about order status and policies; (2) it does not affect individuals in protected domains (employment, credit, education, law enforcement, health); (3) there is no high-stakes autonomous action; (4) harm magnitude of an incorrect order-status answer is low. This profile places the chatbot in the Limited Risk tier, triggering the transparency disclosure obligation.
+**C** ❌ Reviewer qualifications and accuracy measurement are not discussed. The chapter focuses on what to gate, what to show, and what to do on rejection.
 
-**D** ❌ — Partially plausible but incorrect. Minimal Risk would apply if the chatbot had "no significant risk to rights or safety and requires no specific compliance actions." However, the reading guide specifies that chatbots fall under the Limited Risk tier and have a transparency obligation: disclosure that users are interacting with an AI. This is a specific compliance action — it is not "no specific obligations." Minimal Risk undercalls the applicable obligations for a chatbot application.
+**D** ❌ Synchronous/asynchronous patterns and timeouts are not the framework the chapter uses. The three questions are about gate placement, reviewer information, and rejection handling.
 
 ---
 
-
-**Created: 08/13/2026** (C. Lizárraga)
+Created: 08/13/2026 (C. Lizárraga)
+Updated: 08/28/2026 (M. Yung)
