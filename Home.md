@@ -25,27 +25,11 @@ evaluation, observability, security (the [OWASP Top 10 for LLM Applications](htt
 ### Course Learning Outcomes
 
 Upon successful completion of this course, learners will be able to:
-1. Design a comprehensive AI agent system specification, selecting and justifying
-the reasoning architecture, prompt engineering strategy, memory configuration,
-retrieval pipeline, and multi-agent coordination pattern for a defined task structure,
-user population, and deployment context.
-2. Implement functional, end-to-end AI agent pipelines that integrate tool registries,
-vector embedding and retrieval systems, conversational memory modules, stateful
-multi-agent workflows, and production observability instrumentation using current
-industry frameworks.
-3. Diagnose failures in AI agent systems by analyzing reasoning traces, RAGAS
-evaluation outputs, multi-agent coordination logs, and observability dashboards,
-attributing each deficiency to a specific architectural cause and proposing structurally
-grounded remediations.
-4. Evaluate an AI agent system’s production readiness across task accuracy, tool and
-retrieval reliability, coordination efficiency, token cost, latency, and safety behavior,
-formulating evidence-based recommendations and determining when multi-agent
-complexity is warranted over single-agent designs.
-5. Apply responsible AI governance frameworks (EU AI Act risk classification tiers,
-NIST AI Risk Management Framework) to classify an agent system’s risk level,
-specify mitigations and human oversight checkpoints, and produce accountability
-documentation including model cards, system cards, risk registers, and incident
-response plans.
+1. Design an AI agent system specification that selects and justifies the reasoning architecture, memory configuration, retrieval pipeline, and multi-agent coordination pattern for a given task and deployment context.
+2. Implement end-to-end AI agent pipelines integrating tool use, vector retrieval, conversational memory, multi-agent workflows, and observability instrumentation using current industry frameworks.
+3. Diagnose failures in AI agent systems by analyzing reasoning traces, RAGAS evaluations, coordination logs, and observability data, attributing deficiencies to specific architectural causes.
+4. Evaluate an AI agent system’s production readiness across accuracy, cost, latency, safety, and coordination efficiency, and determine when multi-agent complexity is warranted.
+5. Apply responsible AI governance frameworks (EU AI Act, NIST AI RMF) to classify risk, specify mitigations and human oversight checkpoints, and produce accountability documentation.
 
 
 ***
@@ -54,11 +38,11 @@ response plans.
 
 | # | Module | Key Topics | Hours |
 | :--: | :-- | :-- | :--: |
-| 1 | [**From Prompts to Pipelines:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1) Thinking Like an Automation Designer | The agent loop (perceive → plan → act → observe); Automation landscape: no-code, low-code, and code-first; Workflow anatomy and automation candidate identification; Introduction to Claude Desktop; Key vocabulary and realistic expectations | 8 hours |
-| 2 | [**Agent Reasoning Architectures and Tool Integration**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) | Reasoning paradigms: Chain-of-Thought, ReAct, Tree of Thoughts, LATS; Tool integration with LangChain; Prompt engineering for agent behavioral control; Reasoning trace evaluation; Architectural trade-off assessment | 8 hours |
-| 3 | [**Total Recall:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Overview) Memory Architectures and Retrieval-Augmented Generation | Parametric vs. non-parametric memory; Six-stage RAG pipeline design; Conversational memory types and management; Retrieval optimization and context window management; RAG quality evaluation with RAGAS | 8 hours |
-| 4 | [**Multi-Agent Systems**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Overview) | Multi-agent coordination architectures; LangGraph multi-agent implementation; Three-role agent pipeline design; Framework comparison: CrewAI vs. LangGraph; Coordination failure diagnosis and remediation | 8 hours |
-| 5 | [**Responsible Agentic AI:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Overview) Production Deployment, Evaluation, and Responsible AI | From prototype to production: technical debt and infrastructure; Multi-dimensional agent evaluation and CI/CD quality gates; Observability with LangSmith and OpenTelemetry; OWASP Top 10 for LLM and agentic applications; Responsible AI governance: EU AI Act, NIST AI RMF, human-in-the-loop | 8 hours |
+| 1 | [**From Prompts to Pipelines:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-1) Thinking Like an Automation Designer | Agent loop; no-code/low-code/code-first spectrum; workflow decomposition; Claude Desktop; key vocabulary | 8 hours |
+| 2 | [**Agent Reasoning Architectures and Tool Integration**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-2:-Overview) | Chain-of-Thought, ReAct, Tree of Thoughts, LATS; tool integration with LangChain; prompt engineering; trace evaluation; architectural trade-offs | 8 hours |
+| 3 | [**Total Recall:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-3:-Overview) Memory Architectures and Retrieval-Augmented Generation | Parametric vs. non-parametric memory; six-stage RAG pipeline; conversational memory types; retrieval optimization; RAGAS evaluation | 8 hours |
+| 4 | [**Multi-Agent Systems**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-4:-Overview) | Coordination architectures; LangGraph multi-agent implementation; three-role pipeline design; CrewAI vs. LangGraph comparison; coordination failure diagnosis | 8 hours |
+| 5 | [**Responsible Agentic AI:**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Module-5:-Overview) Production Deployment, Evaluation, and Responsible AI | Technical debt and production infrastructure; multi-dimensional evaluation and CI/CD; observability with LangSmith; OWASP Top 10; EU AI Act, NIST AI RMF, human-in-the-loop | 8 hours |
 
 ***
 
