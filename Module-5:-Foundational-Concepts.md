@@ -43,7 +43,7 @@ Serving real users introduces problems that don't exist in a notebook: handling 
 
 Understanding what these layers do helps you (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
 
-Readings:
+Assigned Readings:
 - [The Agent Development Lifecycle (Article)](https://www.langchain.com/blog/the-agent-development-lifecycle). LangChain.
 
 
@@ -57,17 +57,17 @@ Readings:
 
 ***
 
-## b. Chapter 2: Evaluating AI Agents — Beyond "Does It Work?"
+## b. Chapter 2: Evaluating AI Agents
 
 ### i. Chapter 2 Lesson
 
-An agent that passes your test cases in a notebook may still fail in production — not because it's inaccurate, but because it's slow, expensive, brittle to unexpected inputs, or biased in ways that accuracy metrics don't capture. Evaluation for production agents must be multi-dimensional.
+An agent that passes your test cases may still fail in production. It might be slow, expensive, unreliable on unexpected inputs, or biased in ways that accuracy alone cannot capture.
 
 #### No Single Metric Is Enough
 
-Liang et al. (2022) demonstrated this with HELM (Holistic Evaluation of Language Models): models that rank highly on accuracy often rank poorly on calibration or robustness. No single model dominates across all dimensions. The same principle applies to your agent system — optimizing for one metric often degrades another.
+Liang et al. (2022) demonstrated this with HELM (Holistic Evaluation of Language Models). Models that rank highly on accuracy often rank poorly on robustness or efficiency. No single model dominates across all dimensions, and the same applies to agent systems. Optimizing for one metric often degrades another.
 
-For agent systems, evaluation spans six dimensions:
+These are the key dimensions agent systems can be evaluated on:
 
 | Dimension | What it measures | Example failure |
 |---|---|---|
@@ -76,24 +76,19 @@ For agent systems, evaluation spans six dimensions:
 | **Resource efficiency** | Token cost, latency, API calls per task | Agent uses $0.40/query when $0.05 is achievable |
 | **Robustness** | Performance under unexpected or adversarial inputs | Agent crashes on multilingual input it wasn't tested on |
 | **Fairness & bias** | Consistent performance across demographic groups | Agent approves loans at different rates by zipcode |
-| **Observability** | Can you diagnose failures when they happen? | Agent fails silently — no trace, no error, just wrong output |
+| **Observability** | Can you diagnose failures when they happen? | Agent fails silently with no trace, no error, just wrong output |
 
 #### LLM-as-Judge
 
-Many agent output dimensions — reasoning quality, factual grounding, response coherence — have no single correct answer you can match against. LLM-as-judge methodology uses a capable language model to evaluate the agent's outputs against explicit criteria. It requires careful judge prompt design, clear rubrics for each dimension, and validation by comparing judge scores against a sample of human-labeled outputs. It's a proxy for human judgment, not a replacement — useful for scaling evaluation but limited by the judge model's own biases and blind spots. Human review remains necessary for dimensions like appropriateness of tone and reasoning quality that even judge models struggle to assess reliably.
+Many agent output dimensions (reasoning quality, factual grounding, response coherence) have no single correct answer you can match against. LLM-as-judge methodology uses a capable language model to evaluate the agent's outputs against explicit criteria.
+
+It requires careful judge prompt design, clear rubrics for each dimension, and validation by comparing judge scores against a sample of human-labeled outputs. It scales evaluation of subjective dimensions, but is limited by the judge model's own biases and blind spots. Human review is still necessary for dimensions like tone and reasoning quality that even judge models struggle to assess reliably.
 
 #### CI/CD for Agents
 
-Evaluation isn't a one-time activity performed before launch. Every prompt change, tool update, or model version swap should trigger your evaluation suite automatically. If the new version fails on any dimension, the deployment is blocked — no human has to catch it. This is the same CI/CD discipline that software engineering applies to code changes, extended to the agent-specific dimensions above.
+Every prompt change, tool update, or model version swap should trigger your evaluation suite automatically. If the new version fails on any dimension, the deployment is blocked.
 
-The pipeline: commit → run eval suite → gate on thresholds → deploy or block. Prompt changes are code changes. Treat them that way.
-
-#### Key Takeaways
-
-- No single metric captures agent quality — evaluate across accuracy, safety, efficiency, robustness, fairness, and observability
-- LLM-as-judge scales evaluation of subjective dimensions but requires validation against human labels
-- CI/CD pipelines should run the full evaluation suite on every change — prompt edits are code changes
-- Models that rank well on accuracy may rank poorly on other dimensions (Liang et al., 2022)
+This is the same CI/CD discipline that software engineering applies to code changes, extended to agent-specific dimensions. On every commit, the pipeline runs the evaluation suite, checks results against defined thresholds, and either deploys or blocks the release. Prompt changes are code changes and should be treated that way.
 
 ### ii. Learning Resources
 
