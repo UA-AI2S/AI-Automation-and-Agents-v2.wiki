@@ -231,7 +231,7 @@ To make this concrete, consider a claims-processing agent that reviews insurance
 
 **Manage:** Implement mitigations based on evidence from Measure. Review effectiveness on an ongoing basis. *For the claims agent: add a confidence threshold below which cases route to a human, retrain quarterly on corrected decisions, maintain an incident log.*
 
-The NIST RMF is voluntary, not legally binding. It gives you a methodology for thinking about risk. The EU AI Act, covered next, makes some of that thinking mandatory.
+The NIST RMF is guidance, not law. It gives you a methodology for thinking about risk. The EU AI Act, covered next, makes some of that thinking legally required.
 
 #### EU AI Act: Four-Tier Risk Classification
 
