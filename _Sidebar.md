@@ -4,7 +4,7 @@
 
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki)
 ------------------------------------------------------------------------------
-[**Preparing your Portfolio in Github**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Github-Portfolio-Tutorial)
+:open_file_folder: [**Preparing your Portfolio in Github**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Github-Portfolio-Tutorial)
 
 **MODULE 1**
 
