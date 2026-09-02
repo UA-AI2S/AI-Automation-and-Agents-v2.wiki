@@ -1,4 +1,7 @@
+
 # GitHub Portfolio Setup Guide
+
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Professional_Portfolio_Guide.png" width=1000>
 
 ## AI Automation and Agents Course
 
