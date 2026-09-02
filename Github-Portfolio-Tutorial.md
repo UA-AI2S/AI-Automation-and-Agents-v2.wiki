@@ -236,16 +236,14 @@ Each module directory should contain its own `README.md` that serves as an index
 
 \#\# Deliverables
 
+```
 | File | Type | Description |
-
 |---|---|---|
-
 | \`environment\_setup.ipynb\` | Notebook | API keys, dependencies, smoke tests |
-
 | \`agent\_taxonomy\_notes.md\` | Notes | Annotated reading notes on agent types |
-
 | \`reflection.md\` | Reflection | Personal reflection on module concepts |
 
+```
 \---
 
 \#\# Key Concepts Encountered
