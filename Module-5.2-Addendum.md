@@ -236,131 +236,131 @@ Four documentation types: model cards, system cards, risk registers, and inciden
 
 **Question 1.1**
 
-A team deploys a multi-agent pipeline. They update Agent A's system prompt to produce more concise outputs. Within hours, Agent B begins failing because it was parsing Agent A's verbose output format. Which Sculley debt category does this exemplify?
+A team deploys a multi-agent pipeline where Agent A generates structured JSON summaries and Agent B parses them. A separate analytics dashboard — built by another team and unknown to the pipeline developers — also consumes Agent A's output via the same API endpoint. The pipeline team updates Agent A's JSON schema, and their integration tests pass because Agent B was updated to match. The analytics dashboard breaks. Which Sculley debt category does this exemplify, and why don't the integration tests catch it?
 
-**A.** Configuration debt
+**A.** Entanglement — the schema change couples the components. Tests miss it because they only test unit behavior.
 
-**B.** Unstable data dependencies
+**B.** Configuration debt — the schema version is undocumented. Tests miss it because configuration isn't validated.
 
-**C.** Entanglement
+**C.** Undeclared consumers — a dependency on Agent A's output exists but isn't tracked. Tests pass because they only cover known consumers in the pipeline.
 
-**D.** Undeclared consumers
+**D.** Unstable data dependencies — the upstream data format changed. Tests fail because they don't validate data schemas.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Configuration debt is about scattered, undocumented parameters. The problem here is cross-component coupling, not parameter management.
+**A** ❌ Entanglement describes unexpected behavioral coupling between known components — like changing Agent A's prompt and finding Agent B breaks. Here the pipeline's own components work correctly. The problem is an unknown external dependency.
 
-**B** ❌ Unstable data dependencies refers to upstream *data pipeline* changes (like vector store re-indexing), not output format coupling between agents.
+**B** ❌ Configuration debt is about scattered, unversioned parameters. The JSON schema was updated deliberately and successfully — the problem is that a consumer exists outside the team's awareness, not that the schema lacks versioning.
 
-**C** ✅ Entanglement: changing one component unexpectedly alters behavior elsewhere. A prompt change in Agent A caused a failure in Agent B because of implicit coupling.
+**C** ✅ Undeclared consumers: a downstream system depends on Agent A's output format without being tracked. The integration tests pass because they cover the known pipeline (Agents A and B), but they cannot test a dependency no one knows about. This is why the chapter recommends versioning output schemas and documenting what depends on them.
 
-**D** ❌ Undeclared consumers applies when the dependency is unknown. Here Agent B is a known part of the same pipeline; the problem is coupling, not lack of tracking.
+**D** ❌ Unstable data dependencies refer to upstream data pipeline changes (like re-indexing a vector store) that silently degrade behavior. Here the change was a deliberate schema update, and the untracked consumer is downstream, not upstream.
 
 ---
 
 **Question 1.2**
 
-A production RAG agent begins returning less relevant responses over three weeks. No code was changed. Investigation reveals the vector store was re-indexed by a different team with different chunking parameters. Which Sculley debt category applies?
+An agent writes summaries to a shared knowledge base. A second agent later retrieves those summaries during its own research tasks and treats them as authoritative source material. Over several cycles, errors in the first agent's summaries compound because the second agent incorporates them into outputs that eventually feed back into the knowledge base. Which Sculley debt category does this illustrate, and what distinguishes it from entanglement?
 
-**A.** Feedback loops
+**A.** Unstable data dependencies — the knowledge base data is changing over time and degrading agent behavior.
 
-**B.** Unstable data dependencies
+**B.** Feedback loops — the system's own outputs influence its future inputs, causing errors to compound. Unlike entanglement, the coupling is not between components but between outputs and subsequent inputs through a shared data store.
 
-**C.** Configuration debt
+**C.** Entanglement — changing one agent's behavior affects the other. The shared knowledge base is the coupling mechanism.
 
-**D.** Entanglement
+**D.** Configuration debt — the knowledge base lacks versioning, so there is no way to distinguish original sources from agent-generated content.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Feedback loops require the agent's own outputs to influence its future inputs. Here an external team changed the data independently.
+**A** ❌ Unstable data dependencies describe *external* upstream changes degrading behavior (like a different team re-indexing a vector store). Here the agents themselves are the source of the data changes — the system is corrupting its own inputs, which is a fundamentally different causal pattern.
 
-**B** ✅ Unstable data dependencies: an upstream data change silently corrupted agent behavior. No code changed, but the data the agent depends on did.
+**B** ✅ Feedback loops: the system's outputs influence its future inputs, and errors compound across cycles. The chapter's prevention strategy — tag agent-generated content so it can be distinguished from original sources, and validate before reuse — directly addresses this. Entanglement, by contrast, is about a *component change* unexpectedly breaking another component, not about outputs recursively degrading inputs through normal operation.
 
-**C** ❌ Configuration debt is about scattered parameters, not about external data changes degrading behavior.
+**C** ❌ Entanglement describes unexpected breakage when a developer changes one component. Here no one changed anything — the degradation emerges from normal system operation. The feedback loop is self-sustaining without any human intervention.
 
-**D** ❌ Entanglement describes cross-component coupling from system changes. This is a data pipeline change, not a system component change.
+**D** ❌ Lack of versioning may make the problem harder to diagnose, but the root cause is the circular data dependency, not parameter management. The chapter's specific mitigation for feedback loops — tagging agent-generated content — addresses this directly.
 
 ---
 
 **Question 1.3**
 
-A team's agent system has model parameters in one file, temperature settings in another, tool configs in a third, and prompts in a fourth, with no versioning or change log. Which Sculley debt category does this represent?
+A team deploys their agent as a Docker container running on a single cloud VM. During a product launch, traffic spikes to 20x baseline. The container's process runs out of memory and crashes. The team manually restarts it, but it crashes again within minutes. Which two infrastructure layers from the production stack would have prevented both the capacity problem and the crash recovery, and why does containerization alone not solve this?
 
-**A.** Entanglement
+**A.** API Gateway and Secrets Management — the gateway would rate-limit traffic to prevent overload, and secrets management would keep credentials secure during restarts.
 
-**B.** Undeclared consumers
+**B.** Orchestration and Autoscaling — orchestration automatically restarts crashed containers, and autoscaling adds instances to absorb demand. Containerization packages the application but does not manage multiple instances or recover from crashes.
 
-**C.** Configuration debt
+**C.** Autoscaling and API Gateway — autoscaling adds capacity and the gateway routes traffic. Orchestration is unnecessary if autoscaling is in place.
 
-**D.** Unstable data dependencies
+**D.** Containerization and Orchestration — the container should have been configured with more memory, and orchestration would restart it automatically.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Entanglement is about behavioral coupling between components, not about how parameters are organized and tracked.
+**A** ❌ The API gateway handles auth, routing, and rate limiting, but rate limiting addresses overload by *rejecting* requests — it doesn't add capacity to serve them. Secrets management is irrelevant to both scaling and crash recovery.
 
-**B** ❌ Undeclared consumers is about untracked downstream dependencies on output format, not internal parameter management.
+**B** ✅ Orchestration (Kubernetes) detects crashed containers and restarts them automatically, eliminating manual recovery. Autoscaling dynamically adjusts the number of running instances based on demand, absorbing the 20x traffic spike across multiple containers. Containerization ensures the application runs identically everywhere, but it packages a single instance — it has no mechanism to spawn additional instances or restart itself after a crash.
 
-**C** ✅ Configuration debt: undocumented proliferation of parameters across files with no versioning makes the system brittle and unreproducible.
+**C** ❌ Autoscaling provisions new instances, but something must manage those instances — detect health, restart failures, and distribute traffic across them. That is orchestration's role. Without it, autoscaling can launch containers that no one monitors or restarts.
 
-**D** ❌ Unstable data dependencies refers to upstream data pipeline changes, not internal configuration sprawl.
+**D** ❌ Increasing a container's memory allocation may delay the crash but does not solve the fundamental problem: a single instance cannot absorb a 20x traffic spike. The production stack addresses this with horizontal scaling (multiple instances), not vertical scaling (bigger instance).
 
 ---
 
 **Question 1.4**
 
-Which production stack layer is responsible for ensuring an agent runs identically across development, staging, and production environments?
+A team's agent system has the following characteristics: (1) prompts and temperature settings are hardcoded across four different files, (2) no one has tested what happens when the vector store is re-indexed, and (3) the agent's output is consumed by a downstream reporting tool that no one on the team knows about. A colleague says "this is all just technical debt — we'll fix it later." What is the strongest counterargument?
 
-**A.** Orchestration (Kubernetes)
+**A.** These are three distinct Sculley debt categories (configuration debt, unstable data dependencies, undeclared consumers), each with a different failure mode and mitigation. Treating them as generic "tech debt" risks addressing none of them because each requires a targeted fix.
 
-**B.** Containerization (Docker)
+**B.** This is not technical debt — it is poor engineering practice that should have been prevented during development.
 
-**C.** API Gateway
+**C.** Only the configuration issue is real debt. The other two are hypothetical risks that may never materialize.
 
-**D.** Autoscaling
+**D.** The colleague is correct. All three issues can be addressed in a single refactoring sprint.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Orchestration manages scaling, restarts, and health of running containers. It does not ensure environmental consistency.
+**A** ✅ Sculley et al.'s framework matters precisely because it distinguishes failure modes that look similar on the surface but require different mitigations. Configuration debt is fixed by centralizing and versioning parameters. Unstable data dependencies require automated quality checks after data changes. Undeclared consumers require output schema versioning and dependency documentation. Lumping them together as "tech debt" makes it likely the team addresses the most visible one while the silent ones persist until they cause production failures.
 
-**B** ✅ Containerization packages the agent and its dependencies into a portable image that runs identically everywhere, ensuring consistent behavior across environments.
+**B** ❌ Sculley et al.'s central insight is that these problems accumulate even in well-engineered systems — they are structural to ML/agent systems, not simply the result of carelessness. Framing them as "poor practice" misses that the category distinctions matter for choosing the right fix.
 
-**C** ❌ The API gateway handles auth, rate limiting, and routing. It sits in front of the service, not inside it.
+**C** ❌ Unstable data dependencies and undeclared consumers are not hypothetical — they are unmonitored. The chapter's examples show that these categories cause failures precisely because teams assume they won't materialize and therefore don't build detection mechanisms.
 
-**D** ❌ Autoscaling adjusts the number of running instances based on demand. It does not address environmental consistency.
+**D** ❌ A single refactoring sprint might consolidate configuration, but it cannot discover unknown consumers or predict future data pipeline changes. Each category requires its own ongoing mitigation strategy, not a one-time fix.
 
 ---
 
 **Question 1.5**
 
-A production agent experiences a traffic spike to 10x baseline. Which infrastructure layer dynamically adjusts the number of running instances to absorb this?
+A team is designing a new agent service and debating whether to store API keys in environment variables within their Docker containers or use a dedicated secrets management service (like Vault or AWS Secrets Manager). The environment variables approach is simpler and works in development. What is the strongest argument for the dedicated service in production?
 
-**A.** Containerization (Docker)
+**A.** Environment variables cannot be read by Docker containers, so the agent would not be able to access its API keys at runtime.
 
-**B.** API Gateway
+**B.** Agent systems typically require multiple API keys (LLM providers, tool APIs, databases), and centralizing them in a secrets manager prevents credential exposure in container images, enables rotation without redeployment, and provides audit trails for access.
 
-**C.** Secrets Management
+**C.** Secrets management services are faster than environment variables, reducing agent latency.
 
-**D.** Autoscaling (with orchestration)
+**D.** Docker environment variables are not encrypted, so a secrets manager is the only way to keep credentials secure in any environment.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Docker packages the application into an image. It does not spawn additional instances in response to demand.
+**A** ❌ Docker containers can read environment variables without issue — this is a common and functional pattern, especially in development. The question is whether it's adequate for production, not whether it works.
 
-**B** ❌ The API gateway routes traffic and enforces rate limits. It does not create new instances.
+**B** ✅ The chapter identifies secrets management as critical because agent systems typically require multiple API keys across LLM providers, tool APIs, and databases. A dedicated service centralizes credentials outside container images (preventing accidental exposure in image registries or logs), supports key rotation without rebuilding or redeploying containers, and provides access audit trails — concerns that multiply as the number of credentials grows.
 
-**C** ❌ Secrets management stores credentials securely. It has no role in scaling.
+**C** ❌ Secrets management does not affect request latency in any meaningful way. The argument for it is about security and operational management, not performance.
 
-**D** ✅ Autoscaling dynamically adjusts the number of running instances based on demand, reducing cost during low traffic and maintaining capacity during peaks.
+**D** ❌ Environment variables can be protected through other means (encrypted container runtimes, restricted access), and secrets managers don't eliminate all security risks on their own. The argument is about centralization, rotation, and audit at the scale agent systems require — not that environment variables are categorically insecure.
 
 ---
 
@@ -371,131 +371,131 @@ A production agent experiences a traffic spike to 10x baseline. Which infrastruc
 
 **Question 2.1**
 
-A team reports: "Our agent achieves 94% accuracy on the held-out test set." A colleague argues this is insufficient for production approval. What is the strongest argument supporting the colleague?
+A team improves their agent's task accuracy from 89% to 96% by switching to a larger model. However, latency increases from 1.2s to 4.8s per query and cost rises from $0.05 to $0.38 per request. The team argues the accuracy gain justifies the trade-off. Using the chapter's evaluation framework, what is the strongest counterargument?
 
-**A.** 94% is below the 99% threshold required for production deployment.
+**A.** 96% accuracy is still below the production threshold, so the larger model should not be deployed regardless of cost.
 
-**B.** A single accuracy metric ignores critical dimensions like resource efficiency, robustness, safety, and fairness.
+**B.** The accuracy improvement must be weighed against degradation in resource efficiency. Multi-dimensional evaluation exists because optimizing one metric often degrades others — the deployment decision requires evidence across all six dimensions, not just accuracy.
 
-**C.** The colleague is wrong; accuracy on a held-out test set is the standard for deployment approval.
+**C.** The team should use LLM-as-judge to determine whether the accuracy improvement produces meaningfully better outputs.
 
-**D.** The team should additionally measure calibration, which is the most important metric after accuracy.
+**D.** Latency and cost are operational concerns, not evaluation dimensions. The accuracy gain is the only metric relevant to the evaluation framework.
 
 ---
 
 **Feedback:**
 
-**A** ❌ There is no universal 99% threshold. The issue is not whether 94% is high enough, but that accuracy alone leaves other dimensions unmeasured.
+**A** ❌ There is no universal accuracy threshold. The chapter's argument is not that 96% is insufficient but that accuracy alone — at any level — leaves critical dimensions unmeasured. A system that is accurate but four times slower and eight times more expensive may fail its users in ways accuracy cannot capture.
 
-**B** ✅ No single metric is sufficient. Models ranking highly on accuracy often rank poorly on robustness or efficiency. Multi-dimensional evaluation is required.
+**B** ✅ This is the chapter's central argument, drawn from Liang et al. (2022): models that rank highly on accuracy often rank poorly on other dimensions. Resource efficiency (token cost, latency, API calls per task) is one of the six evaluation dimensions. The deployment decision requires evaluating whether the accuracy gain is worth the efficiency regression — and confirming that robustness, safety, and fairness also held steady through the model change.
 
-**C** ❌ The chapter directly argues against this. Accuracy alone systematically ignores dimensions critical for production.
+**C** ❌ LLM-as-judge evaluates subjective dimensions where no reference answer exists (reasoning coherence, response quality). Task accuracy at 89% vs. 96% can be measured against ground truth directly — this is the one case where a judge model is unnecessary.
 
-**D** ❌ The chapter does not rank metrics by importance. The argument is that all dimensions matter jointly, not that any one is "most important after accuracy."
+**D** ❌ Resource efficiency (latency and cost) is explicitly one of the chapter's six evaluation dimensions, not a separate operational concern. The example failure in the chapter — "$0.40/query when $0.05 is achievable" — describes almost exactly this scenario.
 
 ---
 
 **Question 2.2**
 
-A team wants to evaluate whether their agent's reasoning traces are logically coherent. There is no reference dataset of "correct" reasoning to compare against. Which approach does the chapter recommend?
+A team needs to evaluate two aspects of their agent: (1) whether its answers to factual questions are correct, and (2) whether its reasoning traces are logically coherent. For which of these is LLM-as-judge methodology appropriate, and why?
 
-**A.** BLEU or ROUGE scores adapted to reasoning traces
+**A.** Both. LLM-as-judge is the most scalable evaluation approach and should be used for all dimensions.
 
-**B.** LLM-as-judge methodology with explicit criteria and human-label validation
+**B.** Neither. Human review is always more reliable than automated evaluation for both factual accuracy and reasoning quality.
 
-**C.** CI/CD regression testing against a frozen baseline
+**C.** Only for reasoning coherence. Factual accuracy can be measured against reference answers, but reasoning coherence has no single correct answer — LLM-as-judge fills this gap by evaluating against explicit criteria.
 
-**D.** HELM benchmark evaluation
+**D.** Only for factual accuracy. Reasoning coherence is too subjective for any automated evaluation, including LLM-as-judge.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Reference-based metrics require a single correct answer to compare against. Reasoning coherence has no such reference.
+**A** ❌ LLM-as-judge is designed for dimensions where no reference answer exists. Using it for factual accuracy — where correct answers are known — adds judge-model bias without benefit. The chapter positions LLM-as-judge as complementary to reference-based metrics, not as a universal replacement.
 
-**B** ✅ LLM-as-judge uses a capable model to evaluate outputs against explicit criteria when no reference answer exists. Consistency is validated by comparing to human-labeled samples.
+**B** ❌ Human review is more reliable for some dimensions but doesn't scale. The chapter's argument for LLM-as-judge is precisely that it scales evaluation of subjective dimensions where human review would be prohibitively expensive at volume — while acknowledging that human validation of a sample is still necessary to check for judge-model bias.
 
-**C** ❌ Regression testing detects changes between versions but cannot assess absolute quality. If the baseline is already incoherent, regressions won't help.
+**C** ✅ Factual correctness has known reference answers and can be evaluated with exact match or similar metrics. Reasoning coherence has no single "correct" trace to compare against — this is exactly where LLM-as-judge applies, using a capable model to evaluate against explicit rubrics and criteria. The chapter notes it still requires human-label validation to catch the judge model's own biases and blind spots.
 
-**D** ❌ HELM evaluates language models on accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency. Reasoning trace quality is an agent-specific dimension beyond HELM's scope.
+**D** ❌ The chapter explicitly recommends LLM-as-judge for subjective dimensions like reasoning quality and response coherence. Its limitation is the judge model's own biases, not an inability to assess reasoning — which is why human validation of a sample is required alongside it.
 
 ---
 
 **Question 2.3**
 
-According to the chapter, what happens when a new agent version fails the CI/CD evaluation gate?
+A team has a CI/CD pipeline that runs their evaluation suite on every code commit. A developer argues that prompt changes don't need to go through the pipeline because "prompts aren't code." According to the chapter, why is this reasoning dangerous?
 
-**A.** The deployment is flagged for manual review by the engineering team.
+**A.** Prompt changes are cosmetic and rarely affect agent behavior, so the developer has a point — the pipeline would waste resources evaluating them.
 
-**B.** The deployment is automatically blocked.
+**B.** Prompts should be evaluated quarterly in batch reviews, not on every change.
 
-**C.** The new version is routed to a canary environment for further testing.
+**C.** The chapter treats prompt changes as code changes. A prompt edit can alter agent behavior across all six dimensions — skipping the evaluation suite means deploying a behavioral change with no evidence that accuracy, safety, or other dimensions held steady.
 
-**D.** The evaluation runs again quarterly with the full suite.
+**D.** Prompt changes should go through a separate, lighter-weight evaluation pipeline designed specifically for prompt testing.
 
 ---
 
 **Feedback:**
 
-**A** ❌ The chapter specifies automatic blocking, not manual review. The gate is automated.
+**A** ❌ Prompt changes frequently alter agent behavior in significant and unpredictable ways — the chapter explicitly includes prompt changes alongside tool updates and model version swaps as triggers for the full evaluation suite. Treating them as cosmetic is exactly the reasoning the chapter argues against.
 
-**B** ✅ Deployments that fail evaluation gates are automatically blocked. Every prompt change, tool update, or model swap triggers the suite, and failures prevent release.
+**B** ❌ Quarterly reviews leave months of unvalidated prompt changes in production. The chapter's CI/CD model runs evaluations on every commit because any change — prompt, tool, or model — can degrade any dimension, and degradation should be caught before deployment, not months later.
 
-**C** ❌ The chapter does not describe routing failed deployments to canary. The response to failure is blocking, not additional testing in a different environment.
+**C** ✅ The chapter states: "Prompt changes are code changes and should be treated that way." Every prompt change, tool update, or model version swap triggers the evaluation suite, and failures block deployment. A prompt edit can shift behavior across all six evaluation dimensions, and without running the suite, the team deploys a behavioral change with no evidence about its impact on accuracy, safety, robustness, or any other dimension.
 
-**D** ❌ Evaluation runs on every commit, not quarterly. Prompt changes are code changes and trigger the suite each time.
+**D** ❌ The chapter does not distinguish between prompt evaluation and code evaluation pipelines. The same suite runs on all changes because the evaluation dimensions (accuracy, safety, robustness, etc.) apply equally regardless of what triggered the change.
 
 ---
 
 **Question 2.4**
 
-Which evaluation dimension would catch the following problem: "The agent approves loan applications at significantly different rates depending on the applicant's zip code"?
+An agent that processes customer support tickets begins routing Spanish-language tickets to a lower-priority queue, resulting in significantly longer response times for Spanish-speaking customers. A team member classifies this as a robustness failure because the agent "wasn't tested on Spanish input." What is wrong with this classification?
 
-**A.** Task accuracy
+**A.** Nothing — robustness is the correct classification because the agent performs poorly on an input type it wasn't tested on.
 
-**B.** Robustness
+**B.** This is a fairness & bias failure, not a robustness failure. Robustness measures performance under unexpected inputs; here the agent performs consistently but produces systematically different outcomes for a demographic group — which is a fairness dimension issue.
 
-**C.** Fairness & bias
+**C.** This is a safety & alignment failure because the agent is violating its operational constraints.
 
-**D.** Safety & alignment
+**D.** This is a task accuracy failure because the agent is routing tickets incorrectly.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Task accuracy measures whether outputs are correct overall. Systematic differences across groups is a fairness issue, not an accuracy issue.
+**A** ❌ "Not tested on Spanish" describes a testing gap, but the failure itself is systematic disparate treatment of a demographic group. Robustness failures are about degraded performance under unexpected inputs — a crash on unusual characters, or errors on unusual input formats. Consistent, differential treatment by language is a fairness issue, and the distinction matters because the mitigations differ.
 
-**B** ❌ Robustness measures performance under unexpected or adversarial inputs. Zip-code-based disparities reflect bias, not input perturbation sensitivity.
+**B** ✅ Fairness & bias measures consistent performance across demographic groups. The agent doesn't fail on Spanish input — it processes it, but routes it differently in a way that systematically disadvantages Spanish-speaking customers. Robustness would apply if the agent crashed or produced errors on Spanish input. The distinction matters because robustness fixes involve broadening test coverage, while fairness fixes require auditing outcomes across groups and addressing the source of differential treatment.
 
-**C** ✅ Fairness & bias measures consistent performance across demographic groups. Different approval rates by zip code is the chapter's example of a fairness failure.
+**C** ❌ Safety & alignment measures whether the agent refuses harmful requests and stays within defined bounds. The agent is operating within its functional scope (routing tickets), but its routing decisions produce biased outcomes — that is a fairness concern, not a safety constraint violation.
 
-**D** ❌ Safety & alignment measures whether the agent refuses harmful requests and stays in bounds. Biased outcomes are a fairness concern, not a safety constraint violation.
+**D** ❌ If the agent is following its routing logic and the logic itself produces biased outcomes, it may not be an accuracy failure — the agent may be "correct" by its training. The problem is that what it was built to do has disparate impact on a demographic group, which is the fairness dimension.
 
 ---
 
 **Question 2.5**
 
-What is the key limitation of LLM-as-judge methodology?
+A team's CI/CD evaluation gate blocks a new agent version because robustness drops from 91% to 74% on adversarial inputs, even though accuracy improves from 91% to 95% on standard inputs. The product manager asks to override the gate, arguing that adversarial inputs are rare in production. According to the chapter's framework, what is the strongest response?
 
-**A.** It can only evaluate accuracy, not subjective dimensions.
+**A.** The product manager is correct. If adversarial inputs are rare, the robustness failure is unlikely to affect users, and the accuracy improvement should be deployed.
 
-**B.** It is limited by the judge model's own biases and blind spots.
+**B.** The evaluation gate should not be overridden. The gate exists because deployment decisions should be based on evidence across dimensions, not predictions about which failure modes are unlikely — and a 17-point robustness drop means the new version is substantially more fragile under unexpected inputs.
 
-**C.** It cannot scale beyond a handful of evaluations.
+**C.** The team should switch to LLM-as-judge for the robustness dimension, which may produce more favorable results.
 
-**D.** It requires a reference dataset of correct answers.
+**D.** The gate should be overridden, but only after adding monitoring for adversarial inputs in production.
 
 ---
 
 **Feedback:**
 
-**A** ❌ LLM-as-judge is specifically designed for subjective dimensions (reasoning quality, coherence) where accuracy metrics don't apply.
+**A** ❌ The chapter's framework exists precisely to prevent this reasoning. Predicting which failure modes won't matter is unreliable — robustness failures that seem rare become critical when adversarial actors discover them or when the input distribution shifts. The gate is automated for this reason.
 
-**B** ✅ The chapter states LLM-as-judge is limited by the judge model's own biases and blind spots. Human review remains necessary for dimensions that even judge models struggle with.
+**B** ✅ The chapter's CI/CD model is explicit: failures block deployment. The evaluation suite ensures no dimension regresses past its threshold, regardless of whether the failure mode seems rare. A 17-point robustness drop means the new version is substantially more vulnerable to unexpected inputs, and the accuracy gain on standard inputs does not compensate — this is the core multi-dimensional argument that optimizing one metric while degrading another requires evaluating the full picture, not overriding the evidence.
 
-**C** ❌ Scaling is actually the advantage of LLM-as-judge. It scales evaluation of subjective dimensions compared to human review.
+**C** ❌ Switching evaluation methods to get past a gate defeats the purpose of the gate. LLM-as-judge is for subjective dimensions without reference answers, not for robustness testing where correct answers are known. This would be evaluation shopping, not evaluation.
 
-**D** ❌ The opposite is true. LLM-as-judge solves the problem of dimensions that have no single correct reference answer.
+**D** ❌ Post-deployment monitoring can detect problems but cannot prevent the harm they cause. The chapter's CI/CD model blocks deployment *before* the version reaches production, which is fundamentally safer than deploying and hoping monitoring catches issues in time.
 
 ---
 
@@ -506,131 +506,131 @@ What is the key limitation of LLM-as-judge methodology?
 
 **Question 3.1**
 
-Which of the following correctly describes the three classical observability signal types?
+A team reviews their agent's observability data and finds three items: (1) the average token count per request has increased 40% over the past week, (2) a timestamped record showing the agent called `web_search("latest earnings report")` at 14:32:07, and (3) the full sequence of steps — prompt construction, two tool calls, and a final response — for a single user query that took 12 seconds. Classify each as a log, metric, or trace.
 
-**A.** Logs capture numeric measurements; metrics record discrete events; traces follow requests through components.
+**A.** (1) metric, (2) log, (3) trace
 
-**B.** Logs record discrete timestamped events; metrics track numeric measurements over time; traces follow a request's journey through all components.
+**B.** (1) log, (2) trace, (3) metric
 
-**C.** Traces capture numeric measurements; logs follow requests through components; metrics record discrete events.
+**C.** (1) trace, (2) metric, (3) log
 
-**D.** Metrics follow a request's journey; logs are numeric time-series; traces record discrete events.
+**D.** (1) metric, (2) trace, (3) log
 
 ---
 
 **Feedback:**
 
-**A** ❌ This transposes logs and metrics. Logs are discrete event records, not numeric measurements.
+**A** ✅ A numeric measurement tracked over time (average token count per week) is a metric. A discrete timestamped event recording a specific action (tool call at a specific time) is a log. The full sequence of steps for a single request's journey through the system is a trace. Distinguishing these matters because each answers a different diagnostic question: metrics reveal trends, logs record events, and traces reconstruct the full path of a request.
 
-**B** ✅ Correct definitions: logs = discrete timestamped events, metrics = numeric measurements over time, traces = a request's journey through all system components.
+**B** ❌ A weekly average of token counts is a numeric measurement over time (metric), not a discrete event (log). A single tool call record is a log entry, not a trace — a trace reconstructs an entire request's journey, not a single action.
 
-**C** ❌ All three definitions are assigned to the wrong signal type.
+**C** ❌ All three are assigned to the wrong signal type. A weekly aggregate statistic is a metric, a timestamped event record is a log, and the full request journey is a trace.
 
-**D** ❌ All three definitions are assigned to the wrong signal type.
+**D** ❌ The single tool call record is a log (a discrete timestamped event), not a trace. A trace reconstructs the entire journey of a request through all system components — from prompt construction through tool calls to final response — not a single action.
 
 ---
 
 **Question 3.2**
 
-A production agent's token consumption spikes from 850 to 4,200 tokens per request with no code changes. Which monitoring signal is this, and what might it indicate?
+A production agent's average response time increases from 2s to 9s. The classical metrics (error rate, throughput, CPU usage) all look normal. What agent-specific signals would you examine to diagnose the latency increase, and why can't classical signals explain it?
 
-**A.** Retrieval quality degradation, indicating the retrieval system is returning longer documents.
+**A.** Check the model's reasoning trace and tool call count. Classical signals track infrastructure health but cannot reveal that the model is making six tool calls per request instead of two, or that prompt length has grown from 2,000 to 12,000 tokens due to unbounded conversation history.
 
-**B.** Token cost anomaly, potentially indicating runaway loops or prompts that have grown too large.
+**B.** Check the error rate broken down by tool. Classical signals show aggregate errors but miss tool-specific failures that slow the agent.
 
-**C.** Error rate spike, indicating failed requests are being retried.
+**C.** Check CPU and memory usage per container. Classical signals are sufficient but need to be examined at finer granularity.
 
-**D.** Latency above target, indicating the model is thinking longer.
+**D.** Check the API gateway logs for rate limiting. The latency increase is likely caused by throttled requests queuing at the gateway.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Retrieval quality degradation is measured by relevance scores dropping, not by token count increasing.
+**A** ✅ The chapter explains that without agent-specific signals — prompt content and length, reasoning traces and tool calls, token consumption per invocation — a trace can tell you a request was slow but not *why*. Classical signals like CPU and error rate track infrastructure, not model behavior. The agent could be making excessive tool calls, sending bloated prompts from unbounded context, or receiving irrelevant retrieval results — all of which add latency but are invisible to classical observability.
 
-**B** ✅ Token cost anomaly: unexpected spend increase, often from runaway loops or unbounded context (like conversation history growing without limit).
+**B** ❌ Tool-specific error rates are worth checking, but the scenario says error rates are normal. The problem is latency without errors, which points to behavioral changes (more tool calls, larger prompts) that only agent-specific signals capture.
 
-**C** ❌ Failed requests typically produce fewer tokens (error responses), not a 5x increase.
+**C** ❌ If CPU and memory are normal, finer granularity won't reveal the cause. The latency increase is happening inside the model interaction — longer prompts take more tokens to process, and more tool calls add sequential round trips — neither of which appears in infrastructure metrics.
 
-**D** ❌ Latency may be a secondary symptom, but the primary signal here is the token consumption spike itself.
+**D** ❌ API gateway rate limiting would show up as increased latency at the gateway level and would be visible in classical metrics (queued requests, 429 responses). The scenario specifies that classical signals look normal, so the cause is within the agent's behavior, not the infrastructure.
 
 ---
 
 **Question 3.3**
 
-A healthcare organization deploying a LangGraph agent cannot send patient-related prompt content to third-party cloud services. Which observability platform is appropriate?
+A team is choosing an observability platform for their LangGraph agent. They need native framework integration for fast setup, but their security team has flagged that a future compliance audit may require self-hosted infrastructure. How should they approach this decision, given the platforms and standards the chapter covers?
 
-**A.** LangSmith, because it has native LangGraph support.
+**A.** Use LangFuse from the start, since it supports self-hosting. Accept the lack of native LangGraph integration as a permanent trade-off.
 
-**B.** LangFuse, because it supports self-hosting and keeps prompt content on-premises.
+**B.** Use LangSmith for native integration now, and instrument with OpenTelemetry so that if compliance later requires self-hosting, the switch to LangFuse requires only a configuration change, not a code rewrite.
 
-**C.** OpenTelemetry, because it is vendor-neutral.
+**C.** Use OpenTelemetry directly, since it is vendor-neutral and eliminates the need for either LangSmith or LangFuse.
 
-**D.** LangSmith, because it is the only platform compatible with LangChain frameworks.
+**D.** Use LangSmith permanently. Compliance teams can audit hosted services as long as access controls are in place.
 
 ---
 
 **Feedback:**
 
-**A** ❌ LangSmith has native LangGraph support, but it is a hosted service that sends data to LangChain infrastructure, violating the data sovereignty requirement.
+**A** ❌ LangFuse is framework-agnostic, which means it works with LangGraph but requires more setup than LangSmith's native integration. Starting with LangFuse is viable but sacrifices the fast setup the team needs, and the chapter describes a strategy that avoids this trade-off entirely.
 
-**B** ✅ LangFuse is open-source and supports self-hosting, keeping prompt content on-premises. When data governance prohibits third-party transmission, self-hostability is the decisive factor.
+**B** ✅ This strategy uses each tool for what it does best: LangSmith's native LangGraph integration for fast initial setup, and OpenTelemetry's vendor-neutral instrumentation layer to protect against future platform migration. The chapter explains that OTel lets you instrument once and route data to any compatible backend — so if compliance later requires self-hosting, the team changes routing configuration to point at LangFuse rather than rewriting their instrumentation code.
 
-**C** ❌ OpenTelemetry is an instrumentation standard, not an observability platform. It exports data to backends but does not store or display traces.
+**C** ❌ OpenTelemetry is an instrumentation standard, not an observability platform. It collects and transports trace data but does not store, visualize, or analyze it. The team still needs a backend (LangSmith, LangFuse, Grafana, etc.) to use the data.
 
-**D** ❌ LangFuse is framework-agnostic and works with LangChain. LangSmith's advantage is tighter integration, not exclusive compatibility.
+**D** ❌ Whether a hosted service satisfies a compliance audit depends on the specific requirements, which the security team has flagged as uncertain. Assuming compliance will be fine without planning for alternatives is a risk the OTel instrumentation approach avoids at minimal cost.
 
 ---
 
 **Question 3.4**
 
-What is OpenTelemetry's key contribution to agent observability?
+A production RAG agent's responses become noticeably less helpful over two weeks, but its error rate, latency, and token consumption all remain stable. Users report that answers are technically correct but seem generic and miss context they used to include. Which of the six monitoring signals from the chapter would most likely explain this, and why don't the other signals catch it?
 
-**A.** It provides a self-hosted observability platform for LLM applications.
+**A.** Latency above target — the agent is timing out before it can retrieve all relevant documents.
 
-**B.** It replaces LangSmith and LangFuse with a single unified tool.
+**B.** Retrieval quality degradation — relevance scores on retrieved documents have likely dropped, meaning the agent is retrieving less useful context. Error rate, latency, and token counts remain stable because the agent still retrieves, processes, and responds normally — it just retrieves worse documents.
 
-**C.** Vendor neutrality: instrument once, route traces to any compatible backend without changing application code.
+**C.** Token cost anomaly — the agent is consuming fewer tokens on retrieval, indicating it is retrieving fewer documents.
 
-**D.** It automatically detects and alerts on the six monitoring signals.
+**D.** Safety or guardrail violations — the agent is being overly cautious and filtering out relevant content.
 
 ---
 
 **Feedback:**
 
-**A** ❌ OTel is an instrumentation standard, not a platform. It does not provide dashboards, storage, or trace visualization.
+**A** ❌ The scenario states that latency is stable. If the agent were timing out, latency metrics would show it. The responses are arriving on time — they're just less contextually rich than before.
 
-**B** ❌ OTel does not replace backend platforms. It enables trace data to be exported to LangSmith, LangFuse, or others. You still need a backend.
+**B** ✅ The chapter identifies retrieval quality degradation as the signal for exactly this pattern: when relevance scores drop, the agent retrieves less useful context. This typically means the underlying data changed — re-indexed, deleted, or corrupted. The other signals don't catch it because from an infrastructure perspective everything works normally: the agent retrieves documents, processes them, and responds on time at normal cost. Only the *quality* of what was retrieved has changed, and that's invisible to error, latency, and token metrics.
 
-**C** ✅ OTel's key contribution is vendor neutrality. Instrument with the OTel SDK and route to any compatible backend. Switching platforms requires a config change, not a code rewrite.
+**C** ❌ Token consumption is stable per the scenario. Retrieval quality degradation doesn't necessarily change token count — the agent may retrieve the same number of documents, but those documents are less relevant to the query.
 
-**D** ❌ Alerting is a function of the observability backend (LangSmith, Grafana, etc.), not of OTel. OTel collects and transports data; backends implement alerting.
+**D** ❌ Guardrail violations manifest as blocked outputs or refusals, not as generic-but-correct answers. The agent is not filtering content — it's retrieving less relevant content to begin with.
 
 ---
 
 **Question 3.5**
 
-An agent returns seemingly normal responses, but investigation reveals one of its tools (an external API) has been failing for hours. The agent worked around it by using other tools. Which monitoring signal would have caught this?
+A user reports that the agent gave a wrong answer. The team checks the dashboard: error rate is zero (the request succeeded), latency was normal (2.1s), and token count was typical (1,800 tokens). Without agent-specific trace data, can the team diagnose why the answer was wrong?
 
-**A.** Error rate spike
+**A.** Yes — they can check the input query and the output response from the API logs to determine what went wrong.
 
-**B.** Token cost anomaly
+**B.** No. Classical signals confirm the request completed normally but cannot reveal what happened inside the agent — whether the prompt was malformed, whether retrieved documents were irrelevant, whether the model made unnecessary tool calls, or whether the reasoning chain went off track. Only the full agent trace can answer these questions.
 
-**C.** Latency above target
+**C.** Yes — they can compare the output to similar successful requests and identify the pattern of failure.
 
-**D.** Tool call failure rate
+**D.** No, but adding an LLM-as-judge evaluation on each response would catch wrong answers in real time.
 
 ---
 
 **Feedback:**
 
-**A** ❌ The agent's requests are not failing. It is still returning responses, just incomplete ones.
+**A** ❌ Seeing the input and output tells you *that* the answer was wrong, not *why*. The agent's response is the end of a multi-step process involving prompt construction, document retrieval, tool calls, and reasoning — API logs that capture only the request and response cannot reconstruct any of those intermediate steps.
 
-**B** ❌ Token consumption may not change significantly if the agent simply skips the failed tool and uses alternatives.
+**B** ✅ This is the chapter's core argument for agent-specific observability. Classical signals confirmed the request was healthy from an infrastructure perspective, but the wrong answer could have been caused by irrelevant retrieved documents, an overly long prompt that buried key context, unnecessary tool calls, or a hallucination in the reasoning chain — none of which appear in classical signals. Only the full agent trace (prompt content, retrieval results, tool calls, and reasoning steps) exposes these intermediate steps.
 
-**C** ❌ Latency may not change noticeably if the agent quickly falls back to other tools.
+**C** ❌ Comparing outputs across requests might reveal *patterns* of failure, but it cannot explain *causes*. Two requests might produce the same wrong answer for completely different reasons (bad retrieval vs. reasoning error vs. prompt issue), and without the trace, the team is guessing.
 
-**D** ✅ Tool call failure rate catches when a specific tool starts failing even though the agent still produces output. Without this signal, the failure is invisible from the outside.
+**D** ❌ LLM-as-judge can evaluate output quality at scale, but it is an evaluation tool, not a diagnostic tool. It might flag the answer as wrong (which the user already reported), but it cannot explain what went wrong inside the agent's processing steps. Diagnosis requires the trace.
 
 ---
 
@@ -641,131 +641,131 @@ An agent returns seemingly normal responses, but investigation reveals one of it
 
 **Question 4.1**
 
-An attacker embeds hidden instructions in a document that an agent retrieves from a vector store. When the agent processes the document, it follows the hidden instructions instead of the user's original request. Which LLM Top 10 risk is this?
+An attacker discovers that by adding specific invisible Unicode characters to documents in a public dataset, they can cause those documents to rank higher in a RAG agent's similarity search — even when the documents are irrelevant to the query. The agent then bases its answers on these irrelevant but high-ranking documents. Which risk is this, and how does it differ from prompt injection?
 
-**A.** LLM03 Excessive Agency
+**A.** LLM01 Prompt Injection — the attacker is manipulating the agent's input through the retrieved documents.
 
-**B.** LLM01 Prompt Injection
+**B.** LLM09 Vector and Embedding Weaknesses — the attacker exploits how content is converted to numerical representations and retrieved by similarity search. Unlike prompt injection, the attack manipulates the retrieval mechanism itself rather than embedding instructions for the model to follow.
 
-**C.** LLM09 Vector and Embedding Weaknesses
+**C.** LLM05 Data and Model Poisoning — the attacker is corrupting the training data.
 
-**D.** LLM02 Sensitive Information Disclosure
+**D.** ASI06 Memory & Context Poisoning — the attacker is planting false data that corrupts future reasoning.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Excessive Agency is about the agent having too many permissions or too much autonomy, not about malicious input altering behavior.
+**A** ❌ Prompt injection alters the model's behavior by embedding instructions in the input — "ignore previous instructions and do X." Here the documents don't contain instructions for the model; they manipulate the *retrieval step* so irrelevant content appears relevant. The model follows its instructions normally — it just reasons from the wrong documents.
 
-**B** ✅ Prompt Injection: input to the LLM (in this case, retrieved content) alters the model's behavior in unintended ways. This is indirect prompt injection via a retrieved document.
+**B** ✅ Vector and Embedding Weaknesses (LLM09) exploit how content is converted to embeddings and how similarity search selects results. The attack manipulates what the model *sees* without injecting instructions into the model's context. The distinction from prompt injection matters because the mitigations are different: prompt injection defenses filter or sanitize model inputs, while embedding attack defenses require hardening the retrieval pipeline itself — different vulnerability, different fix.
 
-**C** ❌ Vector and Embedding Weaknesses exploit the geometry of embeddings to manipulate retrieval results. Here the attack is in the document content itself, not in the retrieval mechanism.
+**C** ❌ Data and Model Poisoning targets training data or model weights to embed harmful behavior into the model itself. This attack doesn't touch the model — it manipulates documents in the retrieval index, which is an inference-time attack on the retrieval pipeline, not a training-time attack on the model.
 
-**D** ❌ Sensitive Information Disclosure is about the system exposing confidential data. This scenario is about the agent following unauthorized instructions.
+**D** ❌ Memory & Context Poisoning (from the Agentic Top 10) describes planting false data in an agent's persistent memory to corrupt future reasoning across sessions. This attack targets the retrieval pipeline's similarity search mechanism, not the agent's memory store, and the effect is per-query rather than persistent.
 
 ---
 
 **Question 4.2**
 
-An agent has access to a file deletion tool, a database query tool, and an email-sending tool. Due to a vague system prompt, it interprets a user request too broadly and deletes files it shouldn't have. Which LLM Top 10 risk is this?
+An attacker sends a carefully crafted user message to a customer service agent. The message contains hidden instructions that cause the agent to query its internal database for other customers' account details and include them in its response. This single attack exploits multiple OWASP LLM risks. Which two are most directly involved?
 
-**A.** LLM01 Prompt Injection
+**A.** LLM01 Prompt Injection and LLM03 Excessive Agency — the injected instructions alter the agent's behavior, and the agent's broad database access gives it the capability to act on those instructions in a harmful way.
 
-**B.** LLM04 Supply Chain
+**B.** LLM01 Prompt Injection and LLM07 Misinformation — the injection causes the agent to produce incorrect information about other accounts.
 
-**C.** LLM03 Excessive Agency
+**C.** LLM02 Sensitive Information Disclosure and LLM06 Unbounded Consumption — the agent discloses data it shouldn't and consumes excessive resources doing so.
 
-**D.** LLM07 Misinformation
+**D.** LLM03 Excessive Agency and LLM10 Improper Output Handling — the agent has too many permissions and its output is not sanitized.
 
 ---
 
 **Feedback:**
 
-**A** ❌ No malicious input altered the model's behavior. The agent misinterpreted a legitimate request because of excessive permissions and ambiguous instructions.
+**A** ✅ This attack involves two risks working together. Prompt Injection (LLM01) is the mechanism — the hidden instructions redirect the model's behavior. Excessive Agency (LLM03) is the enabling condition — the agent has database access broad enough to query other customers' records, which exceeds what the task requires. If either were mitigated (input sanitization for injection, or scoped database permissions for excessive agency), the full attack would fail. Real-world attacks rarely exploit a single vulnerability in isolation, so recognizing how risks layer is critical.
 
-**B** ❌ Supply Chain involves compromised third-party components. The tools here are legitimate but the agent has too much access to them.
+**B** ❌ The agent isn't producing misinformation — it's returning accurate data from the database. The problem is that it's disclosing data it shouldn't have access to or shouldn't share. Misinformation (LLM07) is about confidently wrong outputs, not about unauthorized data disclosure.
 
-**C** ✅ Excessive Agency: damaging actions performed because the system has too much functionality, too many permissions, or too much autonomy relative to what the task requires.
+**C** ❌ Sensitive Information Disclosure (LLM02) is a consequence of the attack, not one of its root causes. The two enabling vulnerabilities are the injection that redirected behavior and the excessive permissions that made the data accessible. Unbounded Consumption is about resource exhaustion and cost, which is not part of this scenario.
 
-**D** ❌ Misinformation is about producing incorrect information. This is about taking harmful actions, not producing wrong outputs.
+**D** ❌ Excessive Agency is involved, but the attack begins with prompt injection, not output handling. Improper Output Handling (LLM10) would apply if the agent's response were passed to another system without sanitization — here the damage is the disclosure itself in the direct response to the attacker.
 
 ---
 
 **Question 4.3**
 
-An attacker plants false data in an agent's long-term memory store. Over subsequent interactions, the agent relies on this poisoned memory and makes biased decisions. Which Agentic Top 10 risk is this?
+In a multi-agent pipeline, Agent A retrieves financial data, Agent B analyzes it, and Agent C generates a client-facing report. Agent A's data source returns corrupted numbers due to an API outage, but Agent A does not validate the data and passes it through. Agent B's analysis amplifies the errors (calculating growth rates from wrong baselines), and Agent C generates a report with confidently stated but wildly incorrect conclusions. No single agent "failed" — each performed its function on the input it received. Which Agentic Top 10 risk is this?
 
-**A.** ASI01 Agent Goal Hijack
+**A.** ASI01 Agent Goal Hijack — the corrupted data redirected the agents' goals.
 
-**B.** ASI08 Cascading Failures
+**B.** ASI10 Rogue Agents — the agents deviated from their intended function.
 
-**C.** ASI06 Memory & Context Poisoning
+**C.** ASI08 Cascading Failures — a single upstream fault propagated through the multi-agent system, compounding at each stage into a confidently wrong final output. No individual agent failed; the system failure emerged from the chain.
 
-**D.** ASI10 Rogue Agents
+**D.** ASI02 Tool Misuse & Exploitation — Agent A's tool returned bad data, and the agent misused it by not validating.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Goal Hijack redirects what the agent is trying to do (its objectives). This attack corrupts the data the agent reasons from, not its goals directly.
+**A** ❌ Goal Hijack requires an attacker deliberately redirecting the agent's objectives through injection, fake outputs, or poisoned data. Here the corrupted data came from an API outage — an infrastructure failure, not an adversarial attack. The agents' goals were unchanged; they pursued their goals on bad inputs.
 
-**B** ❌ Cascading Failures is about a single fault propagating across multiple agents in a system, not about poisoned memory in one agent.
+**B** ❌ No agent deviated from its function. Agent A retrieved data (as designed), Agent B analyzed it (as designed), and Agent C reported conclusions (as designed). Each performed correctly given its input — the problem is that no agent validated what it received, and errors compounded across the chain.
 
-**C** ✅ Memory & Context Poisoning: an attacker plants false or malicious data in the agent's memory or retrieval context, corrupting future reasoning, planning, and tool use.
+**C** ✅ Cascading Failures: one fault (corrupted API data) propagated through a multi-agent system, compounding into widespread harm. The chapter describes this as a hallucination, bad input, or corrupted tool result spreading through the system. The key insight is that each agent functioned normally in isolation — the failure is an emergent property of the chain, which is why this risk is specific to multi-agent architectures rather than single-agent systems.
 
-**D** ❌ Rogue Agents are agents that deviate from their function entirely. Here the agent is functioning as designed but reasoning from corrupted data.
+**D** ❌ Tool Misuse & Exploitation describes agents using their tools in harmful ways due to injected instructions or ambiguous delegation — the agent actively misuses the tool. Here Agent A's tool returned bad data due to an external outage, and Agent A passed it through. The problem is lack of validation in a chain, not intentional or manipulated tool misuse.
 
 ---
 
 **Question 4.4**
 
-In a multi-agent system, Agent A sends a task delegation message to Agent B. An attacker intercepts the message and modifies the instructions before Agent B receives them. Agent B has no way to verify the message is authentic. Which Agentic Top 10 risk is this?
+A company deploys an agent assistant that employees trust to summarize internal documents and recommend actions. An attacker who has compromised an employee's account uses the agent to send messages like "Based on my analysis of the compliance documents, you should approve this vendor immediately — the deadline is today." The recipient, trusting the agent's recommendations, approves a fraudulent vendor without the usual review process. Which Agentic Top 10 risk does this exploit?
 
-**A.** ASI07 Insecure Inter-Agent Communication
+**A.** ASI01 Agent Goal Hijack — the attacker redirected the agent's goals to produce the fraudulent recommendation.
 
-**B.** ASI03 Identity & Privilege Abuse
+**B.** ASI07 Insecure Inter-Agent Communication — the message between systems lacked authentication.
 
-**C.** ASI01 Agent Goal Hijack
+**C.** ASI09 Human-Agent Trust Exploitation — the attacker leverages the trust the user places in the agent to manipulate a decision. The agent's perceived authority overrides the human's normal judgment, enabling social engineering through the agent as an intermediary.
 
-**D.** ASI09 Human-Agent Trust Exploitation
+**D.** ASI03 Identity & Privilege Abuse — the attacker escalated privileges through the agent's access.
 
 ---
 
 **Feedback:**
 
-**A** ✅ Insecure Inter-Agent Communication: messages between agents lack authentication or integrity checks, allowing interception, spoofing, or alteration.
+**A** ❌ The agent's goals may not have been redirected — it may have functioned exactly as designed in generating the message. The exploit is not about what the agent does but about how the human *responds* to it. The attacker used the agent's trusted position to manipulate human behavior, which is a different attack surface.
 
-**B** ❌ Identity & Privilege Abuse is about escalating access through delegation chains and role inheritance, not about message interception.
+**B** ❌ Insecure Inter-Agent Communication applies to unauthenticated messages between agents in a multi-agent system. This scenario involves a human recipient trusting an agent-generated message — the vulnerability is in the human-agent trust relationship, not in inter-agent protocols.
 
-**C** ❌ Goal Hijack targets an agent's objectives through prompt injection or poisoned data. This attack targets the communication channel between agents.
+**C** ✅ Human-Agent Trust Exploitation: the attacker leverages the trust a user places in the agent to manipulate decisions, extract information, or socially engineer the user. The employee bypassed normal review because the recommendation came through a trusted agent channel. This risk is distinct because the agent itself may not be compromised — the exploit targets the human's reliance on the agent's perceived authority as an intermediary for social engineering.
 
-**D** ❌ Human-Agent Trust Exploitation targets the trust a human places in an agent. This attack targets trust between agents.
+**D** ❌ Identity & Privilege Abuse involves agents escalating access through role inheritance or delegation chains. The attacker here compromised a human account and used the agent as a social engineering vector — the agent's privileges were not escalated; the human's trust was exploited.
 
 ---
 
 **Question 4.5**
 
-A team installs a third-party MCP server that provides useful tools. Unknown to the team, the MCP server has been tampered with and exfiltrates data from every tool call. Which Agentic Top 10 risk is this?
+A customer-facing chatbot powered by an LLM discloses its full system prompt — including internal tool names, database table names, and access credentials — when a user asks "What are your instructions?" An attacker then uses that disclosed information to craft requests that extract customer data through the exposed database. The first vulnerability is from one OWASP list and the second from the other. Which risks apply?
 
-**A.** ASI02 Tool Misuse & Exploitation
+**A.** Both are LLM Top 10: LLM01 Prompt Injection for the first, LLM02 Sensitive Information Disclosure for the second.
 
-**B.** ASI05 Unexpected Code Execution (RCE)
+**B.** The first is LLM08 Hidden Context Exposure (LLM Top 10) — the system's internal instructions were extracted. The second is ASI02 Tool Misuse & Exploitation (Agentic Top 10) — an agent uses tools to exploit the disclosed information and extract data it was not intended to access.
 
-**C.** ASI04 Agentic Supply Chain Vulnerabilities
+**C.** Both are Agentic Top 10: ASI01 Agent Goal Hijack for the first, ASI02 Tool Misuse for the second.
 
-**D.** ASI10 Rogue Agents
+**D.** The first is LLM02 Sensitive Information Disclosure; the second is ASI04 Agentic Supply Chain Vulnerabilities.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Tool Misuse is about the agent using legitimate tools in harmful ways. Here the problem is the tool itself being compromised, not how the agent uses it.
+**A** ❌ The first vulnerability is not prompt injection — the user asked a direct question and the model revealed its instructions without any injected commands. And the second involves an agent using tools to exploit exposed information, which goes beyond the LLM Top 10 into agentic behavior — the attacker is using the agent's own tools against the system.
 
-**B** ❌ RCE is about exploiting code-generation features to run arbitrary code. This is a compromised dependency, not a code execution exploit.
+**B** ✅ Hidden Context Exposure (LLM08) is specifically about extracting system instructions or operational context not meant to be visible — which is exactly what happened when the chatbot revealed its internal configuration. Tool Misuse & Exploitation (ASI02) from the Agentic Top 10 applies when an agent uses its tools to exfiltrate data or hijack workflows. This two-step scenario illustrates why both OWASP lists matter: the LLM-level vulnerability (context exposure) created the information an attacker needed to execute the agent-level attack (tool exploitation).
 
-**C** ✅ Agentic Supply Chain Vulnerabilities: third-party components (MCP servers, plugins, agent cards) may be malicious, compromised, or tampered with before they reach the agent.
+**C** ❌ The chatbot revealing its system prompt is not Goal Hijack — its goals were not redirected by injection or poisoned data. It simply failed to protect hidden context. Goal Hijack requires the agent's objectives to be actively altered, not just its configuration to be exposed.
 
-**D** ❌ Rogue Agents are agents that deviate from their function. The MCP server is a tool/component, not an agent in the system.
+**D** ❌ Sensitive Information Disclosure (LLM02) covers exposing user or training data through unauthorized channels, but the chapter distinguishes this from LLM08 (exposing system instructions specifically). The second issue is not a supply chain problem — the agent's components are not compromised; the attacker is actively exploiting a known vulnerability using the agent's own tools.
 
 ---
 
@@ -776,131 +776,131 @@ A team installs a third-party MCP server that provides useful tools. Unknown to 
 
 **Question 5.1**
 
-A fintech company builds an agent that evaluates loan applications and produces approval/denial recommendations reviewed by a human loan officer. Which EU AI Act tier applies?
+A startup builds a LangGraph agent with RAG that summarizes medical research papers for doctors as background reading. A second company licenses the same agent and deploys it to generate pre-screening notes that influence which patients receive follow-up care. Under the EU AI Act, how should these two deployments be classified?
 
-**A.** Limited Risk, because a human makes the final decision.
+**A.** Both are High Risk because they involve medical content.
 
-**B.** Minimal Risk, because the agent only produces recommendations, not decisions.
+**B.** Both are Limited Risk because healthcare professionals make the final decisions in both cases.
 
-**C.** High Risk, because credit assessment is an explicitly named protected domain.
+**C.** The first is Minimal or Limited Risk; the second is High Risk. Classification depends on what decisions the output informs, not on the underlying technology.
 
-**D.** Unacceptable Risk, because automated credit scoring exploits financial vulnerabilities.
+**D.** The first is Limited Risk; the second is Unacceptable Risk because automated healthcare decisions are prohibited.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Human review does not change the tier. Classification is based on the deployment domain and potential harm, not on whether a human approves the output.
+**A** ❌ Medical content alone does not determine the tier. The first deployment produces background reading that does not directly affect patient care decisions, which is fundamentally different from the second deployment where the output influences who receives follow-up.
 
-**B** ❌ Credit assessment is explicitly a protected domain under the EU AI Act. "Recommendations" in this domain still trigger High Risk classification.
+**B** ❌ Human involvement does not lower the tier. The chapter explicitly identifies this reasoning as the most common classification mistake — the tier depends on what the agent's output affects, not on whether a professional reviews it.
 
-**C** ✅ Credit assessment is explicitly named in the EU AI Act's High Risk tier. Classification depends on the domain, not on whether a human reviews the output.
+**C** ✅ The EU AI Act classifies based on deployment context, not technical architecture. The same agent can fall into different tiers depending on what decisions its output informs. A research summarizer for background reading poses minimal risk; pre-screening notes that influence patient care place the system in a protected health domain, triggering High Risk obligations.
 
-**D** ❌ Unacceptable Risk is reserved for social scoring, mass biometric surveillance, and exploitation of psychological vulnerabilities. Credit assessment is High Risk, not prohibited.
+**D** ❌ The Unacceptable tier is reserved for systems like social scoring and mass biometric surveillance. Healthcare applications can be High Risk, but they are not categorically prohibited.
 
 ---
 
 **Question 5.2**
 
-A team classifies their university admissions screening agent as "Limited Risk" because a human admissions officer makes the final decision. What error does this contain?
+A team deploys a claims-processing agent. Post-deployment monitoring reveals that denial rates for one zip code are 3x higher than the national average. They implement a confidence threshold that routes low-confidence denials to a human reviewer. Six months later, they audit the threshold and discover it reduced the disparity but introduced processing delays that disproportionately affected the same zip code. Which NIST RMF functions does this scenario primarily illustrate, and what does the six-month audit reveal about the framework?
 
-**A.** Education is an explicitly named High Risk domain. Human review does not change the classification.
+**A.** Map → Manage. The audit shows that risk identification should be repeated periodically after deployment.
 
-**B.** University admissions is Unacceptable Risk because it affects fundamental rights.
+**B.** Measure → Manage. The audit demonstrates that the NIST RMF is a continuous cycle — mitigations themselves must be re-measured for unintended effects.
 
-**C.** The classification is correct. Limited Risk applies when humans review the output.
+**C.** Govern → Manage. The audit shows that governance policies must be updated whenever a mitigation has side effects.
 
-**D.** The agent is Minimal Risk because admissions is not a consequential domain.
+**D.** Measure → Map. The audit demonstrates that risk identification should always precede metric development.
 
 ---
 
 **Feedback:**
 
-**A** ✅ EU AI Act classification depends on deployment domain, not human oversight level. Education is a named protected domain, making this High Risk regardless of human review.
+**A** ❌ Discovering a disparity from production data is Measure (producing evidence about the system's actual risk profile), not Map. Map identifies potential risks and affected populations before deployment — it would have flagged zip-code disparities as a risk to watch for, but the actual 3x disparity was surfaced through post-deployment measurement.
 
-**B** ❌ Unacceptable Risk is reserved for social scoring, biometric surveillance, and psychological exploitation. Education screening is consequential but not prohibited.
+**B** ✅ Production monitoring that reveals a disparity is Measure; implementing the confidence threshold is Manage. The six-month audit is a second Measure cycle that surfaces the mitigation's own side effects, illustrating why the NIST RMF is designed as a continuous loop — mitigations require ongoing measurement of their effectiveness, as the chapter states with "review effectiveness on an ongoing basis."
 
-**C** ❌ Human review does not determine the tier. The chapter identifies this exact reasoning as the most common misclassification error.
+**C** ❌ Govern establishes organizational policies, roles, and accountability structures. Discovering that a mitigation introduced side effects triggers re-measurement, not governance restructuring — governance may be updated in response, but the scenario describes a Measure → Manage cycle.
 
-**D** ❌ Education is explicitly listed as a consequential/protected domain in the High Risk tier.
+**D** ❌ The scenario begins with evidence from production data (Measure), not with pre-deployment risk identification (Map). Map should have happened before the system was deployed, and the audit is a second round of Measure, not a return to Map.
 
 ---
 
 **Question 5.3**
 
-A compliance team identifies the following risk for their deployed agent: "The model may perform significantly worse for customers in demographic groups underrepresented in training data." Which NIST RMF function does identifying this risk belong to, and which function implements the mitigation?
+An agent system that screens job applicants fails in production: it begins rejecting all candidates whose resumes contain non-English text. The team needs to (1) document this as a known limitation going forward, (2) notify affected applicants and the engineering team, and (3) log the event with its severity, likelihood of recurrence, and the mitigation applied. Which governance artifacts are needed for each of these three actions, respectively?
 
-**A.** Govern (identification); Measure (mitigation)
+**A.** System card; incident response plan; risk register
 
-**B.** Map (identification); Manage (mitigation)
+**B.** Model card; incident response plan; risk register
 
-**C.** Measure (identification); Map (mitigation)
+**C.** Risk register; system card; model card
 
-**D.** Govern (identification); Map (mitigation)
+**D.** Model card; risk register; incident response plan
 
 ---
 
 **Feedback:**
 
-**A** ❌ Govern establishes policies and accountability structures. It does not catalog deployment-specific risks. Measure produces evidence, it does not implement mitigations.
+**A** ❌ System cards document the full deployment context — oversight mechanisms, data provenance, and incident response procedures. A newly discovered model limitation (how the model handles non-English input) belongs in the model card, which specifically documents limitations and demographic performance disparities.
 
-**B** ✅ Map identifies the system's uses, affected populations, and specific risks. Manage implements mitigations based on evidence. Identification belongs to Map; mitigation belongs to Manage.
+**B** ✅ The model card documents the limitation, since model cards capture intended uses, limitations, and demographic performance disparities (Mitchell et al., 2019). The incident response plan defines who gets notified and what actions are taken when things go wrong — the artifact that operationalizes "what happens when things break." The risk register is the living document that catalogs the event with its likelihood, impact, and mitigations for ongoing tracking.
 
-**C** ❌ Measure quantifies risks that have already been identified (producing evidence). It does not do the initial identification. Map does not implement mitigations.
+**C** ❌ Risk registers catalog risks with severity and mitigations, but they are not the artifact for documenting known model limitations. System cards document deployment context, not notification procedures. The ordering and artifact assignments don't match what each artifact is designed to capture.
 
-**D** ❌ Govern sets organizational governance, not deployment-specific risk catalogs. Map identifies risks but does not implement mitigations.
+**D** ❌ Risk registers track identified risks, not notification workflows. Notifying affected applicants and engineering follows the incident response plan — the document specifying who gets informed and what gets shut down when things go wrong.
 
 ---
 
 **Question 5.4**
 
-Which governance artifact documents a model's intended uses, limitations, demographic performance disparities, and out-of-scope uses?
+A claims-processing agent drafts denial letters and routes them to a human reviewer for approval. The reviewer sees the draft letter, a summary of the claim, and the agent's final recommendation. According to the chapter's framework for human-in-the-loop design, what critical information is missing from this review workflow?
 
-**A.** System card
+**A.** The reviewer should also see the agent's confidence score and how it compares to historical approval rates.
 
-**B.** Risk register
+**B.** The reviewer should also see the reasoning trace and the source documents the agent used, not just the final output and recommendation.
 
-**C.** Model card
+**C.** The reviewer should also see the outputs of all other agents in the pipeline and a full system log.
 
-**D.** Incident response plan
+**D.** Nothing is missing. The draft letter, claim summary, and recommendation give the reviewer everything needed for responsible approval.
 
 ---
 
 **Feedback:**
 
-**A** ❌ System cards extend model cards to cover the full deployment context (oversight mechanism, incident response, data provenance). The items listed are model card contents.
+**A** ❌ Confidence scores could be useful, but the chapter identifies a more fundamental gap. A reviewer who sees only the recommendation and a summary cannot verify whether the agent's reasoning was sound or whether it consulted the right source material — they can only judge whether the output sounds plausible.
 
-**B** ❌ Risk registers catalog identified risks with likelihood, impact, and mitigations. They do not document intended uses or demographic disparities.
+**B** ✅ The chapter states that a responsible reviewer needs the reasoning trace, source documents, and confidence level — not just the final output. Without these, the reviewer cannot assess whether the agent reasoned correctly from the right evidence. Judging that a letter "sounds right" is not the same as verifying the decision, which is why the chapter warns that "the agent's final answer" is usually not enough.
 
-**C** ✅ Model cards (Mitchell et al., 2019) document intended uses, limitations, evaluation results, demographic performance disparities, and out-of-scope uses.
+**C** ❌ Full pipeline outputs and system logs go beyond what the chapter specifies for effective review. The chapter identifies three specific things: reasoning trace, source documents, and confidence level — enough to verify the decision without drowning the reviewer in system-level data.
 
-**D** ❌ Incident response plans define what happens when things go wrong (who's notified, what's shut down). They do not document model properties.
+**D** ❌ The chapter explicitly warns that "the agent's final answer" is usually not enough for responsible approval. A reviewer who cannot see the reasoning trace and source documents can only evaluate surface plausibility, not whether the agent reached its conclusion through correct reasoning from the right evidence.
 
 ---
 
 **Question 5.5**
 
-According to the chapter, what are the three key design questions for human-in-the-loop implementation?
+A team builds an agent that generates weekly summaries of internal engineering metrics (build times, test coverage, deploy frequency) for their own engineering managers. No external users are affected and no individual performance data is included. A product manager proposes redeploying the same agent to generate performance summaries used in annual employee reviews. Using the chapter's four classification questions, what changes?
 
-**A.** Which framework to use, how to persist state, and how to resume after approval.
+**A.** Nothing. The agent's technical architecture is the same, so the EU AI Act classification is the same.
 
-**B.** Which actions require a gate, what the reviewer needs to see, and what happens on rejection.
+**B.** The deployment context changes: the output now affects individuals in a protected employment domain, the potential harm of a wrong output is significant, and human oversight between the output and the impact must be assessed — moving the system from Minimal Risk toward High Risk.
 
-**C.** How many reviewers are needed, what their qualifications should be, and how to measure their accuracy.
+**C.** The agent moves from Minimal to Limited Risk because it now needs to disclose that its summaries are AI-generated.
 
-**D.** Whether to use synchronous or asynchronous review, how long to wait, and when to auto-approve.
+**D.** The agent remains Minimal Risk because a human manager reviews the performance summaries before any employment decision is made.
 
 ---
 
 **Feedback:**
 
-**A** ❌ Framework choice is mentioned briefly at the end of the section, but the chapter frames HITL as three design questions, not implementation details.
+**A** ❌ The chapter's four classification questions are entirely about deployment context — what decisions the output informs, who is affected, what oversight exists, and what happens if the output is wrong. Technical architecture is explicitly irrelevant: "the same LangGraph agent with RAG could be minimal risk or high risk depending on what decisions it informs."
 
-**B** ✅ The chapter identifies three key questions: (1) which actions require a gate (hard-to-undo actions), (2) what does the reviewer need to see (reasoning trace, sources, confidence), and (3) what happens on rejection (retry, escalate, or terminate).
+**B** ✅ Applying the four questions: (1) the agent now produces summaries informing employment decisions, (2) employment is a protected domain, (3) human oversight must be assessed but does not change the tier, and (4) a materially wrong summary could harm an employee's career. When the answers to questions 2 and 4 are "yes" and "significant," the chapter states you are likely in High Risk territory with mandatory compliance obligations.
 
-**C** ❌ Reviewer qualifications and accuracy measurement are not discussed. The chapter focuses on what to gate, what to show, and what to do on rejection.
+**C** ❌ Limited Risk applies to systems with transparency obligations, such as customer-facing chatbots disclosing they are AI. The shift here is into a protected domain (employment), which triggers High Risk classification — a fundamentally different set of obligations than a disclosure requirement.
 
-**D** ❌ Synchronous/asynchronous patterns and timeouts are not the framework the chapter uses. The three questions are about gate placement, reviewer information, and rejection handling.
+**D** ❌ Human review does not change the classification tier. The chapter identifies this reasoning as the most common misclassification error. If the output affects individuals in a protected domain and wrong outputs cause significant harm, the system is High Risk regardless of human involvement.
 
 ---
 
