@@ -25,7 +25,7 @@
 
 Throughout this course you will produce a range of learning artifacts — code notebooks, agent configurations, reflection documents, workflow diagrams, and experimental results. A GitHub repository gives you a single, version-controlled, publicly visible home for all of it.
 
-For graduate students in AI, a portfolio on GitHub is not just an academic requirement — it is a professional asset. Hiring managers and research collaborators routinely review GitHub profiles. A well-organized, consistently updated repository demonstrates initiative, technical fluency, and the ability to communicate complex work clearly.
+For any student in AI, a portfolio on GitHub is not just an academic requirement — it is a professional asset. Hiring managers and research collaborators routinely review GitHub profiles. A well-organized, consistently updated repository demonstrates initiative, technical fluency, and the ability to communicate complex work clearly.
 
 By the end of this course, your repository will serve as a living record of your growth from foundational concepts through applied multi-agent system design.
 
@@ -43,7 +43,7 @@ Open your browser and go to [github.com](https://github.com). Click the **Sign u
 
 **Step 2 — Enter your email address**
 
-GitHub will send a verification code to this address. Use an email you check regularly — ideally your personal address, since this account will outlast your university enrollment.
+GitHub will send a verification code to this address. Use an email you check regularly — ideally your personal address, since this account will outlast any university enrollment.
 
 **Step 3 — Create a password and choose a username**
 
@@ -118,23 +118,19 @@ ai-automation-agents-portfolio/
 ├── module-01-introduction/  
 │   └── README.md                ← Module summary & deliverables list   
 │ 
-├── module-02-llm-foundations/  
+├── module-02-agent-reasoning-architectures/  
 │   └── README.md 
 │ 
-├── module-03-prompt-engineering/ 
+├── module-03-agents-memory/ 
 │   └── README.md  <br> 
 │  <br> 
-├── module-04-workflow-automation/ <br> 
+├── module-04-multi-agent-systems/ <br> 
 │   └── README.md  
 │
-├── module-05-autonomous-agents/ 
+├── module-05-responsible-agentic-ai/ 
 │   └── README.md 
-│ 
-├── module-06-multi-agent-systems/  
-│   └── README.md 
-│ 
-└── module-07-ethics-and-safety/
-    └── README.md 
+
+
 ```
 
 > **⚠ Note:** As you progress through the course, add your actual deliverables — notebooks, scripts, reports, diagrams — inside the corresponding module directory. The structure above shows the minimum skeleton to set up on Day 1\.
@@ -167,11 +163,11 @@ Replace every placeholder in the template below with your own information before
 
 \*\*Student:\*\* Your Full Name
 
-\*\*Program:\*\* Graduate Program Name, University Name
+\*\*Program:\*\* AZ Online
 
-\*\*Term:\*\* Fall 2026
+\*\*Date:\*\* Fall 2026
 
-\*\*Instructor:\*\* Dr. Carlos Lizarraga
+\*\*Instructors:\*\* Name1, Name2, ...
 
 \---
 
@@ -187,26 +183,17 @@ and project deliverables organized by module.
 
 \#\# Repository Structure
 
+```
 | Directory | Description |
-
 |---|---|
-
 | \`module-01-introduction/\` | Foundations of AI agents; environment setup |
-
-| \`module-02-llm-foundations/\` | Large language model architecture and APIs |
-
-| \`module-03-prompt-engineering/\` | Prompting strategies and chain-of-thought |
-
-| \`module-04-workflow-automation/\` | n8n, Make, and programmatic pipelines |
-
-| \`module-05-autonomous-agents/\` | ReAct, tool use, memory, and planning |
-
-| \`module-06-multi-agent-systems/\` | Orchestration frameworks and evaluation |
-
-| \`module-07-ethics-and-safety/\` | Responsible deployment and governance |
-
+| \`module-02-agent-reasoning-architectures/\` | How how an agent actually reasons and acts|
+| \`module-03-agents-memory/\` | Design, implementation, and evaluation of memory architectures  |
+| \`module-04-multi-agent-systems/\` | Design, implementation, and evaluation of multi-agent systems (MAS)  |
+| \`module-05-responsible-agentic-ai/\` | Requirements for moving agents to production, focusing on evaluation and responsible AI practices |
 | \`LEARNING\_LOG.md\` | Chronological log of reflections and insights |
 
+```
 \---
 
 \#\# Technical Stack
@@ -217,13 +204,11 @@ and project deliverables organized by module.
 
 \- LangChain / LangGraph, CrewAI
 
-\- n8n (workflow automation)
-
 \---
 
 \#\# Contact
 
-your.email@university.edu · \[LinkedIn URL\]
+your@email · \[LinkedIn URL\]
 
 > **✦ Tip:** Markdown renders automatically on GitHub — no HTML required. Use `#` for headings, `**text**` for bold, backticks for inline code, and triple backticks for code blocks. GitHub's [Markdown guide](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) covers all available syntax.
 
