@@ -28,7 +28,7 @@ quality and specificity of your workflow documentation here determines the quali
 your subsequent applied work.
 
 By the end of this module, you will have completed your first hands-on AI agent interactions,
-mapped three real workflows from your professional practice, assessed their automation
+mapped two real workflows from your professional practice, assessed their automation
 potential using a structured framework, and produced your first reflective self-assessment —
 a metacognitive baseline you will revisit in Module 5 to observe your growth.
 
@@ -215,7 +215,7 @@ Module 1 introduces responsible deployment not as a separate ethics unit, but as
 
 **NIST AI RISK MANAGEMENT FRAMEWORK (2023)**
 
-The NIST AI RMF 1.0 identifies four core functions — Govern, Map, Measure, Manage — that organizations should enact across the AI system lifecycle. Module 1 introduces the Map function: identifying the context in which an AI system will operate, the risks it poses, and the stakeholders it affects. The Workflow Audit Project you complete in Module 1 is a foundational Map exercise: you identify three workflows, characterize their risk profiles, and document the consequences of automation errors.
+The NIST AI RMF 1.0 identifies four core functions — Govern, Map, Measure, Manage — that organizations should enact across the AI system lifecycle. Module 1 introduces the Map function: identifying the context in which an AI system will operate, the risks it poses, and the stakeholders it affects. The Workflow Audit Project you complete in Module 1 is a foundational Map exercise: you identify two workflows, characterize their risk profiles, and document the consequences of automation errors.
 
 >[!NOTE] 
 > FOUNDATIONAL PRINCIPLE <br>
