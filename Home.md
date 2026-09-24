@@ -12,7 +12,7 @@ progress from foundational agent theory through to structured agent frameworks u
 transferable skills applicable to any organization or platform.
 
 The course follows a layered progression. Module 1 builds the conceptual foundation: defining what agents are,
-surveying the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform)/low-code/code-first automation spectrum, and introducing [Claude Desktop](https://claude.ai/) for hands-on agent
+surveying the [no-code](https://en.wikipedia.org/wiki/No-code_development_platform)/low-code/code-first automation spectrum, and introducing [OpenWork](https://openworklabs.com/) for hands-on agent
 interaction. Subsequent modules introduce the leading open-source agent frameworks ([LangChain](https://www.langchain.com/),
 [LangGraph](https://www.langchain.com/langgraph), and [CrewAI](https://crewai.com/)) through guided [Jupyter Notebook labs](https://jupyter.org/) on [Google Colab](https://colab.research.google.com/), covering reasoning
 architectures, tool integration, memory, retrieval-augmented generation, and multi-agent coordination.
