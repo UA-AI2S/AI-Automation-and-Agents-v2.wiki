@@ -46,7 +46,7 @@ dimensions.
 3. Operate Ollama and Openwork (similar to Claude Cowork) on a basic agentic task.
 4. Execute three structured LLM interactions with behavioral observation.
 5. Decompose two real workflows using the Workflow Mapping Template.
-6. Evaluate three workflows using the two-dimensional assessment framework.
+6. Evaluate two workflows using the two-dimensional assessment framework.
 7. Compare automation paradigms across six dimensions.
 8. Reflect on skill confidence with professional context connections.
 
