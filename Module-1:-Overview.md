@@ -17,7 +17,7 @@ workflow. We then survey the full automation landscape — from no-code tools li
 frameworks like LangChain and CrewAI — so that you can see the whole map before we begin exploring
 individual territories.
 
-The module's anchor activity is the Workflow Audit: a structured analysis of three repetitive tasks from your own
+The module's anchor activity is the Workflow Audit: a structured analysis of two repetitive tasks from your own
 work or studies. You will return to this audit in every subsequent module, progressively automating, connecting,
 and refining the workflows you identify here. Begin it thoughtfully.
 
@@ -44,7 +44,7 @@ terms
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
 dimensions.
 3. Operate Ollama and OpenWork (similar to Claude Cowork) on a basic agentic task.
-4. Execute three structured LLM interactions with behavioral observation.
+4. Execute two structured LLM interactions with behavioral observation.
 5. Decompose two real workflows using the Workflow Mapping Template.
 6. Evaluate two workflows using the two-dimensional assessment framework.
 7. Compare automation paradigms across six dimensions.
