@@ -43,7 +43,7 @@ terms
 1. Distinguish an AI agent from chatbots, APIs, scripts, and search engines.
 2. Classify automation paradigms (no-code, low-code, code-first) by trade-off
 dimensions.
-3. Operate Ollama and Openwork (similar to Claude Cowork) on a basic agentic task.
+3. Operate Ollama and OpenWork (similar to Claude Cowork) on a basic agentic task.
 4. Execute three structured LLM interactions with behavioral observation.
 5. Decompose two real workflows using the Workflow Mapping Template.
 6. Evaluate two workflows using the two-dimensional assessment framework.
