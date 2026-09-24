@@ -12,8 +12,8 @@ coherent. This module builds that model.
 
 We begin by defining what an AI agent is and distinguishing it from a chatbot, a script,
 or a search engine. We trace the agent loop (perceive → plan → act → observe) that underlies every automated
-system you will build in this course, from a simple Cowork file-organization task to a multi-agent LangGraph
-workflow. We then survey the full automation landscape — from no-code tools like n8n to orchestration
+system you will build in this course, from a simple Openwork file-organization task to a multi-agent LangGraph
+workflow. We then survey the full automation landscape — from no-code tools like n8n or Openwork to orchestration
 frameworks like LangChain and CrewAI — so that you can see the whole map before we begin exploring
 individual territories.
 
@@ -28,13 +28,13 @@ and refining the workflows you identify here. Begin it thoughtfully.
 3. Prompts vs. pipelines: why automation requires a different mindset than a single conversation
 4. The anatomy of a workflow: triggers, tasks, conditional logic, tools, and outputs
 5. Identifying automation candidates: high-repetition, rule-based, and time-consuming tasks
-6. Overview of the automation landscape: no-code (n8n, Cowork), low-code (LangChain), and code-first
+6. Overview of the automation landscape: no-code (n8n, Openwork), low-code (LangChain), and code-first
 (custom Python agents)
 7. Introduction to key open-source frameworks: LangChain, LangGraph, CrewAI, Ollama — what each does
 and when to use it
 8. What agents can and cannot do: setting realistic expectations and avoiding common over-automation
 mistakes
-9. Introduction to the Claude Desktop app: Chat, Cowork, and Code tabs explained
+9. Introduction to the desktop OpenWork AI workflow and agent manager.
 10. Key vocabulary: agent, pipeline, trigger, tool call, MCP, RAG, sandbox, orchestration, and 15+ additional
 terms
 
