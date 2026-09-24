@@ -80,9 +80,9 @@ After logging in, look for the **\+** button near the top-right corner of any Gi
 **Step 2 — Name your repository**
 
 Use a consistent, descriptive name. The recommended convention for this course is:
-
+```
 ai-automation-agents-portfolio
-
+```
 Repository names must use hyphens instead of spaces and should be lowercase.
 
 **Step 3 — Set visibility to Public**
