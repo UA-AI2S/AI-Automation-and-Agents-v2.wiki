@@ -28,7 +28,7 @@ LangChain Conceptual Guide section on the agent loop before proceeding.
 **Prompt 3 - Paradigm Placement**
 
 Place the following tools in order from least to most technical user requirement: n8n, LangGraph,
-Openwork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
+OpenWork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
 placed each tool in its position.
 
 
@@ -38,10 +38,10 @@ If Prompt 2 reveals gaps, re-read the LangChain Conceptual Guide on the agent lo
 
 ## b. Guided Lab Exercise (~2 hrs)
 
-In these two labs you will set up a free, private AI agent system that runs entirely on your own computer using Ollama and Openwork, an open-source alternative to Claude Cowork.
+In these two labs you will set up a free, private AI agent system that runs entirely on your own computer using Ollama and OpenWork, an open-source alternative to Claude Cowork.
 
 + **Lab A** installs Ollama and a local LLM, then walks you through three interactions designed to reveal what a capable language model can and cannot do without tool access.
-+ **Lab B** sets up [Openwork](https://openworklabs.com/), a free local agent interface, pointed at your Ollama model — giving you experience delegating a structured task to an AI agent.
++ **Lab B** sets up [OpenWork](https://openworklabs.com/), a free local agent interface, pointed at your Ollama model — giving you experience delegating a structured task to an AI agent.
 
 > **Alternative:** If you have access to Claude Cowork or another LLM API provider and prefer to use that, you can substitute it for Openwork in Lab B.
 
@@ -95,14 +95,14 @@ Observe: Does the model (a) provide a specific number as if it is current, (b) a
 
 
 
-### Lab B - Openwork Setup and Agent Orientation (~45 minutes)
+### Lab B - OpenWork Setup and Agent Orientation (~45 minutes)
 
-Lab B sets up Openwork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
+Lab B sets up OpenWork — a free, open-source agent interface that runs locally — pointed at the Ollama model you installed in Lab A. This gives you hands-on experience submitting instructions to an AI agent and observing its behavior.
 
-#### B1. Install Openwork [~20 minutes]
+#### B1. Install OpenWork [~20 minutes]
 
 1. Visit [openworklabs.com](https://openworklabs.com/) and follow the installation instructions for your operating system.
-2. Launch Openwork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
+2. Launch OpenWork. On first run it will prompt you to select a model backend — choose **Ollama (local)** and select the llama3.2 model you pulled in Lab A.
 3. Confirm the interface loads and you can see the main chat/agent panel.
 
 
@@ -139,7 +139,7 @@ Reflect on three things:
 
 **Duration:** ~2.5 hours
 
-The Workflow Audit Project is the primary deliverable of Module 1. The three workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
+The Workflow Audit Project is the primary deliverable of Module 1. The two workflows you document here become the anchor for every subsequent module — you will return to them when building automations in Modules 2–5. The specificity of what you produce here directly determines how useful those later projects will be.
 
 ### Step 1 - Identify potential workflows to automate [~30 minutes]
 
@@ -149,7 +149,7 @@ Guidance on choosing workflows:
 
 + Choose workflows you currently do at least once per week - the higher the frequency, the higher the automation ROI potential, and the more data you will have for the time estimate.
 + Choose workflows that cross at least two tools or systems - a process that stays entirely within one application is unlikely to benefit from agent automation.
-+ Choose at least one workflow from each of two different domains: one professional workflow (work or research) and one administrative or coordination workflow.
++ Choose one workflow from each of two different domains: one professional workflow (work or research) and one administrative or coordination workflow.
 
 |Example|
 |:---|
@@ -175,7 +175,7 @@ labeled [current date]' is correctly specified.
 
 ### Step 3 - Two-Dimensional Automation Assessment Matrix [~40 minutes]
 
-For each of your three mapped workflows, complete the two-dimensional automation potential
+For each of your two mapped workflows, complete the two-dimensional automation potential
 assessment using the scoring framework below. This framework operationalizes the 'blast radius'
 analysis introduced in the Automation Landscape Overview reading.
 
@@ -251,7 +251,7 @@ framework.
 ***
 
 Created: 04/22/2026 (C. Lizarraga) <br>
-Updated: 07/21/2026 (M. Yung)
+Updated: 09/23/2026 (M. Yung)
 
 
 
