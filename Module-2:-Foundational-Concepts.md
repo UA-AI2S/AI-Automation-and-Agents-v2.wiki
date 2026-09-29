@@ -137,7 +137,7 @@ LangChain's `create_agent` is the current production API for constructing multi-
 
 The agent returned by `create_agent` runs a LangGraph-backed ReAct loop internally: on each invocation, it iterates through Thought → tool call → Observation cycles until a terminal condition is reached, then produces a Final Answer in the specified response format. Unlike `AgentExecutor`, state management, loop control, and tool dispatch are handled by the underlying LangGraph execution graph — making the agent inherently compatible with checkpointing, streaming, and multi-agent orchestration.
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AgentExecutor-Architecture.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/create_agent_Architecture.png" width=800>
 
 **Tool Description Design - The Specification Discipline**
 
