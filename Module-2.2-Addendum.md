@@ -101,7 +101,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
 **S3.** Revisit your "Before You Read" answers. How did the readings confirm, challenge, or refine your initial intuitions about intermediate reasoning steps and plan adaptation?
 
 ---
-
+<!--
 ### Active Vocabulary Checklist — Chapter 1
 
 - [ ] Chain-of-thought prompting  
@@ -118,6 +118,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
 - [ ] Parametric knowledge
 
 ---
+-->
 
 ## Chapter 2 Reading Guide: Tool Integration Architecture
 
@@ -217,6 +218,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 Using the five-question framework from the lesson, write a complete tool description for a hypothetical **database query tool** that allows an agent to retrieve records from a customer database. Your description must answer all five questions with enough precision that a developer could implement the tool correctly from your specification alone.
 
+<!--
 ---
 
 ### Active Vocabulary Checklist — Chapter 2
@@ -234,6 +236,7 @@ Using the five-question framework from the lesson, write a complete tool descrip
 - [ ] LangGraph-backed execution
 
 ---
+-->
 
 ## Chapter 3 Reading Guide: Reasoning Trace Interpretation and Critique
 
@@ -327,6 +330,7 @@ When diagnosing a trace, apply this four-step procedure:
 
 **Practice:** Apply this four-step procedure to the trace above. Document your reasoning at each step.
 
+<!--
 ---
 
 ### Active Vocabulary Checklist — Chapter 3
@@ -342,6 +346,7 @@ When diagnosing a trace, apply this four-step procedure:
 - [ ] Terminal condition (vs. premature termination)
 
 ---
+-->
 
 ## Chapter 4 Reading Guide: Prompt Engineering for Agent Behavioral Control
 
@@ -427,6 +432,7 @@ The lesson's key architectural argument is: *define behavioral boundaries clearl
      
 3. The four dimensions are described as "independently configurable." Design a testing strategy for verifying that each dimension is functioning as intended — independently of the others. What would a test for system instruction compliance look like? For tool description compliance? For output format compliance?
 
+<!--
 ---
 
 ### Active Vocabulary Checklist — Chapter 4
@@ -444,6 +450,7 @@ The lesson's key architectural argument is: *define behavioral boundaries clearl
 - [ ] Patch vs. architectural fix
 
 ---
+-->
 
 ## Chapter 5 Reading Guide: Architectural Trade-off Assessment for Production Deployment
 
@@ -539,6 +546,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 **S3.** The Module 2 Architectural Specification Brief requires evidence-based justification across all six dimensions. Practice by writing a two-paragraph justification for a customer service agent that handles refund requests. Paragraph 1: state which architecture you select and why each of the six dimensions supports or constrains your choice. Paragraph 2: identify the single dimension that most constrained your selection and explain what you would do differently if that constraint were relaxed.
 
+<!--
 ---
 
 ### Active Vocabulary Checklist — Chapter 5
@@ -557,6 +565,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 - [ ] Multi-objective optimization
 
 ---
+--> 
 
 # PART II — QUIZZES AND ANSWER KEYS
 
