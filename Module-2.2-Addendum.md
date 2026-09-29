@@ -5,26 +5,6 @@
 
 ---
 
-## Table of Contents
-
-**Part I — Reading Guides**
-
-- Chapter 1: Reasoning Paradigms  
-- Chapter 2: Tool Integration Architecture  
-- Chapter 3: Reasoning Trace Interpretation and Critique  
-- Chapter 4: Prompt Engineering for Agent Behavioral Control  
-- Chapter 5: Architectural Trade-off Assessment for Production Deployment
-
-**Part II — Quizzes and Answer Keys**
-
-- Chapter 1 Quiz \+ Answer Key  
-- Chapter 2 Quiz \+ Answer Key  
-- Chapter 3 Quiz \+ Answer Key  
-- Chapter 4 Quiz \+ Answer Key  
-- Chapter 5 Quiz \+ Answer Key
-
----
-
 # PART I — READING GUIDES
 
 ---
