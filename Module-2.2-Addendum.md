@@ -32,7 +32,7 @@ Keep your answers nearby — you will revisit them after completing the readings
 
 ### Reading 1 — Chain-of-Thought Prompting (Wei et al., 2022\)
 
-**Assigned:** Abstract \+ Section 2 \+ Figure 1  
+**Assigned:** Abstract, Section 2, and Section 3 (arithmetic results), and skim Sections 4–5 (commonsense and symbolic). Figure 1 plus the results figures.
 **Approximate time:** \~10 minutes  
 **Source:** Wei, J. et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. *NeurIPS 2022\.*
 
