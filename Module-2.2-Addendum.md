@@ -544,7 +544,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 **S2.** The lesson states that "LATS represents the frontier of what is possible when cost and latency constraints permit." Identify a real or plausible deployment context where LATS's higher cost is justified by the six-dimension framework — that is, where the other five dimensions all favor LATS over ReAct. What would have to be true about the task, the accuracy requirements, the interpretability requirement, and the regulatory context?
 
-**S3.** The Module 2 Architectural Specification Brief requires evidence-based justification across all six dimensions. Practice by writing a two-paragraph justification for a customer service agent that handles refund requests. Paragraph 1: state which architecture you select and why each of the six dimensions supports or constrains your choice. Paragraph 2: identify the single dimension that most constrained your selection and explain what you would do differently if that constraint were relaxed.
+**S3.** Module 2 architecture justification in your Project Proposal requires evidence-based justification across all six dimensions. Practice by writing a two-paragraph justification for a customer service agent that handles refund requests. Paragraph 1: state which architecture you select and why each of the six dimensions supports or constrains your choice. Paragraph 2: identify the single dimension that most constrained your selection and explain what you would do differently if that constraint were relaxed.
 
 <!--
 ---
