@@ -91,7 +91,7 @@ external information lookup because...'
 * List at minimum two tools with one-sentence descriptions each. Include: the tool name,
 what external system it connects to, and the type of input it accepts.
 * Identify one tool whose description you anticipate needing to iterate on — based on
-your Task 1 experience — and explain why.
+your task experience — and explain why.
 
 **Section 4 — Primary Architectural Trade-Off**
 
@@ -105,7 +105,7 @@ inference cost is a primary constraint.'
 
 | HINT |
 | :-- |
-| The most common Task 3 error is describing what the agent will do rather than why the architecture is appropriate for it. 'The agent will retrieve legal documents and analyze them for compliance issues' describes a capability. 'ReAct is more appropriate than CoT for this agent because compliance analysis requires iterative retrieval — each retrieved document may reveal a new clause requiring a subsequent targeted search — which CoT cannot support because it has no mechanism for tool invocation' describes an architectural justification. The rubric rewards the latter. |
+| The most common task error is describing what the agent will do rather than why the architecture is appropriate for it. 'The agent will retrieve legal documents and analyze them for compliance issues' describes a capability. 'ReAct is more appropriate than CoT for this agent because compliance analysis requires iterative retrieval — each retrieved document may reveal a new clause requiring a subsequent targeted search — which CoT cannot support because it has no mechanism for tool invocation' describes an architectural justification. The rubric rewards the latter. |
 
 ### Part 2: Give feedback to two classmates on their proposal
 
