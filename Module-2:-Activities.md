@@ -65,7 +65,7 @@ This project is designed to help you transfer the lab from the sample workflow t
 
 ### Part 1: Discussion Post with Project Proposal
 
-Your discussion post will be a Project Proposal Outline for your capstone project.  It should contain the following sections.
+Your discussion post will be a Project Outline for your final agent proposal.  It should contain the following sections.
 
 **Section 1 — Target Domain Agent Application**
 
