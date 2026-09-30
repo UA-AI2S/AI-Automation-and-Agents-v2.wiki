@@ -176,7 +176,7 @@ states as data.
 * LangChain Documentation - [Tool Creation Reference](https://docs.langchain.com/oss/python/langchain/tools).
 * Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D., Dhariwal, P., ... & Amodei, D. (2020). [Language models are few-shot learners](https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf). Advances in neural information processing systems, 33, 1877-1901
 
-**Reading 5 — LangChain `create_agent` [~10 min]**
+**Reading 3 — LangChain `create_agent` [~10 min]**
 * LangChain Documentation: [`create_agent` API Reference and Tool Creation
 Reference](https://reference.langchain.com/python/langchain/agents/factory/create_agent).
    * Read the entire `create_agent` API Reference section. Pay particular attention to: the role of the `tools` parameter in constructing the tool registry, how tool descriptions embedded in `BaseTool` objects are used for selection at inference time, and how `response_format` constrains the agent's output.
@@ -273,7 +273,9 @@ scrutiny that a ReAct agent would not, precisely because the branching trace is 
 
 ### ii. Learning Resources
 
-* European Parliament (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Read Title III, Chapter 2, Article 13 (Transparency and provision of information to deployers). The primary regulatory source cited in Chapter 5; directly governs interpretability requirements for high-risk AI systems.
+**Reading 4 - EU AI Act, Article 13**
+*European Parliament (2024). [Regulation (EU) 2024/1689 — Artificial Intelligence Act](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). Read Title III, Chapter 2, Article 13 (Transparency and provision of information to deployers). The primary regulatory source cited in Chapter 5; directly governs interpretability requirements for high-risk AI systems.
+**Reading 5 - NIST AI RMF**
 * National Institute of Standards and Technology (2023). [AI Risk Management Framework (AI RMF 1.0)](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). The U.S. federal framework for identifying, measuring, and managing AI risk across the system lifecycle — maps directly onto the safety/risk dimension of Chapter 5's six-dimension trade-off model.
 
 ### iii. Chapter 5 Quiz
