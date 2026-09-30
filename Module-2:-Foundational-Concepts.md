@@ -82,7 +82,7 @@ of the art for tasks that require both deliberate planning over a large state sp
 information retrieval during search. Most production systems today use ReAct for cost reasons;
 LATS represents the frontier of what is possible when cost and latency constraints permit.
 
-**The Four-Paradigm Comparative Framework**
+**The Four-Paradigm Comparison Attributes**
 
 The following table enables side-by-side evaluation across the five dimensions that determine
 architectural selection in professional practice:
