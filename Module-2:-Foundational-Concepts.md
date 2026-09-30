@@ -84,10 +84,10 @@ LATS represents the frontier of what is possible when cost and latency constrain
 
 **The Four-Paradigm Comparison Attributes**
 
-The following table enables side-by-side evaluation across the five dimensions that determine
+The following table enables side-by-side evaluation across seven attributes that determine
 architectural selection in professional practice:
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-Paradigm-Comparative-Framework.png" width=800>
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-Paradigm-Comparison-Attrbutes.png" width=800>
 
 
 ### ii. Learning Resources
