@@ -122,7 +122,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
 
 ## Chapter 2 Reading Guide: Tool Integration Architecture
 
-**Estimated reading time:** \~32 minutes (Reading 5 \+ Video 2 \+ lesson)
+**Estimated reading time:** \~32 minutes (Reading 3 \+ Video 1 \+ lesson)
 
 ### Purpose of This Guide
 
@@ -138,7 +138,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 ---
 
-### Reading 5 — LangChain `create_agent` API Reference
+### Reading 3 — LangChain `create_agent` API Reference
 
 **Assigned:** Full `create_agent` API Reference \+ Tool Creation Reference  
 **Approximate time:** \~10 minutes  
@@ -200,7 +200,7 @@ Chapter 2 establishes the architectural distinction between an LLM and an agent:
 
 ---
 
-### Video 2 — "Understanding ReACT with LangChain" (Sam Witteveen, \~22 min)
+### Video 1 — "Understanding ReACT with LangChain" (Sam Witteveen, \~22 min)
 
 **Watch focus:** The conceptual distinction between CoT and ReAct; the observation integration step.
 
@@ -494,7 +494,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-### Reading 6 — EU AI Act, Article 13
+### Reading 4 — EU AI Act, Article 13
 
 **Source:** European Parliament (2024). Regulation (EU) 2024/1689 — Artificial Intelligence Act. Title III, Chapter 2, Article 13\.  
 **Access:** [https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689)
@@ -513,7 +513,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-### Reading 7 — NIST AI Risk Management Framework (AI RMF 1.0)
+### Reading 5 — NIST AI Risk Management Framework (AI RMF 1.0)
 
 **Source:** NIST (2023). AI Risk Management Framework (AI RMF 1.0).  
 **Access:** [https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)
