@@ -62,15 +62,15 @@ Keep your answers nearby — you will revisit them after completing the readings
 
 1. Yao et al. describe CoT as operating "entirely within the model's internal knowledge." What specific problem does this create for tasks that require current or external information? Give one concrete example of a task that CoT alone cannot complete correctly.  
      
-2. The ReAct loop has three phases: **Thought**, **Act**, and **Observe**. For each phase, answer: What is the input? What does the model produce? What happens to the output — is it returned to the model, sent to a tool, or delivered to the user?  
+2. The ReAct loop has three phases: **Thought**, **Action**, and **Observation**. For each phase, answer: What is the input? What does the model produce? What happens to the output — is it returned to the model, sent to a tool, or delivered to the user?  
      
 3. Under what condition does the ReAct loop **terminate**? What does the final output look like?  
      
 4. ReAct is described as "grounding reasoning in real-world information retrieved during the task." What does *grounding* mean here, and how does it differ from the parametric knowledge used in CoT?  
      
-5. The lesson states that "the ability to read and diagnose a ReAct trace is the core diagnostic skill of Module 2." Based on your reading, identify two specific points in the Thought–Act–Observe cycle where an error could occur that would produce an incorrect final answer.
+5. The lesson states that "the ability to read and diagnose a ReAct trace is the core diagnostic skill of Module 2." Based on your reading, identify two specific points in the Thought–Action–Observation cycle where an error could occur that would produce an incorrect final answer.
 
-**Key terms to locate and annotate:** Thought / Act / Observe (TAO cycle) · Grounding · Action space · Observation · Final Answer (terminal state)
+**Key terms to locate and annotate:** Thought / Action / Observation (TAO cycle) · Grounding · Action space · Observation · Final Answer (terminal state)
 
 ---
 
@@ -107,7 +107,7 @@ After completing both readings, review the lesson's treatment of Tree of Thought
 - [ ] Chain-of-thought prompting  
 - [ ] Reasoning trace  
 - [ ] Emergent capability  
-- [ ] Thought / Act / Observe (TAO) cycle  
+- [ ] Thought / Action / Observation (TAO) cycle  
 - [ ] ReAct loop  
 - [ ] Grounding  
 - [ ] Tree of Thoughts (ToT)  
@@ -252,7 +252,7 @@ A reasoning trace is the primary diagnostic artifact in agent systems. When an a
 
 1. Think about a time you followed a multi-step process and made an error. Was the error in your initial assumptions, in a step you executed, or in how you interpreted feedback? How did you identify which step was wrong?  
      
-2. In a ReAct trace, there are three phases: Thought, Act, and Observe. If the final answer is wrong, at which phase(s) could the error have originated? How would you distinguish between them by reading the trace?
+2. In a ReAct trace, there are three phases: Thought, Action, and Observation. If the final answer is wrong, at which phase(s) could the error have originated? How would you distinguish between them by reading the trace?
 
 ---
 
@@ -298,9 +298,9 @@ The following is a simplified reasoning trace from a ReAct agent tasked with: *"
 
 Thought 1: I need to find the current CEO of OpenAI. I will use the web search tool.
 
-Act 1: web\_search("OpenAI CEO")
+Action 1: web\_search("OpenAI CEO")
 
-Observe 1: "Sam Altman is the CEO of OpenAI. He was reinstated as CEO in November 2023
+Observation 1: "Sam Altman is the CEO of OpenAI. He was reinstated as CEO in November 2023
 
             after a brief period of removal by the board."
 
@@ -312,8 +312,8 @@ Final Answer: Sam Altman has been CEO of OpenAI since the company was founded in
 
 **Analysis Questions:**
 
-1. Identify the failure class present in this trace. Cite the specific trace element (Thought, Act, or Observe) where the failure occurs.  
-2. Is the Observation (Observe 1\) correct? Is the Final Answer correct? What is the relationship between these two facts?  
+1. Identify the failure class present in this trace. Cite the specific trace element (Thought, Action, or Observation) where the failure occurs.  
+2. Is the Observation 1 correct? Is the Final Answer correct? What is the relationship between these two facts?  
 3. Which of the five failure classes does this trace exemplify? What change to the agent design would prevent this specific failure?  
 4. Rewrite Thought 2 as it should have appeared — a corrected reasoning step that would produce an accurate Final Answer.
 
@@ -325,7 +325,7 @@ When diagnosing a trace, apply this four-step procedure:
 
 1. **Start with the Final Answer.** Is it correct? If not, identify specifically what is wrong.  
 2. **Work backwards from the Final Answer.** Examine the Thought immediately preceding the Final Answer. Does it logically support the answer? If not, the failure is in the final reasoning step.  
-3. **Trace each Thought → Act → Observe cycle in reverse order.** For each cycle, ask: (a) Is the Thought logically valid given the prior Observe? (b) Does the Act correctly implement the Thought? (c) Does the Observe reflect what the Act should have returned?  
+3. **Trace each Thought → Action → Observation cycle in reverse order.** For each cycle, ask: (a) Is the Thought logically valid given the prior Observation? (b) Does the Action correctly implement the Thought? (c) Does the Observation reflect what the Action should have returned?  
 4. **Classify the failure and identify the fix.** Map the failure to one of the five failure classes and specify the change — to the prompt, tool description, model, or system design — that would prevent recurrence.
 
 **Practice:** Apply this four-step procedure to the trace above. Document your reasoning at each step.
@@ -595,7 +595,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 
 ---
 
-**Question 3\.** In the ReAct framework, what is the function of the **Observe** phase?
+**Question 3\.** In the ReAct framework, what is the function of the **Observation** phase?
 
 - A. The model generates a hypothesis about what tool to call in the next step  
 - B. The output of a tool call is returned to the model as new context, enabling the model to update its reasoning based on real-world information  
@@ -607,7 +607,7 @@ Chapter 5 synthesizes the entire module by introducing the six-dimension trade-o
 **Question 4\.** A developer needs to build an agent that must solve a complex multi-step planning problem where early wrong decisions are very costly to recover from, and where multiple solution paths must be explored before committing. Which reasoning paradigm is most appropriate?
 
 - A. Chain-of-Thought — sufficient for complex multi-step reasoning without external tools  
-- B. ReAct — the Thought/Act/Observe cycle handles multi-step planning efficiently  
+- B. ReAct — the Thought/Action/Observation cycle handles multi-step planning efficiently  
 - C. Tree of Thoughts — supports branching exploration of multiple paths with backtracking, suited for problems with large state spaces and costly early commitment  
 - D. LATS — always the correct choice for any planning problem regardless of cost constraints
 
@@ -650,12 +650,12 @@ Wei et al. report that CoT benefit is absent in smaller models and appears only 
 
 **Question 3 — Correct Answer: B**
 
-In the ReAct loop, the Observe phase feeds the output of a tool call back into the model's context, allowing the model to update its reasoning with real-world information before generating the next Thought.
+In the ReAct loop, the Observation phase feeds the output of a tool call back into the model's context, allowing the model to update its reasoning with real-world information before generating the next Thought.
 
 *Feedback for incorrect choices:*
 
-- **A (Hypothesis generation):** Generating a hypothesis about the next step is the function of the **Thought** phase, not the Observe phase. The Thought phase produces internal reasoning; the Act phase specifies the tool call; the Observe phase receives the result.  
-- **C (Final answer):** Producing a Final Answer is the terminal condition that ends the ReAct loop — this occurs in a Thought step that concludes with the model deciding it has enough information, not in the Observe phase.  
+- **A (Hypothesis generation):** Generating a hypothesis about the next step is the function of the **Thought** phase, not the Observation phase. The Thought phase produces internal reasoning; the Act phase specifies the tool call; the Observation phase receives the result.  
+- **C (Final answer):** Producing a Final Answer is the terminal condition that ends the ReAct loop — this occurs in a Thought step that concludes with the model deciding it has enough information, not in the Observation phase.  
 - **D (System prompt update):** The system prompt is a fixed input set before the ReAct loop begins. It is not updated dynamically during the loop. Observations are appended to the running conversation context, not to the system prompt.
 
 ---
@@ -667,7 +667,7 @@ Tree of Thoughts is designed for problems with large state spaces, multiple poss
 *Feedback for incorrect choices:*
 
 - **A (CoT):** CoT produces a single linear reasoning chain and cannot explore multiple paths or backtrack. It is well-suited for well-defined problems where step-by-step reasoning is sufficient, not for planning problems with many possible paths.  
-- **B (ReAct):** ReAct's Thought/Act/Observe cycle is also linear — it commits to one path and cannot backtrack from dead ends. The lesson explicitly identifies this as the fundamental limitation that ToT was designed to address.  
+- **B (ReAct):** ReAct's Thought/Action/Observation cycle is also linear — it commits to one path and cannot backtrack from dead ends. The lesson explicitly identifies this as the fundamental limitation that ToT was designed to address.  
 - **D (LATS always best):** LATS is the most powerful paradigm but incurs the highest computational cost. The lesson explicitly states that LATS is justified only when cost and latency are not primary constraints. Defaulting to LATS for every planning problem is poor architectural practice.
 
 ---
@@ -812,7 +812,7 @@ The LangGraph-backed execution graph provides state management, checkpointing (s
 
 ---
 
-**Question 2\.** In a reasoning trace, Observe 3 returns a valid JSON object with a "price" field containing the correct value. Thought 4 states: "The tool returned an error — no price data is available." What failure class does this represent?
+**Question 2\.** In a reasoning trace, Observation 3 returns a valid JSON object with a "price" field containing the correct value. Thought 4 states: "The tool returned an error — no price data is available." What failure class does this represent?
 
 - A. Malformed tool call — the tool call in Act 3 was incorrectly specified  
 - B. Faulty reasoning — Thought 4 contains an incorrect premise about the state of the world  
@@ -821,7 +821,7 @@ The LangGraph-backed execution graph provides state management, checkpointing (s
 
 ---
 
-**Question 3\.** An agent is asked to compose and send an email with a summary of retrieved data. The trace shows: Thought 5 correctly identifies the email tool as appropriate; Act 5 calls `email_tool(to="manager", subject="Summary", body=<correctly drafted content>)`; Observe 5 returns: `{"status": "error", "code": 403, "message": "Sender not authorized"}`. Thought 6 states: "Email sent successfully." Which failure class does Thought 6 represent?
+**Question 3\.** An agent is asked to compose and send an email with a summary of retrieved data. The trace shows: Thought 5 correctly identifies the email tool as appropriate; Act 5 calls `email_tool(to="manager", subject="Summary", body=<correctly drafted content>)`; Observation 5 returns: `{"status": "error", "code": 403, "message": "Sender not authorized"}`. Thought 6 states: "Email sent successfully." Which failure class does Thought 6 represent?
 
 - A. Incorrect tool selection — the email tool was not appropriate for this task  
 - B. Malformed tool call — the arguments to the email tool were incorrectly specified  
@@ -1041,7 +1041,7 @@ The lesson states: "define behavioral boundaries clearly at design time, test th
 **Question 2\.** The EU AI Act's Article 13 requires that high-risk AI systems be "sufficiently transparent" to enable operators to understand and interpret the system's outputs. A team is deploying a legal document review agent. Which architectural choice most directly supports Article 13 compliance?
 
 - A. LATS, because its branching search produces the most accurate results in legal document analysis  
-- B. ReAct, because its linear Thought/Act/Observe trace is more auditable than LATS's branching trace, making it easier for operators to understand and interpret each reasoning step  
+- B. ReAct, because its linear Thought/Action/Observation trace is more auditable than LATS's branching trace, making it easier for operators to understand and interpret each reasoning step  
 - C. CoT, because it produces no tool calls and therefore has no external data sources that would require disclosure  
 - D. Tree of Thoughts, because its evaluation of multiple reasoning paths ensures higher accuracy for legal reasoning tasks
 
@@ -1090,7 +1090,7 @@ Multi-objective optimization means that no single dimension dominates all others
 
 **Question 2 — Correct Answer: B**
 
-ReAct's linear Thought/Act/Observe trace is more auditable than LATS's branching structure because operators and auditors can follow a single, sequential reasoning chain to understand how each step led to the next. Article 13 requires that operators can understand and interpret the system's outputs — linear traces more readily satisfy this requirement in legal document analysis.
+ReAct's linear Thought/Action/Observation trace is more auditable than LATS's branching structure because operators and auditors can follow a single, sequential reasoning chain to understand how each step led to the next. Article 13 requires that operators can understand and interpret the system's outputs — linear traces more readily satisfy this requirement in legal document analysis.
 
 *Feedback for incorrect choices:*
 
