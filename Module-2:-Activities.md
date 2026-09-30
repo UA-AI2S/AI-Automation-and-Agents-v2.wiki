@@ -101,6 +101,7 @@ selecting ReAct over ToT, I prioritize lower token cost and faster inference tim
 accepting a lower ceiling on reasoning depth for multi-hypothesis tasks. This is
 appropriate given the intended deployment in a high-volume commercial context where
 inference cost is a primary constraint.'
+* The Architectural Specification Brief produced must document your reasoning across all six dimensions
 
 | HINT |
 | :-- |
