@@ -53,6 +53,7 @@ In this final lab extension, you will add a tool of your own choosing to the age
    - one where it should not be used
    - one where the agent must choose between the new tool and an existing tool
 4. Compare the agent's behavior before and after adding the tool, and note which description wording made the tool selection more reliable.
+5. Document three behavioral constraints for your agent, the mechanism that enforces each (system prompt, tool description, few-shot example, or response_format), and how you tested it.
 
 This project is designed to help you transfer the lab from the sample workflow to a more realistic use case in your own area of study or work.
 
@@ -117,6 +118,6 @@ inference cost is a primary constraint.'
 ***
 
 Created: 05/13/2026 (C. Lizárraga) <br>
-Updated: 08/03/2026 (M. Yung)
+Updated: 09/29/2026 (M. Yung)
 
 
