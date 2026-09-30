@@ -256,7 +256,8 @@ independently configurable and independently contributes to agent reliability.
 
 Selecting a reasoning architecture is not a purely technical decision. It is a multi-objective
 optimization problem with six dimensions that professional practitioners must evaluate explicitly.
-The Architectural Specification Brief produced in Module 2 must document your reasoning across
+
+The architecture justification in your Project Proposal must document your reasoning across
 all six dimensions - not just the technical choice, but the evidence-based justification for that
 choice given the specific problem context.
 
