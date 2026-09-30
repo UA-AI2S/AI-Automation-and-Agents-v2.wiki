@@ -265,7 +265,7 @@ choice given the specific problem context.
 
 The European Parliament's AI Act (2024) is directly relevant to architectural choice for high-risk
 AI systems. Article 13 of the Act requires that high-risk AI systems provide output that is
-'sufficiently transparent' to enable the system's operators to understand and interpret the system's
+'sufficiently transparent' to enable the system's deployer to understand and interpret the system's
 outputs. For agent systems deployed in high-risk domains - healthcare decision support, legal
 document processing, financial analysis - this interpretability requirement has direct implications
 for architecture selection. A LATS agent operating in a high-risk domain may face regulatory
