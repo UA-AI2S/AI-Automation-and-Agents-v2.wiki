@@ -1,4 +1,4 @@
-## AI with Memory & Integrations: MCP, LangChain Tools & Agent Memory
+## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Path-to-AI-Memory.png" width=900>
 
@@ -14,55 +14,62 @@ In your own words, explain the difference between parametric and non-parametric 
 
 Name each of the six functional stages of a RAG pipeline with a brief description of what happens at each stage.
 
-**Prompt 3 - RAGAS Diagnostic Interpretation**
+**Prompt 3 — Conversational Memory Patterns**
+
+A debugging assistant runs sessions of 40 or more turns, and users often refer to decisions made 25 turns earlier. Which memory pattern (Buffer, Window, Summary, or Hybrid) would you choose? Name one detail that your choice might lose, and how you would detect that loss.
+
+**Prompt 4 — Retrieval Optimization**
+
+Your corpus contains the same policy paragraph copied into many documents, and answers keep citing that paragraph four times. Which retrieval setting would you change first, and which RAGAS metric would you expect to improve?
+
+**Prompt 5 - RAGAS Diagnostic Interpretation**
 
 Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
 
-## b. Guided Lab Exercise - RAG Pipeline (~2 hrs)
+## b. Guided Lab Exercise — A RAG Agent with Memory (~2 hrs)
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted embedding model as a free alternative — setup instructions are included in the notebook). |
+| All lab work runs in Google Colab (free tier). You will need: (1) a Google account to access Colab; (2) access to two models: an **embedding model**, which turns text into vectors, and a **language model**, which writes the answers and also scores them in the RAGAS step. The default setup uses an OpenAI API key, which requires a small amount of prepaid credit (typically under US $2 for this module). The notebook also explains a free alternative using open-source models. |
 
-In this lab, you will build a working RAG pipeline using LangChain, from document loading through retrieval-augmented question answering over a multi-document corpus.
+In this lab, you will build a retrieval-augmented agent: a LangChain agent, like the one you built in Module 2, whose main tool searches a collection of documents. You will then give it conversational memory so it can answer follow-up questions.
 
 **Open the lab notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Lab.ipynb)
 
 ### Notebook Flow Summary
 
-The notebook walks you through a complete RAG pipeline build sequence in four phases:
+The notebook walks you through the six RAG stages and then adds memory, in five steps:
 
-1. Environment setup and document loading using PyPDFLoader.
-2. Text splitting with RecursiveCharacterTextSplitter and embedding generation into a Chroma vector store.
-3. RetrievalQA chain configuration with k=4 retrieval and testing across five evaluation queries.
-4. Multi-document extension by adding a second corpus and observing retrieval precision tradeoffs.
+1. **Load documents** with `PyPDFLoader` (Stage 1), keeping page-level metadata.
+2. **Split and index** the documents with `RecursiveCharacterTextSplitter` (Stage 2; chunk size is measured in characters), embed them (Stage 3), and store them in a Chroma vector store (Stage 4).
+3. **Build a retrieval tool** that returns the top k = 4 passages with their sources (Stage 5), and give it to a `create_agent` agent that writes grounded answers (Stage 6). Test it on the five evaluation queries.
+4. **Extend to multiple documents** by adding a second corpus, and observe how retrieval precision changes.
+5. **Add conversational memory.** Attach a checkpointer to the agent, ask a follow-up question that depends on an earlier turn (for example, "What about the second document?"), and record what the agent remembers. Then start a new `thread_id` and confirm that the memory does not carry over.
 
-All detailed instructions, checks, and logging prompts are embedded directly in the notebook.
+All detailed instructions, checks, and logging prompts are embedded in the notebook.
 
-## c. Hands-On Project (~2 hours)
+## c. Hands-On Project: Retrieval Optimization Experiment (~1.75 hrs)
 
-In this project, you will continue in the same notebook from the guided lab to conduct a controlled chunking and retrieval optimization experiment. You will vary one parameter at a time across four experiment runs, score answer quality using a provided rubric, and write a mechanistic analysis of your results.
+In this project, you will continue in the same notebook and run a controlled experiment on your RAG agent. You will change **one setting at a time**, keep everything else fixed, and measure the effect with RAGAS.
 
-### Notebook Flow Summary
+### What to do
 
-The notebook walks you through a controlled 4-run parameter variation experiment:
-
-1. Run 1 — Small fixed-size chunking baseline (chunk_size=256, similarity search, k=4).
-2. Run 2 — Larger fixed-size chunking (chunk_size=512) to observe context completeness vs. noise tradeoffs.
-3. Run 3 — MMR retrieval (lambda_mult=0.5) to test diversity-based retrieval against similarity search.
-4. Run 4 (optional) — Metadata-filtered retrieval to evaluate precision gains from source-level filtering.
-5. RAGAS metric interpretation — plain-language interpretation of four RAGAS metric scores for a non-technical stakeholder.
-
-Detailed instructions are embedded directly in the notebook.
+1. **Run 1 — Baseline:** chunk_size = 256 characters, chunk_overlap = 25, similarity search, k = 4.
+2. **Run 2 — Larger chunks:** chunk_size = 512 characters; everything else as in Run 1.
+3. **Run 3 — MMR retrieval:** return to chunk_size = 256 and switch to MMR with `lambda_mult = 0.5`.
+4. **Run 4 (optional) — Metadata filtering:** baseline settings plus a filter that restricts retrieval to one source document.
+5. **Score each run.** The notebook computes four RAGAS scores — faithfulness, answer relevance, context precision, and context recall — on the same five-question test set, which includes reference answers.
+6. **Complete the Experiment Log** in the notebook: one row per run, with the setting you changed, the four RAGAS scores, the average number of input tokens per query, and one sentence explaining *why* the scores changed.
+7. **Interpret the results for a non-technical stakeholder.** In one paragraph, recommend a configuration and explain what the RAGAS scores mean in plain language.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project) with all cells executed and output visible. Filename: `Module3_Lab_[YourName].ipynb`. |
+| **Add to GitHub**: one `.ipynb` file containing the guided lab (Steps 1–5) and the project (Experiment Log and interpretation), with all cells executed and output visible. Filename: `Module3_Lab_[YourName].ipynb`. |
 
 
-## d. Peer Discussion: RAG Corpus Design for Your Domain (~60 minutes)
+## d. Peer Discussion: RAG Corpus Design for Your Domain (~30 minutes)
 
-### Part 1: Discussion Post (~30 min)
+### Part 1: Discussion Post (~20 min)
 
 Now that you have hands-on experience building and tuning a RAG pipeline, apply what you learned to your own domain. Post to the Module 3 Discussion Forum addressing the following:
 
@@ -80,7 +87,7 @@ Explain how this characteristic would affect your chunking or retrieval strategy
 
 Based on your experiment results, specify: (1) the chunking configuration you would start with and why; (2) the retrieval method (similarity search, MMR, or metadata-filtered) you would choose and what property of your corpus motivates that choice. Your justification must reference a specific observation from your experiment (e.g., "In Run 3, MMR improved scores on multi-faceted queries — my domain involves similar queries because...").
 
-### Part 2: Peer Reply (~30 min)
+### Part 2: Peer Reply (~10 min)
 
 Reply to at least one classmate's post. Your reply must do one of the following:
 
@@ -96,6 +103,6 @@ Reply to at least one classmate's post. Your reply must do one of the following:
 ***
 
 Created: 05/14/2026 (C. Lizárraga) <br>
-Updated: 08/10/2026 (M. Yung) 
+Updated: 09/30/2026 (M. Yung) 
 
 
