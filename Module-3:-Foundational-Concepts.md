@@ -264,13 +264,9 @@ long documents where only a portion of the chunk content is relevant to the spec
 
 ### i. Chapter 5 Lesson
 
-Es et al. (2023) introduced RAGAS (RAG Assessment) to address a persistent problem in RAG
-development: evaluation was subjective, inconsistent, and expensive. Practitioners relied on
-human judgment to assess answer quality, but human judgment is slow, expensive, and difficult
-to reproduce across evaluators or time periods. RAGAS provides four automated metrics
-computed from the retrieved context, the generated answer, and optionally a ground-truth
-reference answer — enabling rapid, reproducible, and actionable evaluation that can be
-integrated into a CI/CD pipeline for continuous quality monitoring.
+Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to address a persistent problem in RAG development: evaluation was subjective, slow, and hard to reproduce. Instead of relying on human judges, RAGAS uses a language model as a judge to score each answer automatically, which makes evaluation fast and repeatable enough to run after every change to a pipeline.
+
+The original paper defines three metrics: **faithfulness** (are the answer's claims supported by the retrieved context?), **answer relevance** (does the answer address the question?), and **context relevance** (how focused is the retrieved context on the question?). The open-source RAGAS library has since added further metrics. This module uses four of them: **faithfulness** and **answer relevance**, which evaluate the generation stage, and **context precision** and **context recall**, which evaluate the retrieval stage and refine the paper's idea of context relevance. Context recall compares the retrieved context with a reference answer, so it requires a test set with reference answers.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-RAGAS-Metrics.png" width=800>
 
