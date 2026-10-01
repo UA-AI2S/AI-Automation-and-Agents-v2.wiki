@@ -76,59 +76,124 @@ vector store indexing, semantic retrieval, and augmented generation.
 
 ## c. Chapter 3: Conversational Memory Management — Four Patterns
 
-### i. Chapter 3 Lesson
+### i. Chapter 3 Lesson (~10 min)
 
-An agent without memory cannot maintain context across conversation turns. Every exchange begins from scratch — no record of what was discussed, decided, or discovered previously. For professional applications like document-review assistants, research helpers, or customer support agents, this statelessness produces frustrating, repetitive interactions.
+Language models are **stateless**: each call sees only the messages sent with it. An agent therefore has no memory of earlier turns unless the system keeps the conversation and sends the relevant part back with every new message. Memory design is the set of decisions about *what* to keep, *how* to represent it, and *where* to store it.
 
 ### The Problem: Why Memory Matters
 
-Consider a customer support agent. A user says "I want to return the blue jacket I ordered last week." Three turns later they ask "What's the refund timeline for that item?" Without memory, the agent has no idea what "that item" refers to — it would need to ask again, breaking the conversational flow.
+Consider a customer support agent. A user says "I want to return the blue jacket I ordered last week." Three turns later they ask "What's the refund timeline for that item?" Without memory, the agent has no idea what "that item" refers to. It would have to ask again, breaking the conversation.
 
-LangChain solves this with **`RunnableWithMessageHistory`** — a wrapper that automatically stores and retrieves conversation history so the agent remembers what was said.
+### How Memory Works in a LangChain Agent
 
-### How It Works (Three Components)
+In Module 2 you built agents with `create_agent`. The agent's **state** is a list of messages: every user message, model reply, tool call, and tool result. Memory comes from two pieces:
 
-1. **A prompt template with a history slot** — reserves space in the prompt where prior messages get inserted.
-2. **A chain** (`prompt | llm`) — the processing pipeline that takes input, fills the prompt, and sends it to the LLM.
-3. **`RunnableWithMessageHistory` wrapper** — connects the chain to a history store, automatically loading prior messages and saving new ones after each turn.
+1. **A checkpointer** saves the state after every step. Each conversation has its own `thread_id`, so one agent can serve many users without mixing their histories.
+2. **Middleware** (optional) decides how much of that history the model actually sees, for example by dropping or summarizing older messages.
 
-Each conversation gets a unique `session_id`, so one chain can serve many concurrent conversations without mixing up their histories.
+With only a checkpointer, the agent remembers everything in the thread:
+
+```python
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    model="openai:gpt-4o-mini",
+    tools=[search_policies],          # the retrieval tool from the lab
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": "customer-42"}}
+agent.invoke({"messages": [{"role": "user", "content": "I want to return the blue jacket."}]}, config)
+agent.invoke({"messages": [{"role": "user", "content": "What's the refund timeline for that item?"}]}, config)
+```
 
 ### The Four Memory Patterns
 
-There is no single "best" pattern — each trades off token cost against context fidelity differently:
+No single pattern is best. Each one trades token cost against context fidelity:
 
-| Pattern | How it works | Token cost | Best use case | Example implementation |
+| Pattern | How it works | Token cost | Best use case | Implementation with `create_agent` |
 | :-- | :-- | :-- | :-- | :-- |
-| **Buffer** | Stores every message verbatim | Grows with each turn | Short conversations (<10 turns) where complete fidelity matters — e.g., medical record review, compliance dialogue | [`InMemoryChatMessageHistory`](https://reference.langchain.com/python/langchain-core/chat_history/InMemoryChatMessageHistory) |
-| **Window** | Keeps only the last *k* turns; drops older messages | Stable once window is full | Customer support, coding assistants — where recent context matters most and early turns can be lost | [Lesson 8: Window Memory](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) |
-| **Summary** | Uses an LLM to compress older messages into a summary; keeps recent messages verbatim | Low and stable | Extended multi-session discussions where key decisions must persist but exact wording doesn't | [Lesson 8: Summary Memory](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) |
-| **Hybrid** | Rolling summary of older turns + verbatim buffer of recent turns | Low to moderate | Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context — recommended default for production | [Lesson 8: Hybrid Memory](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) |
+| **Buffer** | Keeps every message verbatim | Grows with each turn | Short conversations (fewer than about 10 turns) where full fidelity matters — e.g., medical record review, compliance dialogue | Checkpointer only (as above) |
+| **Window** | Keeps only the last *k* turns; drops older messages | Stable once the window is full | Customer support, coding assistants — recent context matters most | A small `@before_model` middleware that trims old messages (example below) |
+| **Summary** | Replaces older messages with an LLM-written summary | Low and stable | Long, multi-session discussions where decisions must persist but exact wording need not | `SummarizationMiddleware` keeping very few recent messages |
+| **Hybrid** | Rolling summary of older turns + verbatim recent turns | Low to moderate | Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context — a sensible default for production | `SummarizationMiddleware` keeping a larger recent buffer |
+
+**Window memory: keep only the most recent messages**
+
+```python
+from langchain.agents.middleware import before_model
+from langchain.messages import RemoveMessage
+from langgraph.graph.message import REMOVE_ALL_MESSAGES
+from langchain_core.messages.utils import trim_messages
+
+@before_model
+def window_memory(state, runtime):
+    """Keep roughly the last three turns (six messages)."""
+    recent = trim_messages(
+        state["messages"], max_tokens=6, token_counter=len,   # count messages, not tokens
+        strategy="last", start_on="human", include_system=True,
+    )
+    if len(recent) == len(state["messages"]):
+        return None
+    return {"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES), *recent]}
+
+agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
+                     middleware=[window_memory], checkpointer=InMemorySaver())
+```
+**Summary and Hybrid memory: summarize older turns**
+
+```python
+from langchain.agents.middleware import SummarizationMiddleware
+
+hybrid = SummarizationMiddleware(
+    model="openai:gpt-4o-mini",       # the model that writes the summary
+    trigger=("tokens", 3000),         # summarize once the history exceeds ~3,000 tokens
+    keep=("messages", 10),            # Hybrid: keep the 10 most recent messages verbatim
+)                                     # Summary: use a much smaller keep, e.g. ("messages", 2)
+
+agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
+                     middleware=[hybrid], checkpointer=InMemorySaver())
+```
+
+Summarization has a cost of its own: the summary is written by an LLM, so specific details such as names, numbers, and exact wording can be lost or distorted over many rounds (*semantic drift*). Test that the details your application depends on survive summarization.
 
 ### Persistent Memory Across Sessions
 
-The four patterns above are ephemeral — history is lost when the Python process stops. For production, you configure a persistent backend (database, file store, etc.) to save and load conversation history across sessions. See the [Persistent Memory section](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8) of the LangChain Essentials tutorial for an implementation example.
+`InMemorySaver` keeps memory only while the program runs. To keep conversations across restarts, use a database-backed checkpointer. The interface is the same:
 
-### Looking Ahead: LangGraph
+```python
+import sqlite3
+from langgraph.checkpoint.sqlite import SqliteSaver      # pip install langgraph-checkpoint-sqlite
 
-For multi-agent systems (Module 4), LangGraph manages conversation state as a typed, structured graph node — making memory explicit, inspectable, and testable. For single-agent applications, `RunnableWithMessageHistory` is sufficient.
+conn = sqlite3.connect("agent_memory.db", check_same_thread=False)
+agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
+                     checkpointer=SqliteSaver(conn))
+```
+
+Production systems typically use a server database such as PostgreSQL in the same way. Storing conversations also creates data governance questions — what is kept, for how long, and who can read it — which Module 5 addresses.
+
+### Looking Ahead: Memory in Multi-Agent Systems
+
+`create_agent` is built on LangGraph, so the message state you used here is already a LangGraph state. In Module 4 you will extend that state with your own typed fields and share it among several agents. The memory patterns from this chapter carry over unchanged.
 
 > [!NOTE]
 > **MEMORY PATTERN SELECTION IS A COST-QUALITY TRADE-OFF** <br>
-> A medical record review agent needs complete fidelity (Buffer Memory) and will accept higher token cost. A customer support bot serving thousands of long conversations daily cannot sustain unbounded token growth — Window or Hybrid Memory keeps costs manageable at the expense of some context loss.
+> A medical record review agent needs complete fidelity (Buffer) and will accept higher token cost. A customer support bot serving thousands of long conversations a day cannot sustain unbounded token growth, so Window or Hybrid memory keeps costs manageable at the expense of some lost context.
+
+
+> [!TIP]
+> **Older code.** Tutorials written before LangChain 1.0 often implement memory with `RunnableWithMessageHistory` or with classes such as `ConversationBufferMemory` and `ConversationSummaryMemory`. The four patterns are the same; only the mechanism differs. New work in this course uses checkpointers and middleware, as shown above.
 
 ### ii. Learning Resources
 
-
-* LangChain Documentation — [`RunnableWithMessageHistory`](https://reference.langchain.com/python/langchain-core/runnables/history/RunnableWithMessageHistory)
-* [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory), LangGraph State Schema 
-* LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8)
-* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
-* [LangGraph State Schema](https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph)
-
-
+* LangChain Documentation — [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory): checkpointers, trimming, deleting, and summarizing messages.
+* LangChain Documentation — [Built-in middleware](https://docs.langchain.com/oss/python/langchain/middleware/built-in): `SummarizationMiddleware` and related options.
+* LangChain Documentation — [Agents](https://docs.langchain.com/oss/python/langchain/agents): how `create_agent` manages state.
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997.
 
 ### iii. Chapter 3 Quiz
+
 
 ***
 
