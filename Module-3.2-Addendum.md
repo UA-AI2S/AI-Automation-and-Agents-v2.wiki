@@ -1,5 +1,5 @@
 # Module 3.2 Reading Guides
-## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
+## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
 These reading guides accompany the assigned sources for each chapter of Module 3. Work through the guiding questions as you read — they focus your attention on the concepts the chapter lessons, labs, and quizzes will assess. Complete the extraction tasks embedded in each guide before moving to the next chapter.
 
