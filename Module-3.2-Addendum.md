@@ -116,8 +116,6 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 | **Naive RAG** | The baseline RAG paradigm: sequential, one-pass retrieval and generation with no iterative refinement or query transformation |
 | **Advanced RAG** | An extended paradigm adding pre-retrieval (query transformation, routing) and post-retrieval (re-ranking, compression) processing to improve precision |
 | **Modular RAG** | The most flexible paradigm: arbitrary composition of specialized retrieval, processing, and generation modules into non-sequential pipelines |
-| **Context precision** | A RAG quality dimension: the proportion of retrieved chunks that are actually relevant to the query (signal-to-noise ratio in the retrieved context) |
-| **Context recall** | A RAG quality dimension: the proportion of relevant information in the corpus that is successfully retrieved (coverage of the query's information needs) |
 | **chunk_overlap** | A parameter in text splitting that specifies the number of characters shared between adjacent chunks, preserving context across chunk boundaries |
 
 ---
@@ -142,7 +140,7 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 7. RecursiveCharacterTextSplitter uses a priority list of separators (paragraph breaks, sentence breaks, word breaks) to find split points. What problem does this recursive strategy solve compared to a simple fixed-character-length splitter? What type of document content benefits most from recursive splitting?
 
-8. LangChain's RetrievalQA chain is the primary interface for Stage 6 in the lab. What does the `return_source_documents=True` parameter expose, and why is this output critical for diagnosing faithfulness failures (i.e., identifying when the LLM generates an answer that contradicts or goes beyond the retrieved context)?
+8. The lab's retrieval tool returns each passage with its source and page. Why is this information essential for diagnosing faithfulness failures?
 
 9. The vector store's `as_retriever(search_kwargs={'k': 4})` call configures Stage 5 retrieval. What is the effect of increasing k from 4 to 8 on (a) context recall, (b) context precision, and (c) total input tokens to the generation stage?
 
@@ -161,9 +159,13 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 ----
 
-## Module 3 — Chapter 3 Reading Guide — Conversational Memory Management
+## Reading Guide 3 — Chapter 3 — Conversational Memory Management
 
-**Assigned:** LangChain Documentation — [`RunnableWithMessageHistory`](https://reference.langchain.com/python/langchain-core/runnables/history/RunnableWithMessageHistory) · [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory) · LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8)
+checkpointer and middleware
+
+**Assigned:** LangChain Documentation — In LangChain, a `checkpointer` is required when using certain middleware (such as [HumanInTheLoopMiddleware](https://docs.langchain.com/oss/python/deepagents/human-in-the-loop)) because the agent needs a persistent state saver to resume execution after a paused state or an interrupt.
+* [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory) 
+* LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8)
 
 **Estimated time:** ~40 minutes
 
@@ -177,7 +179,7 @@ By the end of this chapter you should be able to:
 2. Describe how `RunnableWithMessageHistory` connects a chain to a history store.
 3. Compare the four memory patterns (Buffer, Window, Summary, Hybrid) on token cost and fidelity.
 4. Select the appropriate memory pattern for a deployment scenario given cost and fidelity constraints.
-5. Explain why LangGraph State Schema is preferred for multi-agent and production systems.
+5. Explain how agent state in `create_agent` extends to multi-agent systems in Module 4.
 
 ---
 
@@ -265,8 +267,7 @@ For each scenario, identify the best memory pattern and write a one-sentence jus
 3. A debugging assistant with 40+ turn sessions where the user references decisions from 25 turns ago.
 4. A research assistant with daily 10-turn sessions recurring over months.
 
-**Task D — RunnableWithMessageHistory**
-In two sentences, explain how `RunnableWithMessageHistory` makes a stateless LLM chain behave as though it has memory. Include the role of `session_id`.
+**Task D — explain how a checkpointer and `thread_id` give a stateless model memory.
 
 ---
 
@@ -440,7 +441,7 @@ Es et al. (2024) introduced RAGAS to solve a reproducibility and scalability pro
 
 These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just verify your answer.
 
-Each quiz has **5 questions**. Two attempts are permitted; your best score is retained. An 80% threshold (4/5) on the Chapter 2 quiz gates access to Unit 3.
+Each quiz has **5 questions**. Two attempts are permitted; your best score is retained. 
 
 ---
 
