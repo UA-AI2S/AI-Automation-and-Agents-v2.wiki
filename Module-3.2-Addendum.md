@@ -161,9 +161,8 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 ## Reading Guide 3 — Chapter 3 — Conversational Memory Management
 
-checkpointer and middleware
-
-**Assigned:** LangChain Documentation — In LangChain, a `checkpointer` is required when using certain middleware (such as [HumanInTheLoopMiddleware](https://docs.langchain.com/oss/python/deepagents/human-in-the-loop)) because the agent needs a persistent state saver to resume execution after a paused state or an interrupt.
+**Assigned:** 
+* LangChain Documentation `checkpointer` and `middleware` — In LangChain, a `checkpointer` is required when using certain middleware (such as [HumanInTheLoopMiddleware](https://docs.langchain.com/oss/python/deepagents/human-in-the-loop)) because the agent needs a persistent state saver to resume execution after a paused state or an interrupt.
 * [Memory Conceptual Guide](https://docs.langchain.com/oss/javascript/concepts/memory) 
 * LangChain Tutorials — Lesson 8: [Memory & Context Management](https://langchain-tutorials.com/lessons/langchain-essentials/lesson-8)
 
@@ -303,7 +302,7 @@ For each scenario, identify the best memory pattern and write a one-sentence jus
 
 **Estimated study time:** ~15 minutes (Gao et al. Section 5) + ~15 minutes (LCEL documentation)
 
-**Chapter connection:** This guide builds directly on Reading Guide 2's six-stage pipeline. Section 5 of Gao et al. describes the Advanced RAG optimizations that extend the baseline Naive RAG pipeline. The LCEL documentation provides the implementation patterns for the optimization experiment in Unit 4.
+**Chapter connection:** This guide builds directly on Reading Guide 2's six-stage pipeline. Section 5 of Gao et al. describes the Advanced RAG optimizations that extend the baseline Naive RAG pipeline. The LCEL documentation provides the implementation patterns for the optimization experiment in the Hands-On Project.
 
 ---
 
@@ -347,11 +346,11 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 **Section B — LCEL Documentation: Implementation Patterns**
 
-6. LangChain Expression Language (LCEL) uses a pipe operator (`|`) to compose retrieval and generation components into a chain. What does this composition pattern enable that the older sequential chain API (RetrievalQA) does not? What specific optimization does LCEL's composability simplify?
+6. What does wrapping a retriever as an agent tool allow that a fixed retrieve-then-generate sequence does not?
 
 7. The LCEL documentation describes `RunnablePassthrough` and `RunnableParallel` as composition primitives. What do these primitives allow a practitioner to do with the retrieved context before it is passed to the generation step? Give one concrete optimization use case for each.
 
-8. The Unit 4 optimization experiment requires running four experimental configurations and measuring mean evaluation score for each. Why does the experiment protocol specify that all four runs must use the same evaluation query set and the same evaluation rubric? What would happen to the validity of the conclusions if different query sets were used for different runs?
+8. The Hands-On Project optimization experiment requires running three experimental configurations, plus an optional fourth, and measuring mean evaluation score for each. Why does the experiment protocol specify that all four runs must use the same evaluation query set and the same evaluation rubric? What would happen to the validity of the conclusions if different query sets were used for different runs?
 
 ---
 
@@ -371,7 +370,7 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 **Estimated study time:** ~20 minutes (Es et al. full paper preview) + ~10 minutes (Gao et al. failure modes cross-reference)
 
-**Chapter connection:** RAGAS is the evaluation framework applied in Unit 5 and the feedback mechanism that validates the optimization experiments in Unit 4. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
+**Chapter connection:** RAGAS is the evaluation framework applied in Chapter 5 and the feedback mechanism that validates the optimization experiments in the Hands-On Project. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
 
 ---
 
@@ -633,7 +632,7 @@ D. Chunk overlap allows the retriever to return overlapping chunks as a single m
 
 ---
 
-**Question 4.** A LangChain RAG chain is configured with `RetrievalQA.from_chain_type(llm=llm, retriever=retriever, return_source_documents=True)`. A practitioner runs a test query and observes that the generated answer contains a specific factual claim that does not appear in any of the returned `source_documents`. What failure mode does this observation most precisely identify?
+**Question 4.** A LangChain RAG chain is configured with a retrieval tool. A practitioner runs a test query and observes that the generated answer contains a specific factual claim that does not appear in any of the returned `source_documents`. What failure mode does this observation most precisely identify?
 
 A. A retrieval failure — the relevant source documents were not retrieved, so the model had no basis for the claim.
 
@@ -736,7 +735,7 @@ A coding assistant handles long debugging sessions averaging 40+ turns. The user
 
 ### Question 3
 
-Which statement correctly describes the role of `RunnableWithMessageHistory` in LangChain's memory architecture?
+Which statement correctly describes the role of checkpointer and middleware in LangChain's memory architecture?
 
 **A.** It is a memory pattern that compresses conversation history into a summary before passing it to the LLM.
 
@@ -750,13 +749,13 @@ Which statement correctly describes the role of `RunnableWithMessageHistory` in 
 
 **Feedback:**
 
-**A** ❌ — `RunnableWithMessageHistory` is not a memory pattern — it is the infrastructure that *implements* memory. Summarization is a specific pattern choice; the wrapper itself is pattern-agnostic.
+**A** ❌ —  checkpointer and middleware are not memory patterns — it is the infrastructure that *implements* memory. Summarization is a specific pattern choice; the wrapper itself is pattern-agnostic.
 
-**B** ✅ — `RunnableWithMessageHistory` wraps a chain and handles the mechanics of memory: loading stored messages into the prompt before each LLM call, and saving the new exchange afterward. Each conversation is identified by a `session_id`, allowing one chain to serve many concurrent conversations.
+**B** ✅ —  checkpointer and middleware wraps a chain and handles the mechanics of memory: loading stored messages into the prompt before each LLM call, and saving the new exchange afterward. Each conversation is identified by a `session_id`, allowing one chain to serve many concurrent conversations.
 
-**C** ❌ — A prompt template with a history slot is still required. `RunnableWithMessageHistory` fills that slot with stored messages — it does not replace the template.
+**C** ❌ — A prompt template with a history slot is still required.  checkpointer and middleware fills that slot with stored messages — it does not replace the template.
 
-**D** ❌ — This describes LangGraph State Schema, which is a different approach to memory management used for multi-agent systems. `RunnableWithMessageHistory` is a LangChain abstraction for single-agent conversational memory.
+**D** ❌ — This describes LangGraph State Schema, which is a different approach to memory management used for multi-agent systems.  checkpointer and middleware is a LangChain abstraction for single-agent conversational memory.
 
 ---
 
@@ -794,7 +793,7 @@ The Chapter 3 lesson states that for multi-agent systems (Module 4), LangGraph m
 
 **B.** LangGraph state is explicit, inspectable, and testable — each agent's memory is declared as typed fields in the state schema, making it possible to log, assert on, and audit state at each step.
 
-**C.** `RunnableWithMessageHistory` cannot store messages persistently, while LangGraph automatically persists state to a database.
+**C.**  checkpointer and middleware cannot store messages persistently, while LangGraph automatically persists state to a database.
 
 **D.** LangGraph is required because `RunnableWithMessageHistory` does not support `session_id` for concurrent conversations.
 
@@ -804,11 +803,11 @@ The Chapter 3 lesson states that for multi-agent systems (Module 4), LangGraph m
 
 **A** ❌ — Context window size is determined by the LLM model, not by the memory framework. Both approaches face the same context window constraints.
 
-**B** ✅ — LangGraph State Schema makes memory explicit: all fields are declared, state is inspectable after each node execution, and the full state at each step can be logged and reviewed. For multi-agent systems where multiple agents read and write shared state, this explicitness is essential for debugging and auditability. `RunnableWithMessageHistory` is sufficient for single-agent applications but does not provide the structured, typed state that multi-agent coordination requires.
+**B** ✅ — LangGraph State Schema makes memory explicit: all fields are declared, state is inspectable after each node execution, and the full state at each step can be logged and reviewed. For multi-agent systems where multiple agents read and write shared state, this explicitness is essential for debugging and auditability.  checkpointer and middleware are sufficient for single-agent applications but does not provide the structured, typed state that multi-agent coordination requires.
 
-**C** ❌ — `RunnableWithMessageHistory` can be configured with persistent backends. The distinction is not about persistence but about explicit structure and multi-agent coordination.
+**C** ❌ —  checkpointer and middleware can be configured with persistent backends. The distinction is not about persistence but about explicit structure and multi-agent coordination.
 
-**D** ❌ — `RunnableWithMessageHistory` does support `session_id` for concurrent conversations. The preference for LangGraph in multi-agent systems is about typed state structure, not session management.
+**D** ❌ —  checkpointer and middleware do support `session_id` for concurrent conversations. The preference for LangGraph in multi-agent systems is about typed state structure, not session management.
 
 
 ---
@@ -863,7 +862,7 @@ D. Switch to re-ranking with a cross-encoder, which scores each retrieved chunk 
 
 ---
 
-**Question 3.** The Unit 4 optimization experiment protocol specifies that each of the four experimental runs must change only one parameter at a time while holding all others constant. A student argues that varying chunk_size and retrieval method simultaneously would produce results more quickly. What is the specific methodological flaw in the student's proposed approach?
+**Question 3.** The Hands-On project optimization experiment protocol specifies that each of the three runs, plus an optional fourth run must change only one parameter at a time while holding all others constant. A student argues that varying chunk_size and retrieval method simultaneously would produce results more quickly. What is the specific methodological flaw in the student's proposed approach?
 
 A. Varying multiple parameters simultaneously violates LangChain's API constraints — the library requires sequential parameter updates.
 
@@ -871,7 +870,7 @@ B. Varying chunk_size and retrieval method simultaneously produces a confounded 
 
 C. Varying multiple parameters simultaneously increases the probability of a software error in the experiment configuration, introducing noise that could make either configuration appear artificially superior.
 
-D. The Unit 4 experiment protocol specifies exactly four runs, and varying two parameters simultaneously would complete the experiment in two runs instead of four, violating the assessment rubric's requirement for four data points.
+D. The Hands-On Project experiment protocol specifies exactly three runs, plus one optional. and varying two parameters simultaneously would complete the experiment in two runs instead of four, violating the assessment rubric's requirement for four data points.
 
 > **Correct Answer: B**
 >
@@ -907,7 +906,7 @@ D. A RAG system serving real-time queries requiring sub-second response latency,
 
 ---
 
-**Question 5.** A practitioner implementing the Unit 4 Token Budget Analysis identifies that the retrieved context block (k=4 chunks × chunk_size=512 tokens) accounts for 68% of total input tokens per turn. They propose reducing k from 4 to 2 as a token reduction strategy. What specific quantitative check must the Quality Impact Assessment include before adopting this strategy?
+**Question 5.** A practitioner implementing the input-token column of your Experiment Log identifies that the retrieved context block (k=4 chunks × chunk_size=512 tokens) accounts for 68% of total input tokens per turn. They propose reducing k from 4 to 2 as a token reduction strategy. What specific quantitative check must the Quality Impact Assessment include before adopting this strategy?
 
 A. A check that the vector store contains at least 2 chunks for every query in the evaluation set — otherwise k=2 would return empty results.
 
