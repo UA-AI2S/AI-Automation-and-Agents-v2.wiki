@@ -56,6 +56,7 @@ foundation for diagnosing failures in any RAG system.
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Three-RAG-Paradigms2.png" width=800>
 
+In the lab, Stages 5 and 6 are implemented as an agent: a retriever is wrapped as a **tool**, as in Module 2, and the agent decides when to search the documents and writes the grounded answer. This approach, often called *agentic RAG*, replaces the older `RetrievalQA` chain, which is no longer part of LangChain 1.x.
 
 ### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
