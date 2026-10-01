@@ -33,7 +33,7 @@ what can be efficiently encoded in parameters — a particularly important capab
 
 ### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
-* Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). [On the opportunities and risks of foundation models](https://arxiv.org/pdf/2108.07258). arXiv preprint arXiv:2108.07258.
+* Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). [On the opportunities and risks of foundation models](https://arxiv.org/pdf/2108.07258). arXiv preprint arxiv:2108.07258.
 
 **Video 1: "[What is Retrieval-Augmented Generation (RAG)?](https://www.youtube.com/watch?v=T-D1OfcDW1M)"** - IBM Technology (~6 min)
    * Watch focus: RAG concept and how RAG is used with LLMs.
@@ -60,7 +60,7 @@ In the lab, Stages 5 and 6 are implemented as an agent: a retriever is wrapped a
 
 ### ii. Learning Resources
 * Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... & Kiela, D. (2020). [Retrieval-augmented generation for knowledge-intensive nlp tasks](https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf). Advances in neural information processing systems, 33, 9459-9474.
-* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32.
 * LangChain Documentation — [Retrieval Guide](https://docs.langchain.com/oss/python/deepagents/retrieval), [Document Loaders](https://docs.langchain.com/oss/python/integrations/document_loaders), [Text Splitters](https://docs.langchain.com/oss/python/integrations/splitters), [Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores), [Retrievers](https://docs.langchain.com/oss/python/integrations/retrievers)
 
 
@@ -252,7 +252,7 @@ long documents where only a portion of the chunk content is relevant to the spec
 
 ### ii. Learning Resources
 
-* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32. Sections 5 (Advanced RAG patterns)
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32. Sections 5 (Advanced RAG patterns)
 * LangChain Expression Language [LCEL Documentation](https://www.langchain.com/blog/langchain-expression-language)
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)
 
@@ -268,6 +268,7 @@ Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to
 
 The original paper defines three metrics: **faithfulness** (are the answer's claims supported by the retrieved context?), **answer relevance** (does the answer address the question?), and **context relevance** (how focused is the retrieved context on the question?). The open-source RAGAS library has since added further metrics. This module uses four of them: **faithfulness** and **answer relevance**, which evaluate the generation stage, and **context precision** and **context recall**, which evaluate the retrieval stage and refine the paper's idea of context relevance. Context recall compares the retrieved context with a reference answer, so it requires a test set with reference answers.
 
+**Metrics as implemented in the RAGAS library.**
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Four-RAGAS-Metrics.png" width=800>
 
 **The Three Principal RAG Failure Modes**
@@ -280,14 +281,14 @@ diagnostic signature and a distinct remediation strategy:
 ### ii. Learning Resources
 
 * Es, S., James, J., Anke, L. E., & Schockaert, S. (2024, March). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) 
-* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arXiv:2312.10997, 2(1), 32.
+* Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... & Wang, H. (2023). [Retrieval-augmented generation for large language models: A survey](https://arxiv.org/pdf/2312.10997). arXiv preprint arxiv:2312.10997, 2(1), 32.
 
-**Reading 5 - Es et al. (2023): RAGAS Framework [~10 min]**
-* [Es, S. et al. (2023). RAGAS: Automated evaluation of retrieval augmented generation.
-arXiv:2309.15217.](https://aclanthology.org/2024.eacl-demo.16.pdf) 
-   * Read: Section 3: Evaluation Strategies. 
-   * Extract: What does each of the four RAGAS metrics measure (faithfulness, answer relevance, context precision, context recall)?
-   * Which metric captures the failure mode of an LLM generating a plausible answer that contradicts the retrieved source documents?
+**Reading 5 — Es et al. (2024): RAGAS Framework [~15 min]**
+* Es, S., James, J., Espinosa-Anke, L., & Schockaert, S. (2024). [RAGAS: Automated evaluation of retrieval augmented generation](https://aclanthology.org/2024.eacl-demo.16.pdf). *Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations*, 150–158.
+   * Read: Abstract and Sections 1–3.
+   * Extract: How does the paper measure faithfulness, answer relevance, and context relevance? Which one captures the failure of an answer that sounds plausible but contradicts the retrieved documents?
+   * Then compare: how do the library's context precision and context recall, as described in the four-metric table above, divide the job that context relevance does in the paper?
+
 
 ### iii. Chapter 5 Quiz
 
