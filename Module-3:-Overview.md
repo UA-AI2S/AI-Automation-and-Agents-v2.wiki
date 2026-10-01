@@ -1,4 +1,4 @@
-## Total Recall: Teaching Agents to Remember and Actually Know Stuff
+## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
 **Time:** 8 hours
 
