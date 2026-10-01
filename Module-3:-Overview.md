@@ -8,7 +8,9 @@
 
 Module 3 addresses the greatest limitations of the reasoning agents you built in the last module: 1) they do not remember and 2) they do not know you or your work. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
 
-For example, all Anthropic models released in June 2026 (Fable 5, Opus 4.8, Sonnet 5) have a knowledge cutoff date of January 2026 [Anthropic Transparency Hub](https://www.anthropic.com/transparency). This means that an LLM model's knowledge is outdated by several months or even years. Some of this can be mitigated by giving your agent access to tools such as web search, as shown in Module 2. But what about when your models needs institutional or personal knowledge that isn't publicly available online?
+Every language model has a *knowledge cutoff*: a date after which nothing it learned during training extends. Models are usually released several months after their cutoff and then stay in use for months or years, so their built-in knowledge is always somewhat out of date. Check the provider's model documentation for exact dates. In Module 2 you saw that giving an agent a web search tool helps with public information. But what happens when your agent needs institutional or personal knowledge that isn't publicly available online, or needs to remember what you told it ten minutes ago?
+
+
 
 This module covers the design, implementation, and evaluation of memory architectures and Retrieval-Augmented Generation (RAG) pipelines that transform agents from isolated question-answerers into productive collaborators.
 
@@ -30,29 +32,31 @@ criteria.
 + Configure a conversational agent with persistent memory.
 + Evaluate RAG system failures and recommend remediation strategies.
 
-
 ## d. Module 3 Checklist (~2 min)
 
-| Chapter | Type | Deliverable |
-| :--: | :-- | :-- |
-| **1** | Parametric vs. Non-Parametric Memory | Chapter 1 Quiz |
-| **2** | The Six-Stage RAG Pipeline | Chapter 2 Quiz |
-| **3** | Conversational Memory Management | Chapter 3 Quiz |
-| **4** | Retrieval Optimization and Context Window Management | Chapter 4 Quiz |
-| **5** | RAGAS Evaluation | Chapter 5 Quiz |
-| **Lab** | Guided Lab Exercise | Colab Notebook |
-| **Project** | Hands-On Project | Optimization Experiment Log + Token Budget Report + Brief Outline |
-| **Discussion** | Peer Discussion | Discussion Post + Response |
+| Chapter | Type | Time | Primary LOs | Deliverable |
+| :--: | :-- | :-- | :-- | :-- |
+| **1** | Parametric vs. Non-Parametric Memory | 0.75 hr | LO 1 | Chapter 1 Quiz |
+| **2** | The Six-Stage RAG Pipeline | 0.75 hr | LO 2 | Chapter 2 Quiz |
+| **3** | Conversational Memory Management | 0.75 hr | LO 3, 5 | Chapter 3 Quiz |
+| **4** | Retrieval Optimization and Context Window Management | 0.5 hr | LO 4 | Chapter 4 Quiz |
+| **5** | RAGAS Evaluation | 0.5 hr | LO 6 | Chapter 5 Quiz |
+| **Self-Check** | Self-Check Prompts | 0.5 hr | LO 1–6 | Not submitted |
+| **Lab** | Guided Lab: RAG Agent with Memory | 2.0 hrs | LO 4, 5 | Colab notebook (Steps 1–5) |
+| **Project** | Retrieval Optimization Experiment | 1.75 hrs | LO 4, 6 | Same notebook: Experiment Log + RAGAS interpretation |
+| **Discussion** | RAG Corpus Design for Your Domain | 0.5 hr | LO 2, 4 | Discussion Post + 1 Peer Reply |
+| | **Total** | **8.0 hrs** | | |
 
-## e. Grade Weight Summary (~2 min)
+## e. Grade Weight Summary
 
 | Grade Weight Summary |
 | :-- |
-| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
-| Guided Lab Submission: Colab Notebook: Add to github repository |
+| Chapter Quizzes (Chapters 1–5): 100% of module grade — 20% each |
+| Guided Lab + Project: one Colab notebook submitted to your GitHub repository — required for certificate |
 | Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners |
+
 
 ***
 
 Created: 05/09/2026 (C. Lizarraga) <br>
-Updated: 05/09/2026 (C. Lizárraga)
+Updated: 09/30/2026 (C. Lizárraga)
