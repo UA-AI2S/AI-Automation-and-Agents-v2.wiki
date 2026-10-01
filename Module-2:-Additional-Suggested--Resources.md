@@ -5,6 +5,7 @@ This page complements the Module 2 lessons with reference notes and runnable cod
 > [!NOTE]
 > **Version note.** All code on this page uses LangChain 1.x and its `create_agent` function, which replaces the legacy `AgentExecutor`, `create_react_agent` and `create_tool_calling_agent` APIs. The examples were tested with `langchain` 1.4. If you find older tutorials that import `AgentExecutor` from `langchain.agents`, they will not run on current versions; see the migration table in Section 9.
 
+<!--
 **Contents**
 
 1. Primary LLM agent reasoning paradigms
@@ -19,6 +20,7 @@ This page complements the Module 2 lessons with reference notes and runnable cod
 10. Further reading
 
 ---
+-->
 
 ## 1. Primary LLM Agent Reasoning Paradigms
 
