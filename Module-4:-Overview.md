@@ -36,23 +36,27 @@ While multi-agent systems offer several advantages over single-agent designs (in
 
 | Chapter | Type | Primary LOs | Deliverable |
 | :--: | :-- | :-- | :-- |
-| **1** | Why Multi-Agent Systems Exist | LO 1 | Chapter 1 Quiz |
+| **1** | Why Multi-Agent Systems Exist | LO 1, 6 | Chapter 1 Quiz |
 | **2** | The Four Coordination Architecture Patterns | LO 1 | Chapter 2 Quiz |
 | **3** | Orchestration Frameworks: LangGraph, AutoGen, and CrewAI | LO 2, 4 | Chapter 3 Quiz |
-| **4** | Coordination Failure Taxonomy | LO 5 | Chapter 4 Quiz |
-| **5** | Evidence-Based Benchmarking | LO 4, 5 | Chapter 5 Quiz |
-| **Lab** | Guided Lab Exercise | LO 2, 3 | Colab Notebook: Build 3-agent system with LangGraph |
-| **Project** | Hands-On Project | LO 3, 4 | CrewAI vs. LangGraph for 3-agent system |
-| **Discussion** | Multi-agent system outline for your domain | LO 5 | Discussion Post + Peer Reply |
-
+| **4** | Coordination Failure Taxonomy: : The MAST Framework
+ | LO 5 | Chapter 4 Quiz |
+| **5** | Evidence-Based Benchmarking | LO 6 | Chapter 5 Quiz |
+| **Lab** | Guided Lab Exercise | LO 2, 3 | Colab notebook: three-role pipeline in LangGraph |
+| **Project** | Hands-On Project | LO 4,6 | CrewAI implementation, framework comparison, and single-agent baseline |
+| **Discussion** | Multi-agent system outline for your domain | LO 1, 3, 5 | Discussion post + peer reply |
 
 
 ## e. Grade Weight Summary
 
 | Grade Weight Summary |
 | :-- |
-| Chapter Quizzes (Units 1–5): 100% of module grade — 20% each |
-| Discussion Post + Peer Reply: required for certificate — completion only, but please give meaningful responses to your fellow learners |
+| Chapter Quizzes (Units 1–5): 60% of module grade — 12% each |
+| Guided Lab (submitted notebook): 20% |
+| Hands-On Project (submitted notebook): 20%
+| Discussion Post + Peer Reply: Required for certificate; completion only (not weighted). Meaningful responses are expected |
+| Self-Check Prompts | Ungraded practice |
+
 
 
 ***
