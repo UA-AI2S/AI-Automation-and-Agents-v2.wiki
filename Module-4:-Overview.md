@@ -13,21 +13,24 @@ While multi-agent systems offer several advantages over single-agent designs (in
 
 ## b. Topics Covered
 
-* Multi-agent coordination architectures
-* LangGraph implementation of multi-agent systems
-* Design of a three-role agent pipeline
-* Framework implementation and comparison: CrewAI vs. LangGraph
-* Diagnosing failures in multi-agent systems
+* Multi-agent coordination architectures and selecting among them
+* LangGraph implementation of a role-based multi-agent pipeline
+* Specifying agent roles and input–output interfaces
+* Framework comparison: LangGraph vs. CrewAI (with AutoGen as a conceptual reference)
+* Diagnosing coordination failures with the MAST taxonomy
+* Evaluating multi-agent systems against a single-agent baseline
 
 ***
 
 ## c. Learning Objectives
 
-* **Classify** the four coordination architectures and their failure modes
-* **Implement** a LangGraph hierarchical agent system with routing and logging
-* **Build** a three-role pipeline with defined input-output interfaces
-* **Compare** LangGraph against CrewAI on implementation and observability
-* **Diagnose** coordination failures and prescribe structural interventions
+* **Classify** the four coordination architectures and their characteristic failure points, and select one for a given task structure (LO 1)
+* **Implement** a LangGraph role-based pipeline with a typed state schema, conditional routing, a bounded revision loop, and structured logging (LO 2)
+* **Specify** a three-role pipeline with defined responsibilities, input–output interfaces, and handoff conditions (LO 3)
+* **Compare** LangGraph and CrewAI on implementation verbosity, observability, customization flexibility, and developer experience (LO 4)
+* **Diagnose** coordination failures using the MAST taxonomy and prescribe structural interventions (LO 5)
+* **Evaluate** whether a multi-agent architecture is justified relative to a single-agent baseline using task accuracy, token cost, latency, and coordination overhead (LO 6)
+
 
 ## d. Module 4 Checklist
 
