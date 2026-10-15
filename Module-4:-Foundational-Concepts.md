@@ -222,10 +222,9 @@ As discussed in Chapter 1, multi-agent is not always the right choice. The decis
 
 **Coordination Overhead Track two related measures:**
 
-* **Coordination share** = tokens spent on agent-to-agent communication (delegating, checking in, combining results) ÷ total tokens used. A share above roughly 40% is a signal to simplify the architecture.
-* **Relative token cost** = (multi-agent total tokens − single-agent total tokens) ÷ single-agent total tokens. This answers the question, "How much more does the multi-agent system cost than a single agent doing the same task?"
+* **Coordination share** = tokens spent on agent-to-agent communication (delegating, checking in, combining results) ÷ total tokens used. A share above roughly 40% is a signal to simplify the architecture; **Relative token cost** = (multi-agent total tokens − single-agent total tokens) ÷ single-agent total tokens. This answers the question, "How much more does the multi-agent system cost than a single agent doing the same task?"
 
-*Interpret:*  **Coordination share** tells you whether the system spends its effort on the work or on talking about the work. **Relative token cost** tells you what that choice costs against the baseline. A system can have a modest coordination share and still cost several times more than a single agent. Report both.
+* **Interpret:**  **Coordination share** tells you whether the system spends its effort on the work or on talking about the work. **Relative token cost** tells you what that choice costs against the baseline. A system can have a modest coordination share and still cost several times more than a single agent. Report both.
 
 
 ### ii. Learning Resources
@@ -237,4 +236,4 @@ As discussed in Chapter 1, multi-agent is not always the right choice. The decis
 ***
 
 Created: 05/10/2026 (C. Lizárraga) <br>
-Updated: 08/12/2026 (M. Yung)
+Updated: 10/14/2026 (M. Yung)
