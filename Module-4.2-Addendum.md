@@ -85,13 +85,13 @@ The theoretical foundations come from three decades of prior work. Wooldridge an
 
 **Estimated study time:** ~20 minutes (Hong et al. Sections 1–2) + ~15 minutes (Stone & Veloso Section 3) + ~15 minutes (Wu et al. coordination model sections)
 
-**Chapter connection:** Hong et al.'s MetaGPT paper is Reading 3 — the primary source for this chapter. It provides a concrete instantiation of the role-based sequential pipeline pattern that directly informs your Lab B Role Specification template. Read it first; then use Stone & Veloso to situate the four patterns in classical MAS theory.
+**Chapter connection:** Hong et al.'s MetaGPT paper is Reading 3 — the primary source for this chapter. It provides a concrete instantiation of the role-based sequential pipeline pattern that directly informs your the Guided Lab (Phase 1, role specification). Read it first; then use Stone & Veloso to situate the four patterns in classical MAS theory.
 
 ---
 
 ### Overview
 
-The four coordination architecture patterns — Hierarchical Supervisor-Worker, Peer Collaboration Network, Role-Based Sequential Pipeline, and Market-Mechanism Allocation — are not stylistic choices. Each embeds specific assumptions about task decomposability, information flow, and failure tolerance. The wrong pattern for a task structure produces coordination failures that cannot be remediated by prompt engineering; they require architectural redesign. Hong et al.'s MetaGPT provides the defining implementation of the role-based sequential pipeline: a system where agents represent structured professional roles (product manager → architect → engineer → tester), each with precisely defined input-output interfaces. This design principle — role clarity, interface specification, handoff conditions — is the operational core of your Lab B deliverable.
+The four coordination architecture patterns — Hierarchical Supervisor-Worker, Peer Collaboration Network, Role-Based Sequential Pipeline, and Market-Mechanism Allocation — are not stylistic choices. Each embeds specific assumptions about task decomposability, information flow, and failure tolerance. The wrong pattern for a task structure produces coordination failures that cannot be remediated by prompt engineering; they require architectural redesign. Hong et al.'s MetaGPT provides the defining implementation of the role-based sequential pipeline: a system where agents represent structured professional roles (product manager → architect → engineer → tester), each with precisely defined input-output interfaces. This design principle — role clarity, interface specification, handoff conditions — is the operational core of your the Guided Lab (Phase 1, role specification).
 
 ---
 
@@ -108,7 +108,7 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 | **Bottleneck** | A structural failure point in hierarchical patterns where the supervisor's processing speed or decomposition quality limits the entire system's throughput and correctness |
 | **Emergent behavior** | Behavior in peer collaboration networks that is not specified in any individual agent's design but arises from the collective interaction of agents — difficult to predict and debug |
 | **Contract net protocol** | A classical MAS coordination mechanism (Stone & Veloso) in which tasks are advertised and agents bid for them — the theoretical precursor to the market-mechanism allocation pattern |
-| **Role specification** | The complete definition of an agent's responsibility, input format, output format, handoff condition, and position-specific failure modes — the design artifact that MetaGPT and Lab B both require |
+| **Role specification** | The complete definition of an agent's responsibility, input format, output format, handoff condition, and position-specific failure modes — the design artifact that MetaGPT and the Guided Lab (Phase 1, role specification) both require |
 
 ---
 
@@ -161,7 +161,7 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 
 **Estimated study time:** ~20 minutes (LangGraph docs — full read) + ~15 minutes (AutoGen Sections 1–3) + ~13 minutes (Video 1)
 
-**Chapter connection:** The LangGraph documentation is the primary implementation reference for Unit 3 Lab A. Read it before the lab, not concurrently. Construct your five-API cheat sheet (StateGraph, add_node, add_edge, add_conditional_edges, compile) while reading — it is your most practical lab resource.
+**Chapter connection:** The LangGraph documentation is the primary implementation reference for the Guided Lab (Phase 2, logging step). Read it before the lab, not concurrently. Construct your five-API cheat sheet (StateGraph, add_node, add_edge, add_conditional_edges, compile) while reading — it is your most practical lab resource.
 
 ---
 
@@ -169,7 +169,7 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 
 The three frameworks — LangGraph, AutoGen, and CrewAI — embody different design philosophies about the fundamental architecture of multi-agent coordination. LangGraph externalizes state into a typed, shared schema and routes agent execution through a compiled graph with explicit conditional edges. AutoGen treats coordination as a conversation between agents, with routing determined by message content and termination conditions. CrewAI abstracts coordination behind natural-language role and goal definitions, trading implementation flexibility for development speed. These are not equivalent tools with different syntax — they reflect different tradeoffs between observability, customizability, and developer accessibility.
 
-Guo et al. (2024) provide a critical lens: high-level framework abstractions can obscure coordination dynamics and make debugging difficult when systems fail. Their recommendation — full execution logging at every agent invocation, message pass, and state transition — directly motivates the structured logging requirement in Lab A Step A3 and the execution log analysis in Unit 5.
+Guo et al. (2024) provide a critical lens: high-level framework abstractions can obscure coordination dynamics and make debugging difficult when systems fail. Their recommendation — full execution logging at every agent invocation, message pass, and state transition — directly motivates the structured logging requirement in the Guided Lab (Phase 2, logging step) and the execution log analysis in Peer Discussion.
 
 ---
 
@@ -224,7 +224,7 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 
 ### Critical Thinking Prompts
 
-- The Framework Comparison Report requires you to compare LangGraph and your chosen alternative framework on four dimensions: implementation verbosity, observability, customization flexibility, and developer experience. Which of these four dimensions is most important for a production deployment in a regulated enterprise context (e.g., healthcare, finance), and what evidence from the documentation supports your ranking?
+- The Framework Comparison Report requires you to compare LangGraph and CrewAI on four dimensions: implementation verbosity, observability, customization flexibility, and developer experience. Which of these four dimensions is most important for a production deployment in a regulated enterprise context (e.g., healthcare, finance), and what evidence from the documentation supports your ranking?
 
 - LangGraph's compilation step validates graph structure but cannot validate the semantic correctness of agent behavior — it cannot check whether a supervisor LLM will actually route correctly, or whether a specialist agent will produce output in the expected format. What does this limitation imply about the adequacy of unit testing for LangGraph systems? What additional testing methodology is required?
 
@@ -240,7 +240,7 @@ Guo et al. (2024) provide a critical lens: high-level framework abstractions can
 
 **Estimated study time:** ~20 minutes (Cemri et al. Sections 1 and 4) + ~15 minutes (targeted sections from Wooldridge & Jennings, Stone & Veloso)
 
-**Chapter connection:** Cemri et al. (2026) is Reading 5 — the primary source for this chapter. Their MAST (Multi-Agent System Failure Taxonomy) framework is the diagnostic instrument you will apply in Unit 5's coordination failure diagnosis task. Read Sections 1 and 4 carefully; the 14 failure modes and 3 categories are the vocabulary your diagnosis report must use.
+**Chapter connection:** Cemri et al. (2026) is Reading 5 — the primary source for this chapter. Their MAST (Multi-Agent System Failure Taxonomy) framework is the diagnostic instrument you will apply in the Peer Discussion (failure-mode analysis) task. Read Sections 1 and 4 carefully; the 14 failure modes and 3 categories are the vocabulary your diagnosis report must use.
 
 ---
 
@@ -306,11 +306,10 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 - Wu, Q., et al. (2024). AutoGen: Enabling next-gen LLM applications via multi-agent conversations. *(Evaluation sections)*
 - Hong, S., et al. (2024). MetaGPT. *(Evaluation and benchmarking methodology)*
 - Guo, T., et al. (2024). Large language model based multi-agents: A survey. *(Critical evaluation methodology)*
-- Video 2: "AutoGen Tutorial" — Matthew Berman (~20 min)
 
-**Estimated study time:** ~20 minutes (AutoGen evaluation sections + Video 2) + ~15 minutes (MetaGPT evaluation methodology)
+**Estimated study time:** ~20 minutes (AutoGen evaluation sections) + ~15 minutes (MetaGPT evaluation methodology)
 
-**Chapter connection:** The benchmarking methodology in this chapter is directly operationalized in Unit 4 Task 2, which produces the Benchmark Results Table you will analyze in Unit 5 Part B. Read the evaluation sections of AutoGen and MetaGPT before Task 2 — not after — so that your experimental design is informed by published benchmarking practice.
+**Chapter connection:** The benchmarking methodology in this chapter is directly operationalized in the Project (baseline table), which produces the the Project (baseline table) you will analyze in the Peer Discussion (failure-mode analysis). Read the evaluation sections of AutoGen and MetaGPT before Task 2 — not after — so that your experimental design is informed by published benchmarking practice.
 
 ---
 
@@ -359,7 +358,7 @@ Wu et al.'s AutoGen paper and Hong et al.'s MetaGPT paper both provide benchmark
 
 6. Guo et al. identify "selection bias" as a common problem in published MAS evaluations: benchmark tasks are chosen because they decompose well into sub-tasks, producing results that favor multi-agent architectures. Describe one concrete strategy for designing a benchmark that is resistant to this selection bias. What properties should the benchmark task set include to ensure that the evaluation is genuinely diagnostic?
 
-7. The chapter lesson specifies that the Comparative Evaluation Report requires "a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." What is the analytical difference between a qualified recommendation and a hedge? Write one example of each for the following result: multi-agent pipeline scores 4.1/5 accuracy vs. single agent's 3.8/5 accuracy, with a coordination overhead ratio of 280%.
+7. The chapter lesson specifies that the Project (qualified recommendation) requires a specific, evidence-based recommendation — not a 'both approaches have merits' conclusion." What is the analytical difference between a qualified recommendation and a hedge? Write one example of each for the following result: multi-agent pipeline scores 4.1/5 accuracy vs. single agent's 3.8/5 accuracy, with a coordination overhead ratio of 280%.
 
 8. The coordination overhead ratio measures the token cost of coordination relative to the single-agent baseline. What additional cost dimensions are not captured by the coordination overhead ratio but are relevant to a production deployment decision? Name at least two and explain how they would be measured.
 
@@ -369,7 +368,7 @@ Wu et al.'s AutoGen paper and Hong et al.'s MetaGPT paper both provide benchmark
 
 - Guo et al.'s critique of selection bias implies that most published results showing MAS outperforming single agents should be interpreted with caution. Does this mean that practitioners should default to single-agent architectures unless there is overwhelming empirical evidence for MAS? Or does the five-condition justification table (Chapter 1) provide sufficient non-empirical grounds for MAS selection in certain cases?
 
-- The Unit 4 Task 2 benchmark uses a single task instance run once for each configuration. What are the statistical limitations of a single-instance benchmark? What sample size and experimental design would be required to produce conclusions with sufficient statistical power to support a production deployment recommendation?
+- The Project (baseline table) benchmark uses a single task instance run once for each configuration. What are the statistical limitations of a single-instance benchmark? What sample size and experimental design would be required to produce conclusions with sufficient statistical power to support a production deployment recommendation?
 
 ---
 ---
@@ -601,7 +600,7 @@ B. MetaGPT uses a shared message pool that stores all agents' outputs, allowing 
 
 C. MetaGPT uses human-in-the-loop checkpoints at each stage transition — a human reviewer approves each stage's output before it is passed forward; the limitation is that this eliminates the automation benefit that makes MAS valuable.
 
-D. MetaGPT enforces a maximum revision count (like Lab B's `revision_count >= 2` check) to prevent infinite propagation loops; the limitation is that the maximum count may terminate the pipeline before a genuinely correctable error is fixed.
+D. MetaGPT enforces a maximum revision count (like the Lab's two-revision cap) to prevent infinite propagation loops; the limitation is that the maximum count may terminate the pipeline before a genuinely correctable error is fixed.
 
 > **Correct Answer: B**
 >
@@ -611,7 +610,7 @@ D. MetaGPT enforces a maximum revision count (like Lab B's `revision_count >= 2`
 >
 > ❌ **C is incorrect.** MetaGPT is designed as an automated system — it does not implement mandatory human-in-the-loop stage checkpoints as its primary reliability mechanism. Human review is available as an optional override but is not the architectural mechanism that addresses propagation.
 >
-> ❌ **D is incorrect.** The maximum revision count mechanism (as in Lab B's `revision_count >= 2` check) addresses the infinite loop failure of a critic-revision cycle, not the propagation of errors through a linear pipeline. These are distinct failure modes: propagation occurs when a stage's error corrupts the next stage's input; infinite loops occur when a revision cycle has no termination condition. Cemri et al.'s MAST taxonomy would classify these in different categories.
+> ❌ **D is incorrect.** The maximum revision count mechanism (as in the Lab's two-revision cap) addresses the infinite loop failure of a critic-revision cycle, not the propagation of errors through a linear pipeline. These are distinct failure modes: propagation occurs when a stage's error corrupts the next stage's input; infinite loops occur when a revision cycle has no termination condition. Cemri et al.'s MAST taxonomy would classify these in different categories.
 
 ---
 
@@ -633,7 +632,7 @@ D. The conditional edge routing function is routing to the specialist node befor
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The Lab A hint explicitly warns: "if a field is missing or misnamed, every downstream node fails silently (it receives None rather than an error)." LangGraph's TypedDict state schema is the architectural contract that all nodes depend on. If `state['subtask']` is not declared in the AgentState TypedDict, Python's TypedDict machinery does not raise a KeyError when the field is absent — the field resolves to None, and the specialist node receives None as its subtask input. This is a state schema declaration failure (MAST Category 1: system design issue). The structural fix is to declare the field in the TypedDict: `class AgentState(TypedDict): subtask: Optional[str]`. This is not a prompt fix — it is an architectural fix to the state schema definition.
+> ✅ **B is correct.** The the Guided Lab (Phase 2, logging step) hint explicitly warns: "if a field is missing or misnamed, every downstream node fails silently (it receives None rather than an error)." LangGraph's TypedDict state schema is the architectural contract that all nodes depend on. If `state['subtask']` is not declared in the AgentState TypedDict, Python's TypedDict machinery does not raise a KeyError when the field is absent — the field resolves to None, and the specialist node receives None as its subtask input. This is a state schema declaration failure (MAST Category 1: system design issue). The structural fix is to declare the field in the TypedDict: `class AgentState(TypedDict): subtask: Optional[str]`. This is not a prompt fix — it is an architectural fix to the state schema definition.
 >
 > ❌ **A is incorrect.** Adding None-handling instructions to the specialist's prompt treats the symptom (the specialist receives None) rather than the root cause (the state schema does not declare the field). Even with graceful None handling, the specialist still receives no subtask — it would produce a meaningless output rather than the correct output. The correct fix eliminates the None by declaring the field, not by teaching the specialist to work around it.
 >
@@ -643,7 +642,7 @@ D. The conditional edge routing function is routing to the specialist node befor
 
 ---
 
-**Question 2.** The LangGraph documentation distinguishes between `add_edge()` (deterministic routing) and `add_conditional_edges()` (dynamic routing). A practitioner building the Lab A system must route to either the specialist node or END depending on whether the specialist has completed its task. Which statement correctly explains why `add_conditional_edges()` is architecturally necessary rather than merely convenient for this routing decision?
+**Question 2.** The LangGraph documentation distinguishes between `add_edge()` (deterministic routing) and `add_conditional_edges()` (dynamic routing). A practitioner building the the Guided Lab (Phase 2, logging step) system must route to either the specialist node or END depending on whether the specialist has completed its task. Which statement correctly explains why `add_conditional_edges()` is architecturally necessary rather than merely convenient for this routing decision?
 
 A. `add_conditional_edges()` is required by the LangGraph API whenever a graph has more than two nodes — it is a structural requirement, not a design choice.
 
@@ -964,4 +963,5 @@ D. The benchmark is insufficient — at least 30 trials are needed before any re
 ---
 
 
-*Created: 07/23/2026 (C. Lizarraga)*
+Created: 07/23/2026 (C. Lizarraga) <br>
+Updated: 10/14/2024 (C. Lizárraga)
