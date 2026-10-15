@@ -219,9 +219,13 @@ As discussed in Chapter 1, multi-agent is not always the right choice. The decis
 - **Measure:** How long (in seconds) from when the user submits a task to when they receive the final output. Report mean, P90 (90% of requests finish within this time), and P99 (99% finish within this time).
 - **Interpret:** Average latency can hide problems. A multi-agent system may be fast most of the time but occasionally very slow when coordination goes wrong. P90 and P99 reveal these worst-case delays — which matter most when real users are waiting for a response.
 
-**Coordination Overhead**
-- **Measure:** How much of the total token usage goes to agents talking to each other (delegating, checking in, combining results) versus actually doing the work.
-- **Interpret:** If the system spends more effort coordinating than producing useful output, it is over-engineered. A coordination overhead ratio above 40% is a signal to simplify the architecture.
+
+**Coordination Overhead Track two related measures:**
+
+* **Coordination share** = tokens spent on agent-to-agent communication (delegating, checking in, combining results) ÷ total tokens used. A share above roughly 40% is a signal to simplify the architecture.
+* **Relative token cost** = (multi-agent total tokens − single-agent total tokens) ÷ single-agent total tokens. This answers the question, "How much more does the multi-agent system cost than a single agent doing the same task?"
+
+*Interpret:*  **Coordination share** tells you whether the system spends its effort on the work or on talking about the work. **Relative token cost** tells you what that choice costs against the baseline. A system can have a modest coordination share and still cost several times more than a single agent. Report both.
 
 
 ### ii. Learning Resources
