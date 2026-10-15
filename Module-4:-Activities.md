@@ -74,7 +74,11 @@ Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially co
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project, sections 1–4) with all cells executed and output visible. Both frameworks must use the same topic and model. Filename: `Module4_Lab_[YourName].ipynb`. |
+| **Add to github**: <br> **Lab:** `Module4_Lab_[YourName].ipynb` (sections 1–2). <br> **Project:** `Module4_Project_[YourName].ipynb` (sections 1–4: Lab sections plus CrewAI, comparison, and baseline). Both frameworks must use the same topic and model. |
+
+
+
+Submit the completed `.ipynb` file (guided lab + hands-on project, sections 1–4) with all cells executed and output visible. Both frameworks must use the same topic and model. Filename: `Module4_Lab_[YourName].ipynb`. |
 
 
 ***
