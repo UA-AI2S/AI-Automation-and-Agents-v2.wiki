@@ -307,6 +307,7 @@ Cemri et al. (2026) introduce MAST (Multi-Agent System Failure Taxonomy) to addr
 **Estimated study time:** ~25 minutes (Gao et al.) + optional  ~15 minutes
 
 **Chapter connection:** The four-dimension evaluation in this chapter is applied in the Project's single-agent baseline. Read Gao et al. before running the baseline.
+
 ---
 
 ### Overview
