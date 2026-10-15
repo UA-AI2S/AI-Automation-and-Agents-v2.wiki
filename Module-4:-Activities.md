@@ -78,9 +78,6 @@ Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially co
 
 
 
-Submit the completed `.ipynb` file (guided lab + hands-on project, sections 1–4) with all cells executed and output visible. Both frameworks must use the same topic and model. Filename: `Module4_Lab_[YourName].ipynb`. |
-
-
 ***
 
 ## d. Peer Discussion
