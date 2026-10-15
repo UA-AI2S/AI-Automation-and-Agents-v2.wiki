@@ -25,7 +25,7 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 | :-- |
 | All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
 
-In this lab, you will specify, implement, and run a three-role multi-agent pipeline (Researcher → Analyst → Critic) in LangGraph, with a deterministic quality gate and critic-triggered revision cycles capped at two iterations.
+In this lab, you will specify, implement, and run a three-role sequential pipeline (Researcher → Analyst → Critic) in LangGraph. The pipeline uses a typed state schema, a deterministic quality gate, and critic-triggered revision cycles capped at two iterations. This is the Role-Based Sequential Pipeline pattern from Chapter 2, extended with a bounded feedback loop.
 
 **Open the lab notebook:** [Module4_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module4/Module4_Learner_Starter.ipynb)
 
@@ -33,8 +33,9 @@ In this lab, you will specify, implement, and run a three-role multi-agent pipel
 
 The notebook walks you through a complete multi-agent pipeline build sequence in two phases:
 
-1. Role specification — define all three agent roles (name, input/output format, handoff condition, failure mode) before writing any code.
-2. LangGraph implementation — define the pipeline state schema, implement researcher/analyst/critic nodes with structured logging, wire conditional routing with a hard revision limit, and run the pipeline on a complex topic of your choice.
+* **Phase 1:** Role specification. Define all three roles (name, input/output format, handoff condition, failure mode) before writing code.
+* **Phase 2:** LangGraph implementation. Define the state schema, implement the nodes with structured logging, wire conditional routing with a hard revision limit, and run the pipeline on a complex topic of your choice.
+
 
 All detailed instructions, checks, and logging prompts are embedded directly in the notebook.
 
@@ -51,10 +52,25 @@ In this project, you will continue in the same notebook from the guided lab to i
 
 The notebook walks you through a controlled framework comparison:
 
-1. CrewAI implementation — build the same Researcher → Analyst → Critic pipeline using CrewAI's Agent, Task, and Crew abstractions, with the same topic, model, and quality criteria as the LangGraph version.
-2. Framework Comparison Report — a minimum 200-word structured analysis covering four dimensions: implementation verbosity (measured LOC), observability, customization flexibility, and developer experience.
+1. **CrewAI implementation.** Build the same Researcher → Analyst → Critic pipeline with CrewAI's Agent, Task, and Crew abstractions, using the same topic, model, and quality criteria as the LangGraph version.
+2. **Framework comparison report.**  At least 200 words on implementation verbosity (measured lines of code), observability, customization flexibility, and developer experience.
+3. **Single-agent baseline.** Run one ReAct agent on the same topic and model. Record the results for the LangGraph pipeline and the single-agent run in a table:
 
-Detailed instructions are embedded directly in the notebook.
+
+| Measure | LangGraph pipeline | Single agent |
+| :-- | :-- | :-- |
+| Task accuracy (1–5 rubric below) |   |   |
+| Total tokens |   |   |
+| Wall-clock latency (s) |   |   |
+| Relative token cost | n/a |   |
+
+Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially correct; 3 = correct but incomplete; 4 = complete; 5 = complete, well-structured, and evidence-grounded. 4. Qualified recommendation. In 3–5 sentences, state whether the multi-agent pipeline is justified for this task. Cite your metric values, state the conditions under which your conclusion holds, and say what result would change it. A statement that "both approaches have trade-offs" is not a recommendation.
+
+*Note:* with a single run per configuration, state this as a limitation (scores can vary between runs).
+
+
+
+
 
 | WHAT TO SUBMIT |
 | :-- |
