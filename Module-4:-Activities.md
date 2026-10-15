@@ -11,7 +11,7 @@ Describe one concrete scenario where a single ReAct agent would be a better choi
 
 **Prompt 2 - Coordination Architectures**
 
-Compare the two most common coordination architectures: hierarchical supervisor-worker and role-based sequential pipeline. For each, identify a workflow from your own domain that would naturally fit and explain why in two to three sentences.
+Compare two of the four coordination architectures, hierarchical supervisor-worker and role-based sequential pipeline. For each, identify a workflow from your own domain that would naturally fit and explain why in two to three sentences.
 
 **Prompt 3 - Coordination Failure Diagnosis**
 
@@ -86,13 +86,11 @@ Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially co
 
 For this discussion post, identify a complex workflow from your domain that you think would translate well to a multi-agent system. Choose one that you understand deeply enough to analyze its structure. Your post should include the following:
 
-**Workflow description:** Briefly describe the workflow and why it is a good candidate for a multi-agent system.
+* **Workflow description:** Briefly describe the workflow and why it is a good candidate for a multi-agent system.
+* **Coordination architecture:** Name the coordination pattern you would use and justify it in two sentences, grounded in the workflow's decomposability (can it be divided into independent or sequential sub-tasks?) and interdependency structure (do sub-tasks feed into each other, or contribute independently to the final output?).
+* **Agent roles:** List each agent role with a one-sentence responsibility, what it receives as input, and what it passes as output.
+* **Failure modes:** Identify at least two coordination failure modes specific to your workflow, named using the MAST taxonomy. For each, describe at least one structural mitigation (a change to routing logic, state schema design, or termination conditions). If you also propose a prompt-level fix, explain why it is not sufficient on its own.
 
-**Coordination architecture:** Name the coordination pattern you would use and justify it in two sentences, grounded in the workflow's decomposability (can it be divided into independent or sequential sub-tasks?) and interdependency structure (do sub-tasks feed into each other, or contribute independently to the final output?).
-
-**Agent roles:** List each agent role with a one-sentence responsibility, what it receives as input, and what it passes as output.
-
-**Failure modes:** Identify at least two coordination failure modes specific to your workflow — not generic failures, but ones that arise from its structural properties. For each, describe a structural mitigation (a change to routing logic, state schema design, or termination conditions — not a prompt change).
 
 Optional: Feel free to mention anything surprising or unexpected about the multi-agent systems you built in the lab/hands-on.
 
@@ -100,7 +98,7 @@ Optional: Feel free to mention anything surprising or unexpected about the multi
 
 Reply to at least one classmate's post with substantive feedback to their proposal. Consider: does their mitigation strategy actually prevent the failure they described, or does a structural gap remain? Would a different agent division or coordination pattern serve their workflow better, and why?
 
-| SUMMATIVE SUBMISSION |
+| DISCUSSION SUBMISSION |
 | :-- |
 | * Forum post: MAS Architecture Outline. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.|
 | * Forum reply: substantive critique of one classmate's outline - failure mode gap or alternative architecture argument. |
