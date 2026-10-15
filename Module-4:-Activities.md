@@ -106,6 +106,6 @@ Reply to at least one classmate's post with substantive feedback to their propos
 ***
 
 Created: 05/14/2026 (C. Lizárraga) <br>
-Updated: 08/12/2026 (M. Yung)
+Updated: 10/14/2026 (M. Yung)
 
 
