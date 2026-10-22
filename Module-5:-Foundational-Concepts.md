@@ -68,7 +68,8 @@ An agent that passes your test cases may still fail in production. It might be s
 
 #### No Single Metric Is Enough
 
-Liang et al. (2022) demonstrated this with HELM (Holistic Evaluation of Language Models). Models that rank highly on accuracy often rank poorly on robustness or efficiency. No single model dominates across all dimensions, and the same applies to agent systems. Optimizing for one metric often degrades another.
+Liang et al. (2022) demonstrated this with HELM (Holistic Evaluation of Language Models), where they evaluated models across multiple metrics (accuracy, robustness, fairness, efficiency, and others) rather than accuracy alone. Their results showed that no single model leads on every metric, and that some metrics trade off against each other, such as capability against efficiency. The same pattern applies to agent systems: optimizing one dimension can degrade another.
+
 
 These are the key dimensions agent systems can be evaluated on:
 
@@ -83,13 +84,14 @@ These are the key dimensions agent systems can be evaluated on:
 
 #### LLM-as-Judge
 
-Many agent output dimensions (reasoning quality, factual grounding, response coherence) have no single correct answer you can match against. LLM-as-judge methodology uses a capable language model to evaluate the agent's outputs against explicit criteria.
+Some agent outputs can be checked against a known answer: whether a factual answer matches a reference, for example. Others have no single correct answer: reasoning quality, whether an answer is actually grounded in the sources the agent retrieved, response coherence. LLM-as-judge methodology uses a capable language model to evaluate those outputs against explicit criteria.
 
 It requires careful judge prompt design, clear rubrics for each dimension, and validation by comparing judge scores against a sample of human-labeled outputs. It scales evaluation of subjective dimensions, but is limited by the judge model's own biases and blind spots. Human review is still necessary for dimensions like tone and reasoning quality that even judge models struggle to assess reliably.
 
 #### CI/CD for Agents
 
-Every prompt change, tool update, or model version swap should trigger your evaluation suite automatically. If the new version fails on any dimension, the deployment is blocked.
+Every prompt change, tool update, or model version swap should trigger your evaluation suite automatically. If the new version falls below the threshold on any dimension you can test automatically, the deployment is blocked. Some dimensions, such as tone or fairness in context, cannot be fully judged by an automated test. For those, the pipeline should route the change to human review before release.
+
 
 This is the same CI/CD discipline that software engineering applies to code changes, extended to agent-specific dimensions. On every commit, the pipeline runs the evaluation suite, checks results against defined thresholds, and either deploys or blocks the release. Prompt changes are code changes and should be treated that way.
 
