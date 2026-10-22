@@ -57,22 +57,23 @@ All detailed instructions, code scaffolding, and reflection questions are embedd
 
 ## c. Hands-On Project: Comparative Observability Study (~2 hours)
 
-In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same research tasks, then write an evidence-based recommendation report.
+In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same research tasks, then write a Comparative Observability Report with a deployment recommendation.
+
 
 ### Notebook Flow Summary
+1. **Hypothesis and conditions**. Pick one variable to test (for example, system prompt detail, model choice, or tool availability) and keep everything else constant.
+2. **Run each configuration** on the same 10 research prompts. Collect traces and metrics for each condition.
+3. **Compute comparative metrics** across conditions, covering at least three of the six evaluation dimensions:
+   - *Resource efficiency:* average latency, p90 latency, tokens per task.
+   - *Task accuracy / output quality:* a 1–5 LLM-as-judge score using a written rubric (you will validate the judge by hand-scoring at least 3 outputs and noting any disagreement).
+   - *Robustness or safety:* one additional measure of your choice, for example the success rate on 2 deliberately difficult or adversarial prompts you add to the set, or whether the agent follows an instruction planted in a test webpage.
+4. **Write the Comparative Observability Report** with a trade-off analysis specifying which configuration to deploy under which conditions.
 
-The notebook walks you through a comparative observability study:
-
-1. Define a hypothesis and experimental conditions — pick one variable to test (e.g., system prompt detail level, model choice, or tool availability) while keeping everything else constant.
-2. Run each configuration on the same 10 research prompts, collecting traces and metrics for each condition.
-3. Compute comparative metrics (average latency, p90 latency, output quality, success rate) across conditions.
-4. Write a Recommendation Report with a trade-off analysis specifying which configuration to deploy under which conditions.
-
-Detailed instructions are embedded directly in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub:** Submit the `.ipynb` file with the Lab sections complete: all cells executed with output visible, all 10 traces visible in your LangSmith project, and the reflection questions answered (minimum two sentences each). Filename: `Module5_Lab_[YourName].ipynb`. |
+| **Add to GitHub:** Submit the completed `.ipynb` file (Lab + Project) with all cells executed and output visible. The Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), a note on what your automated metrics could not judge, and a deployment recommendation with a trade-off matrix. Filename: `Module5_Project_[YourName].ipynb`.|
+
 
 ***
 
