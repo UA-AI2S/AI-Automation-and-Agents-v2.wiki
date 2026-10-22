@@ -165,6 +165,8 @@ Key entries to internalize:
 
 **Task B:** For each of the following scenarios, identify which Agentic Top 10 entry applies: (1) An attacker poisons a shared memory store so a downstream agent makes biased decisions. (2) Agent A sends a forged message to Agent B, and Agent B acts on it without verifying the source. (3) A malicious MCP server is loaded at runtime.
 
+**Task C:** For the three risks you picked in Task A, write one mitigation each that does not rely on the model behaving well.
+
 ---
 
 ## Chapter 5 Reading Guide
