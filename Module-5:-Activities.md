@@ -72,7 +72,7 @@ Detailed instructions are embedded directly in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the completed `.ipynb` file (guided lab + hands-on project) with all cells executed and output visible. Your Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), and a deployment recommendation with trade-off matrix. Filename: `Module5_Lab_[YourName].ipynb`. |
+| **Add to GitHub:** Submit the `.ipynb` file with the Lab sections complete: all cells executed with output visible, all 10 traces visible in your LangSmith project, and the reflection questions answered (minimum two sentences each). Filename: `Module5_Lab_[YourName].ipynb`. |
 
 ***
 
