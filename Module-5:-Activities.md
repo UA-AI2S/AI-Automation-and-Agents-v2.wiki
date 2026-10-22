@@ -3,7 +3,7 @@
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Mastering-Responsible-AgenticAI.png" width=900>
 
 
-## a. Self-Check Prompts (~20 minutes)
+## a. Self-Check Prompts (~30 minutes)
 
 Before moving on, answer the three prompts in a notes document or on a piece of paper. These won't be submitted or graded, they're meant to help you recall what you've learned. If you're unsure how to answer, revisit the relevant reading before continuing.
 
@@ -18,6 +18,15 @@ Your agent returns a correct answer, but it takes 40 seconds and costs four time
 **Prompt 3 - Why One Metric Isn't Enough**
 
 Describe a change to an agent that would improve one evaluation dimension while making another worse. Use two of the six dimensions (task accuracy, safety, resource efficiency, robustness, fairness, observability) and be concrete about the change. Then say which dimension you would protect with an automated test, and which one you would not trust a test to judge.
+
+**Prompt 4 — What Could Go Wrong in Production** 
+
+Pick an agent you built in this course. Name two kinds of hidden technical debt it would accumulate in production (entanglement, unstable data dependencies, feedback loops, configuration debt, or undeclared consumers) and one infrastructure layer you would need before real users could rely on it.
+
+**Prompt 5 — Attack Surface**
+
+Using the agent from Prompt 4, name the two OWASP risks (LLM or Agentic) you think matter most, and describe one mitigation for each that does not depend on the model "behaving well."
+
 
 ## b. Guided Lab Exercise — LangSmith Observability (~60 minutes)
 
