@@ -54,7 +54,7 @@ Understanding what these layers do helps you (1) design your agent in ways that 
 
 - [Sculley et al. (2015) — Hidden Technical Debt in ML Systems](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf)
 - [Docker Getting Started Guide](https://docs.docker.com/get-started/)
-- [The Agent Development Lifecycle (Harrison Chase)](https://www.youtube.com/watch?v=ZUjijNrg5sQ): LangChain's founder walks through what production agent deployment  involves (~45 min).
+- **Optional**: [The Agent Development Lifecycle (Harrison Chase)](https://www.youtube.com/watch?v=ZUjijNrg5sQ): LangChain's founder walks through what production agent deployment  involves (~45 min). 
 
 ### iii. Chapter 1 Quiz
 
