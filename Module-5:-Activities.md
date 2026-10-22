@@ -120,15 +120,17 @@ Reply to at least one classmate's post with something they could use. Things wor
 * **Their oversight decisions.** Where they chose to automate or gate an action, does that match your instinct? If you'd draw the line elsewhere, explain what you'd be worried about.
 * **Their gates and tests.** Do the tests they described connect to the risks they named? If a risk seems hard to test for, that's worth naming — you may not have a solution, and that's fine.
 * **Their open questions.** If you know something about one of them, or have faced it yourself, share what you learned.
+* **Their security choices.** Would the controls they named still protect them if the model were fooled? If not, say what you would add.
+
+
 
 A useful reply gives them something specific to think about. "Great post, I agree" doesn't.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all four sections. No file attachment needed. |
-| **Peer Reply**: substantive engagement (≥100 words) with at least one classmate's system design, governance analysis, or oversight plan. |
-
+| **Discussion Initial Post**: submitted in the LMS Discussion thread. Addresses all five sections |
+| **Peer Reply**: substantive engagement (≥100 words) with at least one classmate's system design, security analysis, governance analysis, or oversight plan. |
 ***
 
 Created: 05/15/2026 (C. Lizárraga) <br>
-Updated: 08/19/2026 (M. Yung)
+Updated: 10/21/2026 (M. Yung)
