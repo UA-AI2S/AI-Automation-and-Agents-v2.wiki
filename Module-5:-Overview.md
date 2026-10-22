@@ -10,14 +10,16 @@
 
 The agents you built in this course ran in a notebook. Module 5 introduces what is needed to bring an agent to production, focusing on evaluation and responsible AI practices. This is not an all-inclusive guide, but it covers the key areas you need to be aware of.
 
-This module introduces four areas:
+This module introduces five areas:
 
-- **Evaluation:** Measure whether changes improve or degrade performance across accuracy, cost, safety, and robustness.
+- **Production readiness:** Recognize the hidden technical debt in agent systems and the infrastructure layers that serving real users requires.
+- **Evaluation:** Measure whether changes improve or degrade performance across accuracy, cost, safety, robustness, fairness, and observability.
 - **Observability:** See what your agent did step by step, not just what it returned. Instrument with LangSmith, read traces, diagnose failures.
-- **Security:** Identify and mitigate the OWASP Top 10 risks specific to LLM applications — prompt injection, excessive agency, vector store attacks — using the agent architectures you already built as concrete examples.
-- **Governance:** Understand how the EU AI Act and NIST AI Risk Management Framework classify and regulate AI systems.
+- **Security:** Identify and mitigate the OWASP Top 10 risks for LLM applications and for agentic applications, using the agent architectures you already built as concrete examples.
+- **Governance:** Understand how the EU AI Act (binding regulation) and the NIST AI Risk Management Framework (voluntary guidance) classify and structure the management of AI risk.
 
-You will instrument a research agent with LangSmith, run a controlled experiment comparing configurations, and complete the course capstone: a discussion where you revisit your agent system design and add the security, oversight, and evaluation plan it would need for responsible deployment.
+You will instrument a research agent with LangSmith, run a controlled experiment comparing configurations, and complete the course capstone: a discussion where you revisit your agent system design and add the security, oversight, monitoring, and evaluation plan it would need for responsible deployment.
+
 
 ***
 
