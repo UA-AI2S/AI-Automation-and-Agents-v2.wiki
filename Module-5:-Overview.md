@@ -35,11 +35,11 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 
 ## c. Learning Objectives
 
-* **Explain** what changes between a prototype agent and a production deployment, and what each infrastructure layer solves
-* **Evaluate** an agent across the six evaluation dimensions and identify where automated metrics fall short
-* **Instrument** a LangGraph agent with LangSmith tracing and analyze latency, token, and error data from real traces
-* **Identify** OWASP Top 10 LLM security risks in an agent system and specify layered mitigations for the highest-priority risks
-* **Classify** an agent system under the EU AI Act tiers and specify NIST AI RMF mitigations and oversight checkpoints
+* **Explain** what changes between a prototype agent and a production deployment, and what each infrastructure layer solves (LO 1)
+* **Evaluate** an agent across the six evaluation dimensions, using automated tests and LLM-as-judge where appropriate, and identify where automated metrics fall short (LO 2)
+* **Instrument** a LangGraph agent with LangSmith tracing and analyze latency, token, and error data from real traces (LO 3)
+* **Identify** OWASP Top 10 risks (LLM and Agentic) in an agent system and specify layered mitigations for the highest-priority risks (LO 4)
+* **Classify** an agent system under the EU AI Act tiers, and specify NIST AI RMF mitigations, oversight checkpoints, and the governance artifacts needed to document them (LO 5)
 
 ## d. Module 5 Checklist
 
