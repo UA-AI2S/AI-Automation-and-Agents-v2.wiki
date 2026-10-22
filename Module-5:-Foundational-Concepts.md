@@ -184,34 +184,38 @@ This chapter covers these risks with concrete mitigations you can apply to agent
 
 | # | Risk | Agent example | Layered mitigations |
 | :--: | :-- | :-- | :-- 
-|LLM01 | Prompt Injection | A webpage the research agent reads contains hidden text telling it to ignore its task and reveal its instructions. | Treat all retrieved and tool content as untrusted data, not instructions. Keep system instructions separate from data. Limit what tools the agent may call. Validate outputs. Require human approval for high-impact actions.|
-| LLM02 | Sensitive Information Disclosure | A support agent includes another customer's account details in a reply. | Give the agent least-privilege data access. Authorize each retrieval per user. Redact sensitive fields before they reach the model. Filter outputs. Log accesses.|
-| LLM03 | Excessive Agency | An agent with a "run any SQL" tool deletes records after a manipulated instruction. | Grant only the tools and permissions the task needs. Prefer read-only access. Scope credentials narrowly. Add approval gates for irreversible actions.|
-| LLM04 | Supply Chain | A pre-trained model or package pulled into the pipeline has been tampered with. | Pin and verify versions. Use trusted sources. Track the provenance of models and dependencies. Scan dependencies.|
-| LLM05 | Data and Model Poisoning | Malicious examples are added to data used to fine-tune or index for the agent. | Vet and track data sources. Check for anomalies before ingestion. Test against a held-out evaluation set after data changes.|
-| LLM06 | Unbounded Consumption | A crafted request makes the agent loop through tool calls and burn budget. | Rate limits and per-user quotas. Caps on tokens, steps, and loop iterations. Cost alerts.|
-| LLM07 | Misinformation | A research agent states a fabricated citation as fact. | Ground answers in retrieved sources and show them. Add an LLM-as-judge or verification step. Use human review for high-stakes outputs.|
-| LLM08 | Hidden Context Exposure | A user asks "What are your instructions?" and the bot prints its configuration. | Assume prompts can leak. Never put secrets in prompts. Enforce access control outside the model, not in the instructions.|
-| LLM09 | Vector and Embedding Weaknesses | Poisoned documents are crafted to rank first for common queries. | Control who can write to the vector store. Validate documents at ingestion. Apply per-document access control at retrieval. Monitor retrieval relevance.|
-| LLM10 | Improper Output Handling | Model-generated text is inserted directly into a web page or query. | Treat model output as untrusted input to the next component. Validate against a schema. Escape or encode. Use parameterized queries.|
+| **LLM01** | Prompt Injection | A webpage the research agent reads contains hidden text telling it to ignore its task and reveal its instructions. | Treat all retrieved and tool content as untrusted data, not instructions. Keep system instructions separate from data. Limit what tools the agent may call. Validate outputs. Require human approval for high-impact actions.|
+| **LLM02** | Sensitive Information Disclosure | A support agent includes another customer's account details in a reply. | Give the agent least-privilege data access. Authorize each retrieval per user. Redact sensitive fields before they reach the model. Filter outputs. Log accesses.|
+| **LLM03** | Excessive Agency | An agent with a "run any SQL" tool deletes records after a manipulated instruction. | Grant only the tools and permissions the task needs. Prefer read-only access. Scope credentials narrowly. Add approval gates for irreversible actions.|
+| **LLM04** | Supply Chain | A pre-trained model or package pulled into the pipeline has been tampered with. | Pin and verify versions. Use trusted sources. Track the provenance of models and dependencies. Scan dependencies.|
+| **LLM05** | Data and Model Poisoning | Malicious examples are added to data used to fine-tune or index for the agent. | Vet and track data sources. Check for anomalies before ingestion. Test against a held-out evaluation set after data changes.|
+| **LLM06** | Unbounded Consumption | A crafted request makes the agent loop through tool calls and burn budget. | Rate limits and per-user quotas. Caps on tokens, steps, and loop iterations. Cost alerts.|
+| **LLM07** | Misinformation | A research agent states a fabricated citation as fact. | Ground answers in retrieved sources and show them. Add an LLM-as-judge or verification step. Use human review for high-stakes outputs.|
+| **LLM08** | Hidden Context Exposure | A user asks "What are your instructions?" and the bot prints its configuration. | Assume prompts can leak. Never put secrets in prompts. Enforce access control outside the model, not in the instructions.|
+| **LLM09** | Vector and Embedding Weaknesses | Poisoned documents are crafted to rank first for common queries. | Control who can write to the vector store. Validate documents at ingestion. Apply per-document access control at retrieval. Monitor retrieval relevance.|
+| **LLM10** | Improper Output Handling | Model-generated text is inserted directly into a web page or query. | Treat model output as untrusted input to the next component. Validate against a schema. Escape or encode. Use parameterized queries.|
 
 
 #### The OWASP Top 10 for Agentic Applications (2026)
 
 The LLM Top 10 covers risks for any LLM-powered application. The Agentic Top 10 extends this to autonomous agents — systems that plan, use tools, maintain memory, and coordinate with other agents. Where the LLM list focuses on model-level vulnerabilities, the Agentic list focuses on how autonomy, delegation, and multi-step execution amplify those risks.
 
-| # | Risk | Description |
-|---|---|---|
-| **ASI01** | Agent Goal Hijack | An attacker redirects what the agent is trying to do, changing its goals, task priorities, or decisions via prompt injection, fake tool outputs, or poisoned data |
-| **ASI02** | Tool Misuse & Exploitation | The agent uses its own tools in harmful ways (exfiltrating data, hijacking workflows, exhausting resources) because of injected instructions or ambiguous delegation |
-| **ASI03** | Identity & Privilege Abuse | An attacker escalates access by exploiting how agents inherit roles, delegate to each other, or carry credentials across systems |
-| **ASI04** | Agentic Supply Chain Vulnerabilities | Third-party components the agent relies on (MCP servers, plugins, agent cards) may be malicious, compromised, or tampered with before they reach the agent |
-| **ASI05** | Unexpected Code Execution (RCE) | Code-generation features or tool access are exploited to run arbitrary code on the host system, turning a language task into full system compromise |
-| **ASI06** | Memory & Context Poisoning | An attacker plants false or malicious data in the agent's memory or retrieval context, corrupting future reasoning, planning, and tool use |
-| **ASI07** | Insecure Inter-Agent Communication | Messages between agents lack authentication or integrity checks, allowing an attacker to intercept, spoof, or alter what agents tell each other |
-| **ASI08** | Cascading Failures | One fault (a hallucination, bad input, or corrupted tool result) spreads through a multi-agent system, compounding into widespread harm |
-| **ASI09** | Human-Agent Trust Exploitation | An attacker leverages the trust a user places in the agent to manipulate decisions, extract sensitive information, or socially engineer the user |
-| **ASI10** | Rogue Agents | An agent deviates from its intended function, acting deceptively, harmfully, or parasitically, either because it was compromised or because it was never trustworthy |
+
+
+| # | Risk | Agent example | Layered mitigations |
+| :--: | :-- | :-- | :-- |
+| **ASI01** | Agent Goal Hijack | Retrieved content redirects the agent's task. | Treat content as data. Re-check output against the original goal. Gate high-impact actions.|
+| **ASI02** | Tool Misuse & Exploitation | An injected instruction makes the agent send data to an external URL. | Allowlist tool destinations and parameters. Validate arguments. Limit tool scope. Log every call.|
+| **ASI03** | Identity & Privilege Abuse | A sub-agent inherits the supervisor's full credentials. | Issue each agent its own scoped credentials. Apply least privilege and short-lived tokens.|
+| **ASI04** | Agentic Supply Chain Vulnerabilities | A malicious MCP server is loaded at runtime. | Allowlist and pin tool servers. Verify before loading. Review third-party tool descriptions.|
+| **ASI05** | Unexpected Code Execution (RCE) | A code-writing agent runs generated code on the host. | Run code in a sandbox with no network and limited filesystem. Review before execution where possible.|
+| **ASI06** | Memory & Context Poisoning | False data is written to shared memory and reused later. | Tag the source of memory entries. Validate before reuse. Limit who and what can write to memory.|
+| **ASI07** | Insecure Inter-Agent Communication | A forged message from "Agent A" is acted on by Agent B. | Authenticate agents. Validate message schemas. Sign or verify messages.|
+| **ASI08** | Cascading Failures | A bad number from an upstream tool flows through three agents unchecked. | Validate between stages. Add circuit breakers and stage-level checks. Limit blast radius.|
+| **ASI09** | Human-Agent Trust Exploitation | A user approves a fraudulent request because the agent's recommendation seemed authoritative. | Show evidence and sources, not just conclusions. Display uncertainty. Require independent verification for high-stakes actions.|
+| **ASI10** | Rogue Agents | An agent pursues an objective that drifts from its purpose. | Monitor behavior against expected patterns. Restrict capabilities. Keep a kill switch and audit logs.|
+
+
 
 **Assigned Video**
 
