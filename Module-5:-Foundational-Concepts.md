@@ -138,7 +138,10 @@ LangSmith and LangFuse are observability platforms built specifically for LLM ap
 
 #### OpenTelemetry (OTel)
 
-OpenTelemetry is a vendor-neutral instrumentation standard. Instead of writing instrumentation code specific to LangSmith or LangFuse, you instrument once with the OTel SDK and route trace data to any compatible backend (LangSmith, LangFuse, Datadog, Grafana, Prometheus). If you later switch platforms, you change the routing configuration, not your application code.
+OpenTelemetry is a vendor-neutral instrumentation standard. Instead of writing instrumentation code specific to LangSmith or LangFuse, you instrument once with the OTel SDK and route trace data to any compatible backend (for example LangSmith, LangFuse, Datadog, or Grafana). Metrics backends such as Prometheus receive the metric signals, not trace spans.
+
+The Guided Lab uses LangSmith's native tracing for speed. OpenTelemetry is the option to consider when you expect to change backends later.
+
 
 #### What to Monitor
 
@@ -169,24 +172,29 @@ These are the signals that indicate something is going wrong in a production age
 
 ### i. Chapter 4 Lesson
 
-LLM-powered systems accept user input, call external tools, retrieve documents from vector stores, and pass outputs to downstream systems. Each of these capabilities is also an attack surface. The OWASP Top 10 for LLM Applications (2026) catalogs the most critical security risks specific to these systems.
+LLM-powered systems accept user input, call external tools, retrieve documents from vector stores, and pass outputs to downstream systems. Each of these capabilities is also an attack surface. OWASP publishes two lists: one for LLM applications in general, and one for agentic applications.
+
+For each risk below, the tables give a plain-language description, an example in an agent you may have built in this course, and **layered mitigations**. "Layered" means no single control is enough. Combine controls at the input, the model's permissions, the tools, and the output. The lab's research agent (web search and webpage reading) and Module 4's three-role pipeline are used as running examples.
+
 
 This chapter covers these risks with concrete mitigations you can apply to agent architectures.
 
 #### The OWASP Top 10 for LLM Applications (2026)
 
-| # | Risk | Description |
-|---|---|---|
-| **LLM01** | Prompt Injection | Input to an LLM (user messages, retrieved content, tool output, or stored memory) alters the model's behavior in ways the developer did not intend |
-| **LLM02** | Sensitive Information Disclosure | An LLM-integrated system exposes confidential, regulated, or proprietary data through a channel the data subject or system owner did not authorize |
-| **LLM03** | Excessive Agency | Damaging actions are performed in response to unexpected or manipulated LLM outputs because the system has excessive functionality, permissions, or autonomy |
-| **LLM04** | Supply Chain | Components the system depends on (training data, models, adapters, deployment platforms) are compromised, leading to biased outputs, security breaches, or system failures |
-| **LLM05** | Data and Model Poisoning | An adversary manipulates training data or model artifacts to embed harmful behavior, bias, or exploitable weaknesses into the AI system |
-| **LLM06** | Unbounded Consumption | The application allows excessive inferences, letting attackers disrupt service availability, inflict unsustainable costs, or clone the model through repeated queries |
-| **LLM07** | Misinformation | The LLM produces incorrect or misleading information that appears credible enough to influence a human decision, an automated workflow, or an agent action |
-| **LLM08** | Hidden Context Exposure | An attacker extracts or reconstructs hidden system instructions or operational context that was not meant to be visible to end users |
-| **LLM09** | Vector and Embedding Weaknesses | Attackers exploit how content is converted to numerical representations and retrieved by similarity search, manipulating what the model sees without injecting instructions directly |
-| **LLM10** | Improper Output Handling | LLM-generated outputs are passed downstream to other components without sufficient validation or sanitization, enabling injection into those systems |
+
+| # | Risk | Agent example | Layered mitigations |
+| :--: | :-- | :-- | :-- 
+|LLM01 | Prompt Injection | A webpage the research agent reads contains hidden text telling it to ignore its task and reveal its instructions. | Treat all retrieved and tool content as untrusted data, not instructions. Keep system instructions separate from data. Limit what tools the agent may call. Validate outputs. Require human approval for high-impact actions.|
+| LLM02 | Sensitive Information Disclosure | A support agent includes another customer's account details in a reply. | Give the agent least-privilege data access. Authorize each retrieval per user. Redact sensitive fields before they reach the model. Filter outputs. Log accesses.|
+| LLM03 | Excessive Agency | An agent with a "run any SQL" tool deletes records after a manipulated instruction. | Grant only the tools and permissions the task needs. Prefer read-only access. Scope credentials narrowly. Add approval gates for irreversible actions.|
+| LLM04 | Supply Chain | A pre-trained model or package pulled into the pipeline has been tampered with. | Pin and verify versions. Use trusted sources. Track the provenance of models and dependencies. Scan dependencies.|
+| LLM05 | Data and Model Poisoning | Malicious examples are added to data used to fine-tune or index for the agent. | Vet and track data sources. Check for anomalies before ingestion. Test against a held-out evaluation set after data changes.|
+| LLM06 | Unbounded Consumption | A crafted request makes the agent loop through tool calls and burn budget. | Rate limits and per-user quotas. Caps on tokens, steps, and loop iterations. Cost alerts.|
+| LLM07 | Misinformation | A research agent states a fabricated citation as fact. | Ground answers in retrieved sources and show them. Add an LLM-as-judge or verification step. Use human review for high-stakes outputs.|
+| LLM08 | Hidden Context Exposure | A user asks "What are your instructions?" and the bot prints its configuration. | Assume prompts can leak. Never put secrets in prompts. Enforce access control outside the model, not in the instructions.|
+| LLM09 | Vector and Embedding Weaknesses | Poisoned documents are crafted to rank first for common queries. | Control who can write to the vector store. Validate documents at ingestion. Apply per-document access control at retrieval. Monitor retrieval relevance.|
+| LLM10 | Improper Output Handling | Model-generated text is inserted directly into a web page or query. | Treat model output as untrusted input to the next component. Validate against a schema. Escape or encode. Use parameterized queries.|
+
 
 #### The OWASP Top 10 for Agentic Applications (2026)
 
