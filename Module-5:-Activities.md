@@ -81,30 +81,35 @@ In this project, you will continue in the same notebook from the guided lab to d
 
 You have been carrying one agent system through the discussion posts since Module 2. In this final post, revise that design with what you now know and add a plan for deploying it responsibly.
 
-### Part A: Discussion Post
 
-Post to the Module 5 Discussion Forum addressing all four sections.
+### Part A: Discussion Post (~60 minutes)
 
-**Section 1 — Revised Design**
+Post to the Module 5 Discussion Forum addressing all five sections.
 
-Restate your agent system in a few sentences: what it does, who uses it, what it produces. Then name two things you would change about your earlier design, and what you learned that changed your mind — your Module 3 or 4 results, the framework trade-offs from Chapter 2, or what the lab traces showed you. If nothing changed, defend your design against one alternative you rejected.
+**Section 1 — Revised Design (LO 1)**
 
-**Section 2 — Open Questions about Deployment**
+Restate your agent system in a few sentences: what it does, who uses it, what it produces. Then name two things you would change about your earlier design, and what you learned that changed your mind: your Module 3 or 4 results, the framework trade-offs from Module 4 (Chapter 3), or what the lab traces showed you. If nothing changed, defend your design against one alternative you rejected. Name two forms of technical debt your system would be prone to, and one infrastructure layer you would need.
 
-Deployment is its own discipline, and this module only opened the door to it. So rather than a deployment plan, give us the questions you would still need answered — two or three of them, with where you would go to find each answer.
+**Section 2 — Security (LO 4)** 
 
-Aim for questions whose answers would change your design, not ones a tutorial would settle. Two examples: "Would my organization allow prompt content to leave its network, or do I need self-hosted observability?" and "How often does my source data change, and who is responsible for re-indexing it when it does?"
+Name the three OWASP risks (from the LLM or Agentic lists) that matter most for your system, with one sentence on why each applies. For each, give a layered mitigation: at least one control outside the model (permissions, validation, sandboxing, an approval gate) in addition to anything prompt-based.
 
-**Section 3 — Risk and Governance**
+**Section 3 — Risk and Governance (LO 5)**
 
-* Which EU AI Act tier does your system fall in? Justify it in two sentences, citing the criterion — and remember the tier depends on what your agent's output affects, not how it's built.
-* Name your three biggest risks, using the NIST RMF functions (Govern, Map, Measure, Manage) as a checklist. For each: who is affected, how bad it would be, and one specific mitigation. "Add monitoring" is too vague to count.
+- Which EU AI Act tier does your system fall in? Justify it in two sentences, citing the criterion. Remember the tier depends on what your agent's output affects, not how it is built.
+- Name your three biggest risks, using the NIST RMF functions (Govern, Map, Measure, Manage) as a checklist. For each: who is affected, how bad it would be, and one specific mitigation. "Add monitoring" is too vague to count.
+- Name which governance artifacts you would produce first (model card, system card, risk register, incident response plan), and one item that each would have to record.
 
-**Section 4 — Oversight and Gates**
+**Section 4 — Oversight, Evaluation, and Monitoring (LO 2, 3, 5)**
 
-* **Where a human approves.** List the actions your agent takes that are hard to undo. Which need sign-off, and which would you automate? For the gated ones, what does the reviewer need to see to approve responsibly?
-* **How you'd build it.** Name the mechanism — LangGraph's `interrupt()`, CrewAI's `@human_feedback`, or a custom gate — and whether your framework makes this easy.
-* **What gets tested automatically.** Which evaluation dimensions would you gate on before a change ships, and what result blocks a deploy? Note anything a test can't judge for you.
+- **Where a human approves**. List the actions your agent takes that are hard to undo. Which need sign-off, and which would you automate? For the gated ones, what does the reviewer need to see to approve responsibly?
+- **How you would build it**. Name the mechanism (a framework's built-in pause/approval feature, or a custom gate) and whether your framework makes this easy. If you have not used one, say what you would check in its documentation.
+- **What gets tested automatically**. Which evaluation dimensions would you gate on before a change ships, and what result blocks a deploy? Note anything a test cannot judge for you.
+- **What you would monitor**. Name two signals from Chapter 3's list that you would alert on, and what each would tell you.
+
+**Section 5 — Open Questions about Deployment (LO 1)**
+
+Deployment is its own discipline, and this module only opened the door to it. Give us two or three questions you would still need answered, with where you would go to find each answer. Aim for questions whose answers would change your design, not ones a tutorial would settle. Two examples: "Would my organization allow prompt content to leave its network, or do I need self-hosted observability?" and "How often does my source data change, and who is responsible for re-indexing it when it does?"
 
 
 ### Part B: Peer Response
