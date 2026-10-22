@@ -36,10 +36,12 @@ Serving real users introduces problems that don't exist in a notebook: handling 
 | Layer | What it does | Why it matters for agents |
 |---|---|---|
 | **Containerization** (Docker) | Packages your agent and its dependencies into a portable image that runs identically everywhere | Ensures consistent behavior across development, staging, and production environments |
-| **Orchestration** (Kubernetes) | Manages multiple container instances: starts them, scales them up/down, restarts crashed ones | Agent workloads have unpredictable demand; orchestration absorbs traffic spikes and restarts failed instances automatically |
+| **Orchestration** (Kubernetes) |  Runs and manages multiple container instances: schedules them, monitors their health, restarts crashed ones, and routes traffic among them | Agent services crash and stall in unpredictable ways. Orchestration recovers them without manual restarts. |
 | **API Gateway** | Sits in front of your agent service, handling auth, rate limiting, routing, and SSL | Centralizes security and traffic management outside of agent application code |
 | **Secrets Management** (Vault, AWS Secrets Manager) | Stores API keys, model credentials, and database passwords securely | Agent systems typically require multiple API keys; centralized secrets management prevents credential exposure |
-| **Autoscaling** | Dynamically adjusts the number of running instances based on demand | Reduces cost during low traffic while maintaining capacity during peaks |
+| **Autoscaling** | Adds or removes running instances automatically based on demand (typically configured within the orchestrator) | Agent workloads are spiky. Autoscaling absorbs peaks and reduces cost during quiet periods. |
+
+Orchestration keeps instances healthy; autoscaling decides how many to run. You usually need both: autoscaling without health management can launch instances that no one restarts when they fail.
 
 Understanding what these layers do helps you (1) design your agent in ways that are container-friendly (stateless, configurable via environment variables), (2) choose the right managed services for your deployment, and (3) identify when a production failure is an infrastructure problem vs. an agent logic problem.
 
