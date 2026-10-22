@@ -65,4 +65,4 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 ***
 
 Created: 05/09/2026 (C. Lizárraga) <br>
-Updated: 08/19/2026 (M. Yung)
+Updated: 10/121/2026 (M. Yung)
