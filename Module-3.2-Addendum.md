@@ -436,7 +436,7 @@ Es et al. (2024) introduced RAGAS to solve a reproducibility and scalability pro
 ---
 
 # Module 3.2 Chapter Quizzes
-## AI with Memory & Integrations: Memory Architectures and Retrieval-Augmented Generation
+## Total Recall: Memory Architectures and Retrieval-Augmented Generation
 
 These quizzes are self-evaluating. For each question, select your answer, then read the feedback section immediately below. Feedback is provided for every option — including why incorrect options are wrong — so you can diagnose your reasoning, not just verify your answer.
 
@@ -450,7 +450,7 @@ Each quiz has **5 questions**. Two attempts are permitted; your best score is re
 
 ---
 
-**Question 1.** Bommasani et al. (2021) describe parametric knowledge as knowledge "encoded in model weights." Which statement most precisely explains why this encoding mechanism makes parametric knowledge difficult to update?
+**Question 1.** Parametric knowledge is knowledge encoded in a model's weights during training. Which statement most precisely explains why this encoding mechanism makes parametric knowledge difficult to update?
 
 A. Parametric knowledge is stored in a proprietary format that third-party developers cannot access or modify.
 
@@ -500,7 +500,7 @@ A. A fine-tuned generative model (which encodes domain-specific knowledge) and a
 
 B. A parametric generative model (which provides language understanding, reasoning, and generation capability) and a non-parametric retrieval component (which surfaces relevant documents from an external index at inference time to ground the generation).
 
-C. A large language model (which generates responses) and a database (which stores facts that the model cannot memorize during training).
+C. A large language model (which generates responses) and a fine-tuning dataset (which stores facts that the model cannot memorize during pretraining).
 
 D. A question-answering model (which extracts answers from documents) and a document retriever (which selects which documents to pass to the QA model).
 
@@ -520,7 +520,8 @@ D. A question-answering model (which extracts answers from documents) and a docu
 
 A. LLMs cannot reason about medical information because they lack a medical license and are therefore legally prohibited from making clinical recommendations.
 
-B. Parametric memory cannot reliably encode the organization's formulary, patient-specific contraindications, or protocol updates issued after training cutoff — all of which constitute safety-critical, institution-specific, and dynamic knowledge that is precisely the long tail Bommasani et al. identify as unreliable in parametric memory.
+B. Parametric memory cannot reliably encode the organization's formulary, patient-specific contraindications, or protocol updates issued after training cutoff — all of which constitute safety-critical, institution-specific, and dynamic knowledge. These are precisely the "long tail" properties Bommasani et al. identify as unreliable in parametric memory, and they are safety-critical in a clinical setting.
+
 
 C. LLMs always hallucinate in medical contexts, making them unsuitable for clinical use regardless of whether RAG is added.
 
@@ -528,13 +529,13 @@ D. The LLM's parametric knowledge becomes outdated after six months and therefor
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This argument targets the three specific failure modes of parametric memory that are most consequential in a clinical context: (1) Organization-specific knowledge — the hospital formulary, local protocols, and internal clinical guidelines are proprietary content that was never in the model's training data. (2) Temporal currency — drug approvals, dosing guideline updates, and safety alerts issued after the training cutoff are absent from parametric memory. (3) Patient-specific context — contraindications based on a specific patient's record are dynamic, individual-level knowledge that no general parametric model can encode. These are precisely the "long tail" properties Bommasani et al. identify as unreliable in parametric memory, and they are safety-critical in a clinical setting.
+> ✅ **B is correct.** This argument targets the three specific failure modes of parametric memory that are most consequential in a clinical context: (1) Organization-specific knowledge — the hospital formulary, local protocols, and internal clinical guidelines are proprietary content that was never in the model's training data. (2) Temporal currency — drug approvals, dosing guideline updates, and safety alerts issued after the training cutoff are absent from parametric memory. (3) Patient-specific context — contraindications based on a specific patient's record are dynamic, individual-level knowledge that no general parametric model can encode. These are the specialized, proprietary and dynamic kinds of knowledge that the lesson (drawing on Bommasani et al.'s framing) identifies as outside what can be efficiently encoded in parameters, and they are safety-critical in a clinical setting.
 >
 > ❌ **A is incorrect.** Legal prohibition is not an argument about memory architecture — it is a regulatory concern about deployment context. The argument against parametric-only systems must be grounded in the architectural limitation (inability to encode institution-specific, dynamic knowledge), not in licensing requirements.
 >
 > ❌ **C is incorrect.** While LLMs can and do hallucinate in medical contexts, the claim that they "always hallucinate" is factually false. High-capability models demonstrate reliable performance on well-represented medical knowledge questions. The challenge is not blanket unreliability but specific failures on long-tail, dynamic, and institution-specific knowledge — precisely what option B addresses.
 >
-> ❌ **D is incorrect** in its framing. The six-month figure is arbitrary and not grounded in Bommasani et al. or Lewis et al. The core argument is not primarily about retraining cost reduction (though RAG does reduce that cost) — it is about the structural impossibility of encoding organization-specific and dynamically changing knowledge in parametric weights at any retraining frequency.
+> ❌ **D is incorrect** in its framing. The six-month figure is arbitrary and is not grounded in the lesson or the assigned readings. The core argument is not primarily about retraining cost reduction (though RAG does reduce that cost) — it is about the structural impossibility of encoding organization-specific and dynamically changing knowledge in parametric weights at any retraining frequency.
 
 ---
 
@@ -572,13 +573,14 @@ A. Stage 1 (Document Ingestion) — the document loader failed to extract all te
 
 B. Stage 3 (Embedding Generation) — the embedding model is not encoding the semantic content of the documents accurately, producing embeddings that do not capture the relevant information.
 
-C. Stage 2 (Text Splitting / Chunking) — chunks are too large and contain the relevant information mixed with extensive irrelevant content, producing embeddings that represent a blend of topics rather than the specific information the query requires, causing retrieval of thematically related but answer-irrelevant chunks.
+C. Stage 2 (Text Splitting / Chunking) — chunks are much larger than the unit of information the query asks about, so they contain the relevant information mixed with extensive irrelevant content, producing embeddings that represent a blend of topics rather than the specific information the query requires, causing retrieval of thematically related but answer-irrelevant chunks.
 
 D. Stage 6 (Augmented Generation) — the LLM is ignoring the retrieved context and generating answers from parametric memory, making the retrieval quality irrelevant.
 
 > **Correct Answer: C**
 >
-> ✅ **C is correct.** This symptom — semantically related but answer-irrelevant retrieval — is the characteristic failure mode of oversized chunks. When a chunk is too large, its embedding is a vector average over many sentences and topics. The resulting embedding is semantically similar to many queries about the general topic but is not precisely aligned to any specific query. The retriever selects chunks whose embeddings are closest to the query embedding — but if the chunk embedding blends topically relevant content with irrelevant content, the retrieved chunk may score high on thematic similarity while not containing the specific answer the query requires. Reducing chunk size (so each chunk represents a more atomic unit of information) directly addresses this failure mode.
+> ✅ **C is correct.** This symptom — semantically related but answer-irrelevant retrieval — is the characteristic failure mode of oversized chunks. When a chunk is too large, its embedding is a vector average over many sentences and topics. The resulting embedding is semantically similar to many queries about the general topic but is not precisely aligned to any specific query. The retriever selects chunks whose embeddings are closest to the query embedding — but if the chunk embedding blends topically relevant content with irrelevant content, the retrieved chunk may score high on thematic similarity while not containing the specific answer the query requires. Reducing chunk size (so each chunk represents a more atomic unit of information) directly addresses this failure mode, provided the new chunks stay larger than the coherent unit the query needs. If chunks become smaller than that unit, the unit is fragmented instead, which is the opposite failure discussed in the Chapter 4 quiz.
+
 >
 > ❌ **A is incorrect.** Document ingestion failures typically manifest as missing document sections or entirely absent documents, not as retrieval of semantically related but answer-irrelevant content. If ingestion had failed partially, certain documents would be absent from the index entirely — retrieval would return no results or results from other documents, not topically related but answer-incomplete results.
 >
@@ -622,7 +624,7 @@ D. Chunk overlap allows the retriever to return overlapping chunks as a single m
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Without chunk overlap, the splitting algorithm cuts the document at fixed character boundaries regardless of semantic structure. Information that spans a chunk boundary — a sentence, a data value, a clause — may be split such that neither chunk contains the complete information. A reader of either chunk would encounter a fragment. Chunk overlap ensures that the last N characters of one chunk appear at the beginning of the next, so boundary-spanning information is fully represented in at least one chunk. The trade-off is real and quantifiable: with chunk_size=512 and chunk_overlap=50, each overlap region adds approximately 50 characters of duplicated content, increasing the total number of chunks relative to zero-overlap splitting and increasing vector store size and embedding computation proportionally.
+> ✅ **B is correct.** Without chunk overlap, the splitting algorithm cuts the document at fixed character boundaries regardless of semantic structure. Information that spans a chunk boundary — a sentence, a data value, a clause — may be split such that neither chunk contains the complete information. A reader of either chunk would encounter a fragment. Chunk overlap ensures that the last N characters of one chunk appear at the beginning of the next, so boundary-spanning information is fully represented in at least one chunk. The trade-off is real and quantifiable: with chunk_size=256 and chunk_overlap=25 (the lab baseline, both measured in characters), each overlap region adds up to 25 characters of duplicated content, increasing the total number of chunks relative to zero-overlap splitting and increasing vector store size and embedding computation proportionally.
 >
 > ❌ **A is incorrect.** Chunk overlap does not prevent the embedding model from processing identical text — it explicitly causes the embedding model to process the overlapping characters twice (once as part of each adjacent chunk). The motivation is not computational efficiency; it is information preservation at chunk boundaries.
 >
@@ -632,37 +634,42 @@ D. Chunk overlap allows the retriever to return overlapping chunks as a single m
 
 ---
 
-**Question 4.** A LangChain RAG chain is configured with a retrieval tool. A practitioner runs a test query and observes that the generated answer contains a specific factual claim that does not appear in any of the returned `source_documents`. What failure mode does this observation most precisely identify?
+**Question 4.** An agent answers questions using a retriever wrapped as a tool (agentic RAG). A practitioner runs a test query, inspects the passages returned by the retrieval tool, and confirms that the passage containing the relevant information was among them. The final answer, however, contains a specific factual claim that does not appear in any of the returned passages. What failure mode does this observation most precisely identify?
 
-A. A retrieval failure — the relevant source documents were not retrieved, so the model had no basis for the claim.
+A. A retrieval failure — the relevant passages were not retrieved, so the model had no basis for the claim.
 
-B. A faithfulness failure — the LLM generated a claim that is not supported by (and may contradict) the retrieved context, drawing on parametric memory rather than the retrieved evidence.
+B. A faithfulness failure — the LLM generated a claim that is not supported by (and may contradict) the retrieved context, drawing on parametric memory instead of the retrieved evidence.
 
-C. A context precision failure — too many irrelevant documents were retrieved, diluting the relevant context and causing the model to ignore the source documents entirely.
+C. A context precision failure — too many irrelevant passages were retrieved, diluting the relevant context and causing the model to ignore the passages entirely.
 
 D. A document ingestion failure — the document containing the relevant information was not loaded into the vector store, making retrieval of that information impossible.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The `return_source_documents=True` parameter enables direct inspection of the retrieval stage output. When the practitioner confirms that the factual claim in the generated answer is absent from all returned source documents, they have identified a faithfulness violation: the LLM generated a claim that is not supported by the retrieved context. This is precisely what the RAGAS faithfulness metric measures. The LLM "filled the gap" using parametric memory — a dangerous behavior in any application where answers must be attributable to verified sources. The diagnostic value of `return_source_documents=True` is exactly this: it makes faithfulness violations visible without requiring RAGAS instrumentation.
+> ✅ **B is correct.** Because the relevant passage was retrieved and the answer still contains a claim that none of the returned passages support, the failure lies in the generation stage. This is a faithfulness violation, which is what the RAGAS faithfulness metric measures: the LLM went beyond its evidence and filled the gap with parametric memory. Inspecting the tool's returned passages (for example, in the agent's tool-call trace) makes such violations visible without running RAGAS. Note the contrast with the Chapter 5 quiz: if the relevant passage had *not* been retrieved, the same symptom would point first to a retrieval problem (low context recall), and the faithfulness failure would be a consequence of the evidence gap.
+
 >
-> ❌ **A is incorrect.** A retrieval failure would manifest differently: the source documents returned would be topically unrelated to the query, or no documents would be returned. In this scenario, some documents were retrieved (the practitioner can inspect them), but the generated claim is not in those documents. The retrieval component may have functioned correctly; the generation component is the failure point.
+> ❌ **A is incorrect.** The stem states that the relevant passage was retrieved. A retrieval failure would show up as returned passages that are unrelated to the query or that lack the needed information.
+
 >
-> ❌ **C is incorrect.** Low context precision (too many irrelevant documents diluting the relevant context) could contribute to generation failures, but it would not produce the specific symptom described: a generated claim absent from all source documents. Low precision typically manifests as an incomplete or imprecise answer, not as a generated claim contradicting the retrieved set.
+> ❌ **C is incorrect.** Low context precision means a large share of the retrieved passages is irrelevant. It can contribute to weaker answers, but it does not by itself explain an unsupported claim when the relevant passage is present in the retrieved set.
+
 >
-> ❌ **D is incorrect.** An ingestion failure would mean the document is absent from the vector store — it would not appear in retrieved results. The symptom in the question is that source documents were retrieved and inspected, but the LLM's claim is absent from them. This points to a generation failure, not an ingestion failure.
+> ❌ **D is incorrect.** An ingestion failure would mean the document is missing from the vector store, so the relevant passage could not have been retrieved. The stem says it was.
+
 
 ---
 
-**Question 5.** Gao et al. (2023) identify context precision and context recall as the two main retrieval quality dimensions. An organization is building a RAG system for medical literature review, where completeness (not missing any relevant study) is more important than precision (avoiding irrelevant studies). Which configuration change most directly optimizes for this priority, and what is the trade-off?
+**Question 5.** Context precision and context recall (Chapter 5) are the two main retrieval quality dimensions. An organization is building a RAG system for medical literature review, where completeness (not missing any relevant study) is more important than precision (avoiding irrelevant studies). Which configuration change most directly optimizes for this priority, and what is the trade-off?
 
-A. Increase chunk_size from 256 to 512 tokens; this improves context recall because larger chunks contain more information per retrieval unit, but reduces precision because each chunk may contain topically mixed content.
+A. Increase chunk_size from 256 to 512 characters; this improves context recall because larger chunks contain more information per retrieval unit, but reduces precision because each chunk may contain topically mixed content.
 
 B. Increase k (the number of retrieved chunks) from 4 to 8; this improves context recall by retrieving more candidate passages and thereby reducing the probability of missing a relevant study, but reduces context precision because more retrieved chunks increases the probability of including irrelevant content.
 
 C. Switch from similarity search to MMR retrieval; this improves context recall by retrieving more diverse chunks, and context precision is unaffected because MMR's diversity criterion does not affect relevance scoring.
 
-D. Reduce chunk_overlap from 50 to 0; this improves context recall because non-overlapping chunks cover more unique content per retrieval operation, while precision is maintained because each chunk is a distinct semantic unit.
+D. Reduce chunk_overlap from 25 to 0; this improves context recall because non-overlapping chunks cover more unique content per retrieval operation, while precision is maintained because each chunk is a distinct semantic unit.
+
 
 > **Correct Answer: B**
 >
@@ -676,8 +683,7 @@ D. Reduce chunk_overlap from 50 to 0; this improves context recall because non-o
 
 ---
 
-# Module 3 — Chapter 3 Quiz
-## Conversational Memory Management
+## Chapter 3 Quiz - Conversational Memory Management
 
 ---
 
@@ -735,27 +741,30 @@ A coding assistant handles long debugging sessions averaging 40+ turns. The user
 
 ### Question 3
 
-Which statement correctly describes the role of checkpointer and middleware in LangChain's memory architecture?
+A conversational agent is built with `create_agent`. Which statement correctly describes the roles of the **checkpointer** and **middleware** in the agent's memory?
 
-**A.** It is a memory pattern that compresses conversation history into a summary before passing it to the LLM.
+**A.** The checkpointer compresses older messages into a summary before each model call, and middleware stores the conversation in a database.
 
-**B.** It is a wrapper that connects a chain to a history store, automatically loading prior messages before each call and saving new messages after.
+**B.** The checkpointer saves the agent's state (its list of messages) after every step, keyed by a `thread_id`; middleware, which is optional, controls how much of that history the model sees on each call, for example by dropping or summarizing older messages.
 
-**C.** It replaces the need for a prompt template by injecting conversation history directly into the LLM's system prompt.
+**C.** The checkpointer is required for the agent to call tools, and middleware is required for the agent to remember messages from earlier turns.
 
-**D.** It is a LangGraph-specific component that manages typed state across graph nodes.
+**D.** The checkpointer and middleware are LangGraph components that are needed only when several agents share a state; a single agent keeps its history without either of them.
 
 ---
 
 **Feedback:**
 
-**A** ❌ —  checkpointer and middleware are not memory patterns — it is the infrastructure that *implements* memory. Summarization is a specific pattern choice; the wrapper itself is pattern-agnostic.
+**A** ❌ — The roles are reversed. Saving state is the checkpointer's job; deciding what the model sees (trimming or summarizing) is what middleware does. Summarization is one pattern that middleware can implement, and it is not what a checkpointer does.
 
-**B** ✅ —  checkpointer and middleware wraps a chain and handles the mechanics of memory: loading stored messages into the prompt before each LLM call, and saving the new exchange afterward. Each conversation is identified by a `session_id`, allowing one chain to serve many concurrent conversations.
+**B** ✅ — The checkpointer persists the state after each step, and each conversation has its own `thread_id`, so one agent can serve many users without mixing their histories. With a checkpointer alone, the agent remembers the whole thread (Buffer behavior). Middleware is added when the full history is too long or too costly, and it implements the Window, Summary or Hybrid patterns by changing what the model sees.
 
-**C** ❌ — A prompt template with a history slot is still required.  checkpointer and middleware fills that slot with stored messages — it does not replace the template.
+**C** ❌ — Tool calling does not depend on a checkpointer. Remembering earlier turns within a thread is exactly what the checkpointer provides, and middleware is optional.
 
-**D** ❌ — This describes LangGraph State Schema, which is a different approach to memory management used for multi-agent systems.  checkpointer and middleware is a LangChain abstraction for single-agent conversational memory.
+**D** ❌ — `create_agent` is itself built on LangGraph, and a single agent needs a checkpointer to remember earlier turns. Multi-agent state is a Module 4 topic and is not a prerequisite for the checkpointer.
+
+
+
 
 ---
 
@@ -787,30 +796,28 @@ A student claims: "Window memory is strictly worse than Hybrid memory because Hy
 
 ### Question 5
 
-The Chapter 3 lesson states that for multi-agent systems (Module 4), LangGraph manages conversation state as a typed, structured graph node. Why is this preferred over `RunnableWithMessageHistory` for multi-agent applications?
+An agent is built with `create_agent` and `InMemorySaver`, and each user conversation uses its own `thread_id` (for example, `"customer-42"`). After the application is restarted, users report that the agent has forgotten their earlier conversations. Which change restores memory across restarts while keeping each user's conversation separate?
 
-**A.** LangGraph supports longer context windows than LangChain's memory abstractions.
+**A.** Increase the window size *k* in the Window memory middleware so more messages are kept.
 
-**B.** LangGraph state is explicit, inspectable, and testable — each agent's memory is declared as typed fields in the state schema, making it possible to log, assert on, and audit state at each step.
+**B.** Replace `InMemorySaver` with a database-backed checkpointer (for example, `SqliteSaver`, or a PostgreSQL-based one in production) and continue to use a distinct `thread_id` per conversation.
 
-**C.**  checkpointer and middleware cannot store messages persistently, while LangGraph automatically persists state to a database.
+**C.** Use one shared `thread_id` for all users so that the history is never lost.
 
-**D.** LangGraph is required because `RunnableWithMessageHistory` does not support `session_id` for concurrent conversations.
+**D.** Add summarization middleware so that older messages are summarized and kept.
 
 ---
 
 **Feedback:**
 
-**A** ❌ — Context window size is determined by the LLM model, not by the memory framework. Both approaches face the same context window constraints.
+**A** ❌ — The window size controls how many messages the model sees within a running thread. It does nothing about the loss of state at restart, because `InMemorySaver` keeps memory only while the program runs.
 
-**B** ✅ — LangGraph State Schema makes memory explicit: all fields are declared, state is inspectable after each node execution, and the full state at each step can be logged and reviewed. For multi-agent systems where multiple agents read and write shared state, this explicitness is essential for debugging and auditability.  checkpointer and middleware are sufficient for single-agent applications but does not provide the structured, typed state that multi-agent coordination requires.
+**B** ✅ — A database-backed checkpointer stores the state outside the running process, so a conversation can be resumed after a restart. The interface is the same as with `InMemorySaver`, and the `thread_id` still identifies which conversation to resume. Storing conversations also raises data governance questions (what is kept, for how long, and who can read it), which Module 5 addresses.
 
-**C** ❌ —  checkpointer and middleware can be configured with persistent backends. The distinction is not about persistence but about explicit structure and multi-agent coordination.
+**C** ❌ — A single shared `thread_id` mixes all users' histories into one conversation. This leaks one user's messages into another's context and is the failure that separate `thread_id` values prevent.
 
-**D** ❌ —  checkpointer and middleware do support `session_id` for concurrent conversations. The preference for LangGraph in multi-agent systems is about typed state structure, not session management.
+**D** ❌ — Summarization middleware changes what the model sees. It does not store anything outside the process, so with `InMemorySaver` the summary is lost at restart too.
 
-
----
 
 ## Chapter 4 Quiz — Retrieval Optimization and Context Window Management
 
@@ -822,15 +829,16 @@ The Chapter 3 lesson states that for multi-agent systems (Module 4), LangGraph m
 
 A. Increase chunk_overlap from 50 to 200 characters to ensure that boundary-spanning information is always fully represented in at least one chunk.
 
-B. Switch from fixed-size chunking to semantic chunking that splits at paragraph boundaries, so that each chunk corresponds to a coherent medical concept (e.g., an indication, a dosing section, a contraindication section) rather than an arbitrary character count.
+B. Switch from fixed-size chunking to recursive splitting (`RecursiveCharacterTextSplitter`, as used in the lab), which splits at paragraph and then sentence boundaries first, so that each chunk tends to correspond to a coherent medical concept (e.g., an indication, a dosing section, a contraindication section) rather than an arbitrary character count.
 
-C. Reduce chunk_size from 512 to 256 tokens so that each chunk is more atomically focused, reducing the probability that irrelevant content dilutes the relevant dosing information.
+C. Reduce chunk_size from 512 to 256 characters so that each chunk is more atomically focused,
+ reducing the probability that irrelevant content dilutes the relevant dosing information.
 
 D. Increase k from 4 to 8 to retrieve more candidate chunks, increasing the probability that the dosing information is present somewhere in the retrieved set.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The symptom — correct topic retrieval but missing critical dosing information from the same passage — indicates that the chunking boundary is splitting a medically coherent unit (e.g., an indication paragraph that includes both the condition description and the dosing regime) into two chunks. The condition description is in one chunk; the dosing information is in the next. Only the condition description chunk is retrieved (because it better matches the query embedding), and the dosing information is lost. Semantic chunking, which splits at paragraph or section boundaries rather than character counts, preserves medically coherent units in single chunks — the indication and its associated dosing parameters stay together, ensuring that a relevant chunk retrieved for the condition query also contains the dosing information.
+> ✅ **B is correct.** The symptom — correct topic retrieval but missing critical dosing information from the same passage — indicates that the chunking boundary is splitting a medically coherent unit (e.g., an indication paragraph that includes both the condition description and the dosing regime) into two chunks. The condition description is in one chunk; the dosing information is in the next. Only the condition description chunk is retrieved (because it better matches the query embedding), and the dosing information is lost. Recursive splitting, which tries paragraph and sentence boundaries before cutting at a character count, preserves medically coherent units in single chunks -  the indication and its associated dosing parameters stay together, ensuring that a relevant chunk retrieved for the condition query also contains the dosing information.  Embedding-based semantic chunking (clustering sentences by similarity) and sentence-window retrieval (retrieve a sentence, then expand it with its surrounding context) are other strategies from the lesson's chunking table that address the same symptom; they are not offered as options here.
 >
 > ❌ **A is incorrect.** Increasing chunk_overlap addresses boundary-spanning information within a fixed-size split, but it does not change the fundamental problem: fixed-size splitting still breaks semantic units at arbitrary points. A 200-character overlap helps preserve context across the boundary but does not guarantee that the full dosing information — which may be 500 characters long — is captured in the same chunk as the condition description.
 >
@@ -862,25 +870,29 @@ D. Switch to re-ranking with a cross-encoder, which scores each retrieved chunk 
 
 ---
 
-**Question 3.** The Hands-On project optimization experiment protocol specifies that each of the three runs, plus an optional fourth run must change only one parameter at a time while holding all others constant. A student argues that varying chunk_size and retrieval method simultaneously would produce results more quickly. What is the specific methodological flaw in the student's proposed approach?
+**Question 3.** The Hands-On Project asks you to change only one setting at a time between runs (Run 2 changes chunk_size, Run 3 changes the retrieval method, and optional Run 4 adds metadata filtering) and to compare the four RAGAS scores. A student argues that varying chunk_size and retrieval method simultaneously would produce results more quickly. What is the specific methodological flaw in the student's proposed approach?
 
 A. Varying multiple parameters simultaneously violates LangChain's API constraints — the library requires sequential parameter updates.
 
-B. Varying chunk_size and retrieval method simultaneously produces a confounded experiment: if the mean evaluation score changes between runs, the practitioner cannot determine whether the change was caused by the chunk_size variation, the retrieval method variation, or an interaction between them — making the result uninterpretable for production decision-making.
+B. Varying chunk_size and retrieval method simultaneously produces a confounded experiment: if the RAGAS scores change between runs, the practitioner cannot determine whether the change was caused by the chunk_size variation, the retrieval method variation, or an interaction between them — making the result uninterpretable for production decision-making.
 
 C. Varying multiple parameters simultaneously increases the probability of a software error in the experiment configuration, introducing noise that could make either configuration appear artificially superior.
 
-D. The Hands-On Project experiment protocol specifies exactly three runs, plus one optional. and varying two parameters simultaneously would complete the experiment in two runs instead of four, violating the assessment rubric's requirement for four data points.
+D. Varying two parameters at once would let the student finish with fewer runs than the protocol lists, and the number of runs is what the protocol evaluates.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This is the foundational principle of controlled experimentation: in a multi-variable system, varying one parameter at a time is necessary to attribute observed changes in the output metric to a specific parameter. If chunk_size and retrieval method are varied simultaneously and the mean evaluation score improves, the practitioner faces an attribution problem: the improvement may be due to (a) the chunk_size change alone, (b) the retrieval method change alone, or (c) a specific interaction between the two changes that would not occur if either were varied alone. Without knowing the specific cause, the practitioner cannot make an informed decision about which optimization to apply in production — and may mistakenly discard a beneficial change because a confounded poor change masked its benefit, or vice versa. The module explicitly identifies this as "the correct professional practice for RAG optimization."
+> ✅ **B is correct.** This is the foundational principle of controlled experimentation. If chunk_size and retrieval method change together and a RAGAS score improves, the improvement may come from (a) the chunk_size change alone, (b) the retrieval method change alone, or (c) an interaction between the two. Without knowing which, the practitioner cannot decide what to apply in production, and may discard a beneficial change because a harmful one masked it, or the reverse. The Chapter 4 practitioner tip states this rule: vary one parameter at a time, hold all others constant, and measure the impact on RAGAS metrics.
+
 >
-> ❌ **A is incorrect.** LangChain imposes no API constraints preventing simultaneous parameter changes in experiment configuration. The constraint is methodological and scientific, not technical. Any LangChain chain can be configured with any combination of parameters.
+> ❌ **A is incorrect.** LangChain imposes no API constraint against changing several parameters at once. The constraint is methodological, not technical.
+
 >
-> ❌ **C is incorrect.** Software error risk is a practical concern in any experiment, but it is not the primary methodological flaw in multi-variable experimentation. Even a perfectly executed experiment that varies two parameters simultaneously produces confounded results — the flaw is analytical (attribution is impossible), not operational (error probability).
+> ❌ **C is incorrect.** Configuration errors are a practical risk in any experiment, but they are not the central flaw. Even a perfectly executed experiment that changes two parameters at once produces results that cannot be attributed to either one.
+
 >
-> ❌ **D is incorrect.** The number of experiment runs is not the primary concern. Even if the experiment ran only two runs (one per parameter combination), the methodological flaw would be the same: results would be uninterpretable because changes cannot be attributed to specific parameters. The requirement for four runs is a design feature that enables systematic exploration, not the reason single-variable experimentation is methodologically correct.
+> ❌ **D is incorrect.** The number of runs is not the purpose of the protocol and is not the methodological issue. Even if the student completed the experiment in fewer runs, the flaw would be the same: the score changes could not be attributed to a specific setting. The one-change-per-run structure is what makes each run interpretable.
+
 
 ---
 
@@ -906,11 +918,11 @@ D. A RAG system serving real-time queries requiring sub-second response latency,
 
 ---
 
-**Question 5.** A practitioner implementing the input-token column of your Experiment Log identifies that the retrieved context block (k=4 chunks × chunk_size=512 tokens) accounts for 68% of total input tokens per turn. They propose reducing k from 4 to 2 as a token reduction strategy. What specific quantitative check must the Quality Impact Assessment include before adopting this strategy?
+**Question 5.** A practitioner filling in the "average input tokens per query" column of the Experiment Log finds that the retrieved context block (k = 4 chunks) accounts for 68% of the input tokens in each query. They propose reducing k from 4 to 2 as a token-reduction strategy. What check should be completed before adopting this change?
 
-A. A check that the vector store contains at least 2 chunks for every query in the evaluation set — otherwise k=2 would return empty results.
+A. A check that the vector store contains at least 2 chunks for every query in the test set — otherwise k=2 would return empty results.
 
-B. A comparison of the mean evaluation score at k=4 vs. k=2 on the same evaluation query set, to determine whether the approximately 50% reduction in retrieved context tokens produces a mean score degradation greater than 0.5 points on the 1–4 scale — the threshold at which the quality cost must be explicitly justified or an alternative strategy proposed.
+B. A comparison of the four RAGAS scores (faithfulness, answer relevance, context precision, context recall) at k=4 and k=2 on the same test set, to determine whether the roughly 50% reduction in retrieved context costs more in answer quality than the token saving is worth, with particular attention to context recall and faithfulness.
 
 C. A check that the embedding model produces embeddings of consistent quality for both 4-chunk and 2-chunk retrieved sets, since different retrieval depths may produce embeddings with different semantic coherence.
 
@@ -918,13 +930,17 @@ D. A comparison of API response latency at k=4 vs. k=2, to verify that the token
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** The module explicitly specifies this check: reducing k from 4 to 2 saves approximately 50% of the retrieved context tokens but risks degrading retrieval recall — fewer retrieved chunks means lower probability of including all relevant information in the context. The Quality Impact Assessment must run the same evaluation query set used in Task 1 on the reduced-k configuration and compare mean scores. The module establishes a specific threshold: if the token reduction degrades mean score by more than 0.5 points (on a 1–4 scale), the report must either justify why the token saving is worth the quality cost or propose an alternative strategy. This is not an arbitrary threshold — a 0.5-point degradation from a baseline of 3.0 (75%) to 2.5 (62.5%) represents a meaningful user-experience decline in answer completeness.
+> ✅ **B is correct.** Reducing k from 4 to 2 roughly halves the retrieved context, but it also reduces the chance that all relevant information is in the context, so context recall may fall, and a thinner context can push the model to fill gaps from parametric memory, so faithfulness may fall as well. Because the experiment protocol scores every run with the same four RAGAS metrics on the same test set, the k=2 configuration should be run and scored like any other, and the Experiment Log should record the change in each score next to the change in input tokens. The project's final recommendation should then state whether the token saving justifies any quality loss.
+
 >
-> ❌ **A is incorrect.** A vector store with at least 2 chunks per query is trivially satisfied by any non-empty corpus — the check does not address the relevant quality risk. The meaningful question is not whether 2 chunks can be retrieved but whether 2 chunks are sufficient to answer the evaluation queries with acceptable quality.
+> ❌ **A is incorrect.** Any non-empty corpus returns at least 2 chunks for a query, so the check does not address the quality risk. The relevant question is whether 2 chunks are enough to answer the test questions well.
+
 >
-> ❌ **C is incorrect.** Embedding model quality does not depend on k — the embedding model produces the same embedding for a given text regardless of how many chunks are retrieved. The embedding model is upstream of the retrieval step; k is a retrieval parameter, not an embedding parameter.
+> ❌ **C is incorrect.** The embedding model processes each chunk independently, upstream of retrieval, so k does not affect embedding quality.
+
 >
-> ❌ **D is incorrect.** Latency improvement from k reduction is a secondary benefit — the primary motivation specified in the task is token cost reduction (which reduces API expense, not necessarily latency, depending on the provider's pricing and infrastructure). More importantly, demonstrating latency improvement does not address the quality risk that the module requires the assessment to evaluate. The quality impact check (B) is explicitly required; latency profiling is not.
+> ❌ **D is incorrect.** Latency is a secondary benefit, and token cost is the stated motivation. A latency measurement does not show whether answer quality has been preserved, which is the main risk.
+
 
 ---
 
@@ -966,43 +982,50 @@ D. There is a faithfulness violation, but it is minor — adding clinical trial 
 
 A. The system has a generation failure — the high context recall indicates that relevant documents are being retrieved, but the high faithfulness indicates the LLM is ignoring them; the remediation is to increase the temperature parameter to encourage the model to use the retrieved context.
 
-B. The system has a retrieval noise problem — context recall is high (the relevant information is being retrieved) but context precision is low (many irrelevant chunks are also being retrieved, consuming context window space with noise). The remediation is to improve retrieval precision through MMR, metadata filtering, re-ranking, or smaller, more semantically focused chunks.
+B. The system has a context irrelevance / overflow problem — context recall is high (the relevant information is being retrieved) but context precision is low (many irrelevant chunks are also being retrieved, consuming context window space with noise). The remediation is to improve retrieval precision: reduce k, apply metadata filtering, use MMR, or compress the retrieved context (for example, with LLMLingua).
 
-C. The system has a hallucination problem — the low context precision indicates that the LLM is generating claims based on retrieved noise rather than on the relevant evidence. The remediation is to reduce k to eliminate the irrelevant chunks.
+C. The system has a hallucination problem — the low context precision indicates that the LLM is generating claims based on retrieved noise rather than on the relevant evidence. The remediation is to strengthen the grounded-generation instruction in the prompt.
 
 D. The system has a corpus coverage problem — the high context recall (0.84) is insufficient to cover the full range of queries, and context precision (0.38) indicates that half the documents in the corpus are irrelevant. The remediation is to expand the corpus with additional source documents.
 
 > **Correct Answer: B**
 >
 > ✅ **B is correct.** This RAGAS profile has a specific and unambiguous diagnostic signature: high faithfulness (the LLM is using the retrieved context faithfully, not hallucinating) + high answer relevance (the generated answers address the questions) + low context precision (less than 40% of retrieved chunks are genuinely relevant) + high context recall (most relevant information is present in the retrieved set). This is the textbook retrieval noise profile: the retriever is successfully finding the relevant information (high recall) but is also retrieving a large proportion of irrelevant chunks (low precision). The irrelevant chunks consume context window tokens and potentially dilute the LLM's attention, but because faithfulness is high, the LLM is not being misled by the noise — it is generating faithful answers despite it. The targeted remediations are precision-focused: MMR (reduces redundant retrievals), metadata filtering (restricts the search space), re-ranking (rescores for precision), or smaller chunks (reduces thematic mixing within each retrieved unit).
+
 >
 > ❌ **A is incorrect.** High faithfulness does not indicate the LLM is "ignoring" the retrieved context — it indicates the opposite: the LLM is generating answers that are well-supported by the retrieved context. Increasing temperature would not address the context precision problem and would likely decrease faithfulness.
+
 >
-> ❌ **C is incorrect.** Low context precision does not directly cause hallucination — that would be indicated by low faithfulness. In this profile, faithfulness is 0.91 (high), indicating that despite the noisy retrieved context, the LLM is producing faithful answers. Reducing k reduces recall along with noise; it is a blunt instrument that may make the already-low precision problem worse by removing some of the relevant chunks along with the irrelevant ones.
+> ❌ **C is incorrect.** The diagnosis is wrong. Hallucination is indicated by low faithfulness, and here faithfulness is 0.91, so the LLM is producing answers that are well supported by the retrieved context despite the noise. Strengthening the grounded-generation prompt is the remedy for a faithfulness problem, which this profile does not show. The profile's weakness is retrieval precision (0.38).
+
 >
 > ❌ **D is incorrect.** Context recall of 0.84 does not mean "insufficient corpus coverage" — it means 84% of the ground-truth answer information is present in the retrieved context, which is a strong recall score. Context precision of 0.38 does not mean "half the documents are irrelevant" — it measures the proportion of retrieved chunks (per query) that are relevant, not the proportion of documents in the corpus. Expanding the corpus would likely worsen precision further by increasing the retrieval candidate pool without improving the retrieval algorithm.
 
 ---
 
-**Question 3.** Es et al. (2024) describe RAGAS as using an "LLM-as-judge" approach to automated evaluation. Which scenario most precisely identifies a condition under which the LLM-as-judge approach would systematically underdetect faithfulness violations?
+**Question 3.** RAGAS uses a language model as a judge to score answers automatically. In this course's lab, the same language model that writes the answers also scores them in the RAGAS step. Which problem does this setup create for the faithfulness score?
 
-A. The judge LLM is a smaller, less capable model than the generation LLM, causing it to miss faithfulness violations that require domain expertise to detect.
+A. The judge model is slower than a human reviewer, so evaluation cannot be repeated after every pipeline change.
 
-B. The judge LLM and the generation LLM are from the same model family and trained on the same data, so both models share the same parametric biases — if the generation LLM believes a claim is true (even if the retrieved context does not support it), the judge LLM may also consider it plausible and score it as faithful.
+B. The judge and the generator share the same parametric beliefs. If the generator states a claim it "believes" is true but the retrieved context does not support it, the judge may also consider the claim plausible and score it as faithful, so faithfulness violations can be systematically under-detected.
 
-C. The judge LLM has a smaller context window than the generation LLM, causing it to truncate the retrieved context when evaluating faithfulness — missing violations in the truncated portion.
+C. The judge model has a smaller context window than the generator, so it truncates the retrieved context and misses violations in the truncated portion.
 
-D. The judge LLM is evaluated at a higher temperature than the generation LLM, causing stochastic variation in faithfulness scores that reduces their reliability.
+D. The judge model is run at a higher temperature than the generator, so its scores vary randomly between runs.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This is the fundamental limitation of LLM-as-judge for faithfulness evaluation: the judge is asked to determine whether a claim in the generated answer is supported by the retrieved context. If the judge LLM independently "knows" (from its own parametric memory) that the claim is factually correct, it may score the claim as entailed by the context even when the context does not actually contain the supporting evidence. This is especially problematic when the judge and the generation model share a training distribution — the same biases and parametric beliefs are encoded in both. For high-stakes domains where faithfulness to retrieved evidence is a safety requirement, this shared-bias failure mode may cause the evaluation to systematically underreport violations. The practical implication: the judge model should be from a different model family or should be calibrated against human evaluation on domain-specific faithfulness test cases.
+> ✅ **B is correct.** Faithfulness asks whether each claim in the answer is supported by the retrieved context. A judge that independently "knows" the claim from its own parametric memory may accept it even when the context contains no supporting evidence. When the judge and generator are the same model, or models trained on similar data, they share the same biases, so the evaluation may under-report exactly the violations that matter most in high-stakes domains. This is a recognized limitation of LLM-as-judge evaluation [VERIFY whether Es et al. (2024) discuss it explicitly; otherwise attribute it to course guidance]. Practical mitigations are to use a judge from a different model family than the generator and to spot-check a sample of scores by hand, especially for answers that contain claims not present in the retrieved passages.
+
 >
-> ❌ **A is incorrect** as stated. Model capability matters, but the primary failure mode for faithfulness evaluation is not capability — it is shared-bias contamination. A smaller model may miss subtle violations, but the systematic underdetection risk identified in the RAGAS literature is specifically about the judge's own parametric knowledge interfering with its ability to evaluate context-grounding objectively.
+> ❌ **A is incorrect.** An automated judge is faster than human review, not slower. Speed and repeatability are the reason RAGAS can be run after every pipeline change.
+
 >
-> ❌ **C is incorrect.** Context window truncation is a practical implementation concern, not the primary methodological limitation of LLM-as-judge identified by Es et al. Modern judge models used in RAGAS evaluations typically have context windows sufficient for the retrieved context + generated answer combination. If truncation occurs, it is a configuration error, not a systematic bias.
+> ❌ **C is incorrect.** Using the same model means the context windows are the same. Truncation would be a configuration problem, not a systematic bias of the setup described.
+
 >
-> ❌ **D is incorrect.** Evaluation temperature is typically set to 0 (or near 0) for judge LLMs to ensure deterministic, reproducible scoring. Stochastic variation from high temperature would be a configuration error, not a systematic bias of the LLM-as-judge approach.
+> ❌ **D is incorrect.** Judge models are normally run at or near temperature 0 for reproducible scoring. Random variation from a high temperature would be a configuration error, and nothing in the setup described implies it.
+
 
 ---
 
@@ -1010,7 +1033,7 @@ D. The judge LLM is evaluated at a higher temperature than the generation LLM, c
 
 A. Priority 1: Improve answer relevance by refining the system prompt to instruct the LLM to address the user's question more directly. Priority 2: Address faithfulness by switching to a smaller, less creative LLM.
 
-B. Priority 1: Improve context recall by increasing k or expanding the corpus — the low context recall (0.39) means the relevant information for 61% of ground-truth answer components is not being retrieved, starving the LLM of the evidence it needs to generate faithful answers. Priority 2: Address faithfulness by investigating whether the generation failures are caused by the LLM filling in with parametric knowledge when relevant context is unavailable.
+B. Priority 1: Improve context recall by increasing k, adjusting chunking so related content is not fragmented, reviewing corpus coverage, or rewriting queries — the low context recall (0.39) means the relevant information for 61% of ground-truth answer components is not being retrieved, starving the LLM of the evidence it needs. Priority 2: Re-score faithfulness after recall improves, and if it remains low, strengthen the grounded-generation instruction, since the LLM may be filling gaps with parametric knowledge.
 
 C. Priority 1: Improve context precision (already at 0.87 — no action needed). Priority 2: Improve faithfulness by adding a post-generation fact-checking step using a cross-encoder.
 
@@ -1018,7 +1041,8 @@ D. Priority 1: Improve context recall by reducing chunk_size from 512 to 256 —
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** This RAGAS profile is the inverse of Question 2's profile and has its own unambiguous diagnostic signature: low context recall (0.39) + high context precision (0.87) + low faithfulness (0.58). This is a retrieval gap profile: the retriever is finding highly relevant chunks when it retrieves (high precision) but is systematically missing a large portion of the relevant corpus content (low recall, meaning 61% of ground-truth answer components are not present in the retrieved set). With only 39% of the necessary evidence in the context window, the LLM faces a choice at each turn: refuse to answer (unhelpful), generate an incomplete answer (low quality), or fill the evidence gap with parametric knowledge (faithfulness violation). The low faithfulness score (0.58) is the direct consequence of this evidence gap — not a generation failure independent of retrieval. Remediation must target recall first: increase k, expand corpus coverage, improve chunking granularity, or use query transformation to retrieve from underrepresented corpus regions.
+> ✅ **B is correct.** This RAGAS profile is the inverse of Question 2's profile and has its own unambiguous diagnostic signature: low context recall (0.39) + high context precision (0.87) + low faithfulness (0.58). This is a retrieval gap profile: the retriever is finding highly relevant chunks when it retrieves (high precision) but is systematically missing a large portion of the relevant corpus content (low recall, meaning 61% of ground-truth answer components are not present in the retrieved set). With only 39% of the necessary evidence in the context window, the LLM faces a choice at each turn: refuse to answer (unhelpful), generate an incomplete answer (low quality), or fill the evidence gap with parametric knowledge (faithfulness violation). The low faithfulness score (0.58) is most plausibly a consequence of this evidence gap, because the model lacks the evidence it needs; it should be re-checked after recall improves. This is the recall-first reading from the lesson: when the relevant passages are not retrieved, fix retrieval before tuning generation. Remediation targets recall first: increase k, adjust chunking to avoid fragmentation, review corpus coverage, or rewrite queries to reach underrepresented parts of the corpus. Compare this with the Chapter 2 quiz, Question 4, where the relevant passage *was* retrieved and the failure therefore lies in generation.
+
 >
 > ❌ **A is incorrect.** Answer relevance at 0.86 is a strong score — the generated answers do address the user's questions. There is no answer relevance problem to address. Additionally, switching to a smaller LLM to address faithfulness is a blunt intervention that would likely degrade all other metrics; the correct diagnosis attributes faithfulness failures to the retrieval gap, not to generation creativity.
 >
@@ -1028,25 +1052,29 @@ D. Priority 1: Improve context recall by reducing chunk_size from 512 to 256 —
 
 ---
 
-**Question 5.** Es et al. (2024) propose integrating RAGAS evaluation into a CI/CD pipeline for continuous RAG quality monitoring. A team maintains a RAG system over a corporate knowledge base that is updated weekly with new policy documents. Which trigger event most precisely justifies an unscheduled, immediate RAGAS evaluation run?
+**Question 5.** The Chapter 5 lesson states that RAGAS is fast and repeatable enough to run after every change to a pipeline. A team maintains a RAG system over a corporate knowledge base that is updated weekly with new policy documents. Prompt changes and model upgrades are deployed through a reviewed release process. Which event can change the system's answers without passing through that release process, and therefore most needs an automatic RAGAS run?
 
-A. The LLM provider announces a new, more capable model version — because the new model's parametric knowledge distribution may interact differently with the retrieval component, producing unpredictable changes in faithfulness and answer relevance.
+A. The LLM provider announces a new, more capable model version.
 
-B. The weekly corpus update adds a large batch of documents containing significant revisions to existing policy content — because revised policy content may create conflicting information between old and new document versions in the vector store, specifically degrading context precision and potentially faithfulness if the LLM retrieves outdated chunks alongside new ones.
+B. The weekly corpus update adds a large batch of documents containing significant revisions to existing policy content.
 
-C. A developer changes the system prompt — because prompt changes directly affect answer relevance, and the RAGAS evaluation must be run to confirm that the new prompt does not reduce answer relevance below the established baseline.
+C. A developer proposes a change to the system prompt.
 
-D. User session volume increases by 30% in a week — because higher session volume increases the probability that edge-case queries are submitted, and RAGAS evaluation is needed to assess performance on the expanded query distribution.
+D. User session volume increases by 30% in a week.
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Among all the trigger events listed, adding revised policy documents to the corpus most precisely creates a specific and predictable RAGAS failure risk that requires immediate evaluation. When new documents revise existing policy content, the vector store may contain both the old version (from a prior ingestion) and the new version of the same policy. A query about the policy may retrieve chunks from both versions simultaneously — producing low context precision (some retrieved chunks contain outdated information) and low faithfulness (if the LLM reconciles conflicting versions by generating a synthesized answer not fully supported by either). This is a corpus integrity failure with a predictable RAGAS signature that should be evaluated immediately — not deferred to the next scheduled evaluation cycle when users may already be receiving incorrect policy information.
+> ✅ **B is correct.** The corpus update arrives on a schedule and changes what the retriever can return without any code or prompt change being reviewed. When new documents revise existing policies, the vector store may hold both the old and new versions of the same policy. A query may then retrieve chunks from both versions, which lowers context precision and can lower faithfulness if the LLM merges conflicting versions into an answer neither supports. Because users may receive incorrect policy information before anyone notices, an evaluation run should be triggered automatically after each ingestion.
+
 >
-> ❌ **A is incorrect** as the highest-priority trigger. Model version changes do create RAGAS evaluation obligations, but they represent a scheduled, planned event (the team chose to upgrade the model) rather than an emergent corpus integrity risk. Model upgrade evaluations should be conducted as part of the upgrade process, but they do not represent an unscheduled risk in the same way that corpus revision conflicts do.
+> ❌ **A is incorrect** as the best answer. A model upgrade also warrants a RAGAS run, since the lesson says to run it after every change. However, an upgrade is a deliberate change that the team chooses to adopt, so it can be evaluated as part of the release decision before users see it.
+
 >
-> ❌ **C is incorrect.** Prompt changes are a planned configuration change that should be evaluated before deployment (part of a normal CI/CD gate), not after. The appropriate protocol is to run RAGAS evaluation as part of the prompt change deployment pipeline — if a prompt change is deployed without prior evaluation, the team has a process failure, not a trigger for an unscheduled evaluation.
+> ❌ **C is incorrect.** A prompt change is also a pipeline change that should be evaluated, but it is evaluated as part of the review and release process before it is deployed.
+
 >
-> ❌ **D is incorrect.** Increased session volume does not change the RAG system's quality on existing query types — it changes the probability of encountering low-frequency edge cases. This is a valid long-term monitoring concern (the evaluation set may not cover edge cases adequately) but does not represent a specific, immediate RAGAS failure risk that justifies an unscheduled evaluation run. A volume increase in itself does not degrade the pipeline — corpus integrity failures do.
+> ❌ **D is incorrect.** A rise in session volume does not change the pipeline. It increases the chance of encountering edge-case queries, which is a reason to review how well the test set covers real usage, and not a reason for an immediate run.
+
 
 ---
 
