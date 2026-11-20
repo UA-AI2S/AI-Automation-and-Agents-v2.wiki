@@ -53,6 +53,9 @@ _______________________________________________________________________________
 
 ________________________________________________________________________________
 
+<!--
+
+(Initial documents)
 **Course design**
 
 * [**Development Plan**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Development-Plan)
@@ -60,3 +63,5 @@ ________________________________________________________________________________
 * [**Formal Learning Design Document**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Formal-Learning-Design-Information)
 
 ***
+
+-->
