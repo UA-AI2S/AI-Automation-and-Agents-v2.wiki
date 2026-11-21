@@ -1,6 +1,10 @@
 ## Multi-Agent Systems
 **Time:** 8 hours
 
+<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Building_AIAgents_Two_Paths.png" width=900>
+
+---
+
 ## a. Introduction
 
 This module focuses on the design, implementation, and evaluation of multi-agent systems (MAS) — architectures where
