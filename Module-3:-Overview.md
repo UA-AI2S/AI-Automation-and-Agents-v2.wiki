@@ -4,6 +4,11 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Agent_Memory_Integration.png" width=900>
 
+***
+
+**See:** [**Presentation**](https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing)
+***
+
 ## a. Introduction (~2 min)
 
 Module 3 addresses the greatest limitations of the reasoning agents you built in the last module: 1) they do not remember and 2) they do not know you or your work. Every conversation begins from scratch, answered exclusively from knowledge frozen at training cutoff.
