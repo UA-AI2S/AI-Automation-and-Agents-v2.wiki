@@ -3,6 +3,11 @@
 
 <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900>
 
+***
+
+**See:** [**Presentation**](https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing)
+
+***
 ## a. Introduction (~2 min)
 
 Module 2 builds on Module 1 by showing how an agent actually reasons and acts. You will move from ideas to practical tools, learning how different reasoning approaches work and how agents use tools in real workflows.
