@@ -5,7 +5,7 @@
 
 ***
 
-**See:** [**Presentation**](https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing)
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/18iMJ_qKCkkiBZctg-Wx29b581gopU789gvLgZqUpWQA/edit?usp=sharing"><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Module2_Intro.png" width=600"></a>
 
 ***
 ## a. Introduction (~2 min)
