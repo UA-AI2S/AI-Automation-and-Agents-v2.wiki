@@ -3,6 +3,14 @@
 
 <img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Modern_AI_Stack.png" width=900>
 
+
+***
+
+See: [**Presentation**](https://docs.google.com/presentation/d/1wK7lmwPppIC6lW0mF8ai7Rs1loa7UHV6QQSWgDwzUMU/edit?usp=sharing)
+
+***
+
+
 ## a. Introduction (~3 min)
 
 Every powerful automation begins with a question: what is actually happening in this workflow,
