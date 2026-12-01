@@ -2,7 +2,10 @@
 
 **Time:** 8 hours
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ResponsibleAgenticAIControl.png" width=900>
+<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/ResponsibleAgenticAIControl.png" width=900> -->
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/AI_Agents_Technical_Debt_Comparison.png" width=900>
+
 
 ***
 
