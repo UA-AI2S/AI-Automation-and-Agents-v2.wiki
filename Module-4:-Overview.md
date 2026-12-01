@@ -2,7 +2,9 @@
 
 **Time:** 8 hours
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Building_AIAgents_Two_Paths.png" width=900>
+<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents/blob/main/images/Building_AIAgents_Two_Paths.png" width=900> -->
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/Multi-Agent_Architectural_Decision_Flowchart.png" width=900>
 
 *** 
 
