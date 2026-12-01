@@ -1,7 +1,9 @@
 ## Agent Reasoning Architectures and Tool Integration
 **Time:** 8 hours
 
-<p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900>
+<!-- <p><img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/BuildingAIAutomationPipelines.png" width=900> -->
+
+<img src="https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/images/LLM_Agent_Reasoning_Paradigms_Comparison.png" width=900>
 
 ***
 
