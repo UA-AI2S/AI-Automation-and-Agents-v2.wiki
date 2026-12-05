@@ -4,7 +4,7 @@
 
 [**Home**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki)
 ------------------------------------------------------------------------------
-:open_file_folder: [**Preparing your Portfolio in Github**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Github-Portfolio-Tutorial)
+:open_file_folder: [**Preparing your Portfolio in Github**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/wiki/Github-Portfolio-Tutorial) <br>
 :open_file_folder: [**Jupyter Notebook Tutorial**](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/docs/ColabJupyterTutorial.md)
 
 **MODULE 1**
