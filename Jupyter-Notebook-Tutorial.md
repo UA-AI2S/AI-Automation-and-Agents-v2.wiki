@@ -6,7 +6,7 @@
 # Working with Jupyter Notebooks in Google Colab
 ### Supplementary Tutorial · AI Automation and Agents
 
-**Audience:** graduate students with basic Python knowledge <br>
+**Audience:** Participants with basic Python knowledge <br>
 **Estimated time:** 35–45 minutes <br>
 **Where you will use this:** every Lab section in Modules 1–5 <br>
 
@@ -20,7 +20,7 @@ This tutorial gives you a working mental model of Colab and a set of habits that
 
 ## Learning objectives
 
-By the end of this tutorial you will be able to:
+By the end of this tutorial on [Google Colab](https://colab.research.google.com/) you will be able to:
 
 1. **Explain** how a Jupyter notebook, a kernel, and a Colab runtime relate to one another.
 2. **Create, organize, run, save, and share** a notebook in Google Colab.
@@ -59,7 +59,7 @@ Colab is a hosted Jupyter-style environment: it removes installation and configu
 
 ## 2.1 Create a new notebook
 
-1. Go to **colab.research.google.com** and sign in with your Google Gmail account.
+1. Go to [**colab.research.google.com**](https://colab.research.google.com/) and sign in with your Google Gmail account.
 2. Choose **File → New notebook** (or **New notebook** in the start dialog).
 3. Click the title (default `Untitled0.ipynb`) and rename it, for example `week1_colab_practice.ipynb`.
 
