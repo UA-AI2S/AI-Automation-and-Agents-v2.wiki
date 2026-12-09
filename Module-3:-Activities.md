@@ -30,11 +30,11 @@ Your RAG system scores high on context recall but low on faithfulness. Is the pr
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) the file `roadrunner_ridge_corpus.zip` from your instructor. You upload it in Step 2. No other keys are needed. The embedding model runs inside the notebook and downloads the first time you use it (about 90 MB). |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) an API key for LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) the file `roadrunner_ridge_corpus.zip` from your instructor. You upload it in Step 2. |
 
-In this lab we build a question answering system for Roadrunner Ridge Preserve, a made-up desert nature preserve. A visitor can ask something like "Can I bring my dog on the Ironwood Loop?" and the system answers from the preserve's own documents. We made up every rule and date, so when the model gets an answer right, we know it came from our documents and not from memory.
+In this lab we build an assistant that answers visitors' questions about Roadrunner Ridge Preserve, a fictional nature preserve in the Sonoran Desert. A visitor can ask something like "Can I bring my dog on the Ironwood Loop?" and the assistant answers using the preserve's own documents. Since we made up the preserve, no language model has seen its rules or trail reports before. So when the assistant gets an answer right, we know it found the answer in our documents.
 
-The technique is called retrieval augmented generation, or **RAG**:
+The technique is called retrieval augmented generation, or **RAG**. Instead of asking the model to answer from memory, we look up the parts of our documents that relate to the question and give them to the model. RAG has three stages:
 
 1. **Retrieve:** find the pieces of our documents that are most related to the question
 2. **Augment:** paste those pieces into the prompt
