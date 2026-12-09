@@ -350,7 +350,7 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 7. The LCEL documentation describes `RunnablePassthrough` and `RunnableParallel` as composition primitives. What do these primitives allow a practitioner to do with the retrieved context before it is passed to the generation step? Give one concrete optimization use case for each.
 
-8. The Hands-On Project optimization experiment requires running three experimental configurations, plus an optional fourth, and measuring mean evaluation score for each. Why does the experiment protocol specify that all four runs must use the same evaluation query set and the same evaluation rubric? What would happen to the validity of the conclusions if different query sets were used for different runs?
+8. The Hands-On Project's hit rate comparison scores two chunking methods at three values of `k`, and the before and after table compares answers to the same questions. Why must every setting be scored on the same question set, with the same definition of a hit? What would happen to the validity of the conclusions if different query sets were used for different runs?
 
 ---
 
@@ -370,7 +370,7 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 **Estimated study time:** ~20 minutes (Es et al. full paper preview) + ~10 minutes (Gao et al. failure modes cross-reference)
 
-**Chapter connection:** RAGAS is the evaluation framework applied in Chapter 5 and the feedback mechanism that validates the optimization experiments in the Hands-On Project. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
+**Chapter connection:** RAGAS is the evaluation framework applied in Chapter 5. The Hands-On Project measures only retrieval, with a simple hit rate; RAGAS shows how that kind of measurement extends to answer quality. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
 
 ---
 
@@ -829,7 +829,7 @@ An agent is built with `create_agent` and `InMemorySaver`, and each user convers
 
 A. Increase chunk_overlap from 50 to 200 characters to ensure that boundary-spanning information is always fully represented in at least one chunk.
 
-B. Switch from fixed-size chunking to recursive splitting (`RecursiveCharacterTextSplitter`, as used in the lab), which splits at paragraph and then sentence boundaries first, so that each chunk tends to correspond to a coherent medical concept (e.g., an indication, a dosing section, a contraindication section) rather than an arbitrary character count.
+B. Switch from fixed-size chunking to recursive splitting (for example, `RecursiveCharacterTextSplitter`), which splits at paragraph and then sentence boundaries first, so that each chunk tends to correspond to a coherent medical concept (e.g., an indication, a dosing section, a contraindication section) rather than an arbitrary character count.
 
 C. Reduce chunk_size from 512 to 256 characters so that each chunk is more atomically focused,
  reducing the probability that irrelevant content dilutes the relevant dosing information.
@@ -870,7 +870,7 @@ D. Switch to re-ranking with a cross-encoder, which scores each retrieved chunk 
 
 ---
 
-**Question 3.** The Hands-On Project asks you to change only one setting at a time between runs (Run 2 changes chunk_size, Run 3 changes the retrieval method, and optional Run 4 adds metadata filtering) and to compare the four RAGAS scores. A student argues that varying chunk_size and retrieval method simultaneously would produce results more quickly. What is the specific methodological flaw in the student's proposed approach?
+**Question 3.** A RAG experiment protocol asks you to change only one setting at a time between runs (Run 2 changes chunk_size, Run 3 changes the retrieval method) and to compare the four RAGAS scores. A student argues that varying chunk_size and retrieval method simultaneously would produce results more quickly. What is the specific methodological flaw in the student's proposed approach?
 
 A. Varying multiple parameters simultaneously violates LangChain's API constraints — the library requires sequential parameter updates.
 
@@ -918,7 +918,7 @@ D. A RAG system serving real-time queries requiring sub-second response latency,
 
 ---
 
-**Question 5.** A practitioner filling in the "average input tokens per query" column of the Experiment Log finds that the retrieved context block (k = 4 chunks) accounts for 68% of the input tokens in each query. They propose reducing k from 4 to 2 as a token-reduction strategy. What check should be completed before adopting this change?
+**Question 5.** A practitioner logging the average input tokens per query for each RAG configuration finds that the retrieved context block (k = 4 chunks) accounts for 68% of the input tokens in each query. They propose reducing k from 4 to 2 as a token-reduction strategy. What check should be completed before adopting this change?
 
 A. A check that the vector store contains at least 2 chunks for every query in the test set — otherwise k=2 would return empty results.
 
@@ -930,7 +930,7 @@ D. A comparison of API response latency at k=4 vs. k=2, to verify that the token
 
 > **Correct Answer: B**
 >
-> ✅ **B is correct.** Reducing k from 4 to 2 roughly halves the retrieved context, but it also reduces the chance that all relevant information is in the context, so context recall may fall, and a thinner context can push the model to fill gaps from parametric memory, so faithfulness may fall as well. Because the experiment protocol scores every run with the same four RAGAS metrics on the same test set, the k=2 configuration should be run and scored like any other, and the Experiment Log should record the change in each score next to the change in input tokens. The project's final recommendation should then state whether the token saving justifies any quality loss.
+> ✅ **B is correct.** Reducing k from 4 to 2 roughly halves the retrieved context, but it also reduces the chance that all relevant information is in the context, so context recall may fall, and a thinner context can push the model to fill gaps from parametric memory, so faithfulness may fall as well. If every configuration is scored with the same four RAGAS metrics on the same test set, the k=2 configuration should be run and scored like any other, and the log should record the change in each score next to the change in input tokens. The final recommendation should then state whether the token saving justifies any quality loss.
 
 >
 > ❌ **A is incorrect.** Any non-empty corpus returns at least 2 chunks for a query, so the check does not address the quality risk. The relevant question is whether 2 chunks are enough to answer the test questions well.

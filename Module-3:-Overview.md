@@ -37,9 +37,9 @@ This module covers the design, implementation, and evaluation of memory architec
 + Explain the stages of a Retrieval-Augmented Generation (RAG) pipeline.
 + Compare LangChain conversational memory types across key implementation
 criteria.
-+ Implement an end-to-end RAG pipeline using LangChain.
-+ Configure a conversational agent with persistent memory.
-+ Evaluate RAG system failures and recommend remediation strategies.
++ Implement each stage of a RAG pipeline (chunking, embedding, retrieval, and generation) and explain what it contributes.
++ Measure retrieval quality and compare chunking and retrieval settings.
++ Diagnose RAG system failures by pipeline stage and recommend remediation strategies.
 
 ## d. Module 3 Checklist (~2 min)
 
@@ -47,12 +47,12 @@ criteria.
 | :--: | :-- | :-- | :-- | :-- |
 | **1** | Parametric vs. Non-Parametric Memory | 0.75 hr | LO 1 | Chapter 1 Quiz |
 | **2** | The Six-Stage RAG Pipeline | 0.75 hr | LO 2 | Chapter 2 Quiz |
-| **3** | Conversational Memory Management | 0.75 hr | LO 3, 5 | Chapter 3 Quiz |
+| **3** | Conversational Memory Management | 0.75 hr | LO 3 | Chapter 3 Quiz |
 | **4** | Retrieval Optimization and Context Window Management | 0.5 hr | LO 4 | Chapter 4 Quiz |
 | **5** | RAGAS Evaluation | 0.5 hr | LO 6 | Chapter 5 Quiz |
 | **Self-Check** | Self-Check Prompts | 0.5 hr | LO 1–6 | Not submitted |
-| **Lab** | Guided Lab: RAG Agent with Memory | 2.0 hrs | LO 4, 5 | Colab notebook (Steps 1–5) |
-| **Project** | Retrieval Optimization Experiment | 1.75 hrs | LO 4, 6 | Same notebook: Experiment Log + RAGAS interpretation |
+| **Lab** | Guided Lab: Build a RAG System Step by Step | 2.0 hrs | LO 2, 4, 6 | Colab notebook, Part 1 (Steps 1–9) |
+| **Project** | Fix and Measure Your RAG System | 1.75 hrs | LO 5, 6 | Same notebook, Part 2: fixes, hit rate comparison, before and after table, and reflection |
 | **Discussion** | RAG Corpus Design for Your Domain | 0.5 hr | LO 2, 4 | Discussion Post + 1 Peer Reply |
 | | **Total** | **8.0 hrs** | | |
 

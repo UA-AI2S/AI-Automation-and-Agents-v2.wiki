@@ -27,7 +27,7 @@ This module introduces five areas:
 - **Security:** Identify and mitigate the OWASP Top 10 risks for LLM applications and for agentic applications, using the agent architectures you already built as concrete examples.
 - **Governance:** Understand how the EU AI Act (binding regulation) and the NIST AI Risk Management Framework (voluntary guidance) classify and structure the management of AI risk.
 
-You will instrument a research agent with LangSmith, run a controlled experiment comparing configurations, and complete the course capstone: a discussion where you revisit your agent system design and add the security, oversight, monitoring, and evaluation plan it would need for responsible deployment.
+You will add LangSmith tracing to the bird trip crew from Module 4, use the traces to find a problem and test one fix, and complete the course capstone: a discussion where you revisit your agent system design and add the security, oversight, monitoring, and evaluation plan it would need for responsible deployment.
 
 
 ***
@@ -46,7 +46,7 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 
 * **Explain** what changes between a prototype agent and a production deployment, and what each infrastructure layer solves (LO 1)
 * **Evaluate** an agent across the six evaluation dimensions, using automated tests and LLM-as-judge where appropriate, and identify where automated metrics fall short (LO 2)
-* **Instrument** a LangGraph agent with LangSmith tracing and analyze latency, token, and error data from real traces (LO 3)
+* **Instrument** a LangGraph multi-agent crew with LangSmith tracing and analyze latency, token, tool call, and error data from real traces (LO 3)
 * **Identify** OWASP Top 10 risks (LLM and Agentic) in an agent system and specify layered mitigations for the highest-priority risks (LO 4)
 * **Classify** an agent system under the EU AI Act tiers, and specify NIST AI RMF mitigations, oversight checkpoints, and the governance artifacts needed to document them (LO 5)
 
@@ -59,8 +59,8 @@ You will instrument a research agent with LangSmith, run a controlled experiment
 | **3** | Observability — Seeing Inside Your Running Agent | LO 3 | Chapter 3 Quiz |
 | **4** | Security Risks for LLM Applications — The OWASP Top 10 | LO 4 | Chapter 4 Quiz |
 | **5** | Responsible AI — Governance, Compliance, and Accountability | LO 5 | Chapter 5 Quiz |
-| **Lab** | Guided Lab Exercise | LO 3 | Colab Notebook: Instrument a research agent with LangSmith + Observability Report |
-| **Project** | Hands-On Project | LO 2, 3 | Comparative Observability Study: controlled experiment + deployment recommendation |
+| **Lab** | Guided Lab: LangSmith Observability | LO 3 | Colab notebook, Part 1: trace the bird trip crew on 10 tagged requests |
+| **Project** | Hands-On Project: Find and Fix a Problem with Traces | LO 2, 3 | Same notebook, Part 2: run descriptions, a one-rule experiment, and reflection, plus a LangSmith screenshot |
 | **Discussion** | **Course Capstone:** Responsible Deployment Plan for your own agent system | LO 1–5 | Discussion Post + Peer Reply |
 
 

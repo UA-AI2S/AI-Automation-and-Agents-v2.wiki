@@ -161,7 +161,7 @@ The four coordination architecture patterns — Hierarchical Supervisor-Worker, 
 
 **Estimated study time:** ~20 minutes (LangGraph docs — full read) + ~15 minutes (AutoGen Sections 1–3) + ~13 minutes (Video 1)
 
-**Chapter connection:** The LangGraph documentation is the primary implementation reference for the Guided Lab (Phase 2, logging step). Read it before the lab, not concurrently. Construct your five-API cheat sheet (StateGraph, add_node, add_edge, add_conditional_edges, compile) while reading — it is your most practical lab resource. Read the CrewAI Documentation (Agent, Task, Crew, Process) before the Project."
+**Chapter connection:** The LangGraph documentation is the primary implementation reference for the Guided Lab (Step 7, the LangGraph crew). Read it before the lab, not concurrently. Construct your API cheat sheet (StateGraph, add_node, add_edge, add_conditional_edges, compile; the lab uses all but add_conditional_edges) while reading — it is your most practical lab resource. Read the CrewAI Documentation (Agent, Task, Crew, Process) before the Project."
 
 
 ---

@@ -426,7 +426,7 @@ The lesson's key architectural argument is: *define behavioral boundaries clearl
 
 **Synthesis Questions:**
 
-1. The hands-on project for Module 2 requires documenting "three specific behavioral constraints and the prompting mechanism used to enforce each." Choose a hypothetical agent (e.g., a medical information assistant, a legal document reviewer, a customer service agent) and identify three behavioral constraints. For each, specify: (a) the constraint statement, (b) which of the four dimensions implements it, and (c) why that dimension is the appropriate mechanism rather than the others.  
+1. In the Module 2 hands-on project, your improved system prompt adds behavioral rules (a rule for off-topic questions and one rule of your own). Suppose you had to document three such constraints and the mechanism used to enforce each. Choose a hypothetical agent (e.g., a medical information assistant, a legal document reviewer, a customer service agent) and identify three behavioral constraints. For each, specify: (a) the constraint statement, (b) which of the four dimensions implements it, and (c) why that dimension is the appropriate mechanism rather than the others.  
      
 2. A team builds an agent that sometimes executes financial transactions without explicit user confirmation. They propose adding "always ask for user confirmation before executing transactions" to the system prompt. Evaluate this proposal against the architectural principle: is this a patch or an architectural fix? What would an architectural approach look like?  
      
@@ -952,7 +952,7 @@ The primary professional value of trace analysis is diagnostic: it is the method
 
 ---
 
-**Question 5\.** The Module 2 hands-on project requires documenting "three specific behavioral constraints and the prompting mechanism used to enforce each." A student writes: "Constraint 1 — The agent will only use verified data sources. Mechanism — System prompt." Which follow-up question should the student answer to demonstrate understanding of the architectural principle?
+**Question 5\.** In the Module 2 hands-on project, students add behavioral rules to the system prompt. Asked to document one constraint and the mechanism that enforces it, a student writes: "Constraint 1 — The agent will only use verified data sources. Mechanism — System prompt." Which follow-up question should the student answer to demonstrate understanding of the architectural principle?
 
 - A. How many tokens does the system prompt instruction add to the context window?  
 - B. What is the `system_prompt` parameter's data type in `create_agent`?  
