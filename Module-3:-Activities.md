@@ -26,45 +26,57 @@ Your corpus contains the same policy paragraph copied into many documents, and a
 
 Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
 
-## b. Guided Lab Exercise — A RAG Agent with Memory (~2 hrs)
+## b. Guided Lab Exercise — Build a RAG System Step by Step (~2 hrs)
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You will need: (1) a Google account to access Colab; (2) access to two models: an **embedding model**, which turns text into vectors, and a **language model**, which writes the answers and also scores them in the RAGAS step. The default setup uses an OpenAI API key, which requires a small amount of prepaid credit (typically under US $2 for this module). The notebook also explains a free alternative using open-source models. |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) the file `roadrunner_ridge_corpus.zip` from your instructor. You upload it in Step 2. No other keys are needed. The embedding model runs inside the notebook and downloads the first time you use it (about 90 MB). |
 
-In this lab, you will build a retrieval-augmented agent: a LangChain agent, like the one you built in Module 2, whose main tool searches a collection of documents. You will then give it conversational memory so it can answer follow-up questions.
+In this lab we build a question answering system for Roadrunner Ridge Preserve, a made-up desert nature preserve. A visitor can ask something like "Can I bring my dog on the Ironwood Loop?" and the system answers from the preserve's own documents. We made up every rule and date, so when the model gets an answer right, we know it came from our documents and not from memory.
 
-**Open the lab notebook:** [Module-3-Lab.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module-3-Lab.ipynb)
+The technique is called retrieval augmented generation, or **RAG**:
+
+1. **Retrieve:** find the pieces of our documents that are most related to the question
+2. **Augment:** paste those pieces into the prompt
+3. **Generate:** ask the model to answer using what we pasted
+
+We build each stage ourselves, in plain Python, so you can see exactly what happens at each one. The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
+
+**Open the lab notebook:** [Module3_Roadrunner_Ridge_RAG_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module3_Roadrunner_Ridge_RAG_Starter.ipynb)
 
 ### Notebook Flow Summary
 
-The notebook walks you through the six RAG stages and then adds memory, in five steps:
+1. Set up your key and choose a model
+2. Load and read the documents
+3. Ask the model without retrieval, so you have something to compare against
+4. Split the documents into chunks, two different ways
+5. Turn the chunks into embeddings
+6. Retrieve the chunks that match a question
+7. Build a prompt from the chunks and generate an answer
+8. Break the pipeline on purpose, and decide which stage each failure comes from
+9. Fix one failure, and check a case where RAG adds nothing
 
-1. **Load documents** with `PyPDFLoader` (Stage 1), keeping page-level metadata.
-2. **Split and index** the documents with `RecursiveCharacterTextSplitter` (Stage 2; chunk size is measured in characters), embed them (Stage 3), and store them in a Chroma vector store (Stage 4).
-3. **Build a retrieval tool** that returns the top k = 4 passages with their sources (Stage 5), and give it to a `create_agent` agent that writes grounded answers (Stage 6). Test it on the five evaluation queries.
-4. **Extend to multiple documents** by adding a second corpus, and observe how retrieval precision changes.
-5. **Add conversational memory.** Attach a checkpointer to the agent, ask a follow-up question that depends on an earlier turn (for example, "What about the second document?"), and record what the agent remembers. Then start a new `thread_id` and confirm that the memory does not carry over.
-
-All detailed instructions, checks, and logging prompts are embedded in the notebook.
-
-## c. Hands-On Project: Retrieval Optimization Experiment (~1.75 hrs)
-
-In this project, you will continue in the same notebook and run a controlled experiment on your RAG agent. You will change **one setting at a time**, keep everything else fixed, and measure the effect with RAGAS.
-
-### What to do
-
-1. **Run 1 — Baseline:** chunk_size = 256 characters, chunk_overlap = 25, similarity search, k = 4.
-2. **Run 2 — Larger chunks:** chunk_size = 512 characters; everything else as in Run 1.
-3. **Run 3 — MMR retrieval:** return to chunk_size = 256 and switch to MMR with `lambda_mult = 0.5`.
-4. **Run 4 (optional) — Metadata filtering:** baseline settings plus a filter that restricts retrieval to one source document.
-5. **Score each run.** The notebook computes four RAGAS scores — faithfulness, answer relevance, context precision, and context recall — on the same five-question test set, which includes reference answers.
-6. **Complete the Experiment Log** in the notebook: one row per run, with the setting you changed, the four RAGAS scores, the average number of input tokens per query, and one sentence explaining *why* the scores changed.
-7. **Interpret the results for a non-technical stakeholder.** In one paragraph, recommend a configuration and explain what the RAGAS scores mean in plain language.
+All instructions, 👀 What you should see notes, and 🤔 Predict before you run prompts are in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub**: one `.ipynb` file containing the guided lab (Steps 1–5) and the project (Experiment Log and interpretation), with all cells executed and output visible. Filename: `Module3_Lab_[YourName].ipynb`. |
+| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. Keep them visible. |
+
+
+## c. Hands-On Project: Fix and Measure Your RAG System (~1.75 hrs)
+
+In this activity you continue in the same notebook with Part 2. You fix the failures from the lab that have the biggest effect, measure how well retrieval works, and compare the answers before and after your fixes.
+
+### What to do
+
+1. **Skip old documents.** Write the filter that uses the date inside each document to skip outdated chunks, and run the check cell.
+2. **Write a better prompt.** Label each chunk with its source, and tell the model what to do when the answer is missing or two sources disagree.
+3. **Measure retrieval.** Run the hit rate comparison for both chunking methods at three values of `k`, then say which setting did best and why some questions missed.
+4. **Compare before and after.** Fill in the before and after table for each failure from the lab, and write a short reflection on what you would change next and how you would measure it.
+
+| WHAT TO SUBMIT |
+| :-- |
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your Task 3 answer, Task 4 table, and reflection are filled in inside the notebook. Filename: `Module3_[YourName].ipynb`. |
 
 
 ## d. Peer Discussion: RAG Corpus Design for Your Domain (~30 minutes)
@@ -81,11 +93,11 @@ Identify a specific domain where you would deploy a RAG system (your field of st
 
 Identify at least one characteristic of your documents that would require special handling in the RAG pipeline. Examples: dense tables or structured data that would be destroyed by naive text splitting; documents with headers/sections where semantic boundaries don't align with fixed character counts; mixed-format content (code + prose, or images with captions); domain-specific jargon that general-purpose embeddings may not represent well; multilingual content; legal or regulatory language where precise wording matters.
 
-Explain how this characteristic would affect your chunking or retrieval strategy — referencing what you observed in your hands-on experiment.
+Explain how this characteristic would affect your chunking or retrieval strategy, referencing what you saw in the lab or hands-on activity (for example, a failure from Step 8 of the lab, or which questions missed in your hit rate comparison).
 
-**Section 3 — Configuration Choices Informed by Your Experiment**
+**Section 3 — Configuration Choices Informed by Your Results**
 
-Based on your experiment results, specify: (1) the chunking configuration you would start with and why; (2) the retrieval method (similarity search, MMR, or metadata-filtered) you would choose and what property of your corpus motivates that choice. Your justification must reference a specific observation from your experiment (e.g., "In Run 3, MMR improved scores on multi-faceted queries — my domain involves similar queries because...").
+Based on your hands-on results, specify: (1) the chunking method you would start with (fixed-size pieces or splitting by heading) and why; (2) how many chunks (`k`) you would retrieve; (3) one filter or prompt rule you would add for your corpus, like the outdated-document filter or the "say when you don't know" rule from Part 2. Your justification must reference a specific observation from your notebook (e.g., "Splitting by heading had a higher hit rate at k = 3 because each answer sat under one heading — my documents are organized the same way because...").
 
 ### Part 2: Peer Reply (~10 min)
 

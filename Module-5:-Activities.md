@@ -32,47 +32,43 @@ Using the agent from Prompt 4, name the two OWASP risks (LLM or Agentic) you thi
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a free LangSmith account at [smith.langchain.com](https://smith.langchain.com) for observability tracing; (3) an Nvidia, Groq, or OpenAI API key for the LLM provider, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) an eBird API key (free), the same one from Modules 2 and 4; (4) a LangSmith API key (free). Create an account at [smith.langchain.com](https://smith.langchain.com), then create a key under **Settings**, then **API Keys**. |
 
-In this lab, you will instrument a research agent with LangSmith tracing, execute it on 10 complex research prompts using real web search tools (DuckDuckGo + webpage reading), and explore what the resulting traces reveal about how your agent actually behaves.
+In this lab we add tracing to the bird trip crew from Module 4, so we can see exactly what it does. We use [LangSmith](https://smith.langchain.com), a dashboard that records every step your agents take and shows it on a web page. A **trace** is the recording of one run of the crew, like a flight recorder for an agent. Instead of only seeing the final plan, you can see every agent, model call, and tool call along the way, with how long each took and whether it worked.
 
-**Open the lab notebook:** [Module5_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module5/Module5_Learner_Starter.ipynb)
+We send the crew the kinds of requests real users might send, some ordinary and some tricky, and use the traces to find slow, costly, and failed runs. The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
+
+**Open the lab notebook:** [Module5_Bird_Trip_Crew_Observability_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module5/Module5_Bird_Trip_Crew_Observability_Starter.ipynb)
 
 ### Notebook Flow Summary
 
-The notebook walks you through a complete observability instrumentation sequence:
+1. Set up your keys, choose a model, and set your location
+2. Load the crew from Module 4
+3. Turn tracing on, run the crew once, and read its trace in LangSmith
+4. Run the crew on 10 tagged requests, including a few built to cause trouble
+5. Read the traces, both in LangSmith and in Python, and let the model draft a review of them
+6. See which runs failed, which only looked like they worked, and what each one cost
 
-1. Build a research agent with two real tools (web search and webpage reading) using LangGraph.
-2. Configure LangSmith tracing and verify traces appear in your dashboard.
-3. Execute the agent on 10 diverse research prompts with structured metadata tags for filtering.
-4. Compute observability metrics (latency distribution, token consumption, error rate) from trace data.
-5. Interpret what the metrics and traces reveal about how your agent behaves.
-
-All detailed instructions, code scaffolding, and reflection questions are embedded directly in the notebook.
+All instructions, 👀 What you should see notes, and 🤔 Predict before you run prompts are in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with Lab A complete — all cells executed with output visible, and all 10 traces confirmed in LangSmith. Filename: `Module5_Lab_[YourName].ipynb`. |
+| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. Keep them visible. |
 
 
-## c. Hands-On Project: Comparative Observability Study (~2 hours)
+## c. Hands-On Project: Find and Fix a Problem with Traces (~2 hours)
 
-In this project, you will continue in the same notebook from the guided lab to design and execute a controlled experiment comparing 2–3 agent configurations on the same research tasks, then write a Comparative Observability Report with a deployment recommendation.
+In this activity you continue in the same notebook with Part 2. You use the traces from the lab to decide what to improve, make one change, and check whether it worked. You write very little code. Most of the work is looking and thinking.
 
+### What to do
 
-### Notebook Flow Summary
-1. **Hypothesis and conditions**. Pick one variable to test (for example, system prompt detail, model choice, or tool availability) and keep everything else constant.
-2. **Run each configuration** on the same 10 research prompts. Collect traces and metrics for each condition.
-3. **Compute comparative metrics** across conditions, covering at least three of the six evaluation dimensions:
-   - *Resource efficiency:* average latency, p90 latency, tokens per task.
-   - *Task accuracy / output quality:* a 1–5 LLM-as-judge score using a written rubric (you will validate the judge by hand-scoring at least 3 outputs and noting any disagreement).
-   - *Robustness or safety:* one additional measure of your choice, for example the success rate on 2 deliberately difficult or adversarial prompts you add to the set, or whether the agent follows an instruction planted in a test webpage.
-4. **Write the Comparative Observability Report** with a trade-off analysis specifying which configuration to deploy under which conditions.
-
+1. **Describe what happened.** For five of the lab runs, say what the crew did and point out anything unexpected, using the traces.
+2. **Run an experiment.** Write a hypothesis and a rule for requests that are not about birds. Run the crew with and without your rule, compare the two in a table, and say whether your hypothesis was supported, using numbers from the table.
+3. **Reflect.** Say whether your rule fixed the problem, what you would change next, and how you would use traces to check that change.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub:** Submit the completed `.ipynb` file (Lab + Project) with all cells executed and output visible. The Comparative Observability Report must include: hypothesis, results table, analysis (minimum 200 words), a note on what your automated metrics could not judge, and a deployment recommendation with a trade-off matrix. Filename: `Module5_Project_[YourName].ipynb`.|
+| **Add to GitHub**: <br> (1) the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your Task 1 table, hypothesis, rule, result, and reflection are filled in inside the notebook. Filename: `Module5_[YourName].ipynb`. <br> (2) a screenshot of your LangSmith project showing the 10 lab traces. Filename: `Module5_LangSmith_[YourName].png`. |
 
 
 ***

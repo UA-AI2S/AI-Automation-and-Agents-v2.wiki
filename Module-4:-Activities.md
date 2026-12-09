@@ -19,63 +19,58 @@ A three-agent pipeline (Researcher → Analyst → Critic) runs indefinitely: th
 
 ***
 
-## b. Lab Exercise (~2 hrs)
+## b. Lab Exercise — A Bird Trip Crew in LangGraph (~2 hrs)
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) a Hugging Face token for inference providers (free tier available), or an OpenAI/Groq API key, or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook. |
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) an eBird API key (free), the same one from Module 2. Request one at [https://ebird.org/api/keygen](https://ebird.org/api/keygen) if you don't have it yet. No weather key is needed. We use [Open-Meteo](https://open-meteo.com), which is free. |
 
-In this lab, you will specify, implement, and run a three-role sequential pipeline (Researcher → Analyst → Critic) in LangGraph. The pipeline uses a typed state schema, a deterministic quality gate, and critic-triggered revision cycles capped at two iterations. This is the Role-Based Sequential Pipeline pattern from Chapter 2, extended with a bounded feedback loop.
+In this lab we build a **crew** of three agents that plans birding trips. Each agent has its own job, its own tools, and its own instructions, and hands its reply to the next one:
 
-**Open the lab notebook:** [Module4_Learner_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module4/Module4_Learner_Starter.ipynb)
+1. **Scout** fetches recent and rare sightings from eBird
+2. **Field Guide** works out which birds are new to this person, picks the best targets, and writes a short beginner ID note for each
+3. **Planner** checks today's date and the weather forecast, and writes the trip plan
+
+A single agent could do this job too, and we try that. We split it up to learn how crews work, because that matters more as jobs get bigger and need more tools. In the lab you see the crew run in **LangGraph**. In the hands-on activity you build it again in **CrewAI**.
+
+The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code. You can swap in your own town and your own life list in Step 2, so the plan is one you could actually go on.
+
+**Open the lab notebook:** [Module4_Bird_Trip_Crew_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module4/Module4_Bird_Trip_Crew_Starter.ipynb)
 
 ### Notebook Flow Summary
 
-The notebook walks you through a complete multi-agent pipeline build sequence in two phases:
+1. Set up your keys and choose a model
+2. Set your location, the trip request, and your life list
+3. Look at the eBird and forecast data yourself
+4. Give each agent its tools
+5. Write each agent's instructions
+6. Try one agent with every tool
+7. Run the three-agent crew in LangGraph
+8. Compare the single agent and the crew, using the log
+9. See one stage of the crew in CrewAI
+10. Check each handoff between the agents
 
-* **Phase 1:** Role specification. Define all three roles (name, input/output format, handoff condition, failure mode) before writing code.
-* **Phase 2:** LangGraph implementation. Define the state schema, implement the nodes with structured logging, wire conditional routing with a hard revision limit, and run the pipeline on a complex topic of your choice.
-
-
-All detailed instructions, checks, and logging prompts are embedded directly in the notebook.
+All instructions, 👀 What you should see notes, and 🤔 Predict before you run prompts are in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with your completed LangGraph implementation (sections 1–2), all cells executed with output visible, and all three debrief questions answered (minimum two sentences each). Filename: `Module4_Lab_[YourName].ipynb`. |
+| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. Keep them visible. |
 
 
 ## c. Hands-On Project: Framework Comparison (~2 hours)
 
-In this project, you will continue in the same notebook from the guided lab to implement an equivalent three-role pipeline in CrewAI and write an evidence-based comparison between the two frameworks.
+In this activity you continue in the same notebook with Part 2. You build the same crew in CrewAI, run it on the same inputs and model as the LangGraph crew, and compare the two frameworks. You do not write any tools or prompts. The CrewAI crew uses the same ones.
 
-### Notebook Flow Summary
+### What to do
 
-The notebook walks you through a controlled framework comparison:
-
-1. **CrewAI implementation.** Build the same Researcher → Analyst → Critic pipeline with CrewAI's Agent, Task, and Crew abstractions, using the same topic, model, and quality criteria as the LangGraph version.
-2. **Framework comparison report.**  At least 200 words on implementation verbosity (measured lines of code), observability, customization flexibility, and developer experience.
-3. **Single-agent baseline.** Run one ReAct agent on the same topic and model. Record the results for the LangGraph pipeline and the single-agent run in a table:
-
-
-| Measure | LangGraph pipeline | Single agent |
-| :-- | :-- | :-- |
-| Task accuracy (1–5 rubric below) |   |   |
-| Total tokens |   |   |
-| Wall-clock latency (s) |   |   |
-| Relative token cost | n/a |   |
-
-Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially correct; 3 = correct but incomplete; 4 = complete; 5 = complete, well-structured, and evidence-grounded. 4. Qualified recommendation. In 3–5 sentences, state whether the multi-agent pipeline is justified for this task. Cite your metric values, state the conditions under which your conclusion holds, and say what result would change it. A statement that "both approaches have trade-offs" is not a recommendation.
-
-*Note:* with a single run per configuration, state this as a limitation (scores can vary between runs).
-
-
-
-
+1. **Write the CrewAI agents.** Wrap the Planner's tools, then define the Field Guide and the Planner. Run the check cell.
+2. **Write the Field Guide stage**, which hands Scout's reply to the Field Guide.
+3. **Write the Planner stage**, which turns the Field Guide's targets into a plan, then run the check cell.
+4. **Run the crew and compare.** Run the full CrewAI crew, compare its log with the LangGraph log, and answer three questions: which framework's code was easier to read, which was easier to debug, and which you would pick for your own project, and why.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: <br> **Lab:** `Module4_Lab_[YourName].ipynb` (sections 1–2). <br> **Project:** `Module4_Project_[YourName].ipynb` (sections 1–4: Lab sections plus CrewAI, comparison, and baseline). Both frameworks must use the same topic and model. |
-
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible, including the CrewAI plan and the log comparison. Do not submit a notebook with empty output cells. Your answers to the three framework questions are filled in inside the notebook. Filename: `Module4_[YourName].ipynb`. |
 
 
 ***

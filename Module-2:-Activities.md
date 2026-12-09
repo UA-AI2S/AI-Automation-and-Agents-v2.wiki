@@ -12,54 +12,44 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 | PLATFORM SETUP — READ BEFORE STARTING |
 | :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to access Colab; (2) an OpenAI API key (or a locally hosted Ollama model as a free alternative — setup instructions are included in the notebook). 
+| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) an eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You need to be signed in to an eBird account. |
 
-In this lab, you will build a working multi-tool
-LangChain ReAct agent from the provided skeleton code.
+In this lab we build an **agent** that helps someone decide where to go birding and what birds they might see once they get there. It answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. An agent is an LLM that can call tools in a loop: it reads the question, decides whether it needs a tool, reads the result, and then calls another tool or writes its answer.
 
-Do not modify the pre-written code outside
-the designated extension zones: the scaffolding is designed to isolate the learning objective of
-each step, and modifying it will obscure which design decision produced which behavioral
-outcome.
+The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
 
-**Open the lab notebook:** [Module-2-Guided-Lab-Notebook.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module-2-Guided-Lab-Notebook.ipynb)
+**Open the lab notebook:** [Module2_Bird_Spot_Finder_Agent_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Bird_Spot_Finder_Agent_Starter.ipynb)
 
 ### Notebook Flow Summary
 
-The notebook walks you through a complete ReAct agent build sequence in four phases:
+1. Set up your keys and choose a model
+2. Look at the eBird API yourself, before giving it to an agent
+3. Turn the API calls into tools the agent can use
+4. Build the agent with `create_agent()` and ask it questions
+5. Give the agent a tool for looking up places by name
+6. Ask questions that are not straightforward, and see where the agent struggles
 
-1. Environment setup and first run of a baseline single-tool agent.
-2. Multi-tool extension by adding a Python REPL and testing tool selection behavior.
-3. Error-handling implementation to improve failure recovery and robustness.
-4. Prompt engineering refinements using system instructions and few-shot demonstrations.
-
-All detailed instructions, checks, and logging prompts are embedded directly in the notebook.
+All instructions, 👀 What you should see notes, and 🤔 Predict before you run prompts are in the notebook.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with your completed extension code (all four steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2_Lab_[YourName].ipynb`.|
+| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. Keep them visible. |
 
 
-## c. Hands-on Project: Add Your Own Tool (~2 hours)
+## c. Hands-on Project: Extend Your Agent (~2 hours)
 
-In this final lab extension, you will add a tool of your own choosing to the agent and test how it changes behavior. Choose a tool that could realistically support your own domain or workflow. A strong example is a document retrieval tool that searches a folder of PDFs, policy files, or contract documents. Other possibilities include a spreadsheet reader, calendar tool, or simple database lookup tool.
+In this activity you continue in the same notebook with Part 2. You extend the agent from the lab, give it better instructions, and give it a new ability of your own choosing.
 
 ### What to do
 
-1. Define a new tool with a clear purpose, input format, output format, and one failure condition.
-2. Add a short tool description that helps the agent decide when to use it.
-3. Connect the tool to the agent and run three prompts:
-   - one where the tool should be used
-   - one where it should not be used
-   - one where the agent must choose between the new tool and an existing tool
-4. Compare the agent's behavior before and after adding the tool, and note which description wording made the tool selection more reliable.
-5. Document three behavioral constraints for your agent, the mechanism that enforces each (system prompt, tool description, few-shot example, or `response_format`), and how you tested it.
-
-This project is designed to help you transfer the lab from the sample workflow to a more realistic use case in your own area of study or work.
+1. **Add a tool for rare birds.** Write the docstring and the eBird call for `notable_sightings`, run the check cell, and give the tool to the agent.
+2. **Write an improved system prompt.** Give your agent a personality, a rule for questions that have nothing to do with birds, and one rule of your own.
+3. **Give your agent a new ability.** Pick one new tool, such as a weather forecast, sunrise and sunset times, hotspot details, or a search by species, or come up with your own. Write it, test it with questions, then fill in the results table and reflection.
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to github**: Submit the `.ipynb` file with your completed extension code (all five steps). All cells must be executed with output visible — do not submit a notebook with empty output cells. Filename: `Module2__[YourName].ipynb`.|
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your Task 3 results table and reflection are filled in inside the notebook. Filename: `Module2_[YourName].ipynb`. |
+
 
 ## d. Project proposal and peer review (~1 hr)
 
