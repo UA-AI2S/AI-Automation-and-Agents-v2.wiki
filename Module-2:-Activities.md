@@ -10,7 +10,7 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 ## b. Lab Exercise (~2 hrs)
 
-In this lab, we build an **agent** that helps someone decide where to go birding and what birds they might see there. A user can ask "Where can I go birding in Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. We build our agent with LangChain.
+In this lab, we build an **agent** that helps someone decide where to go birding and what birds they might see there. A user can ask "Where can I go birding in Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. We build our agent using LangChain's `create_agent` function.
 
 ### Requirements
 + A free Google account for Google Colab
@@ -19,13 +19,11 @@ In this lab, we build an **agent** that helps someone decide where to go birding
 
 ### Open the notebook
 1. Open the lab notebook in Colab: [Module2_Birding_Agent_Starter.ipynb](https://colab.research.google.com/github/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb)
-2. Save your own copy. Choose **File**, then **Save a copy in Drive**. The notebook opens as a read-only copy, so Colab will not save your changes until you do this
-3. Work in your copy, which opens in a new tab
+2. Save your own copy. Choose **File**, then **Save a copy in Drive**, and your copy opens in a new tab. The notebook opens as a read-only copy, so Colab will not save your changes until you do this
+3. Follow along, running every cell in Part 1. You do not need to write code for the lab
 4. When you are done, choose **File**, then **Download**, then **Download .ipynb** to get the file you submit
 
 ### What you'll do
-The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
-
 + Try the eBird API yourself, before giving it to an agent
 + Turn the API calls into tools the agent can use
 + Build the agent and give it the tools
