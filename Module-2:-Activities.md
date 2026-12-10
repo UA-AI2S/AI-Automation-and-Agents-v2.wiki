@@ -25,7 +25,6 @@ We build our agent using LangChain's `create_agent` function.
 1. Open the lab notebook in Colab: [Module2_Birding_Agent_Starter.ipynb](https://colab.research.google.com/github/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb)
 2. Save your own copy. Choose **File**, then **Save a copy in Drive**, and your copy opens in a new tab. The notebook opens as a read-only copy, so Colab will not save your changes until you do this
 3. Follow along, running every cell in Part 1. You do not need to write code for the lab
-4. When you are done, choose **File**, then **Download**, then **Download .ipynb** to get the file you submit
 
 ### What you'll do
 + Try the eBird API yourself, before giving it to an agent
