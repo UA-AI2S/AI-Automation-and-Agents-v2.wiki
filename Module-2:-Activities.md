@@ -17,9 +17,11 @@ In this lab, we build an **agent** that helps someone decide where to go birding
 + An API key for LLM access. The notebooks use [AI Verde](https://chat.cyverse.ai) by default, but you can bring your own API key
 + An eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You will need an eBird account.
 
-**Open the lab notebook in Colab:** [Module2_Birding_Agent_Starter.ipynb](https://colab.research.google.com/github/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb)
-
-**Save your own copy before you start.** The notebook opens as a read-only copy, so Colab will not save your changes to it. Choose **File**, then **Save a copy in Drive**. Your copy opens in a new tab. Work in that copy, and when you are done, choose **File**, then **Download**, then **Download .ipynb** to get the file you submit.
+### Open the notebook
+1. Open the lab notebook in Colab: [Module2_Birding_Agent_Starter.ipynb](https://colab.research.google.com/github/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb)
+2. Save your own copy. Choose **File**, then **Save a copy in Drive**. The notebook opens as a read-only copy, so Colab will not save your changes until you do this
+3. Work in your copy, which opens in a new tab
+4. When you are done, choose **File**, then **Download**, then **Download .ipynb** to get the file you submit
 
 ### What you'll do
 The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
