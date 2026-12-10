@@ -10,7 +10,11 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 ## b. Lab Exercise (~2 hrs)
 
-In this lab, we build an **agent** that helps someone decide where to go birding and what birds they might see there. A user can ask "Where can I go birding in Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. We build our agent using LangChain's `create_agent` function.
+In this lab, we build an **agent** that helps someone decide where to go birding and what birds they might see there.
+
+A user can ask "Where can I go birding in Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology.
+
+We build our agent using LangChain's `create_agent` function.
 
 ### Requirements
 + A free Google account for Google Colab
