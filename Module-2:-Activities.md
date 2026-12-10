@@ -45,7 +45,7 @@ In this activity you continue in the same notebook with Part 2. You extend the a
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your results table and reflection are filled in inside the notebook. Filename: `Module2_[YourName].ipynb`. |
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your results table and reflection are filled in inside the notebook. |
 
 
 ## d. Project proposal and peer review (~1 hr)
