@@ -10,26 +10,22 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 ## b. Lab Exercise (~2 hrs)
 
-| PLATFORM SETUP — READ BEFORE STARTING |
-| :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) an eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You need to be signed in to an eBird account. |
+In this lab we build an **agent** that helps someone decide where to go birding and what birds they might see once they get there. A user can ask "Where can I go birding near Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. An agent is an LLM that can call tools in a loop: it reads the question, decides whether it needs a tool, reads the result, and then calls another tool or writes its answer. We build it with LangChain.
 
-In this lab we build an **agent** that helps someone decide where to go birding and what birds they might see once they get there. It answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. An agent is an LLM that can call tools in a loop: it reads the question, decides whether it needs a tool, reads the result, and then calls another tool or writes its answer.
+### Requirements
++ A Google account to run the notebook in Google Colab. The free tier is enough
++ An API key for LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default, and you can get your key there in your Personal Workspace. Any OpenAI-compatible provider also works, and the notebook shows how to switch
++ An eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You need to be signed in to an eBird account
 
+**Open the lab notebook:** [Module2_Birding_Agent_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb)
+
+### What you'll do
 The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
 
-**Open the lab notebook:** [Module2_Bird_Spot_Finder_Agent_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Bird_Spot_Finder_Agent_Starter.ipynb)
-
-### Notebook Flow Summary
-
-1. Set up your keys and choose a model
-2. Look at the eBird API yourself, before giving it to an agent
-3. Turn the API calls into tools the agent can use
-4. Build the agent with `create_agent()` and ask it questions
-5. Give the agent a tool for looking up places by name
-6. Ask questions that are not straightforward, and see where the agent struggles
-
-All instructions, 👀 What you should see notes, and 🤔 Predict before you run prompts are in the notebook.
++ Try the eBird API yourself, before giving it to an agent
++ Turn the API calls into tools the agent can use
++ Build the agent and give it the tools
++ Ask the agent questions, see where it struggles, and improve it
 
 | WHAT TO SUBMIT |
 | :-- |
@@ -40,15 +36,14 @@ All instructions, 👀 What you should see notes, and 🤔 Predict before you ru
 
 In this activity you continue in the same notebook with Part 2. You extend the agent from the lab, give it better instructions, and give it a new ability of your own choosing.
 
-### What to do
-
-1. **Add a tool for rare birds.** Write the docstring and the eBird call for `notable_sightings`, run the check cell, and give the tool to the agent.
-2. **Write an improved system prompt.** Give your agent a personality, a rule for questions that have nothing to do with birds, and one rule of your own.
-3. **Give your agent a new ability.** Pick one new tool, such as a weather forecast, sunrise and sunset times, hotspot details, or a search by species, or come up with your own. Write it, test it with questions, then fill in the results table and reflection.
+### What you'll do
++ Help your agent find rare birds
++ Give your agent a personality, and better judgment for questions it cannot answer well
++ Give your agent a new ability of your own choosing
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your Task 3 results table and reflection are filled in inside the notebook. Filename: `Module2_[YourName].ipynb`. |
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your results table and reflection are filled in inside the notebook. Filename: `Module2_[YourName].ipynb`. |
 
 
 ## d. Project proposal and peer review (~1 hr)

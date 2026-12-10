@@ -42,8 +42,8 @@ The module introduces core concepts such as prompt design, reasoning traces, and
 | **3** | Evaluating an Agent Reasoning Trace | 0.5 hrs | LO 4 | Chapter 3 Quiz |
 | **4** | Prompt Engineering for Agents | 1.0 hr | LO 3 | Chapter 4 Quiz |
 | **5** | Architectural Trade-off Assessment | 1.0 hr | LO 5 | Chapter 5 Quiz |
-| **Lab** | Guided Lab: Bird Spot Finder Agent | 2.0 hrs | LO 2, 3 | Colab notebook, Part 1 |
-| **Project** | Hands-On Project: Extend Your Agent | 2.0 hrs | LO 3, 4 | Same notebook, Part 2: rare birds tool, improved system prompt, and a new tool of your own |
+| **Lab** | Guided Lab: Birding Agent | 2.0 hrs | LO 2, 3 | Colab notebook, Part 1 |
+| **Project** | Hands-On Project: Extend Your Agent | 2.0 hrs | LO 3, 4 | Same notebook, Part 2 |
 | **Discussion** | Project Proposal and Peer Review | 0.5 hr | LO 5 | Discussion Post + 2 Peer Feedback |
 
 
