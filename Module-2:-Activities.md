@@ -10,11 +10,11 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 ## b. Lab Exercise (~2 hrs)
 
-In this lab we build an **agent** that helps someone decide where to go birding and what birds they might see once they get there. A user can ask "Where can I go birding near Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. An agent is an LLM that can call tools in a loop: it reads the question, decides whether it needs a tool, reads the result, and then calls another tool or writes its answer. We build it with LangChain.
+In this lab we build an **agent** that helps someone decide where to go birding and what birds they might see once they get there. A user can ask "Where can I go birding near Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. We build it with LangChain.
 
 ### Requirements
-+ A Google account to run the notebook in Google Colab. The free tier is enough
-+ An API key for LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default, and you can get your key there in your Personal Workspace. Any OpenAI-compatible provider also works, and the notebook shows how to switch
++ A free Google account for Google Colab
++ An API key for LLM access. The notebooks use [AI Verde](https://chat.cyverse.ai) by default, but you can bring your own API key as well
 + An eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You need to be signed in to an eBird account
 
 **Open the lab notebook:** [Module2_Birding_Agent_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb)
