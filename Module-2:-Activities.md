@@ -10,12 +10,12 @@ Before moving on, answer the three prompts in a notes document or on a piece of 
 
 ## b. Lab Exercise (~2 hrs)
 
-In this lab we build an **agent** that helps someone decide where to go birding and what birds they might see once they get there. A user can ask "Where can I go birding near Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. We build it with LangChain.
+In this lab, we build an **agent** that helps someone decide where to go birding and what birds they might see there. A user can ask "Where can I go birding in Tucson this weekend?" and the agent answers with real, recent sightings from [eBird](https://ebird.org), the citizen science database run by the Cornell Lab of Ornithology. We build our agent with LangChain.
 
 ### Requirements
 + A free Google account for Google Colab
-+ An API key for LLM access. The notebooks use [AI Verde](https://chat.cyverse.ai) by default, but you can bring your own API key as well
-+ An eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You need to be signed in to an eBird account
++ An API key for LLM access. The notebooks use [AI Verde](https://chat.cyverse.ai) by default, but you can bring your own API key
++ An eBird API key (free). Request one before you start at [https://ebird.org/api/keygen](https://ebird.org/api/keygen). You will need an eBird account.
 
 **Open the lab notebook in Colab:** [Module2_Birding_Agent_Starter.ipynb](https://colab.research.google.com/github/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb) (or [view it on GitHub](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module2/Module2_Birding_Agent_Starter.ipynb))
 
@@ -31,7 +31,7 @@ The lab is Part 1 of the notebook. Just follow along, running every cell. You do
 
 | WHAT TO SUBMIT |
 | :-- |
-| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. Keep them visible. |
+| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. |
 
 
 ## c. Hands-on Project: Extend Your Agent (~2 hours)
