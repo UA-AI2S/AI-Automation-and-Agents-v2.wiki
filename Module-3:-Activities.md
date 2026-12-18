@@ -26,90 +26,71 @@ Your corpus contains the same policy paragraph copied into many documents, and a
 
 Your RAG system scores high on context recall but low on faithfulness. Is the problem in retrieval, generation, or both? Identify the specific failure mode this indicates, and describe one remediation you would try first.
 
-## b. Guided Lab Exercise — Build a RAG System Step by Step (~2 hrs)
+## b. Guided Lab Exercise — Build a RAG Pipeline Step by Step (~2 hrs)
 
-| PLATFORM SETUP — READ BEFORE STARTING |
-| :-- |
-| All lab work runs in Google Colab (free tier). You do not need a paid subscription. You will need: (1) a Google account to run Colab; (2) an API key for LLM access. We use AI Verde ([https://chat.cyverse.ai](https://chat.cyverse.ai)) by default. Any OpenAI-compatible provider also works, and the notebook shows how to switch; (3) the file `roadrunner_ridge_corpus.zip` from your instructor. You upload it in Step 2. |
+In this lab, we build an assistant that answers visitors' questions about Roadrunner Ridge Preserve, a fictional nature preserve in the Sonoran Desert.
 
-In this lab we build an assistant that answers visitors' questions about Roadrunner Ridge Preserve, a fictional nature preserve in the Sonoran Desert. A visitor can ask something like "Can I bring my dog on the Ironwood Loop?" and the assistant answers using the preserve's own documents. Since we made up the preserve, no language model has seen its rules or trail reports before. So when the assistant gets an answer right, we know it found the answer in our documents.
+A visitor can ask "Can I bring my dog on the Ironwood Loop?" and the assistant answers using the preserve's own documents, using **Retrieval Augmented Generation (RAG)**.
 
-The technique is called retrieval augmented generation, or **RAG**. Instead of asking the model to answer from memory, we look up the parts of our documents that relate to the question and give them to the model. RAG has three stages:
+We build our pipeline using LangChain's text splitters and vector store.
 
-1. **Retrieve:** find the pieces of our documents that are most related to the question
-2. **Augment:** paste those pieces into the prompt
-3. **Generate:** ask the model to answer using what we pasted
+### Requirements
++ A free Google account for Google Colab
++ An API key for LLM access. The notebooks use [AI Verde](https://chat.cyverse.ai) by default, but you can bring your own API key
 
-We build each stage ourselves, in plain Python, so you can see exactly what happens at each one. The lab is Part 1 of the notebook. Just follow along, running every cell. You do not need to write any code.
+### Open the notebook
+1. Open the lab notebook in Colab: [Module3_Roadrunner_Ridge_RAG_Starter.ipynb](https://colab.research.google.com/github/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module3_Roadrunner_Ridge_RAG_Starter.ipynb)
+2. Save your own copy. Choose **File**, then **Save a copy in Drive**, and your copy opens in a new tab. The notebook opens as a read-only copy, so Colab will not save your changes until you do this
+3. Follow along, running every cell in Part 1. You do not need to write code for the lab
 
-**Open the lab notebook:** [Module3_Roadrunner_Ridge_RAG_Starter.ipynb](https://github.com/UA-AI2S/AI-Automation-and-Agents-v2/blob/main/materials/module3/Module3_Roadrunner_Ridge_RAG_Starter.ipynb)
-
-### Notebook Flow Summary
-
-1. Set up your key and choose a model
-2. Load and read the documents
-3. Ask the model without retrieval, so you have something to compare against
-4. Split the documents into chunks, two different ways
-5. Turn the chunks into embeddings
-6. Retrieve the chunks that match a question
-7. Build a prompt from the chunks and generate an answer
-8. Break the pipeline on purpose, and decide which stage each failure comes from
-9. Fix one failure, and check a case where RAG adds nothing
-
-All instructions, 👀 What you should see notes, and 🤔 Predict before you run prompts are in the notebook.
+### What you'll do
++ Ask the model about the preserve without RAG, so you have something to compare against
++ Split the preserve's documents into chunks
++ Turn the chunks into embeddings and find the ones that match a question
++ Have the model answer from those chunks, and see where it still struggles
 
 | WHAT TO SUBMIT |
 | :-- |
-| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. Keep them visible. |
+| Nothing separate for the lab. Part 1 is in the same notebook as the hands-on activity, so your Part 1 outputs are submitted with it. |
 
 
-## c. Hands-On Project: Fix and Measure Your RAG System (~1.75 hrs)
+## c. Hands-On Project: Improve and Update Your RAG Pipeline (~1.75 hrs)
 
-In this activity you continue in the same notebook with Part 2. You fix the failures from the lab that have the biggest effect, measure how well retrieval works, and compare the answers before and after your fixes.
+In this activity you continue in the same notebook with Part 2. You improve the pipeline from the lab, and see how RAG lets you update what the assistant knows without changing the model.
 
-### What to do
-
-1. **Skip old documents.** Write the filter that uses the date inside each document to skip outdated chunks, and run the check cell.
-2. **Write a better prompt.** Label each chunk with its source, and tell the model what to do when the answer is missing or two sources disagree.
-3. **Measure retrieval.** Run the hit rate comparison for both chunking methods at three values of `k`, then say which setting did best and why some questions missed.
-4. **Compare before and after.** Fill in the before and after table for each failure from the lab, and write a short reflection on what you would change next and how you would measure it.
+### What you'll do
++ Help the assistant handle information that is out of date or missing
++ Find the retrieval settings that work best for the preserve's questions
++ Keep the assistant up to date when something at the preserve changes
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your Task 3 answer, Task 4 table, and reflection are filled in inside the notebook. Filename: `Module3_[YourName].ipynb`. |
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your prediction, chosen settings, new trail report, and reflection are filled in inside the notebook. |
 
 
-## d. Peer Discussion: RAG Corpus Design for Your Domain (~30 minutes)
+## d. Peer Discussion: Design a RAG Assistant for Your World (~30 minutes)
 
 ### Part 1: Discussion Post (~20 min)
 
-Now that you have hands-on experience building and tuning a RAG pipeline, apply what you learned to your own domain. Post to the Module 3 Discussion Forum addressing the following:
+Think of a scenario where a RAG assistant would be helpful. It could be your work, your research, a class, a club, or a hobby. Post to the Module 3 Discussion Forum and pitch a RAG assistant for it. Your post should cover:
 
-**Section 1 — Domain and Document Sources**
+**The problem.** Who would use it, and what would they ask? Give one real question, word for word if you can. Where does the answer live now, and why is it hard to find?
 
-Identify a specific domain where you would deploy a RAG system (your field of study, workplace, or a domain you're familiar with). List 2–3 document sources you would ingest into the knowledge base. For each source, specify: the document type (e.g., PDF reports, HTML documentation, spreadsheets, slide decks), approximate volume (number of documents or pages), and how frequently the content is updated.
+**The documents.** What would your assistant read? Tell us one thing about those documents that would make this harder than it sounds. Maybe they contradict each other, change often, hide the answer in a table, or use specialized terms.
 
-**Section 2 — Document Characteristics and Pipeline Challenges**
-
-Identify at least one characteristic of your documents that would require special handling in the RAG pipeline. Examples: dense tables or structured data that would be destroyed by naive text splitting; documents with headers/sections where semantic boundaries don't align with fixed character counts; mixed-format content (code + prose, or images with captions); domain-specific jargon that general-purpose embeddings may not represent well; multilingual content; legal or regulatory language where precise wording matters.
-
-Explain how this characteristic would affect your chunking or retrieval strategy, referencing what you saw in the lab or hands-on activity (for example, a failure from Step 8 of the lab, or which questions missed in your hit rate comparison).
-
-**Section 3 — Configuration Choices Informed by Your Results**
-
-Based on your hands-on results, specify: (1) the chunking method you would start with (fixed-size pieces or splitting by heading) and why; (2) how many chunks (`k`) you would retrieve; (3) one filter or prompt rule you would add for your corpus, like the outdated-document filter or the "say when you don't know" rule from Part 2. Your justification must reference a specific observation from your notebook (e.g., "Splitting by heading had a higher hit rate at k = 3 because each answer sat under one heading — my documents are organized the same way because...").
+**The wrong answer.** Describe the worst realistic mistake your assistant could make. Who gets hurt, and how? What would you do to make it less likely?
 
 ### Part 2: Peer Reply (~10 min)
 
-Reply to at least one classmate's post. Your reply must do one of the following:
-
-* **Identify a chunking or retrieval risk:** Based on the document characteristics they described, identify a specific failure mode their proposed configuration might encounter. Explain why that failure mode is likely given their corpus properties.
-* **Suggest an alternative approach:** Propose a different chunking strategy, retrieval method, or preprocessing step that could better handle one of their document characteristics. Explain the tradeoff your suggestion introduces.
+Reply to at least one classmate's post. Help them make their assistant better. You could:
++ **Add a question:** suggest a question a real user might ask that they haven't thought about, and how their assistant might handle it
++ **Share what you know:** if you've worked with similar documents or users, tell them what to watch out for
++ **Offer an idea:** suggest another way to keep their assistant from giving the wrong answer they described, or a document it should also read
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Discussion Initial Post**: submitted in LMS Discussion thread. Addresses all three sections. Due before the reply deadline. |
-| **Peer Reply**: substantive engagement (≥100 words) identifying a risk or suggesting an alternative. Due by the module deadline. |
+| **Discussion Initial Post**: submitted in LMS Discussion thread. Covers the problem, the documents, and the wrong answer. Due before the reply deadline. |
+| **Peer Reply**: substantive engagement (≥100 words) that helps a classmate improve their assistant. Due by the module deadline. |
 
 
 ***
