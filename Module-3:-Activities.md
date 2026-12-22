@@ -65,10 +65,10 @@ In this activity you continue in the same notebook with Part 2. You improve the 
 
 | WHAT TO SUBMIT |
 | :-- |
-| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your prediction, chosen settings, new trail report, and reflection are filled in inside the notebook. |
+| **Add to GitHub**: the `.ipynb` file with Part 1 and Part 2 complete. All cells must be run with their output visible. Do not submit a notebook with empty output cells. Your chosen settings, new trail report, and reflection are filled in inside the notebook. |
 
 
-## d. Peer Discussion: Design a RAG Assistant for Your World (~30 minutes)
+## d. Peer Discussion: Pitch a RAG Assistant (~30 minutes)
 
 ### Part 1: Discussion Post (~20 min)
 

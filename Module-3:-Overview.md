@@ -38,7 +38,7 @@ This module covers the design, implementation, and evaluation of memory architec
 + Compare LangChain conversational memory types across key implementation
 criteria.
 + Implement each stage of a RAG pipeline (chunking, embedding, retrieval, and generation) and explain what it contributes.
-+ Measure retrieval quality and compare chunking and retrieval settings.
++ Update a RAG system's knowledge by changing its documents, without changing the model.
 + Diagnose RAG system failures by pipeline stage and recommend remediation strategies.
 
 ## d. Module 3 Checklist (~2 min)
@@ -51,9 +51,9 @@ criteria.
 | **4** | Retrieval Optimization and Context Window Management | 0.5 hr | LO 4 | Chapter 4 Quiz |
 | **5** | RAGAS Evaluation | 0.5 hr | LO 6 | Chapter 5 Quiz |
 | **Self-Check** | Self-Check Prompts | 0.5 hr | LO 1–6 | Not submitted |
-| **Lab** | Guided Lab: Build a RAG System Step by Step | 2.0 hrs | LO 2, 4, 6 | Colab notebook, Part 1 (Steps 1–9) |
-| **Project** | Fix and Measure Your RAG System | 1.75 hrs | LO 5, 6 | Same notebook, Part 2: fixes, hit rate comparison, before and after table, and reflection |
-| **Discussion** | RAG Corpus Design for Your Domain | 0.5 hr | LO 2, 4 | Discussion Post + 1 Peer Reply |
+| **Lab** | Guided Lab: Build a RAG Pipeline Step by Step | 2.0 hrs | LO 2, 4 | Colab notebook, Part 1 (Steps 1–7) |
+| **Project** | Improve and Update Your RAG Pipeline | 1.75 hrs | LO 5, 6 | Same notebook, Part 2: improved prompt, retrieval settings test, new trail report, and reflection |
+| **Discussion** | Pitch a RAG Assistant | 0.5 hr | LO 2, 4 | Discussion Post + 1 Peer Reply |
 | | **Total** | **8.0 hrs** | | |
 
 ## e. Grade Weight Summary

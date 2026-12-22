@@ -93,7 +93,7 @@ This distinction — parametric vs. non-parametric memory — is the conceptual 
 
 **Estimated study time:** ~15 minutes (Gao et al. Sections 1–3) + ~15 minutes (LangChain docs) + ~10 minutes (video)
 
-**Chapter connection:** Gao et al. (2023) is the most comprehensive survey of the RAG literature and directly grounds the six-stage pipeline the labs implement. The LangChain documentation provides the component-level implementation vocabulary. Read Gao et al. first; use the LangChain documentation as a reference while completing the pipeline diagram template.
+**Chapter connection:** Gao et al. (2023) is the most comprehensive survey of the RAG literature and directly grounds the six-stage RAG pipeline. The LangChain documentation provides the component-level implementation vocabulary. Read Gao et al. first; use the LangChain documentation as a reference while completing the pipeline diagram template.
 
 ---
 
@@ -140,7 +140,7 @@ Gao et al. (2023) identify three evolutionary RAG paradigms — Naive RAG, Advan
 
 7. RecursiveCharacterTextSplitter uses a priority list of separators (paragraph breaks, sentence breaks, word breaks) to find split points. What problem does this recursive strategy solve compared to a simple fixed-character-length splitter? What type of document content benefits most from recursive splitting?
 
-8. The lab's retrieval tool returns each passage with its source and page. Why is this information essential for diagnosing faithfulness failures?
+8. A retrieval step can return each passage with its source document and page. Why is this information essential for diagnosing faithfulness failures?
 
 9. The vector store's `as_retriever(search_kwargs={'k': 4})` call configures Stage 5 retrieval. What is the effect of increasing k from 4 to 8 on (a) context recall, (b) context precision, and (c) total input tokens to the generation stage?
 
@@ -302,7 +302,7 @@ For each scenario, identify the best memory pattern and write a one-sentence jus
 
 **Estimated study time:** ~15 minutes (Gao et al. Section 5) + ~15 minutes (LCEL documentation)
 
-**Chapter connection:** This guide builds directly on Reading Guide 2's six-stage pipeline. Section 5 of Gao et al. describes the Advanced RAG optimizations that extend the baseline Naive RAG pipeline. The LCEL documentation provides the implementation patterns for the optimization experiment in the Hands-On Project.
+**Chapter connection:** This guide builds directly on Reading Guide 2's six-stage pipeline. Section 5 of Gao et al. describes the Advanced RAG optimizations that extend the baseline Naive RAG pipeline. The LCEL documentation provides the implementation patterns for these optimizations.
 
 ---
 
@@ -350,7 +350,7 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 7. The LCEL documentation describes `RunnablePassthrough` and `RunnableParallel` as composition primitives. What do these primitives allow a practitioner to do with the retrieved context before it is passed to the generation step? Give one concrete optimization use case for each.
 
-8. The Hands-On Project's hit rate comparison scores two chunking methods at three values of `k`, and the before and after table compares answers to the same questions. Why must every setting be scored on the same question set, with the same definition of a hit? What would happen to the validity of the conclusions if different query sets were used for different runs?
+8. When comparing several retrieval settings, why must every setting be scored on the same question set, with the same definition of a correct answer? What would happen to the validity of the conclusions if different query sets were used for different runs?
 
 ---
 
@@ -370,7 +370,6 @@ A Naive RAG pipeline makes two implicit assumptions that often fail in practice:
 
 **Estimated study time:** ~20 minutes (Es et al. full paper preview) + ~10 minutes (Gao et al. failure modes cross-reference)
 
-**Chapter connection:** RAGAS is the evaluation framework applied in Chapter 5. The Hands-On Project measures only retrieval, with a simple hit rate; RAGAS shows how that kind of measurement extends to answer quality. Read the paper before the lab, not concurrently — understanding what each metric measures enables you to interpret your lab results analytically rather than descriptively.
 
 ---
 
@@ -1003,7 +1002,7 @@ D. The system has a corpus coverage problem — the high context recall (0.84) i
 
 ---
 
-**Question 3.** RAGAS uses a language model as a judge to score answers automatically. In this course's lab, the same language model that writes the answers also scores them in the RAGAS step. Which problem does this setup create for the faithfulness score?
+**Question 3.** RAGAS uses a language model as a judge to score answers automatically. Suppose the same language model that writes the answers is also used to score them. Which problem does this setup create for the faithfulness score?
 
 A. The judge model is slower than a human reviewer, so evaluation cannot be repeated after every pipeline change.
 
